@@ -642,14 +642,21 @@ async function teachersPage() {
     state.teacherCode = r.devCode;
   }, state.demo ? 'Demo mode filled in your school code.' : 'Enter the code sent to your school email.'),
   el('p', { class: 'wide' }, el('b', {}, 'Teacher verification, 3 steps: '), 'school email code, staff page check by an admin, then approval. Adults only.'),
-  field('School email (.edu or .k12 address)', 'schoolEmail', { type: 'email', required: true, placeholder: 'name@district.k12.nc.us' }),
+  field('School email', 'schoolEmail', { type: 'email', required: true, placeholder: 'name@district.k12.nc.us' }),
   field('School name', 'school', { required: true, maxlength: 100 }),
   field('Link to your school staff page', 'staffPage', { type: 'url', required: true, placeholder: 'https://' }),
   el('div', { class: 'wide' }, submit('Send school code')));
 
+  const requestForm = () => el('details', { class: 'teacher-join' }, el('summary', {}, 'My school email is not accepted: Request my school'),
+    form('sheet fields', (d) => run(() => api('/teacher/school', d), 'Request sent. An admin will check your school.'),
+      field('Your school email', 'schoolEmail', { type: 'email', required: true }),
+      field('School name', 'school', { required: true, maxlength: 100 }),
+      field('School website', 'website', { type: 'url', required: true, placeholder: 'https://' }),
+      el('div', { class: 'wide' }, submit('Request my school'))));
+
   const panel = {
-    none: applyForm,
-    rejected: () => [el('p', { class: 'note' }, 'Your last application was not approved. You can apply again.'), applyForm()],
+    none: () => [applyForm(), requestForm()],
+    rejected: () => [el('p', { class: 'note' }, 'Your last application was not approved. You can apply again.'), applyForm(), requestForm()],
     email: () => form('sheet fields', (d) => run(() => api('/teacher/confirm', d), 'School email confirmed. An admin will check your staff page.'),
       field('6-digit school code', 'code', { required: true, inputmode: 'numeric', value: state.teacherCode }),
       el('div', { class: 'wide' }, submit('Confirm school email'))),
@@ -693,7 +700,8 @@ async function impactPage() {
 
 async function adminPage() {
   if (state.me?.role !== 'admin') return [heading('Reports'), empty('Admins only', 'This page is for SwapYard admins.', linkButton('Back to listings', '#/', 'line'))];
-  const [data, teacherList] = await Promise.all([api('/admin'), api('/admin/teachers')]);
+  const [data, teacherList, schools] = await Promise.all([api('/admin'), api('/admin/teachers'), api('/admin/schools')]);
+  const school = (id, approve) => run(() => api(`/admin/schools/${id}`, { approve }), approve ? 'School approved.' : 'School rejected.');
   const review = (id, approve) => run(() => api(`/admin/teachers/${id}`, { approve }), approve ? 'Teacher approved.' : 'Teacher not approved.');
   const resolve = (r, action) => run(() => api(`/reports/${r.id}/resolve`, { action }));
   const ban = (id, banned) => run(() => api(`/admin/users/${id}`, { banned }), banned ? 'Account suspended.' : 'Account restored.');
@@ -713,6 +721,15 @@ async function adminPage() {
         r.trade?.status === 'accepted' && button('Mark completed', () => resolve(r, 'complete-trade'), 'line'),
         r.people.filter((p) => p.role !== 'admin' && !p.banned).map((p) => button(`Suspend ${p.name}`, () => ban(p.id, true), 'line')),
         button('Dismiss', () => resolve(r, 'dismiss'), 'line'))))) : empty('No open reports', 'New reports from traders show up here.', linkButton('Back to listings', '#/', 'line')),
+    schools.length > 0 && el('section', {}, el('h2', {}, 'School requests'),
+      el('div', { class: 'trades' }, schools.map((x) => el('article', { class: 'trade' },
+        el('h3', {}, x.school),
+        el('p', { class: 'meta' }, `@${x.domain} · ${x.status}`),
+        el('p', {}, 'Search for the school yourself and confirm this is its real website and email domain:'),
+        el('p', {}, el('a', { href: x.website, target: '_blank', rel: 'noopener noreferrer' }, x.website)),
+        el('div', { class: 'row' },
+          x.status === 'pending' && button('Approve school', () => school(x.id, true)),
+          button(x.status === 'pending' ? 'Reject' : 'Remove school', () => school(x.id, false), 'line')))))),
     teacherList.length > 0 && el('section', {}, el('h2', {}, 'Teacher applications'),
       el('div', { class: 'trades' }, teacherList.map((t) => el('article', { class: 'trade' },
         el('h3', {}, `${t.name}, ${t.school}`),

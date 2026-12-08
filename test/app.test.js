@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { openDb, seedDemo, DEMO_PASSWORD } from '../lib/db.js';
 import { createApp } from '../lib/app.js';
 import { fits } from '../lib/market.js';
+import { isSchoolEmail } from '../lib/teachers.js';
 
 async function start(t) {
   const db = openDb();
@@ -236,4 +237,20 @@ test('only an approved teacher can wish, and a gift rewards the donor after both
   await riley(`/trades/${gift.id}/received`, {});
   assert.equal(await credits(sam), 8);
   assert.equal((await sam('/wishes')).data.length, 0);
+});
+
+test('school emails: rules, swot list, and admin-approved requests', async (t) => {
+  const { db, as } = await start(t);
+  const riley = await as('riley@demo.test');
+  const admin = await as('admin@demo.test');
+  for (const ok of ['a@ucps.k12.nc.us', 'a@unc.edu', 'a@ox.ac.uk', 'a@mail.ox.ac.uk']) assert.ok(isSchoolEmail(db, ok), ok);
+  for (const no of ['a@gmail.com', 'a@company.com', 'a@k12.nc.us.evil.com', 'a@oakprivate.org']) assert.ok(!isSchoolEmail(db, no), no);
+  const request = { schoolEmail: 'riley@oakprivate.org', school: 'Oak Private School', website: 'https://oakprivate.org' };
+  assert.equal((await riley('/teacher/school', { ...request, schoolEmail: 'riley@gmail.com' })).status, 400);
+  assert.equal((await riley('/teacher/school', request)).status, 200);
+  assert.ok(!isSchoolEmail(db, request.schoolEmail));
+  const [pending] = (await admin('/admin/schools')).data;
+  assert.equal((await riley(`/admin/schools/${pending.id}`, { approve: true })).status, 403);
+  assert.equal((await admin(`/admin/schools/${pending.id}`, { approve: true })).status, 200);
+  assert.ok(isSchoolEmail(db, 'someoneelse@oakprivate.org'));
 });

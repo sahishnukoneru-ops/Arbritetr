@@ -52,3 +52,7 @@ Usable leftover material gets thrown out while someone nearby buys the same thin
 ## Sample photo credits
 
 Public domain (CC0) photos found through Openverse: oak board and cotton rope from rawpixel, canvas and moving boxes from StockSnap. They illustrate sample listings only.
+
+## School email check
+
+Teachers need a `.edu` or `.k12.(state).us` address, a domain on the [JetBrains swot](https://github.com/JetBrains/swot) list (MIT, license in `lib/data`), or a school an admin approved.
