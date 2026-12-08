@@ -5,4 +5,5 @@ Newest first.
 ## 2026-12-08
 - Task 2: phone tab bar now scrolls with min tab width 76px instead of crushing 6-9 tabs; current tab is scrolled into view. `npm test` passes (15/15, Node 22.23.5). Not viewed in a browser or on a real phone, so the look is unverified.
 - Task 3: project mode now shares one listing across several pieces by remaining area (or length for width-less items); results show one card with "Supplies N of your pieces". Added a test; `npm test` 15/15 on Node 22.23.5. Not viewed in a browser.
+- Task 5 (half): added unblock (POST /api/users/:id/unblock, GET /api/blocked) and a Blocked people list on My listings; block confirm text updated. `npm test` 15/15 on Node 22.23.5. Not viewed in a browser. Account deletion still to do.
 - Pull request: https://github.com/sahishnukoneru-ops/Arbritetr/pull/1

@@ -146,6 +146,10 @@ test('outsiders, blocked users and cross-site form posts are refused', async (t)
   await riley('/users/2/block', {});
   assert.equal((await sam('/trades', swap)).status, 403);
   assert.ok((await sam('/listings')).data.every((l) => l.owner_id !== 3));
+  assert.deepEqual((await riley('/blocked')).data.map((b) => b.id), [2]);
+  await riley('/users/2/unblock', {});
+  assert.equal((await riley('/blocked')).data.length, 0);
+  assert.notEqual((await sam('/trades', swap)).status, 403);
 });
 
 test('admin sees chat only for reported trades and a ban refunds', async (t) => {

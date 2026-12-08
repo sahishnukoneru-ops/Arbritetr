@@ -425,7 +425,10 @@ async function sellPage() {
 async function minePage() {
   if (!state.me) return needSignIn();
   const list = await api(`/users/${state.me.id}/listings`);
-  return [heading('Your listings'), grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main')))];
+  const blocked = await api('/blocked');
+  return [heading('Your listings'), grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
+    blocked.length > 0 && el('section', {}, el('h2', {}, 'Blocked people'),
+      blocked.map((b) => el('p', { class: 'row' }, `${b.name} `, textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${b.name} is unblocked.`)))))];
 }
 
 /* ---------- wanted board ---------- */
@@ -820,7 +823,7 @@ function reportDialog(kind, targetId) {
 }
 
 function blockUser(userId, name) {
-  if (confirm(`Block ${name}? You will stop seeing each other's posts. There is no unblock button yet.`)) {
+  if (confirm(`Block ${name}? You will stop seeing each other's posts. You can unblock them under My listings.`)) {
     run(() => api(`/users/${userId}/block`, {}), `${name} is blocked.`, '#/');
   }
 }
