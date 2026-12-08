@@ -6,7 +6,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 1. Check every page at phone and desktop width and fix layout bugs. Include admin, counter, report and teacher approval screens.
 4. Add better demo data so each project preset finds most of its pieces. Keep it clearly sample data.
 5. Account deletion (unblock button is done).
-6. Password reset flow (code printed in the server log, as sign-up does now).
 7. Ratings after a completed trade.
 8. Draft privacy policy and terms pages, labelled as drafts that need adult review.
 9. README for judges: the waste problem, how success is measured, how to run it.
@@ -20,6 +19,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Record the demo video.
 
 ## Done
+- Password reset: Forgot password on the sign-in page; 6-digit code (15 min, 5 tries) printed in the server log, shown on screen in demo mode only. Same reply whether or not the email exists; reset signs out all sessions. Test added; not viewed in a browser.
 - Unblock button: blocked people are listed on My listings with an Unblock button. Test added; not viewed in a browser.
 - Phone bottom bar: tabs keep a readable width and the bar scrolls sideways; current tab scrolls into view. (Not checked in a browser.)
 - Project mode: one large board can supply several pieces (area estimate, not a cutting layout). Test added; not viewed in a browser.

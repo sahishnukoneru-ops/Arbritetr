@@ -797,6 +797,22 @@ function signInPage() {
     field('Email', 'email', { type: 'email', required: true, autocomplete: 'email' }),
     field('Password', 'password', { type: 'password', required: true, autocomplete: 'current-password' }),
     el('div', { class: 'wide' }, submit('Sign in')));
+  const resetAsk = form('fields', (d) => run(async () => {
+    const r = await api('/reset-request', d);
+    state.reset = { email: d.email, code: r.devCode };
+  }, 'If that email has an account, a reset code was made. Enter it below.'),
+    field('Email', 'email', { type: 'email', required: true, autocomplete: 'email' }),
+    el('div', { class: 'wide' }, submit('Send reset code')));
+  const resetDo = form('fields', (d) => run(async () => {
+    await api('/reset', d);
+    state.reset = null;
+  }, 'Password changed. Sign in with the new one.'),
+    field('Email', 'email', { type: 'email', required: true, value: state.reset?.email }),
+    field('6-digit code', 'code', { required: true, value: state.reset?.code, inputmode: 'numeric' }),
+    field('New password (10+ characters)', 'password', { type: 'password', required: true, minlength: 10, autocomplete: 'new-password' }),
+    el('div', { class: 'wide' }, submit('Change password')));
+  const resetSection = el('section', { class: 'sheet' }, el('h2', {}, 'Forgot password'), resetAsk, state.reset ? resetDo : null);
+  const forgot = textButton('Forgot password?', () => { state.reset = state.reset ?? {}; forgot.replaceWith(resetSection); resetSection.querySelector('input').focus(); });
   const codeSection = el('section', { class: 'sheet' }, el('h2', {}, 'Verify email'), verify);
   const haveCode = textButton('I have a code', () => {
     state.showCode = true;
@@ -807,7 +823,8 @@ function signInPage() {
     el('div', { class: 'auth' },
       el('section', { class: 'sheet' }, el('h2', {}, 'Sign in'), login),
       el('section', { class: 'sheet' }, el('h2', {}, 'Create account'), signup),
-      state.showCode ? codeSection : haveCode)];
+      state.showCode ? codeSection : haveCode,
+      state.reset ? resetSection : forgot)];
 }
 
 /* ---------- dialogs ---------- */

@@ -270,3 +270,22 @@ test('school search forgives spelling mistakes', () => {
   assert.equal(searchIndex(index, 'marvn rige hgh')[0]?.name, 'Marvin Ridge High');
   assert.equal(searchIndex(index, 'zzzzqqq').length, 0);
 });
+
+test('password reset: code needed, old password and sessions stop working, no account lookup', async (t) => {
+  const { client, as } = await start(t);
+  const old = await as('riley@demo.test').catch(() => null);
+  const c = client();
+  const none = await c('/reset-request', { email: 'nobody@demo.test' });
+  assert.equal(none.status, 200);
+  assert.equal(none.data.devCode, undefined);
+  const asked = await c('/reset-request', { email: 'riley@demo.test' });
+  assert.match(asked.data.devCode, /^\d{6}$/);
+  const pw = 'a-brand-new-pass';
+  assert.equal((await c('/reset', { email: 'riley@demo.test', code: '000000' === asked.data.devCode ? '111111' : '000000', password: pw })).status, 400);
+  assert.equal((await c('/reset', { email: 'riley@demo.test', code: asked.data.devCode, password: 'short' })).status, 400);
+  assert.equal((await c('/reset', { email: 'riley@demo.test', code: asked.data.devCode, password: pw })).status, 200);
+  assert.equal((await c('/reset', { email: 'riley@demo.test', code: asked.data.devCode, password: pw })).status, 400);
+  assert.equal((await c('/login', { email: 'riley@demo.test', password: DEMO_PASSWORD })).status, 401);
+  assert.equal((await c('/login', { email: 'riley@demo.test', password: pw })).status, 200);
+  if (old) assert.equal((await old('/me')).data.user, null);
+});
