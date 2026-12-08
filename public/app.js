@@ -847,7 +847,22 @@ function blockUser(userId, name) {
 
 /* ---------- shell and routing ---------- */
 
-const PAGES = { '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
+function legalPage(which) {
+  const section = (title, items) => el('section', { class: 'legal-part' }, el('h2', {}, title), el('ul', {}, items.map((t) => el('li', {}, t))));
+  const note = el('p', { class: 'lede' }, 'DRAFT. Written by the student team, not a lawyer. It needs review by an adult before real people use SwapYard.');
+  return which === 'privacy' ? [heading('Privacy policy (draft)'), note,
+    section('What we keep', ['Your name, school email, age check and password (stored as a hash, never in plain text).', 'Your listings, photos, wanted posts, trade messages and credit history.', 'Reports and blocks, so admins can keep people safe.']),
+    section('What we do not do', ['We do not sell your data, show ads or use tracking.', 'We do not send your data to outside services.']),
+    section('Who sees what', ['Other members see your first name and listings, not your email.', 'Admins can read reported listings and reported chats.']),
+    section('Your choices', ['You can block people and report listings or messages.', 'Account deletion is planned and not built yet.'])]
+    : [heading('Terms of use (draft)'), note,
+    section('Who can join', ['Members must be 16 or older. Teachers must be 18 or older, use a school email and be approved by an admin.']),
+    section('Trading', ['Trades need both sides to accept and confirm. Meet at public meeting spots.', 'Credits cannot be bought, cashed out or sent without an item. Weekly limits apply.', 'No money offers and no banned items.']),
+    section('Safety', ['Reported or unsafe accounts can be suspended by an admin.', 'Trade at your own risk. Check items before you accept them.'])];
+}
+const legalRoute = (which) => () => legalPage(which);
+
+const PAGES = { privacy: legalRoute('privacy'), terms: legalRoute('terms'),  '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
 
 function searchBar() {
   return form('search', (d) => {
@@ -874,7 +889,7 @@ function drawShell(route) {
   // on phones the tab bar scrolls sideways: keep the current tab in view
   $('head').querySelector('nav a[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (!$('foot').firstChild) {
-    $('foot').replaceChildren(el('p', {}, 'Trades and credits only. Credits cannot be bought or cashed out.'), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
+    $('foot').replaceChildren(el('p', {}, 'Trades and credits only. Credits cannot be bought or cashed out.'), el('p', {}, el('a', { href: '#/privacy' }, 'Privacy (draft)'), ' · ', el('a', { href: '#/terms' }, 'Terms (draft)')), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
   }
 }
 

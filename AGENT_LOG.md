@@ -7,4 +7,5 @@ Newest first.
 - Task 3: project mode now shares one listing across several pieces by remaining area (or length for width-less items); results show one card with "Supplies N of your pieces". Added a test; `npm test` 15/15 on Node 22.23.5. Not viewed in a browser.
 - Task 5 (half): added unblock (POST /api/users/:id/unblock, GET /api/blocked) and a Blocked people list on My listings; block confirm text updated. `npm test` 15/15 on Node 22.23.5. Not viewed in a browser. Account deletion still to do.
 - Task 6: password reset (POST /api/reset-request, /api/reset, Forgot password form). `npm test` 16/16 on Node 22.23.5. Not viewed in a browser.
+- Task 8: draft privacy and terms pages linked from the footer. `npm test` 16/16 on Node 22.23.5. Not viewed in a browser; text needs adult review.
 - Pull request: https://github.com/sahishnukoneru-ops/Arbritetr/pull/1
