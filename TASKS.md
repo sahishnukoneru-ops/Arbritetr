@@ -4,7 +4,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 ## To do
 1. Check every page at phone and desktop width and fix layout bugs. Include admin, counter, report and teacher approval screens.
-2. Phone bottom bar has too many tabs to fit. Make it clear and usable.
 3. Project mode: let one large board supply several pieces.
 4. Add better demo data so each project preset finds most of its pieces. Keep it clearly sample data.
 5. Account deletion and an unblock button.
@@ -22,3 +21,4 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Record the demo video.
 
 ## Done
+- Phone bottom bar: tabs keep a readable width and the bar scrolls sideways; current tab scrolls into view. (Not checked in a browser.)

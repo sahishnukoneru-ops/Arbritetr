@@ -847,6 +847,8 @@ function drawShell(route) {
       me ? [el('span', { class: 'credits' }, `${me.first_name} · ${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
         : linkButton('Sign in', '#/signin', 'line'),
       linkButton('List an item', '#/sell', 'hot')));
+  // on phones the tab bar scrolls sideways: keep the current tab in view
+  $('head').querySelector('nav a[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (!$('foot').firstChild) {
     $('foot').replaceChildren(el('p', {}, 'Trades and credits only. Credits cannot be bought or cashed out.'), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
   }

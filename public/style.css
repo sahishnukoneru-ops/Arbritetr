@@ -297,8 +297,10 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   /* any translate on the header would carry the fixed tab bar away with it */
   .site-head, .site-head.away { translate: none !important; transform: none !important; filter: none; backdrop-filter: none; }
   .site-head .search { grid-column: 1 / -1; order: 2; }
-  .site-head nav { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; gap: 0; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--surface); border-top: 1px solid var(--line); }
-  .site-head nav a { flex: 1 1 0; min-width: 0; display: grid; place-content: center; height: var(--tabbar); padding: var(--s-4); text-align: center; line-height: 1.2; white-space: normal; border-bottom: 0; border-top: 3px solid transparent; }
+  .site-head nav { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; gap: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--surface); border-top: 1px solid var(--line); }
+  .site-head nav::-webkit-scrollbar { display: none; }
+  /* 6 to 9 tabs cannot share 360px: each keeps a readable width and the bar scrolls */
+  .site-head nav a { flex: 1 0 auto; min-width: 76px; font-size: var(--t-13); display: grid; place-content: center; height: var(--tabbar); padding: var(--s-4); text-align: center; line-height: 1.2; white-space: normal; border-bottom: 0; border-top: 3px solid transparent; }
   .site-head nav a[aria-current] { background: var(--indigo-tint); }
   .site-head nav .nav-line { top: -3px; bottom: auto; } /* motion.css underline sits on the tab's top edge */
   .site-head .account { flex-wrap: nowrap; justify-content: flex-end; gap: var(--s-8); }
