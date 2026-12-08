@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { openDb, seedDemo, DEMO_PASSWORD } from '../lib/db.js';
 import { createApp } from '../lib/app.js';
 import { fits } from '../lib/market.js';
+import { buildIndex, searchIndex } from '../lib/schools.js';
 import { isSchoolEmail } from '../lib/teachers.js';
 
 async function start(t) {
@@ -253,4 +254,11 @@ test('school emails: rules, swot list, and admin-approved requests', async (t) =
   assert.equal((await riley(`/admin/schools/${pending.id}`, { approve: true })).status, 403);
   assert.equal((await admin(`/admin/schools/${pending.id}`, { approve: true })).status, 200);
   assert.ok(isSchoolEmail(db, 'someoneelse@oakprivate.org'));
+});
+
+test('school search forgives spelling mistakes', () => {
+  const index = buildIndex('Marvin Ridge High\tWaxhaw\tNC\nMarshall Middle\tAustin\tTX\nRiver Ridge Elementary\tOrlando\tFL');
+  assert.equal(searchIndex(index, 'marvin ridge')[0].name, 'Marvin Ridge High');
+  assert.equal(searchIndex(index, 'marvn rige hgh')[0]?.name, 'Marvin Ridge High');
+  assert.equal(searchIndex(index, 'zzzzqqq').length, 0);
 });

@@ -633,6 +633,28 @@ function projectPage() {
 
 /* ---------- teacher wishlists ---------- */
 
+// Suggestions appear as you type. Typing a school that is not listed still works.
+function schoolSearch() {
+  const wrap = field('Which school do you work for?', 'school', { required: true, maxlength: 100, autocomplete: 'off', placeholder: 'Start typing your school' });
+  const input = wrap.querySelector('input');
+  const list = el('ul', { class: 'suggest', 'aria-live': 'polite' });
+  let timer;
+  let latest = 0;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const ticket = ++latest;
+    timer = setTimeout(async () => {
+      const { results } = await api(`/schools?q=${encodeURIComponent(input.value)}`).catch(() => ({ results: [] }));
+      if (ticket !== latest) return;
+      list.replaceChildren(...results.map((s) => el('li', {}, el('button', {
+        type: 'button',
+        onclick: () => { input.value = `${s.name}, ${s.city}, ${s.state}`.slice(0, 100); list.replaceChildren(); },
+      }, el('b', {}, s.name), el('span', {}, ` ${s.city}, ${s.state}`)))));
+    }, 200);
+  });
+  return el('div', { class: 'school-search' }, wrap, list);
+}
+
 async function teachersPage() {
   if (!state.me) return needSignIn();
   const [me, list] = await Promise.all([api('/teacher'), api('/wishes')]);
@@ -643,14 +665,14 @@ async function teachersPage() {
   }, state.demo ? 'Demo mode filled in your school code.' : 'Enter the code sent to your school email.'),
   el('p', { class: 'wide' }, el('b', {}, 'Teacher verification, 3 steps: '), 'school email code, staff page check by an admin, then approval. Adults only.'),
   field('School email', 'schoolEmail', { type: 'email', required: true, placeholder: 'name@district.k12.nc.us' }),
-  field('School name', 'school', { required: true, maxlength: 100 }),
+  schoolSearch(),
   field('Link to your school staff page', 'staffPage', { type: 'url', required: true, placeholder: 'https://' }),
   el('div', { class: 'wide' }, submit('Send school code')));
 
   const requestForm = () => el('details', { class: 'teacher-join' }, el('summary', {}, 'My school email is not accepted: Request my school'),
     form('sheet fields', (d) => run(() => api('/teacher/school', d), 'Request sent. An admin will check your school.'),
       field('Your school email', 'schoolEmail', { type: 'email', required: true }),
-      field('School name', 'school', { required: true, maxlength: 100 }),
+      schoolSearch(),
       field('School website', 'website', { type: 'url', required: true, placeholder: 'https://' }),
       el('div', { class: 'wide' }, submit('Request my school'))));
 
