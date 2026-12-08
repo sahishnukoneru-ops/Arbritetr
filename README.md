@@ -56,3 +56,5 @@ Public domain (CC0) photos found through Openverse: oak board and cotton rope fr
 ## School email check
 
 Teachers need a `.edu` or `.k12.(state).us` address, a domain on the [JetBrains swot](https://github.com/JetBrains/swot) list (MIT, license in `lib/data`), or a school an admin approved.
+
+School names, cities and states in `lib/data/schools.tsv` come from the US National Center for Education Statistics EDGE geocode files: public schools 2024-25 and private schools 2023-24.

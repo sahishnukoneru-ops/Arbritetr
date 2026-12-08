@@ -362,3 +362,4 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .suggest button { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-control); padding: var(--s-8) var(--s-12); font: inherit; font-size: var(--t-13); color: inherit; cursor: pointer; }
 .suggest button:hover, .suggest button:focus-visible { background: #eeedfc; }
 .suggest span { color: var(--muted); }
+.school-search { grid-column: 1 / -1; max-width: 520px; }
