@@ -289,3 +289,19 @@ test('password reset: code needed, old password and sessions stop working, no ac
   assert.equal((await c('/login', { email: 'riley@demo.test', password: pw })).status, 200);
   if (old) assert.equal((await old('/me')).data.user, null);
 });
+
+test('account deletion needs the password, blocks while a trade is accepted, then removes the person', async (t) => {
+  const { as, client } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  await riley(`/trades/${id}/accept`, {});
+  assert.equal((await riley('/account/delete', { password: 'wrong-password-1' })).status, 401);
+  assert.equal((await riley('/account/delete', { password: DEMO_PASSWORD })).status, 409);
+  await riley(`/trades/${id}/cancel`, {});
+  assert.equal((await riley('/account/delete', { password: DEMO_PASSWORD })).status, 200);
+  assert.equal((await riley('/me')).data.user, null);
+  const c = client();
+  assert.equal((await c('/login', { email: 'riley@demo.test', password: DEMO_PASSWORD })).status, 401);
+  assert.ok((await sam('/listings')).data.every((l) => l.owner_id !== 3));
+});

@@ -5,7 +5,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 ## To do
 1. Check every page at phone and desktop width and fix layout bugs. Include admin, counter, report and teacher approval screens.
 4. Add better demo data so each project preset finds most of its pieces. Keep it clearly sample data.
-5. Account deletion (unblock button is done).
 7. Ratings after a completed trade.
 9. README for judges: the waste problem, how success is measured, how to run it.
 10. Written submission description and a 2 to 3 minute demo video script.
@@ -23,3 +22,4 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Unblock button: blocked people are listed on My listings with an Unblock button. Test added; not viewed in a browser.
 - Phone bottom bar: tabs keep a readable width and the bar scrolls sideways; current tab scrolls into view. (Not checked in a browser.)
 - Project mode: one large board can supply several pieces (area estimate, not a cutting layout). Test added; not viewed in a browser.
+- Account deletion: password-confirmed button on My listings; refused while a trade is accepted; removes name, listings, wanted ads, blocks and sessions, credits are lost. Test added; not viewed in a browser.

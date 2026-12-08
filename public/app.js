@@ -428,7 +428,11 @@ async function minePage() {
   const blocked = await api('/blocked');
   return [heading('Your listings'), grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
     blocked.length > 0 && el('section', {}, el('h2', {}, 'Blocked people'),
-      blocked.map((b) => el('p', { class: 'row' }, `${b.name} `, textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${b.name} is unblocked.`)))))];
+      blocked.map((b) => el('p', { class: 'row' }, `${b.name} `, textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${b.name} is unblocked.`))))),
+    el('section', {}, el('h2', {}, 'Delete my account'),
+      el('p', {}, 'This removes your name, listings and wanted ads and signs you out. Your credits are lost. Finish or cancel accepted trades first.'),
+      form('sheet fields', (d) => confirm('Delete your account for good?') && run(() => api('/account/delete', d), 'Your account is deleted.', '#/'),
+        field('Password', 'password', { type: 'password', required: true, autocomplete: 'current-password' }), el('div', { class: 'wide' }, submit('Delete my account'))))];
 }
 
 /* ---------- wanted board ---------- */
