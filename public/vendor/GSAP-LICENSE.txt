@@ -1,0 +1,1 @@
+GSAP, ScrollTrigger and SplitText: Copyright GreenSock, standard no-charge license, https://gsap.com/standard-license

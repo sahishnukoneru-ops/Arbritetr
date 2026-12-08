@@ -1,0 +1,891 @@
+import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon } from './ui.js';
+import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
+
+const state = { me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
+
+async function api(path, body) {
+  const res = await fetch(`/api${path}`, body
+    ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+    : undefined);
+  const data = await res.json();
+  if (!res.ok) throw Object.assign(new Error(data.error), { status: res.status });
+  return data;
+}
+
+// Runs an action, shows any error, then redraws the page in place.
+async function run(action, done, goTo, popId) {
+  progress.start();
+  try {
+    toast('');
+    await action();
+    if (goTo && location.hash !== goTo) location.hash = goTo;
+    else {
+      await render(false);
+      const pill = popId && $('main').querySelector(`[data-id="${popId}"] .status`);
+      if (pill) pop(pill);
+    }
+    if (done) toast(done);
+  } catch (e) {
+    toast(e.message, true);
+  } finally {
+    progress.done();
+  }
+}
+
+// Redraws part of the page. Cards glide to their new places, and the footer motion is set up again.
+async function inPlace(update) {
+  await swapList(() => { clearMotion(); update(); });
+  playMotion($('foot'));
+}
+
+const materialOptions = () => state.materials.map((m) => [m, cap(m)]);
+const spotOptions = () => Object.entries(state.spots);
+const heading = (text, lede) => el('div', { class: 'page-head' }, el('h1', { 'data-rise': true }, text), lede && el('p', { class: 'lede', 'data-fade': true }, lede));
+const empty = (title, why, action) => el('div', { class: 'empty' }, el('h3', {}, title), el('p', {}, why), action);
+const needSignIn = () => [heading('Your account'), empty('Sign in first', 'Browsing is open to everyone. Trading and listing need an account.', linkButton('Sign in or join', '#/signin', 'main'))];
+const choices = (legend, name, options, value) => el('fieldset', { class: 'choices wide' }, el('legend', {}, legend),
+  options.map(([v, t]) => el('label', { class: 'choice' },
+    el('input', { type: 'radio', name, value: v, checked: v === value }), el('span', {}, t))));
+
+/* ---------- listing cards ---------- */
+
+function listingCard(l) {
+  const mine = state.me && l.owner_id === state.me.id;
+  const flag = l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : null;
+  const picture = el('div', { class: 'art' }, art(l), flag && el('span', { class: 'flag' }, flag));
+  return el('article', { class: 'listing', 'data-card': true, 'data-id': `listing-${l.id}` },
+    el('a', { href: `#/item/${l.id}`, onclick: () => { state.clicked = picture; } },
+      picture,
+      el('div', { class: 'card-body' },
+        el('h3', {}, l.title),
+        el('p', { class: 'meta' }, `${size(l)} · ${cap(l.condition)}`),
+        el('p', { class: 'meta' }, l.area ?? 'Sign in to see who and where')),
+      el('p', { class: 'wants' }, swapIcon(), el('span', {}, l.wants))));
+}
+const grid = (list, fallback) => (list.length ? el('div', { class: 'grid' }, list.map(listingCard)) : fallback);
+const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-label': 'Loading listings' },
+  Array.from({ length: 6 }, () => el('article', { class: 'listing skeleton', 'aria-hidden': true })));
+
+/* ---------- home ---------- */
+
+const SIZE_KEYS = ['length', 'width', 'thickness'];
+
+async function homePage() {
+  const [stats, everything] = await Promise.all([api('/impact'), api('/listings')]);
+  const open = everything.filter((l) => l.status === 'open');
+  const results = el('div', { id: 'results' }, skeletons());
+  const chips = el('div', { class: 'active-filters' });
+  let latest = 0;
+
+  const load = async (showWait = true) => {
+    const ticket = ++latest;
+    drawChips();
+    const query = new URLSearchParams(Object.entries(state.filter).filter(([, v]) => v));
+    const slow = showWait && setTimeout(() => results.replaceChildren(skeletons()), 250);
+    const show = async (...nodes) => {
+      const update = () => results.replaceChildren(...nodes);
+      if (!results.isConnected) return update();
+      await swapList(update);
+      playMotion($('foot'));
+    };
+    try {
+      const list = await api(`/listings?${query}`);
+      clearTimeout(slow);
+      if (ticket !== latest) return;
+      await show(
+        el('p', { class: 'meta count', role: 'status' }, `${list.length} ${list.length === 1 ? 'result' : 'results'}${state.filter.q ? ` for "${state.filter.q}"` : ''}`),
+        grid(list, empty('Nothing matches that yet', 'No listing fits your search and filters right now.',
+          linkButton('Post a wanted ad', '#/wanted', 'line'))));
+    } catch (e) {
+      clearTimeout(slow);
+      if (ticket !== latest) return;
+      toast(e.message, true);
+      await show(empty('Could not load listings', e.message, button('Try again', () => load(), 'line')));
+    }
+  };
+
+  const picks = state.me ? await api('/matches') : [];
+  const forYou = picks.length > 0 && el('section', { class: 'for-you' }, el('h2', {}, 'Matches for you'),
+    el('div', { class: 'strip', 'data-lenis-prevent-horizontal': true }, picks.map((l) => el('a', { href: `#/item/${l.id}`, class: 'match' },
+      el('span', { class: 'art' }, art(l)),
+      el('b', {}, l.title),
+      el('span', {}, l.yours ? `Wants your ${l.yours}` : 'Fits your wanted ad'),
+      l.yours && l.needed && el('em', {}, 'And fits your wanted ad')))));
+
+  const tiles = el('div', { class: 'cats', role: 'group', 'aria-label': 'Category' },
+    [['', 'All'], ...materialOptions()].map(([value, text]) => el('button', {
+      type: 'button', class: 'cat', 'data-fade': true, 'data-material': value,
+      onclick: () => { state.filter.material = value; syncControls(); load(); },
+    }, el('span', { class: 'cat-art', 'aria-hidden': true }, art({ material: value || 'craft' })), el('span', {}, text))));
+
+  const f = state.filter;
+  const condition = select('Condition', 'condition', [['', 'Any'], ['new', 'New'], ['good', 'Good'], ['used', 'Used']], f.condition);
+  const sort = select('Sort by', 'sort', [['', 'Newest'], ['credits', 'Fewest credits']], f.sort);
+  const sizeFields = [
+    field('Length (in)', 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
+    field('Width (in)', 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
+    field('Thickness (in)', 'thickness', { type: 'number', step: 'any', min: 0.01, value: f.thickness }),
+  ];
+  const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
+  const sizeBox = el('div', { class: 'size-fields fields wide' });
+  const filters = form('filters', () => {}, condition, sort, el('h3', {}, 'Fits my size'), sizeBox,
+    textButton('Clear all', () => { state.filter = {}; syncControls(); load(); }));
+  let timer;
+  filters.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { Object.assign(state.filter, Object.fromEntries(new FormData(filters))); load(); }, 250);
+  });
+
+  // Brings every control in line with state.filter after a category, chip or "Clear all" change.
+  function syncControls() {
+    clearTimeout(timer);
+    if (!state.filter.material) for (const k of SIZE_KEYS) delete state.filter[k];
+    for (const [i, k] of SIZE_KEYS.entries()) sizeFields[i].querySelector('input').value = state.filter[k] ?? '';
+    condition.querySelector('select').value = state.filter.condition ?? '';
+    sort.querySelector('select').value = state.filter.sort ?? '';
+    sizeBox.replaceChildren(...(state.filter.material ? sizeFields : [sizeHint]));
+    for (const t of tiles.children) t.setAttribute('aria-pressed', String((state.filter.material ?? '') === t.dataset.material));
+    const search = $('head').querySelector('.search input');
+    if (search) search.value = state.filter.q ?? '';
+  }
+
+  function drawChips() {
+    const x = state.filter;
+    const names = {
+      q: x.q && `"${x.q}"`, material: x.material && cap(x.material), condition: x.condition && cap(x.condition),
+      sort: x.sort && 'Fewest credits first', length: x.length && `Length ${x.length} in`,
+      width: x.width && `Width ${x.width} in`, thickness: x.thickness && `Thickness ${x.thickness} in`,
+    };
+    chips.replaceChildren(...Object.entries(names).filter(([, text]) => text).map(([key, text]) => el('button', {
+      type: 'button', class: 'chip', 'aria-label': `Remove filter ${text}`,
+      onclick: () => { delete state.filter[key]; syncControls(); load(); },
+    }, text, el('span', { 'aria-hidden': true }, ' \u00d7'))));
+  }
+
+  const panel = el('details', { class: 'filter-panel', open: state.filtersOpen ?? matchMedia('(min-width: 801px)').matches },
+    el('summary', {}, 'Filters'), filters);
+  panel.addEventListener('toggle', () => { state.filtersOpen = panel.open; });
+
+  syncControls();
+  state.search = () => { if (!results.isConnected) return false; drawChips(); load().then(() => $('browse')?.scrollIntoView()); return true; };
+  // Wait briefly so a fast connection swaps in real cards; a slow one shows placeholders.
+  await Promise.race([load(false), new Promise((r) => setTimeout(r, 400))]);
+
+  const side = (l, text) => {
+    const picture = el('div', { class: 'art' }, art(l));
+    return el('a', { href: `#/item/${l.id}`, class: 'deal-card', onclick: () => { state.clicked = picture; } }, picture, el('small', {}, text), el('b', {}, l.title));
+  };
+  const first = open[0];
+  const second = first && open.find((l) => l.id !== first.id && (l.owner_id !== first.owner_id || l.material !== first.material));
+  return [
+    el('section', { class: 'banner' },
+      el('div', {},
+        el('h1', { 'data-rise': true }, 'Swap it, don\u2019t shop it'),
+        el('p', { class: 'lede', 'data-fade': true }, 'Trade leftover materials for the ones you need. No buying, no selling, no cash.'),
+        el('div', { class: 'row', 'data-fade': true }, linkButton('List an item', '#/sell', 'hot'), linkButton('Build a project', '#/project', 'line')),
+        el('p', { class: 'meta', 'data-fade': true }, el('b', { 'data-count': stats.open }, String(stats.open)), ' items open to trade right now')),
+      second && el('div', { class: 'deal', 'data-fade': true }, side(first, 'You give'), el('span', { class: 'swap-mark', 'aria-hidden': true }, swapIcon()), side(second, 'You get'))),
+    forYou,
+    tiles,
+    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), chips, results)),
+  ];
+}
+
+/* ---------- trade builder: used for new offers and counters ---------- */
+
+function picker(legend, items, name, chosen, noneLabel) {
+  const option = (value, node, extra) => el('label', { class: 'pick' },
+    el('input', { type: 'radio', name, value, checked: String(chosen ?? '') === String(value) }), el('span', { class: 'pick-body' }, node, extra));
+  return el('fieldset', { class: 'picks' }, el('legend', {}, legend),
+    option('', el('span', { class: 'pick-art none' }), el('span', {}, noneLabel)),
+    items.map((l) => option(l.id, el('span', { class: 'pick-art' }, art(l)),
+      el('span', {}, el('b', {}, l.title), el('small', {}, size(l)), l.match && el('em', {}, 'Matches what they want')))));
+}
+
+// Credits as a direction plus a positive number. The API takes one signed number: positive means "I add".
+function creditChoice(value = 0) {
+  const mode = value > 0 ? 'add' : value < 0 ? 'ask' : 'none';
+  const amount = field('How many credits', 'creditAmount', { type: 'number', min: 1, max: 20, step: 1, inputmode: 'numeric', value: Math.abs(value) || 1 });
+  const input = amount.querySelector('input');
+  const node = el('div', { class: 'credit-choice fields' },
+    choices('Credits', 'creditMode', [['none', 'None'], ['add', 'I add'], ['ask', 'I ask for']], mode),
+    amount);
+  const set = (m) => { input.disabled = m === 'none'; input.required = m !== 'none'; };
+  node.addEventListener('change', (e) => { if (e.target.name === 'creditMode') set(e.target.value); });
+  set(mode);
+  return node;
+}
+const creditsFrom = (d) => (d.creditMode === 'add' ? 1 : d.creditMode === 'ask' ? -1 : 0) * Number(d.creditAmount || 0);
+
+// One plain sentence saying what the form will send, kept up to date as choices change.
+function liveSummary(node, read) {
+  const line = el('p', { class: 'offer-summary', 'aria-live': 'polite' });
+  const draw = () => {
+    const d = Object.fromEntries(new FormData(node));
+    const { give, get, credits } = read(d);
+    const part = (title, n) => [title, n > 0 && `${n} ${n === 1 ? 'credit' : 'credits'}`].filter(Boolean).join(' plus ') || 'nothing';
+    line.textContent = `You give ${part(give, credits)} and get ${part(get, -credits)}. Meet at: ${state.spots[d.spot]}.`;
+  };
+  node.querySelector('[type=submit]').before(line);
+  node.addEventListener('input', draw);
+  node.addEventListener('change', draw);
+  draw();
+  return node;
+}
+const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.title;
+
+/* ---------- item page ---------- */
+
+async function itemPage(id) {
+  const { item, similar, ownerSwaps } = await api(`/listings/${id}`);
+  const mine = state.me && item.owner_id === state.me.id;
+  const picture = el('div', { class: 'art big' }, art(item));
+  const gallery = item.photos.length > 1 && el('div', { class: 'gallery' }, item.photos.map((src, i) => el('button', {
+    type: 'button', 'aria-label': `Show photo ${i + 1}`, 'aria-pressed': String(i === 0),
+    onclick: (e) => {
+      picture.replaceChildren(art({ ...item, photo: src }));
+      for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
+    },
+  }, el('img', { src, alt: '' }))));
+  const spec = (k, v) => [el('dt', {}, k), el('dd', {}, v)];
+
+  let options;
+  if (!state.me) {
+    options = [el('p', {}, 'Sign in to offer a trade.'), linkButton('Sign in or join', '#/signin', 'main')];
+  } else if (mine) {
+    options = [el('p', {}, 'This is your listing.'), linkButton('See your offers', '#/trades', 'ink'),
+      item.status === 'open' && button('Take listing down', () => run(() => api(`/listings/${item.id}/remove`, {}), 'Listing removed.', '#/mine'), 'line')];
+  } else if (item.status !== 'open') {
+    options = [el('p', { class: 'note' }, 'This item is locked in another trade right now.')];
+  } else {
+    const own = (await api(`/users/${state.me.id}/listings`)).filter((l) => l.status === 'open')
+      .map((l) => ({ ...l, match: l.material === item.wants_material }))
+      .sort((a, b) => b.match - a.match);
+    const first = own.find((l) => l.match);
+    const send = (give, credits, spot) => run(
+      () => api('/trades', { recipientId: item.owner_id, wantListing: item.id, giveListing: give, credits, spot }),
+      'Offer sent. Nothing locks until they accept.', '#/trades');
+    const offer = form('offer', (d) => send(d.give, creditsFrom(d), d.spot),
+      picker('Offer one of your items', own, 'give', first?.id, 'No item, credits only'),
+      !own.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
+      el('details', {}, el('summary', {}, 'Add or ask for credits'), creditChoice()),
+      select('Meet at', 'spot', spotOptions()),
+      submit('Offer this trade', 'main'));
+    options = [
+      liveSummary(offer, (d) => ({ give: titleOf(own, d.give), get: item.title, credits: creditsFrom(d) })),
+      el('div', { class: 'alt-way' },
+        el('p', {}, `No item to swap? You have ${state.me.credits} credits.`),
+        button(`Use ${item.credit_price} credits instead`, (e) => {
+          const spot = e.target.closest('.options').querySelector('[name=spot]').value;
+          send('', item.credit_price, spot);
+        }, 'line')),
+    ];
+  }
+
+  const optionsBox = el('div', { class: 'options', tabindex: '-1', 'data-fade': true }, el('h2', {}, 'Trade options'), options);
+  // The router owns the hash, so this link scrolls by hand.
+  const offerBar = el('a', {
+    class: 'offer-bar', href: '#main',
+    onclick: (e) => {
+      e.preventDefault();
+      optionsBox.focus({ preventScroll: true });
+      optionsBox.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    },
+  }, mine ? 'Manage your listing' : 'Offer a trade');
+
+  return [
+    el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
+    el('div', { class: 'item' },
+      el('div', { class: 'item-photo' }, picture, gallery),
+      el('div', { class: 'item-main' },
+        el('h1', { 'data-rise': true }, item.title),
+        el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', {}, item.wants)),
+        el('p', { class: 'trader' }, item.owner
+          ? `${item.owner} · ${ownerSwaps} completed ${ownerSwaps === 1 ? 'trade' : 'trades'} · ${item.area}`
+          : 'Sign in to see who and where'),
+        optionsBox),
+      el('div', { class: 'item-details' },
+        el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', size(item)), spec('Condition', cap(item.condition)),
+          spec('Weight', `${item.pounds} lb (estimate)`)),
+        el('p', {}, item.description),
+        state.me && !mine && el('div', { class: 'row' },
+          textButton('Report listing', () => reportDialog('listing', item.id)),
+          textButton('Block trader', () => blockUser(item.owner_id, item.owner)))),
+      offerBar),
+    similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, `More ${item.material}`), grid(similar)),
+  ];
+}
+
+/* ---------- sell ---------- */
+
+// Redrawing through a canvas shrinks the photo and drops hidden data such as GPS location.
+async function shrink(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 800 / Math.max(bitmap.width, bitmap.height));
+  const canvas = el('canvas', { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) });
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  let quality = 0.75;
+  let data = canvas.toDataURL('image/jpeg', quality);
+  while (data.length > 390_000 && quality > 0.2) data = canvas.toDataURL('image/jpeg', quality -= 0.15);
+  return data;
+}
+
+const MAX_PHOTOS = 8;
+
+// Collects photos across several picks, with previews, remove and cover choice.
+function photoUploader() {
+  const photos = [];
+  const thumbs = el('div', { class: 'thumbs' });
+  const count = el('p', { class: 'meta', role: 'status' });
+  const draw = () => {
+    count.textContent = `${photos.length} of ${MAX_PHOTOS} photos. The first one is the cover.`;
+    thumbs.replaceChildren(...photos.map((src, i) => el('figure', {},
+      el('img', { src, alt: `Photo ${i + 1}` }),
+      el('figcaption', {},
+        i === 0 ? el('b', {}, 'Cover') : textButton('Make cover', () => { photos.unshift(...photos.splice(i, 1)); draw(); }),
+        textButton('Remove', () => { photos.splice(i, 1); draw(); })))));
+  };
+  const add = async (files) => {
+    for (const file of files) {
+      if (photos.length >= MAX_PHOTOS) { toast(`Only ${MAX_PHOTOS} photos per listing.`, true); break; }
+      try { photos.push(await shrink(file)); } catch { toast(`Could not read ${file.name}. Try a JPEG or PNG.`, true); }
+      draw();
+    }
+  };
+  const input = el('input', {
+    type: 'file', accept: 'image/*', multiple: true,
+    onchange: () => {
+      const files = [...input.files];
+      input.value = '';
+      add(files);
+    },
+  });
+  // Dropping a file on the tile must add it, not make the browser leave the page to open it.
+  const tile = el('label', {
+    class: 'drop-tile',
+    ondragover: (e) => e.preventDefault(),
+    ondrop: (e) => { e.preventDefault(); add([...e.dataTransfer.files]); },
+  }, el('span', {}, `Add photos (up to ${MAX_PHOTOS})`), input);
+  draw();
+  return { photos, node: el('div', { class: 'wide uploader' }, tile, count, thumbs) };
+}
+
+const sizeInputs = () => [
+  field('Length (in)', 'length', { type: 'number', step: 'any', min: 0.1, required: true }),
+  field('Width (in, optional)', 'width', { type: 'number', step: 'any', min: 0.1 }),
+  field('Thickness (in, optional)', 'thickness', { type: 'number', step: 'any', min: 0.01 }),
+];
+const dimensionFields = () => [select('Material', 'material', materialOptions()), ...sizeInputs()];
+
+async function sellPage() {
+  if (!state.me) return needSignIn();
+  const uploader = photoUploader();
+  // Reuse the area from your last listing so you type it once.
+  const lastArea = (await api(`/users/${state.me.id}/listings`))[0]?.area;
+  const sheet = (legend, ...kids) => el('fieldset', { class: 'sheet' }, el('legend', {}, legend), el('div', { class: 'fields' }, kids));
+  let sending = false;
+  const [length, width, thickness] = sizeInputs();
+  return [
+    heading('List an item', 'Photo, name, size, done. Not allowed: blades, power tools, chemicals, batteries or weapons. Keep faces and addresses out of photos.'),
+    form('sell', async (d) => {
+      if (sending) return;
+      sending = true;
+      progress.start();
+      try {
+        toast('');
+        const { id } = await api('/listings', { ...d, photos: uploader.photos });
+        location.hash = `#/item/${id}`;
+        toast('Your listing is live.');
+      } catch (e) {
+        sending = false;
+        toast(e.message, true);
+      } finally {
+        progress.done();
+      }
+    },
+    sheet('Quick listing', uploader.node,
+      field('Title', 'title', { required: true, maxlength: 60 }),
+      choices('Material', 'material', materialOptions(), state.materials[0]),
+      length,
+      field('What do you want in return? (optional)', 'wants', { maxlength: 120, placeholder: 'About 7 ft of rope' }),
+      field('General area (no street address)', 'area', { required: true, maxlength: 40, placeholder: 'North side', value: lastArea })),
+    el('details', { class: 'extra' }, el('summary', {}, 'More details (optional, helps matching)'),
+      sheet('Details',
+        width, thickness,
+        choices('Condition', 'condition', [['new', 'New'], ['good', 'Good'], ['used', 'Used']], 'good'),
+        area('Description', 'description', { maxlength: 400 }),
+        select('Wanted material (for matching)', 'wantsMaterial', [['', 'Open to offers'], ...materialOptions()]),
+        field('Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
+        field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),
+        field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }))),
+    el('div', {}, submit('Publish listing', 'main'))),
+  ];
+}
+
+async function minePage() {
+  if (!state.me) return needSignIn();
+  const list = await api(`/users/${state.me.id}/listings`);
+  return [heading('Your listings'), grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main')))];
+}
+
+/* ---------- wanted board ---------- */
+
+async function wantedPage() {
+  if (!state.me) return needSignIn();
+  const list = await api('/needs');
+  const post = form('sheet fields', (d) => run(() => api('/needs', d), 'Wanted ad posted.'),
+    ...dimensionFields(), field('Note', 'note', { maxlength: 200 }), el('div', { class: 'wide' }, submit('Post wanted ad')));
+  return [
+    heading('Wanted', 'Say what you need. We show which listings can be cut to fit.'),
+    post,
+    list.length ? el('div', { class: 'grid' }, list.map((n) => {
+      const own = n.user_id === state.me.id;
+      const picture = el('div', { class: 'art' }, art({ material: n.material }));
+      return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` }, picture,
+        el('h3', {}, `${own ? 'You need' : `${n.owner} needs`} ${n.material}`),
+        el('p', { class: 'meta' }, size(n)),
+        el('p', {}, n.note),
+        own ? [
+          el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
+          n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}` }, m.title))),
+          textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
+        ] : [
+          linkButton('Offer mine', `#/offer/${n.id}`, 'ink'),
+          textButton('Report', () => reportDialog('need', n.id)),
+        ]);
+    })) : empty('No wanted ads yet', 'Nobody has asked for a material so far.',
+      button('Post the first one', () => post.querySelector('[name=material]').focus(), 'line')),
+  ];
+}
+
+// Answering a wanted ad: give one of your items, ask for one of theirs or for credits.
+async function offerPage(needId) {
+  if (!state.me) return needSignIn();
+  const need = (await api('/needs')).find((n) => n.id === needId);
+  if (!need) return [heading('Wanted'), empty('That ad has closed', 'The person is no longer looking for it.', linkButton('Back to wanted ads', '#/wanted', 'line'))];
+  const [own, theirs] = await Promise.all([api(`/users/${state.me.id}/listings`), api(`/users/${need.user_id}/listings`)]);
+  const fitting = new Set(need.matches.map((m) => m.id));
+  const mine = own.filter((l) => l.status === 'open');
+  const available = theirs.filter((l) => l.status === 'open');
+  const offer = form('offer sheet', (d) => run(
+    () => api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: creditsFrom(d), spot: d.spot }),
+    'Offer sent.', '#/trades'),
+  el('div', { class: 'swap-columns' },
+    picker('You give', mine, 'give', mine.find((l) => fitting.has(l.id))?.id, 'Choose an item'),
+    picker('You get', available, 'want', '', 'No item, credits instead')),
+  !mine.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
+  creditChoice(),
+  select('Meet at', 'spot', spotOptions()),
+  submit('Send offer', 'main'));
+  return [
+    heading(`Offer to ${need.owner}`, `They need ${need.material}, ${size(need)}.`),
+    liveSummary(offer, (d) => ({ give: titleOf(mine, d.give), get: titleOf(available, d.want), credits: creditsFrom(d) })),
+  ];
+}
+
+async function counterPage(tradeId) {
+  if (!state.me) return needSignIn();
+  const t = (await api('/trades')).find((x) => x.id === tradeId);
+  if (!t || t.status !== 'pending' || t.turn_id !== state.me.id) {
+    return [heading('Counter offer'), empty('Nothing to counter', 'This offer is closed or waiting on the other person.', linkButton('Back to your trades', '#/trades', 'line'))];
+  }
+  const proposer = t.proposer_id === state.me.id;
+  const themId = proposer ? t.recipient_id : t.proposer_id;
+  const [own, theirs] = await Promise.all([api(`/users/${state.me.id}/listings`), api(`/users/${themId}/listings`)]);
+  const sign = proposer ? 1 : -1;
+  const mine = own.filter((l) => l.status === 'open');
+  const available = theirs.filter((l) => l.status === 'open');
+  const counter = form('offer sheet', (d) => run(() => api(`/trades/${t.id}/counter`, {
+    giveListing: proposer ? d.mine : d.theirs, wantListing: proposer ? d.theirs : d.mine, credits: creditsFrom(d) * sign, spot: d.spot,
+  }), 'Counter sent.', '#/trades'),
+  el('div', { class: 'swap-columns' },
+    picker('You give', mine, 'mine', proposer ? t.give_listing : t.want_listing, 'No item'),
+    picker('You get', available, 'theirs', proposer ? t.want_listing : t.give_listing, 'No item')),
+  creditChoice(t.credits * sign),
+  select('Meet at', 'spot', spotOptions(), t.spot),
+  submit('Send counter', 'main'));
+  return [
+    heading('Counter offer', `Change the terms for ${proposer ? t.recipient : t.proposer}. They then accept, decline or counter.`),
+    liveSummary(counter, (d) => ({ give: titleOf(mine, d.mine), get: titleOf(available, d.theirs), credits: creditsFrom(d) })),
+  ];
+}
+
+/* ---------- trades ---------- */
+
+async function chatBox(t) {
+  const list = await api(`/trades/${t.id}/messages`);
+  return el('div', { class: 'chat-wrap' },
+    el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
+      ? list.map((m) => el('p', { class: m.sender_id === state.me.id ? 'mine' : 'theirs' }, m.body))
+      : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
+    t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)),
+      el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' }), submit('Send')));
+}
+
+async function tradeRow(t, listingsById) {
+  const proposer = t.proposer_id === state.me.id;
+  const them = proposer ? t.recipient : t.proposer;
+  const themId = proposer ? t.recipient_id : t.proposer_id;
+  const net = t.credits * (proposer ? 1 : -1);
+  const side = (title, listingId, credits) => {
+    const l = listingsById.get(listingId) ?? (listingId ? { material: 'other', title } : null);
+    return el('div', { class: 'side' },
+      el('span', { class: 'pick-art' }, l ? art(l) : null),
+      el('b', {}, [title, credits > 0 && `${credits} credits`].filter(Boolean).join(' + ') || 'Nothing'));
+  };
+  const confirmed = proposer ? t.proposer_received : t.recipient_received;
+  const act = (name, done) => run(() => api(`/trades/${t.id}/${name}`, {}), done, null, `trade-${t.id}`);
+  const mineTurn = t.status === 'pending' && t.turn_id === state.me.id;
+  const label = { pending: mineTurn ? 'Your move' : `Waiting for ${them}`, accepted: 'Accepted, meet up', completed: 'Completed', declined: 'Declined', cancelled: 'Cancelled' }[t.status];
+  // Steps reached so far; the next one is "now". Declined and cancelled trades show only their status.
+  const reached = { pending: 0, accepted: t.proposer_received || t.recipient_received ? 3 : 2, completed: 4 }[t.status];
+  const steps = reached !== undefined && el('ol', { class: 'steps' }, ['Offer', 'Accepted', 'Met', 'Done'].map((name, i) =>
+    el('li', { class: i < reached ? 'done' : i === reached ? 'now' : null, 'aria-current': i === reached ? 'step' : null }, name)));
+  return el('article', { class: 'trade', 'data-card': true, 'data-id': `trade-${t.id}` },
+    el('header', {}, el('h3', {}, `Trade with ${them}`), el('span', { class: `status ${t.status}` }, label)),
+    steps,
+    el('div', { class: 'swap' },
+      el('div', {}, el('p', { class: 'meta' }, 'You give'), side(proposer ? t.giveTitle : t.wantTitle, proposer ? t.give_listing : t.want_listing, net)),
+      el('div', {}, el('p', { class: 'meta' }, 'You get'), side(proposer ? t.wantTitle : t.giveTitle, proposer ? t.want_listing : t.give_listing, -net))),
+    el('p', { class: 'meta' }, `Meet at: ${state.spots[t.spot]}`),
+    t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
+    mineTurn && el('div', { class: 'row' }, button('Accept', () => act('accept', 'Accepted. Items are locked.'), 'main'),
+      !t.wish_id && linkButton('Counter', `#/counter/${t.id}`, 'line'), button('Decline', () => act('decline'), 'line')),
+    t.status === 'pending' && !mineTurn && textButton('Withdraw offer', () => act('decline', 'Offer withdrawn.')),
+    t.status === 'accepted' && [
+      el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
+      el('div', { class: 'row' },
+        confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${them}.`)
+          : button('I received my side', () => { if (confirm('Confirm only after the handoff happened. This cannot be undone.')) act('received'); }, 'main'),
+        !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line')),
+    ],
+    ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
+    el('details', { class: 'more' }, el('summary', {}, 'More'),
+      el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id)), textButton('Block trader', () => blockUser(themId, them)))));
+}
+
+// "Your move" means the trade is waiting for something only you can do.
+function groupOf(t) {
+  const confirmed = t.proposer_id === state.me.id ? t.proposer_received : t.recipient_received;
+  if (t.status === 'pending') return t.turn_id === state.me.id ? 'Your move' : 'Waiting';
+  if (t.status === 'accepted') return confirmed ? 'Waiting' : 'Your move';
+  return 'Done';
+}
+
+async function tradesPage() {
+  if (!state.me) return needSignIn();
+  const [list, open] = await Promise.all([api('/trades'), api('/listings')]);
+  const byId = new Map(open.map((l) => [l.id, l]));
+  const groups = await Promise.all(['Your move', 'Waiting', 'Done'].map(async (name) => {
+    const rows = await Promise.all(list.filter((t) => groupOf(t) === name).map((t) => tradeRow(t, byId)));
+    return rows.length > 0 && el('section', { class: 'trade-group' }, el('h2', {}, name), el('div', { class: 'trades' }, rows));
+  }));
+  return [heading('Your trades', 'Both sides accept. Both sides confirm the handoff.'),
+    list.length ? groups : empty('No trades yet', 'Offers you send or receive show up here.', linkButton('Browse listings', '#/', 'main'))];
+}
+
+/* ---------- project mode ---------- */
+
+const PRESETS = {
+  Birdhouse: [['wood', 8, 5, '', 4], ['wood', 6, 5, '', 2]],
+  'Small shelf': [['wood', 18, 5, '', 1], ['wood', 6, 5, '', 2]],
+  'Rope planter': [['rope', 80, '', '', 1], ['wood', 6, 6, '', 1]],
+  'Tote bag': [['fabric', 20, 16, '', 2], ['rope', 24, '', '', 2]],
+};
+
+function projectPage() {
+  if (!state.me) return needSignIn();
+  const rows = el('div', { class: 'pieces' });
+  const results = el('div', { 'aria-live': 'polite' });
+  const addRow = ([material, length, width, thickness, count] = [state.materials[0], '', '', '', 1]) => {
+    const row = el('div', { class: 'piece fields' },
+      select('Material', 'material', materialOptions(), material),
+      field('Length (in)', 'length', { type: 'number', step: 'any', min: 0.1, required: true, value: length }),
+      field('Width (in)', 'width', { type: 'number', step: 'any', min: 0.1, value: width }),
+      field('Thickness (in)', 'thickness', { type: 'number', step: 'any', min: 0.01, value: thickness }),
+      field('How many', 'count', { type: 'number', min: 1, max: 12, required: true, value: count }),
+      textButton('Remove', () => row.remove()));
+    rows.append(row);
+  };
+  addRow();
+  const search = form('sheet', async () => {
+    progress.start();
+    try {
+      toast('');
+      const pieces = [...rows.children].map((row) => Object.fromEntries([...row.querySelectorAll('input, select')].map((i) => [i.name, i.value])));
+      const plan = await api('/project', { pieces });
+      results.replaceChildren(
+        el('h2', {}, `Found ${plan.found} of ${plan.total} pieces`),
+        el('div', { class: 'grid' }, plan.pieces.map((p) => (p.listing ? listingCard(p.listing)
+          : el('div', { class: 'empty' }, el('h3', {}, `Missing: ${p.material}`), el('p', {}, size(p)),
+            button('Post a wanted ad', () => run(() => api('/needs', { ...p, note: 'For a project' }), 'Wanted ad posted.', '#/wanted'), 'line'))))));
+      results.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      progress.done();
+    }
+  }, rows, el('div', { class: 'row' }, button('Add a piece', () => addRow(), 'line'), submit('Find my pieces', 'hot')));
+  const presets = el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Start from:'),
+    Object.entries(PRESETS).map(([name, list]) => button(name, () => { rows.replaceChildren(); list.forEach(addRow); results.replaceChildren(); }, 'line')));
+  return [heading('Build a project', 'List the pieces you need. We look across everyone\u2019s listings, one listing per piece.'), presets, search, results];
+}
+
+/* ---------- teacher wishlists ---------- */
+
+async function teachersPage() {
+  if (!state.me) return needSignIn();
+  const [me, list] = await Promise.all([api('/teacher'), api('/wishes')]);
+
+  const applyForm = () => form('sheet fields', (d) => run(async () => {
+    const r = await api('/teacher/apply', d);
+    state.teacherCode = r.devCode;
+  }, state.demo ? 'Demo mode filled in your school code.' : 'Enter the code sent to your school email.'),
+  el('p', { class: 'wide' }, el('b', {}, 'Teacher verification, 3 steps: '), 'school email code, staff page check by an admin, then approval. Adults only.'),
+  field('School email (.edu or .k12 address)', 'schoolEmail', { type: 'email', required: true, placeholder: 'name@district.k12.nc.us' }),
+  field('School name', 'school', { required: true, maxlength: 100 }),
+  field('Link to your school staff page', 'staffPage', { type: 'url', required: true, placeholder: 'https://' }),
+  el('div', { class: 'wide' }, submit('Send school code')));
+
+  const panel = {
+    none: applyForm,
+    rejected: () => [el('p', { class: 'note' }, 'Your last application was not approved. You can apply again.'), applyForm()],
+    email: () => form('sheet fields', (d) => run(() => api('/teacher/confirm', d), 'School email confirmed. An admin will check your staff page.'),
+      field('6-digit school code', 'code', { required: true, inputmode: 'numeric', value: state.teacherCode }),
+      el('div', { class: 'wide' }, submit('Confirm school email'))),
+    review: () => el('p', { class: 'note' }, `Waiting for an admin to check your staff page for ${me.school}.`),
+    approved: () => form('sheet fields', (d) => run(() => api('/wishes', d), 'Added to your wishlist.'),
+      el('p', { class: 'wide' }, el('b', {}, `Verified teacher, ${me.school}. `), 'Add what your class needs.'),
+      ...dimensionFields(), field('What it is for', 'note', { required: true, maxlength: 200 }),
+      el('div', { class: 'wide' }, submit('Add to wishlist'))),
+  }[me.status];
+
+  const wishCard = (w) => {
+    const own = w.teacher_id === state.me.id;
+    const spot = select('Meet at', 'spot', spotOptions(), 'school');
+    return el('article', { class: 'trade', 'data-card': true },
+      el('h3', {}, `${cap(w.material)}, ${size(w)}`),
+      el('p', { class: 'meta' }, `${w.teacher} · ${w.school}`),
+      el('p', {}, w.note),
+      own ? textButton('Remove from wishlist', () => run(() => api(`/wishes/${w.id}/close`, {})))
+        : w.yours.length ? [spot, w.yours.map((l) => button(`Give my ${l.title}`, () => run(
+          () => api(`/wishes/${w.id}/give`, { listingId: l.id, spot: spot.querySelector('select').value }),
+          'Gift offered. The teacher has to accept it.', '#/trades'), 'main'))]
+          : el('p', { class: 'meta' }, 'None of your open listings fit.'));
+  };
+
+  return [
+    heading('Teacher wishlists', 'Give a spare piece to a verified teacher. After both confirm the handoff you get 3 credits, within weekly limits.'),
+    el('details', { class: 'teacher-join', open: me.status !== 'none' }, el('summary', {}, me.status === 'approved' ? 'Add to your wishlist' : 'I am a teacher'), panel()),
+    list.length ? el('div', { class: 'trades' }, list.map(wishCard))
+      : empty('No wishlist items yet', 'Verified teachers\u2019 requests show up here.', linkButton('Browse listings', '#/', 'line')),
+  ];
+}
+
+/* ---------- impact, admin, sign in ---------- */
+
+async function impactPage() {
+  const s = await api('/impact');
+  const stat = (value, text, prefix = '') => el('div', { class: 'stat', 'data-card': true }, el('b', {}, prefix, el('span', { 'data-count': value }, String(value))), el('span', {}, text));
+  return [heading('Impact', 'Weight and value are estimates entered by traders.'),
+    el('div', { class: 'stats' }, stat(s.trades, 'completed trades'), stat(s.items, 'items reused'), stat(s.pounds, 'pounds kept in use'), stat(s.saved, 'in new purchases avoided', '$'))];
+}
+
+async function adminPage() {
+  if (state.me?.role !== 'admin') return [heading('Reports'), empty('Admins only', 'This page is for SwapYard admins.', linkButton('Back to listings', '#/', 'line'))];
+  const [data, teacherList] = await Promise.all([api('/admin'), api('/admin/teachers')]);
+  const review = (id, approve) => run(() => api(`/admin/teachers/${id}`, { approve }), approve ? 'Teacher approved.' : 'Teacher not approved.');
+  const resolve = (r, action) => run(() => api(`/reports/${r.id}/resolve`, { action }));
+  const ban = (id, banned) => run(() => api(`/admin/users/${id}`, { banned }), banned ? 'Account suspended.' : 'Account restored.');
+  return [heading('Reports'),
+    data.reports.length ? el('div', { class: 'trades' }, data.reports.map((r) => el('article', { class: 'trade', 'data-card': true },
+      el('h3', {}, `${cap(r.kind)} #${r.target_id}`),
+      el('p', { class: 'meta' }, `Reported by ${r.reporter}`),
+      el('p', {}, r.reason),
+      r.listing && el('p', {}, `${r.listing.title}. ${r.listing.description} Wants: ${r.listing.wants}`),
+      r.photos?.length > 0 && el('div', { class: 'gallery' }, r.photos.map((src) => el('img', { src, alt: 'Reported listing photo' }))),
+      r.need && el('p', {}, `Wanted ${r.need.material}. ${r.need.note}`),
+      r.chat && el('div', { class: 'chat', 'data-lenis-prevent': true }, r.chat.map((m) => el('p', {}, `${m.sender}: ${m.body}`))),
+      el('div', { class: 'row' },
+        r.kind === 'listing' && button('Remove listing', () => resolve(r, 'remove-listing')),
+        r.kind === 'need' && button('Remove ad', () => resolve(r, 'remove-need')),
+        r.trade?.status === 'accepted' && button('Cancel trade', () => resolve(r, 'cancel-trade')),
+        r.trade?.status === 'accepted' && button('Mark completed', () => resolve(r, 'complete-trade'), 'line'),
+        r.people.filter((p) => p.role !== 'admin' && !p.banned).map((p) => button(`Suspend ${p.name}`, () => ban(p.id, true), 'line')),
+        button('Dismiss', () => resolve(r, 'dismiss'), 'line'))))) : empty('No open reports', 'New reports from traders show up here.', linkButton('Back to listings', '#/', 'line')),
+    teacherList.length > 0 && el('section', {}, el('h2', {}, 'Teacher applications'),
+      el('div', { class: 'trades' }, teacherList.map((t) => el('article', { class: 'trade' },
+        el('h3', {}, `${t.name}, ${t.school}`),
+        el('p', { class: 'meta' }, `${t.school_email} · ${t.status}`),
+        el('p', {}, 'Check that this person is on the school staff page. Open it only if the address is the real school site:'),
+        el('p', {}, el('a', { href: t.staff_page, target: '_blank', rel: 'noopener noreferrer' }, t.staff_page)),
+        el('div', { class: 'row' },
+          t.status === 'review' && button('Approve teacher', () => review(t.user_id, true)),
+          button(t.status === 'review' ? 'Reject' : 'Remove teacher status', () => review(t.user_id, false), 'line')))))),
+    data.suspended.length > 0 && el('section', {}, el('h2', {}, 'Suspended accounts'),
+      data.suspended.map((p) => el('p', { class: 'row' }, p.name, textButton('Restore', () => ban(p.id, false))))),
+  ];
+}
+
+function signInPage() {
+  const signup = form('fields', (d) => run(async () => {
+    const r = await api('/signup', d);
+    state.pending = { email: d.email, code: r.devCode };
+    state.showCode = true;
+  }, state.demo ? 'Account made. Demo mode filled in your code. Press Verify.' : 'Account made. Enter your verification code.'),
+  field('Email', 'email', { type: 'email', required: true, autocomplete: 'email' }),
+  field('Password (10+ characters)', 'password', { type: 'password', required: true, minlength: 10, autocomplete: 'new-password' }),
+  field('First name', 'firstName', { required: true, maxlength: 30 }),
+  field('Last initial', 'lastInitial', { required: true, maxlength: 1 }),
+  field('Date of birth (16 or older)', 'dob', { type: 'date', required: true }),
+  el('div', { class: 'wide' }, submit('Create account', 'main')));
+  const verify = form('fields', (d) => run(async () => {
+    await api('/verify', d);
+    state.pending = {};
+    state.showCode = false;
+  }, 'Email verified. Sign in.'),
+    field('Email', 'email', { type: 'email', required: true, value: state.pending.email }),
+    field('6-digit code', 'code', { required: true, value: state.pending.code, inputmode: 'numeric' }),
+    el('div', { class: 'wide' }, submit('Verify')));
+  const login = form('fields', (d) => run(() => api('/login', d), 'Signed in.', '#/'),
+    field('Email', 'email', { type: 'email', required: true, autocomplete: 'email' }),
+    field('Password', 'password', { type: 'password', required: true, autocomplete: 'current-password' }),
+    el('div', { class: 'wide' }, submit('Sign in')));
+  const codeSection = el('section', { class: 'sheet' }, el('h2', {}, 'Verify email'), verify);
+  const haveCode = textButton('I have a code', () => {
+    state.showCode = true;
+    haveCode.replaceWith(codeSection);
+    codeSection.querySelector('input').focus();
+  });
+  return [heading('Sign in or join', 'Anyone 16 or older can trade.'),
+    el('div', { class: 'auth' },
+      el('section', { class: 'sheet' }, el('h2', {}, 'Sign in'), login),
+      el('section', { class: 'sheet' }, el('h2', {}, 'Create account'), signup),
+      state.showCode ? codeSection : haveCode)];
+}
+
+/* ---------- dialogs ---------- */
+
+function reportDialog(kind, targetId) {
+  const dialog = $('dialog');
+  dialog.replaceChildren(el('h2', {}, 'Report'), form('fields', async (d) => {
+    await run(() => api('/reports', { kind, targetId, reason: d.reason }), 'Report sent to the admins.');
+    dialog.close();
+  }, area('What happened?', 'reason', { required: true, maxlength: 500 }),
+  el('div', { class: 'row wide' }, submit('Send report'), button('Close', () => dialog.close(), 'line'))));
+  dialog.showModal();
+}
+
+function blockUser(userId, name) {
+  if (confirm(`Block ${name}? You will stop seeing each other's posts. There is no unblock button yet.`)) {
+    run(() => api(`/users/${userId}/block`, {}), `${name} is blocked.`, '#/');
+  }
+}
+
+/* ---------- shell and routing ---------- */
+
+const PAGES = { '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
+
+function searchBar() {
+  return form('search', (d) => {
+    state.filter.q = d.q.trim();
+    // On the home page only the results change; elsewhere, go home with the search applied.
+    if (!state.search?.()) location.hash = '#/';
+  },
+  el('input', { name: 'q', type: 'search', value: state.filter.q, placeholder: 'Search plywood, rope, canvas…', 'aria-label': 'Search listings' }),
+  submit('Search', 'main'));
+}
+
+function drawShell(route) {
+  const link = (key, text) => el('a', { href: `#/${key}`, 'aria-current': route === key ? 'page' : null }, text);
+  const me = state.me;
+  $('head').replaceChildren(
+    el('a', { href: '#/', class: 'wordmark' }, el('span', { class: 'logo', 'aria-hidden': true }, swapIcon()), 'SwapYard'),
+    searchBar(),
+    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'),
+      link('impact', 'Impact'), me?.role === 'admin' && link('admin', 'Admin')),
+    el('div', { class: 'row account' },
+      me ? [el('span', { class: 'credits' }, `${me.first_name} · ${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
+        : linkButton('Sign in', '#/signin', 'line'),
+      linkButton('List an item', '#/sell', 'hot')));
+  if (!$('foot').firstChild) {
+    $('foot').replaceChildren(el('p', {}, 'Trades and credits only. Credits cannot be bought or cashed out.'), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
+  }
+}
+
+const depthOf = (route) => (route === '' ? 0 : ['item', 'offer', 'counter'].includes(route) ? 2 : 1);
+const nav = { index: -1, depth: 0 };
+
+// Each history entry gets a number, so browser Back and Forward can be told apart.
+// A new entry (a clicked link) counts as "back" when it goes up to a shallower page.
+function directionTo(route) {
+  const depth = depthOf(route);
+  let index = history.state?.index;
+  let direction;
+  if (index === undefined) {
+    direction = depth < nav.depth ? 'back' : 'forward';
+    index = nav.index + 1;
+    history.replaceState({ index }, '');
+  } else direction = index < nav.index ? 'back' : 'forward';
+  Object.assign(nav, { index, depth });
+  return direction;
+}
+
+const cardArt = (id) => $('main').querySelector(`[data-id="listing-${id}"] .art`);
+// Only ever one element carries the shared picture name.
+const moveName = (element) => { nameArt(null); if (element) nameArt(element); };
+
+let turn = 0;
+let shown = { route: null, id: null };
+async function render(fresh = true) {
+  const ticket = ++turn;
+  const [, name = '', id] = location.hash.split('/');
+  const route = Object.hasOwn(PAGES, name) ? name : '';
+  const direction = fresh ? directionTo(route) : null;
+  if (fresh) progress.start();
+  try {
+    let nodes;
+    try {
+      const me = await api('/me');
+      Object.assign(state, { me: me.user, materials: me.materials, spots: me.spots });
+      // Nodes are built before the swap so the transition never shows a half-loaded page.
+      nodes = await PAGES[route](Number(id));
+    } catch (e) {
+      nodes = [heading('Something went wrong'), empty('This page did not load', e.message, linkButton('Back to listings', '#/', 'line'))];
+    }
+    if (ticket !== turn) return;
+    const from = shown;
+    const update = () => {
+      clearMotion();
+      nameArt(null);
+      drawShell(route);
+      $('main').className = `page-${route || 'home'}`;
+      $('main').replaceChildren(...nodes.flat(Infinity).filter(Boolean));
+      shown = { route, id };
+      if (fresh) jumpToTop();
+      if (route === 'item') moveName($('main').querySelector('.item-photo .art.big'));
+      else if (fresh && from.route === 'item') {
+        // Going back: bring the card on screen so the picture can shrink into it.
+        const card = cardArt(from.id);
+        if (card) {
+          if (card.getBoundingClientRect().bottom > innerHeight) card.scrollIntoView({ block: 'center' });
+          moveName(card);
+        }
+      }
+    };
+    if (!fresh) return await inPlace(update);
+    // Name the picture on the old page before it is captured.
+    if (route === 'item') moveName(state.clicked?.isConnected ? state.clicked : cardArt(id));
+    state.clicked = null;
+    await swapPage(update, { direction });
+    if (ticket === turn) playMotion($('main'));
+  } finally {
+    if (fresh) progress.done();
+  }
+}
+
+addEventListener('hashchange', () => { if (location.hash !== '#main') render(); });
+startSmoothScroll();
+hideHeaderOnScroll($('head'));
+fetch('/api/config').then((r) => r.json()).then((c) => { state.demo = c.demo; });
+render();

@@ -1,0 +1,24 @@
+# SwapYard tasks
+
+Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the top of "To do".
+
+## To do
+1. Check every page at phone and desktop width and fix layout bugs. Include admin, counter, report and teacher approval screens.
+2. Phone bottom bar has too many tabs to fit. Make it clear and usable.
+3. Project mode: let one large board supply several pieces.
+4. Add better demo data so each project preset finds most of its pieces. Keep it clearly sample data.
+5. Account deletion and an unblock button.
+6. Password reset flow (code printed in the server log, as sign-up does now).
+7. Ratings after a completed trade.
+8. Draft privacy policy and terms pages, labelled as drafts that need adult review.
+9. README for judges: the waste problem, how success is measured, how to run it.
+10. Written submission description and a 2 to 3 minute demo video script.
+
+## Needs a person (agents skip these)
+- Email service account, so verification codes are really sent.
+- Hosting account.
+- Check the official hackathon rules, including AI-written code.
+- Photos for the remaining sample listings and a real starter inventory (OUTREACH.md).
+- Record the demo video.
+
+## Done

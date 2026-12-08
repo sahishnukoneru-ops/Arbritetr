@@ -1,0 +1,239 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { openDb, seedDemo, DEMO_PASSWORD } from '../lib/db.js';
+import { createApp } from '../lib/app.js';
+import { fits } from '../lib/market.js';
+
+async function start(t) {
+  const db = openDb();
+  seedDemo(db);
+  const server = createApp(db, { demo: true });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  function client() {
+    let cookie = '';
+    return async (path, body, headers) => {
+      const res = await fetch(`${base}/api${path}`, {
+        method: body ? 'POST' : 'GET',
+        headers: { cookie, ...(body && { 'Content-Type': 'application/json' }), ...headers },
+        body: body && JSON.stringify(body),
+      });
+      cookie = res.headers.get('set-cookie')?.split(';')[0] ?? cookie;
+      return { status: res.status, data: await res.json() };
+    };
+  }
+  async function as(email) {
+    const c = client();
+    assert.equal((await c('/login', { email, password: DEMO_PASSWORD })).status, 200);
+    return c;
+  }
+  const credits = async (c) => (await c('/me')).data.user.credits;
+  return { db, client, as, credits };
+}
+
+const swap = { recipientId: 3, wantListing: 2, giveListing: 1, credits: 0, spot: 'library' };
+
+test('under 16 is rejected, 16+ verifies and trades without any group, guests only browse', async (t) => {
+  const { client } = await start(t);
+  const c = client();
+  const guest = await c('/listings');
+  assert.equal(guest.status, 200);
+  assert.ok(guest.data.every((l) => l.owner === null && l.area === null));
+  const year = new Date().getUTCFullYear();
+  const base = { password: 'long-enough-pass', firstName: 'Kim', lastInitial: 'D' };
+  assert.equal((await c('/signup', { ...base, email: 'kid@demo.test', dob: `${year - 15}-01-01` })).status, 403);
+  const made = await c('/signup', { ...base, email: 'new@demo.test', dob: `${year - 17}-01-01` });
+  const login = { email: 'new@demo.test', password: base.password };
+  assert.equal((await c('/login', login)).status, 403);
+  assert.equal((await c('/verify', { email: login.email, code: made.data.devCode })).status, 200);
+  assert.equal((await c('/login', login)).status, 200);
+  assert.equal((await c('/trades', { recipientId: 3, wantListing: 2, credits: 2, spot: 'library' })).status, 200);
+  const seen = await c('/listings');
+  // Check field names, since photo data can contain any letters.
+  assert.ok(seen.data.every((l) => !('dob' in l) && !('email' in l)));
+  assert.equal((await c('/listings?q=rope&sort=credits')).data[0].title, 'Cotton rope');
+  assert.equal((await c('/listings/2')).data.item.owner, 'Riley C.');
+});
+
+test('item trade needs both sides, locks items, and completes on two confirmations', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await sam(`/trades/${id}/accept`, {})).status, 403);
+  assert.equal((await sam(`/trades/${id}/messages`)).status, 403);
+  assert.equal((await riley(`/trades/${id}/accept`, {})).status, 200);
+  assert.ok((await sam('/listings')).data.filter((l) => l.id <= 2).every((l) => l.status === 'locked'));
+  assert.equal((await sam(`/trades/${id}/messages`, { body: 'Friday at the lobby?' })).status, 200);
+  await sam(`/trades/${id}/received`, {});
+  assert.equal((await riley(`/trades/${id}/cancel`, {})).status, 409);
+  await riley(`/trades/${id}/received`, {});
+  assert.equal((await sam('/trades')).data[0].status, 'completed');
+  assert.deepEqual((await sam('/impact')).data, { trades: 1, items: 2, pounds: 1.5, saved: 10, open: 6 });
+});
+
+test('counter flips the turn', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await riley(`/trades/${id}/counter`, { credits: 2 })).status, 200);
+  assert.equal((await riley(`/trades/${id}/accept`, {})).status, 403);
+  assert.equal((await sam(`/trades/${id}/accept`, {})).status, 200);
+});
+
+test('credits are held, refunded on cancel, paid on completion, never sent alone', async (t) => {
+  const { as, credits } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const gift = { recipientId: 3, credits: 3, spot: 'library' };
+  assert.equal((await sam('/trades', gift)).status, 400);
+  const claim = { ...gift, wantListing: 2 };
+  let { data: { id } } = await sam('/trades', claim);
+  await riley(`/trades/${id}/accept`, {});
+  assert.equal(await credits(sam), 2);
+  assert.equal(await credits(riley), 5);
+  await sam(`/trades/${id}/cancel`, {});
+  assert.equal(await credits(sam), 5);
+  ({ data: { id } } = await sam('/trades', claim));
+  await riley(`/trades/${id}/accept`, {});
+  await sam(`/trades/${id}/received`, {});
+  await riley(`/trades/${id}/received`, {});
+  assert.equal(await credits(sam), 2);
+  assert.equal(await credits(riley), 8);
+});
+
+test('overspending and the weekly pair cap are refused', async (t) => {
+  const { db, as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const claim = { recipientId: 3, wantListing: 2, credits: 12, spot: 'library' };
+  let { data: { id } } = await sam('/trades', claim);
+  assert.match((await riley(`/trades/${id}/accept`, {})).data.error, /Not enough credits/);
+  db.exec('UPDATE users SET credits = 100');
+  ({ data: { id } } = await sam('/trades', { ...claim, credits: 20, giveListing: 1 }));
+  assert.equal((await riley(`/trades/${id}/accept`, {})).status, 200);
+  const { data: l } = await riley('/listings', {
+    title: 'Fabric roll', material: 'fabric', length: 30, width: 20, condition: 'good', pounds: 1, newValue: 5, creditPrice: 1, wants: 'Offers', area: 'Downtown',
+  });
+  ({ data: { id } } = await sam('/trades', { ...claim, wantListing: l.id, credits: 1 }));
+  assert.match((await riley(`/trades/${id}/accept`, {})).data.error, /per week/);
+});
+
+test('money talk and banned items are refused', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const item = { title: 'Spare board', material: 'wood', length: 10, condition: 'good', pounds: 1, newValue: 5, creditPrice: 1, wants: 'Offers', area: 'Downtown' };
+  assert.equal((await sam('/listings', item)).status, 200);
+  assert.equal((await sam('/listings', { ...item, description: 'or $5 on venmo' })).status, 400);
+  assert.equal((await sam('/listings', { ...item, title: 'Old battery pack' })).status, 400);
+});
+
+test('outsiders, blocked users and cross-site form posts are refused', async (t) => {
+  const { as, client } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const admin = await as('admin@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await admin(`/trades/${id}/accept`, {})).status, 404);
+  assert.equal((await sam('/admin')).status, 403);
+  assert.equal((await client()('/trades')).status, 401);
+  assert.equal((await sam(`/trades/${id}/decline`, {}, { 'Content-Type': 'text/plain' })).status, 415);
+  await riley('/users/2/block', {});
+  assert.equal((await sam('/trades', swap)).status, 403);
+  assert.ok((await sam('/listings')).data.every((l) => l.owner_id !== 3));
+});
+
+test('admin sees chat only for reported trades and a ban refunds', async (t) => {
+  const { as, credits } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const admin = await as('admin@demo.test');
+  const { data: { id } } = await sam('/trades', { recipientId: 3, wantListing: 2, credits: 2, spot: 'library' });
+  await riley(`/trades/${id}/accept`, {});
+  await riley(`/trades/${id}/messages`, { body: 'See you there' });
+  assert.equal((await admin(`/trades/${id}/messages`)).status, 404);
+  assert.equal((await admin('/admin')).data.reports.length, 0);
+  await sam('/reports', { kind: 'trade', targetId: id, reason: 'No show' });
+  assert.equal((await admin('/admin')).data.reports[0].chat[0].body, 'See you there');
+  await admin('/admin/users/3', { banned: true });
+  assert.equal(await credits(sam), 5);
+  assert.equal((await riley('/trades')).status, 401);
+});
+
+test('fit matching allows rotation and checks thickness', () => {
+  const item = { material: 'wood', length: 12, width: 8, thickness: 0.5 };
+  assert.ok(fits(item, { material: 'wood', length: 7, width: 11 }));
+  assert.ok(!fits(item, { material: 'wood', length: 13 }));
+  assert.ok(!fits(item, { material: 'wood', length: 6, thickness: 1 }));
+  assert.ok(!fits(item, { material: 'rope', length: 6 }));
+});
+
+test('a listing keeps several photos in order, with the first as cover', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const photo = (c) => `data:image/jpeg;base64,${c.repeat(200_000)}`;
+  const item = { title: 'Spare board', material: 'wood', length: 10, condition: 'good', pounds: 1, newValue: 5, creditPrice: 1, wants: 'Offers', area: 'Downtown' };
+  const made = await sam('/listings', { ...item, photos: ['A', 'B', 'C'].map(photo) });
+  assert.equal(made.status, 200);
+  const { item: saved } = (await sam(`/listings/${made.data.id}`)).data;
+  assert.deepEqual(saved.photos.map((p) => p.at(-1)), ['A', 'B', 'C']);
+  assert.equal(saved.photo, saved.photos[0]);
+  assert.equal((await sam('/listings', { ...item, photos: Array(9).fill('data:image/jpeg;base64,AAAA') })).status, 400);
+  assert.equal((await sam('/listings', { ...item, photos: ['data:text/html;base64,AAAA'] })).status, 400);
+});
+
+test('matches and project mode find the right listings', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const picks = (await sam('/matches')).data;
+  assert.ok(picks.some((l) => l.title === 'Cotton rope' && l.yours === 'Plywood offcut'));
+  assert.ok(picks.every((l) => l.owner_id !== 2));
+  const plan = (await sam('/project', { pieces: [{ material: 'wood', length: 6, count: 2 }] })).data;
+  assert.equal(plan.total, 2);
+  assert.equal(plan.found, 1); // only the oak board is another person's wood
+  assert.equal((await sam('/project', { pieces: [{ material: 'wood', length: 6, count: 13 }] })).status, 400);
+});
+
+test('a listing needs only a title, material, length and area', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const made = await sam('/listings', { title: 'Short board', material: 'wood', length: 9, area: 'Downtown' });
+  assert.equal(made.status, 200);
+  const { item } = (await sam(`/listings/${made.data.id}`)).data;
+  assert.equal(item.wants, 'Open to offers');
+  assert.equal(item.new_value, 0);
+});
+
+test('only an approved teacher can wish, and a gift rewards the donor after both confirm', async (t) => {
+  const { as, credits } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const admin = await as('admin@demo.test');
+  const wish = { material: 'wood', length: 6, note: 'Class bird feeders' };
+  assert.equal((await riley('/wishes', wish)).status, 403);
+  const details = { schoolEmail: 'riley@example.k12.nc.us', school: 'Example School', staffPage: 'https://school.test/staff' };
+  for (const schoolEmail of ['riley@gmail.com', 'riley@mycompany.com', 'riley@k12.nc.us.fake.com', 'riley@school.org']) {
+    assert.equal((await riley('/teacher/apply', { ...details, schoolEmail })).status, 400, schoolEmail);
+  }
+  const { devCode } = (await riley('/teacher/apply', details)).data;
+  assert.equal((await riley('/teacher/confirm', { code: devCode })).status, 200);
+  assert.equal((await riley('/wishes', wish)).status, 403);
+  assert.equal((await sam('/admin/teachers/3', { approve: true })).status, 403);
+  assert.equal((await admin('/admin/teachers/3', { approve: true })).status, 200);
+  assert.equal((await riley('/wishes', wish)).status, 200);
+  const [open] = (await sam('/wishes')).data;
+  assert.equal(open.yours[0].id, 1);
+  assert.equal((await sam(`/wishes/${open.id}/give`, { listingId: 2, spot: 'school' })).status, 400);
+  assert.equal((await sam(`/wishes/${open.id}/give`, { listingId: 1, spot: 'school' })).status, 200);
+  const [gift] = (await riley('/trades')).data;
+  assert.equal((await riley(`/trades/${gift.id}/counter`, { credits: 1 })).status, 409);
+  assert.equal((await riley(`/trades/${gift.id}/accept`, {})).status, 200);
+  await sam(`/trades/${gift.id}/received`, {});
+  assert.equal(await credits(sam), 5);
+  await riley(`/trades/${gift.id}/received`, {});
+  assert.equal(await credits(sam), 8);
+  assert.equal((await sam('/wishes')).data.length, 0);
+});

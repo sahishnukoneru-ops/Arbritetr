@@ -1,0 +1,82 @@
+/* Transitions for motion.js. Link after style.css. Everything sits behind prefers-reduced-motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --vt-ease: cubic-bezier(.22, 1, .36, 1); }
+
+  /* ---------- named layers ---------- */
+  main#main { view-transition-name: page; }
+  .site-head { view-transition-name: site-head; }
+  #toast { view-transition-name: toast; }
+  .progress-bar { view-transition-name: progress; }
+  html[data-vt="list"] main#main { view-transition-name: none; }
+
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(page) { z-index: 1; animation: none; }
+  ::view-transition-group(item-art) { z-index: 2; animation-duration: 450ms; animation-timing-function: var(--vt-ease); overflow: clip; border-radius: 16px; }
+  ::view-transition-group(site-head) { z-index: 3; animation: none; }
+  ::view-transition-group(nav-line) { z-index: 4; animation-duration: 450ms; animation-timing-function: var(--vt-ease); }
+  ::view-transition-group(toast) { z-index: 5; }
+  ::view-transition-group(progress) { z-index: 6; }
+
+  /* the header stays still: show only its new picture */
+  ::view-transition-old(site-head) { display: none; }
+  ::view-transition-new(site-head) { animation: none; }
+
+  /* card picture grows into the item picture, and back */
+  ::view-transition-old(item-art), ::view-transition-new(item-art) { width: 100%; height: 100%; object-fit: cover; animation-duration: 450ms; animation-timing-function: var(--vt-ease); }
+
+  /* ---------- directional page slide ---------- */
+  html[data-vt="forward"]::view-transition-old(page) { mix-blend-mode: normal; animation: vt-out-left 200ms ease-in both; }
+  html[data-vt="forward"]::view-transition-new(page) { mix-blend-mode: normal; animation: vt-in-right 400ms var(--vt-ease) 100ms both; }
+  html[data-vt="back"]::view-transition-old(page) { mix-blend-mode: normal; animation: vt-out-right 200ms ease-in both; }
+  html[data-vt="back"]::view-transition-new(page) { mix-blend-mode: normal; animation: vt-in-left 400ms var(--vt-ease) 100ms both; }
+
+  /* ---------- list reflow: cards slide, newcomers pop, leavers shrink ---------- */
+  html[data-vt="list"]::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: var(--vt-ease); }
+  html[data-vt="list"]::view-transition-new(*):only-child { animation: vt-pop-in 380ms var(--vt-ease) 120ms both; }
+  html[data-vt="list"]::view-transition-old(*):only-child { animation: vt-pop-out 220ms ease-in both; }
+
+  /* ---------- sliding nav underline ---------- */
+  .site-head nav a { position: relative; }
+  .site-head nav a[aria-current]:has(> .nav-line) { border-bottom-color: transparent; }
+  .nav-line { position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; border-radius: 3px; background: var(--brand); view-transition-name: nav-line; }
+
+  /* held until playMotion runs; the animation is a safety net that always reveals */
+  .motion-wait { opacity: 0; animation: motion-reveal 1ms linear 2s forwards; }
+  .deal-card.motion-wait { animation: motion-reveal 1ms linear 2s forwards; }
+
+  /* ---------- card hover lift ---------- */
+  article.listing > a { transition: translate 300ms var(--vt-ease), box-shadow 300ms var(--vt-ease), border-color 200ms; }
+  @media (hover: hover) and (pointer: fine) {
+    article.listing > a:hover { translate: 0 -8px; box-shadow: 0 22px 40px rgb(23 22 51 / 20%); border-color: var(--brand); }
+  }
+  article.listing > a:active { translate: 0 -2px; }
+
+  /* ---------- dialog open and close ---------- */
+  body dialog { opacity: 0; translate: 0 36px; scale: .9; transition: opacity 260ms var(--vt-ease), translate 320ms var(--vt-ease), scale 320ms var(--vt-ease), overlay 320ms allow-discrete, display 320ms allow-discrete; }
+  body dialog[open] { opacity: 1; translate: 0 0; scale: 1; animation: none; }
+  body dialog::backdrop { opacity: 0; transition: opacity 320ms ease, overlay 320ms allow-discrete, display 320ms allow-discrete; }
+  body dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    body dialog[open] { opacity: 0; translate: 0 36px; scale: .9; }
+    body dialog[open]::backdrop { opacity: 0; }
+  }
+
+  /* ---------- top progress bar ---------- */
+  .progress-bar { position: fixed; z-index: 40; left: 0; top: 0; width: 100%; height: 4px; background: var(--hot); box-shadow: 0 0 10px var(--hot); transform-origin: left; transform: scaleX(0); opacity: 0; pointer-events: none; }
+  .progress-bar.busy { opacity: 1; transform: scaleX(.9); transition: transform 8s cubic-bezier(.1, .7, .2, 1); }
+  .progress-bar.done { opacity: 0; transform: scaleX(1); transition: transform 200ms ease-out, opacity 250ms ease 200ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .progress-bar { display: none; }
+}
+
+@keyframes motion-reveal { to { opacity: 1; } }
+@keyframes vt-out-left { to { opacity: 0; transform: translate(-40px, var(--vt-shift, 0px)); } from { transform: translate(0, var(--vt-shift, 0px)); } }
+@keyframes vt-out-right { to { opacity: 0; transform: translate(40px, var(--vt-shift, 0px)); } from { transform: translate(0, var(--vt-shift, 0px)); } }
+@keyframes vt-in-right { from { opacity: 0; transform: translateX(60px); } }
+@keyframes vt-in-left { from { opacity: 0; transform: translateX(-60px); } }
+@keyframes vt-pop-in { from { opacity: 0; transform: scale(.8); } }
+@keyframes vt-pop-out { to { opacity: 0; transform: scale(.8); } }
