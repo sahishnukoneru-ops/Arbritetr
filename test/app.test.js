@@ -197,6 +197,10 @@ test('matches and project mode find the right listings', async (t) => {
   assert.equal(plan.total, 2);
   assert.equal(plan.found, 1); // only the oak board is another person's wood
   assert.equal((await sam('/project', { pieces: [{ material: 'wood', length: 6, count: 13 }] })).status, 400);
+  // The 30 x 5 oak board has room for five 6 x 5 pieces, so one listing supplies several.
+  const share = (await sam('/project', { pieces: [{ material: 'wood', length: 6, width: 5, count: 6 }] })).data;
+  assert.equal(share.found, 5);
+  assert.equal(new Set(share.pieces.filter((p) => p.listing).map((p) => p.listing.id)).size, 1);
 });
 
 test('a listing needs only a title, material, length and area', async (t) => {

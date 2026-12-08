@@ -616,7 +616,11 @@ function projectPage() {
       const plan = await api('/project', { pieces });
       results.replaceChildren(
         el('h2', {}, `Found ${plan.found} of ${plan.total} pieces`),
-        el('div', { class: 'grid' }, plan.pieces.map((p) => (p.listing ? listingCard(p.listing)
+        el('p', { class: 'meta' }, 'One listing can supply several pieces. This is an area estimate, so check sizes with the owner.'),
+        el('div', { class: 'grid' }, plan.pieces.map((p, i) => (p.listing ? (plan.pieces.findIndex((q) => q.listing?.id === p.listing.id) === i
+          ? el('div', {}, listingCard(p.listing), plan.pieces.filter((q) => q.listing?.id === p.listing.id).length > 1
+            ? el('p', { class: 'meta' }, `Supplies ${plan.pieces.filter((q) => q.listing?.id === p.listing.id).length} of your pieces.`) : null)
+          : null)
           : el('div', { class: 'empty' }, el('h3', {}, `Missing: ${p.material}`), el('p', {}, size(p)),
             button('Post a wanted ad', () => run(() => api('/needs', { ...p, note: 'For a project' }), 'Wanted ad posted.', '#/wanted'), 'line'))))));
       results.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
@@ -628,7 +632,7 @@ function projectPage() {
   }, rows, el('div', { class: 'row' }, button('Add a piece', () => addRow(), 'line'), submit('Find my pieces', 'hot')));
   const presets = el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Start from:'),
     Object.entries(PRESETS).map(([name, list]) => button(name, () => { rows.replaceChildren(); list.forEach(addRow); results.replaceChildren(); }, 'line')));
-  return [heading('Build a project', 'List the pieces you need. We look across everyone\u2019s listings, one listing per piece.'), presets, search, results];
+  return [heading('Build a project', 'List the pieces you need. We look across everyone\u2019s listings. A large board can supply several pieces.'), presets, search, results];
 }
 
 /* ---------- teacher wishlists ---------- */
