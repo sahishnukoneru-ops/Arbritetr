@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-09 (eighth run)
+- Brought agent/next up to date with main (owner's new commits: translations, rate limits, school domains). `npm test` 31/31 on Node 22.23.5; `node i18n/check.mjs` 12 languages 0 problems. Checked task 3 by reading code: form labels (in)/(lb) already switch to cm/kg through unitLabels in public/i18n.js. No code changed. Remaining To do items need a browser or person; not done. Lead only.
+
 ## 2026-12-09 (seventh run)
 - Nothing doable in To do (only the real-phone check). Audited speed: the database had no indexes besides primary keys, so owner, trade, message and session lookups scanned whole tables. Added 6 indexes (lib/db.js, IF NOT EXISTS, so old databases pick them up). `npm test` 20/20 on Node 22.23.5. Not benchmarked. Lead only.
 
