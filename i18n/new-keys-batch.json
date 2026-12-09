@@ -1,0 +1,22 @@
+[
+"Bad JSON.",
+"Send JSON.",
+"Send both latitude and longitude, or neither.",
+"Sign in first.",
+"Too large.",
+"{0} is required.",
+"{0} must be {1} characters or fewer.",
+"{0} must be from {1} to {2}.",
+"A project can have up to {0} pieces.",
+"Add up to {0} photos.",
+"Two users can move at most {0} credits between them per week.",
+"You must be {0} or older to join.",
+"Credit price",
+"General area",
+"Latitude",
+"Longitude",
+"Price if bought new",
+"School name",
+"Weight (lb)",
+"What you want in return"
+]

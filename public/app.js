@@ -1,4 +1,4 @@
-import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
+import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon, coinIcon, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 
@@ -1041,7 +1041,7 @@ function drawShell(route) {
     el('div', { class: 'row account' },
       el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },
         LANGS.map(([c, name]) => el('option', { value: c, selected: c === language() }, name))),
-      me ? [el('span', { class: 'credits' }, typed(me.first_name), ' · ', `${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
+      me ? [el('span', { class: 'credits' }, coinIcon(), typed(me.first_name), ' · ', `${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
         : linkButton('Sign in', '#/signin', 'line'),
       linkButton('List an item', '#/sell', 'hot')));
   // on phones the tab bar scrolls sideways: keep the current tab in view

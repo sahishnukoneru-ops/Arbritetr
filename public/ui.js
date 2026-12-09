@@ -140,6 +140,14 @@ export function art(item) {
   return svg;
 }
 
+// The credit symbol: a coral coin with swap arrows.
+export function coinIcon() {
+  const svg = shape('svg', { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': 'true', class: 'coin' });
+  svg.append(shape('circle', { cx: 12, cy: 12, r: 11, fill: '#FF6B4A' }), shape('circle', { cx: 12, cy: 12, r: 8.6, fill: 'none', stroke: '#1A1830', 'stroke-width': 1 }),
+    line('M7.5 10.2h9l-2-2M16.5 13.8h-9l2 2', '#1A1830', 1.8));
+  return svg;
+}
+
 export function swapIcon() {
   const svg = shape('svg', { viewBox: '0 0 24 24', width: 22, height: 22 });
   svg.append(line('M4 8h14l-4-4M20 16H6l4 4', 'currentColor', 2.4));

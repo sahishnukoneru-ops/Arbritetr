@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { openDb, seedDemo, seedDemoExtras, DEMO_PASSWORD } from '../lib/db.js';
 import { createApp } from '../lib/app.js';
 import { fits } from '../lib/market.js';
+import { setMailer } from '../lib/mail.js';
+import { signup, requestReset } from '../lib/accounts.js';
 import { project } from '../lib/matching.js';
 import { buildIndex, searchIndex } from '../lib/schools.js';
 import { isSchoolEmail } from '../lib/teachers.js';
@@ -534,4 +536,25 @@ test('x-where only accepts a plain "lat,lng" pair', () => {
   for (const bad of ['', 'garbage', '91,0', '0,181', '1e2,3', '35.23;drop', "1,2'--", `${'1'.repeat(5000)},1`, '35.23,-80.84,1', ['1,2', '3,4'], undefined]) {
     assert.equal(parseWhere(bad), null, String(bad).slice(0, 20));
   }
+});
+
+test('codes are emailed through the mail account and never returned to the page', async () => {
+  const sent = [];
+  const old = setMailer(async (m) => { sent.push(m); return true; });
+  try {
+    const db = openDb();
+    const body = { email: 'mailtest@example.org', password: 'long-enough-pass', firstName: 'Mia', lastInitial: 'T', dob: '2000-01-01' };
+    assert.deepEqual(signup(db, body, { demo: false }), {});
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].to, 'mailtest@example.org');
+    const code = /\b(\d{6})\b/.exec(sent[0].text)[1];
+    assert.equal(db.prepare('SELECT code FROM users WHERE email = ?').get('mailtest@example.org').code, code);
+    db.prepare('UPDATE users SET verified = 1 WHERE email = ?').run('mailtest@example.org');
+    assert.deepEqual(requestReset(db, { email: 'mailtest@example.org' }, { demo: false }), {});
+    assert.deepEqual(requestReset(db, { email: 'nobody@example.org' }, { demo: false }), {});
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(sent.length, 2);
+    assert.match(sent[1].subject, /reset/i);
+  } finally { setMailer(old); }
 });

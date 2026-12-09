@@ -373,3 +373,6 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .near-ask h2 { font-size: var(--t-20); margin-bottom: var(--s-8); }
 .near-on { padding: var(--s-8) var(--s-16); font-size: var(--t-13); }
 .place { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; }
+
+.credits { display: inline-flex; align-items: center; gap: var(--s-4); }
+.coin { flex: none; }
