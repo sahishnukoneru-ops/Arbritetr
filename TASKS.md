@@ -6,8 +6,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 1. Check every page at phone and desktop width and fix layout bugs. Include admin, counter, report and teacher approval screens.
 4. Add better demo data so each project preset finds most of its pieces. Keep it clearly sample data.
 7. Ratings after a completed trade.
-9. README for judges: the waste problem, how success is measured, how to run it.
-10. Written submission description and a 2 to 3 minute demo video script.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -17,6 +15,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Record the demo video.
 
 ## Done
+- README judges section and SUBMISSION.md (description, limits, demo video script for the owner to record). Not viewed rendered.
 - Draft privacy policy and terms pages (#/privacy, #/terms), labelled drafts needing adult review, linked from footer. Not viewed in a browser.
 - Password reset: Forgot password on the sign-in page; 6-digit code (15 min, 5 tries) printed in the server log, shown on screen in demo mode only. Same reply whether or not the email exists; reset signs out all sessions. Test added; not viewed in a browser.
 - Unblock button: blocked people are listed on My listings with an Unblock button. Test added; not viewed in a browser.

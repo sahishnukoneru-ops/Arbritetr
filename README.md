@@ -4,7 +4,7 @@ Trade the materials you have spare for the ones you need. Built around reuse (th
 
 ## Run
 
-Needs Node 24 or newer. No packages to install.
+Needs Node 24 (Node 22.13 or newer also works). Tests were last run on Node 22.23.5. No packages to install.
 
 ```bash
 npm run demo
@@ -39,12 +39,21 @@ npm test
 
 Usable leftover material gets thrown out while someone nearby buys the same thing new. SwapYard matches leftovers to needs. We measure completed trades, items reused, pounds kept in use and estimated new purchases avoided. Weight and value are member estimates.
 
+## For judges
+
+- **Problem:** leftover wood, fabric, paint and craft supplies are thrown out while neighbors buy the same things new.
+- **What to try (about 3 minutes):** run `npm run demo`, sign in as `sam@demo.test`, search for a material, offer a swap, then sign in as `riley@demo.test` in a private window to accept, chat and confirm the handoff. Try Project mode to see one board supply several pieces.
+- **Sample data:** the listings and accounts in demo mode are made up. No real people or statistics appear in this repo.
+- **Success measures:** completed trades, items reused, pounds kept in use, estimated purchases avoided (member estimates, shown in the app).
+- **Safety design:** 16+ only, public meeting spots, both sides confirm, no money offers, report/block/suspend, capped credits.
+- **Not verified:** the interface has not been reviewed in a browser by the automated agents that wrote parts of it. The code was partly written by AI agents under human direction; see `AGENT_LOG.md`.
+
 ## Not ready for real users yet
 
 - No email delivery, so email ownership is not really verified.
 - Age is self-reported and can be faked.
 - Keyword filters are easy to get around.
-- No password reset, account deletion, unblock, privacy policy or terms.
+- The privacy policy and terms are drafts that an adult must review.
 - Needs HTTPS hosting (set `SECURE_COOKIES=1`) and backups.
 - Nobody approves new members or listings before they go live.
 - GSAP and Lenis are copied into `public/vendor` with their license notes.

@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-09
+- Tasks 9 and 10: README judges section, stale not-ready line fixed; SUBMISSION.md with description and demo script. Docs only; `npm test` passes. Lead only, no subagents.
+
 ## 2026-12-08
 - Task 5 (rest): account deletion (POST /api/account/delete, password required, blocked while a trade is accepted; the row is kept as an anonymous shell). `npm test` 17/17 on Node 22.23.5. Not viewed in a browser. Team: lead only, no subagents needed.
 - Task 2: phone tab bar now scrolls with min tab width 76px instead of crushing 6-9 tabs; current tab is scrolled into view. `npm test` passes (15/15, Node 22.23.5). Not viewed in a browser or on a real phone, so the look is unverified.
