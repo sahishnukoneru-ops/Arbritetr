@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-09 (fourth run)
+- Nothing doable in To do (only the real-phone check remains, which needs a person). Audited accessibility by reading code: images have alt text, focus outline, skip link, live regions, reduced-motion all present; no real problem found, no code changed. Not tested in a browser. Lead only.
+
 ## 2026-12-09 (third run)
 - Audit (phone layout/wording): with live data at 375px in headless Chromium, counter, trades, admin reports and teachers pages have no sideways scroll; counter and reports viewed as screenshots (teacher approval list not populated). Fixed the counter intro showing "Sam B.." (name ends in a period). `npm test` run before push. Not checked on a real phone. Lead only.
 
