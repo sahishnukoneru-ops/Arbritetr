@@ -529,13 +529,13 @@ async function chatBox(t) {
       el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' }), submit('Send')));
 }
 
-async function tradeRow(t, listingsById) {
+async function tradeRow(t) {
   const proposer = t.proposer_id === state.me.id;
   const them = proposer ? t.recipient : t.proposer;
   const themId = proposer ? t.recipient_id : t.proposer_id;
   const net = t.credits * (proposer ? 1 : -1);
-  const side = (title, listingId, credits) => {
-    const l = listingsById.get(listingId) ?? (listingId ? { material: 'other', title } : null);
+  const side = (title, look, credits) => {
+    const l = look;
     return el('div', { class: 'side' },
       el('span', { class: 'pick-art' }, l ? art(l) : null),
       el('b', {}, [title, credits > 0 && `${credits} credits`].filter(Boolean).join(' + ') || 'Nothing'));
@@ -553,8 +553,8 @@ async function tradeRow(t, listingsById) {
     el('header', {}, el('h3', {}, `Trade with ${them}`), el('span', { class: `status ${t.status}` }, label)),
     steps,
     el('div', { class: 'swap' },
-      el('div', {}, el('p', { class: 'meta' }, 'You give'), side(proposer ? t.giveTitle : t.wantTitle, proposer ? t.give_listing : t.want_listing, net)),
-      el('div', {}, el('p', { class: 'meta' }, 'You get'), side(proposer ? t.wantTitle : t.giveTitle, proposer ? t.want_listing : t.give_listing, -net))),
+      el('div', {}, el('p', { class: 'meta' }, 'You give'), side(proposer ? t.giveTitle : t.wantTitle, proposer ? t.giveLook : t.wantLook, net)),
+      el('div', {}, el('p', { class: 'meta' }, 'You get'), side(proposer ? t.wantTitle : t.giveTitle, proposer ? t.wantLook : t.giveLook, -net))),
     el('p', { class: 'meta' }, `Meet at: ${state.spots[t.spot]}`),
     t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
     mineTurn && el('div', { class: 'row' }, button('Accept', () => act('accept', 'Accepted. Items are locked.'), 'main'),
@@ -586,10 +586,9 @@ function groupOf(t) {
 
 async function tradesPage() {
   if (!state.me) return needSignIn();
-  const [list, open] = await Promise.all([api('/trades'), api('/listings')]);
-  const byId = new Map(open.map((l) => [l.id, l]));
+  const list = await api('/trades');
   const groups = await Promise.all(['Your move', 'Waiting', 'Done'].map(async (name) => {
-    const rows = await Promise.all(list.filter((t) => groupOf(t) === name).map((t) => tradeRow(t, byId)));
+    const rows = await Promise.all(list.filter((t) => groupOf(t) === name).map((t) => tradeRow(t)));
     return rows.length > 0 && el('section', { class: 'trade-group' }, el('h2', {}, name), el('div', { class: 'trades' }, rows));
   }));
   return [heading('Your trades', 'Both sides accept. Both sides confirm the handoff.'),

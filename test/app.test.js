@@ -345,3 +345,16 @@ test('demo extras: every project preset finds all its pieces for each demo accou
     }
   }
 });
+
+test('a completed trade still shows what was traded', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  await riley(`/trades/${id}/accept`, {});
+  await sam(`/trades/${id}/received`, {});
+  await riley(`/trades/${id}/received`, {});
+  const [done] = (await sam('/trades')).data;
+  assert.equal(done.status, 'completed');
+  assert.deepEqual([done.giveLook.material, done.wantLook.material], ['wood', 'rope']);
+});
