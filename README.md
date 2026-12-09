@@ -91,4 +91,10 @@ Codes (sign-up, password reset, teacher school email) are sent by email when the
 BREVO_API_KEY=your-key MAIL_FROM=you@example.com npm start
 ```
 
+Or send from a Gmail account that has 2-step verification on and an app password:
+
+```bash
+GMAIL_USER=name@gmail.com GMAIL_APP_PASSWORD=your-16-letter-password npm start
+```
+
 Without them, codes only appear in the server log (and on the page in demo mode). Sending is capped at 300 emails an hour. Email addresses and codes pass through the mail provider, so list it in the privacy policy before real users sign up.
