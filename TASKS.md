@@ -3,7 +3,7 @@
 Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the top of "To do".
 
 ## To do
-1. Look through the layout on a real phone (counter, report and teacher approval screens with real data). Agents checked overflow only.
+1. Look through the layout on a real phone (counter, report and teacher approval screens). Agents checked overflow and screenshots only.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.

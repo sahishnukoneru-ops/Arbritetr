@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-09 (third run)
+- Audit (phone layout/wording): with live data at 375px in headless Chromium, counter, trades, admin reports and teachers pages have no sideways scroll; counter and reports viewed as screenshots (teacher approval list not populated). Fixed the counter intro showing "Sam B.." (name ends in a period). `npm test` run before push. Not checked on a real phone. Lead only.
+
 ## 2026-12-09 (second run)
 - Task 4: seedDemoExtras adds 6 sample listings for the demo server; presets now find all pieces for every demo account (was 2/6 to 4/6 for some). Test added; `npm test` 19/19 on Node 22.23.5. Lead only.
 - Task 1 (partial): headless Chromium at 375 and 1280 px found no page-level sideways scroll; footer is not covered by the phone bar. Viewed admin and project screenshots only. Counter, report and teacher approval screens were not checked with live data, and no real phone was used. Remaining items are left in TASKS.md.

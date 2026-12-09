@@ -512,7 +512,7 @@ async function counterPage(tradeId) {
   select('Meet at', 'spot', spotOptions(), t.spot),
   submit('Send counter', 'main'));
   return [
-    heading('Counter offer', `Change the terms for ${proposer ? t.recipient : t.proposer}. They then accept, decline or counter.`),
+    heading('Counter offer', `Change the terms. ${proposer ? t.recipient : t.proposer} can then accept, decline or counter.`),
     liveSummary(counter, (d) => ({ give: titleOf(mine, d.mine), get: titleOf(available, d.theirs), credits: creditsFrom(d) })),
   ];
 }
