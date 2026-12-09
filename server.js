@@ -1,7 +1,16 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync } from 'node:fs';
+import { mailConfigured } from './lib/mail.js';
 import { fileURLToPath } from 'node:url';
 import { openDb, seedDemo, seedDemoExtras, attachDemoPhotos, attachDemoPlaces } from './lib/db.js';
 import { createApp } from './lib/app.js';
+
+// Optional .env file next to server.js (never committed): lines like GMAIL_USER=name@gmail.com
+if (existsSync(new URL('./.env', import.meta.url))) {
+  for (const line of readFileSync(new URL('./.env', import.meta.url), 'utf8').split('\n')) {
+    const m = /^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/.exec(line);
+    if (m && !line.trim().startsWith('#') && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  }
+}
 
 const demo = process.env.DEMO === '1';
 const port = Number(process.env.PORT) || 3000;
@@ -13,4 +22,7 @@ const db = openDb(fileURLToPath(new URL(`./data/${demo ? 'market-demo' : 'market
 if (demo) { seedDemo(db); seedDemoExtras(db); attachDemoPhotos(db); attachDemoPlaces(db); }
 
 createApp(db, { demo, secure: process.env.SECURE_COOKIES === '1' })
-  .listen(port, host, () => console.log(`SwapYard running at http://localhost:${port}${demo ? ' (demo mode)' : ''}`));
+  .listen(port, host, () => {
+    console.log(`SwapYard running at http://localhost:${port}${demo ? ' (demo mode)' : ''}`);
+    console.log(mailConfigured() ? 'Email codes: ON (sent by email).' : 'Email codes: OFF (codes are printed here instead).');
+  });

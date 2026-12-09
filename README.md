@@ -91,6 +91,8 @@ Codes (sign-up, password reset, teacher school email) are sent by email when the
 BREVO_API_KEY=your-key MAIL_FROM=you@example.com npm start
 ```
 
+Easiest: copy `.env.example` to `.env` (it is ignored by Git), fill in the two Gmail values, and run `npm start`. The server prints `Email codes: ON` when it is set up.
+
 Or send from a Gmail account that has 2-step verification on and an app password:
 
 ```bash
