@@ -1,4 +1,5 @@
 // Small building blocks. Everything is made of DOM nodes and text, so user content is never parsed as HTML.
+import { translate, language } from './i18n.js';
 export const $ = (id) => document.getElementById(id);
 
 export function el(tag, props = {}, ...kids) {
@@ -42,6 +43,12 @@ export const size = (x) => [x.length, x.width, x.thickness].filter((n) => n != n
 export const toInches = (v) => (prefs.units === 'metric' ? Math.round((Number(v) / 2.54) * 1000) / 1000 : v);
 export const toPounds = (v) => (prefs.units === 'metric' ? Math.round(Number(v) * 2.20462 * 1000) / 1000 : v);
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// A material name inside a sentence ("More wood"): translated first, lower case except in German where nouns keep theirs.
+export const materialWord = (m) => { const t = translate(cap(String(m))); return language() === 'de' ? t : t.toLowerCase(); };
+// The unit word people type sizes in, for labels built in code.
+export const lengthUnit = () => (prefs.units === 'metric' ? 'cm' : 'in');
+// A stored inch value shown as a typed number in the chosen unit, for filling form fields.
+export const inchesForField = (inches) => (prefs.units === 'metric' ? Math.round(inches * 2.54 * 100) / 100 : inches);
 
 // Drawn stand-ins for listings without a photo: one flat object on one pale ground per material,
 // so nobody mistakes them for a photo of the actual item.
@@ -128,7 +135,7 @@ const ART = {
 export function art(item) {
   if (item.photo) return el('img', { src: item.photo, alt: item.title, loading: 'lazy' });
   const [ground, draw] = ART[item.material] ?? ART.other;
-  const svg = shape('svg', { viewBox: '0 0 400 300', preserveAspectRatio: 'xMidYMid slice', role: 'img', 'aria-label': `Drawing of ${item.material}, no photo yet` });
+  const svg = shape('svg', { viewBox: '0 0 400 300', preserveAspectRatio: 'xMidYMid slice', role: 'img', 'aria-label': translate(`Drawing of ${materialWord(item.material)}, no photo yet`) });
   svg.append(shape('rect', { x: 0, y: 0, width: 400, height: 300, fill: ground }), oval(200, 248, 120, 10, '#1a183012', 'none'), ...draw());
   return svg;
 }

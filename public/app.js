@@ -1,5 +1,5 @@
-import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon, setUnits, units, toInches, toPounds, distanceText, weightText } from './ui.js';
-import { LANGS, setLanguage, language, savedLanguage, watch, useMetric } from './i18n.js';
+import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
+import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 
 const state = { where: null, radius: String(Math.round(50 * 1.609344 * 10) / 10), me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
@@ -32,10 +32,11 @@ function stored(body) {
 }
 const searchQuery = (filter) => new URLSearchParams(Object.entries(stored(filter)).filter(([, v]) => v));
 
-async function api(path, body) {
+// body is typed in the chosen units unless asStored says it already holds inches and pounds.
+async function api(path, body, asStored = false) {
   const headers = state.where ? { 'x-where': `${state.where.lat},${state.where.lng}` } : {};
   const res = await fetch(`/api${path}`, body
-    ? { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(stored(body)) }
+    ? { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(asStored ? body : stored(body)) }
     : { headers });
   const data = await res.json();
   if (!res.ok) throw Object.assign(new Error(data.error), { status: res.status });
@@ -73,6 +74,9 @@ const spotOptions = () => Object.entries(state.spots);
 const heading = (text, lede) => el('div', { class: 'page-head' }, el('h1', { 'data-rise': true }, text), lede && el('p', { class: 'lede', 'data-fade': true }, lede));
 const empty = (title, why, action) => el('div', { class: 'empty' }, el('h3', {}, title), el('p', {}, why), action);
 const needSignIn = () => [heading('Your account'), empty('Sign in first', 'Browsing is open to everyone. Trading and listing need an account.', linkButton('Sign in or join', '#/signin', 'main'))];
+// Text typed by people is wrapped like this, so the translator never touches it.
+const typed = (text) => el('span', { 'data-user': true }, text);
+const creditsText = (n) => `${n} ${n === 1 ? 'credit' : 'credits'}`;
 const choices = (legend, name, options, value) => el('fieldset', { class: 'choices wide' }, el('legend', {}, legend),
   options.map(([v, t]) => el('label', { class: 'choice' },
     el('input', { type: 'radio', name, value: v, checked: v === value }), el('span', {}, t))));
@@ -165,10 +169,10 @@ function listingCard(l) {
     el('a', { href: `#/item/${l.id}`, onclick: () => { state.clicked = picture; } },
       picture,
       el('div', { class: 'card-body' },
-        el('h3', {}, l.title),
-        el('p', { class: 'meta' }, `${size(l)} · ${cap(l.condition)}`),
-        el('p', { class: 'meta' }, [l.area ?? 'Sign in to see who and where', l.distance_km != null && distanceText(l.distance_km)].filter(Boolean).join(' · '))),
-      el('p', { class: 'wants' }, swapIcon(), el('span', {}, l.wants))));
+        el('h3', {}, typed(l.title)),
+        el('p', { class: 'meta' }, size(l), ' · ', cap(l.condition)),
+        el('p', { class: 'meta' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', distanceText(l.distance_km)])),
+      el('p', { class: 'wants' }, swapIcon(), typed(l.wants))));
 }
 const grid = (list, fallback) => (list.length ? el('div', { class: 'grid' }, list.map(listingCard)) : fallback);
 const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-label': 'Loading listings' },
@@ -217,7 +221,7 @@ async function homePage() {
       clearTimeout(slow);
       if (ticket !== latest) return;
       await show(
-        el('p', { class: 'meta count', role: 'status' }, `${list.length} ${list.length === 1 ? 'result' : 'results'}${state.filter.q ? ` for "${state.filter.q}"` : ''}`),
+        el('p', { class: 'meta count', role: 'status' }, `${list.length} ${list.length === 1 ? 'result' : 'results'}`, state.filter.q && [' ', el('span', {}, 'for'), ' ', typed(`"${state.filter.q}"`)]),
         grid(list, empty('Nothing matches that yet', 'No listing fits your search and filters right now.',
           linkButton('Post a wanted ad', '#/wanted', 'line'))));
     } catch (e) {
@@ -232,7 +236,7 @@ async function homePage() {
   const forYou = picks.length > 0 && el('section', { class: 'for-you' }, el('h2', {}, 'Matches for you'),
     el('div', { class: 'strip', 'data-lenis-prevent-horizontal': true }, picks.map((l) => el('a', { href: `#/item/${l.id}`, class: 'match' },
       el('span', { class: 'art' }, art(l)),
-      el('b', {}, l.title),
+      el('b', {}, typed(l.title)),
       el('span', {}, l.yours ? `Wants your ${l.yours}` : 'Fits your wanted ad'),
       l.yours && l.needed && el('em', {}, 'And fits your wanted ad')))));
 
@@ -281,15 +285,16 @@ async function homePage() {
 
   function drawChips() {
     const x = state.filter;
+    const dim = (word, v) => v && [word, ` ${v} ${lengthUnit()}`];
     const names = {
-      q: x.q && `"${x.q}"`, material: x.material && cap(x.material), condition: x.condition && cap(x.condition),
-      sort: x.sort && 'Fewest credits first', length: x.length && `Length ${x.length} in`,
-      width: x.width && `Width ${x.width} in`, thickness: x.thickness && `Thickness ${x.thickness} in`,
+      q: x.q && [typed(`"${x.q}"`)], material: x.material && [cap(x.material)], condition: x.condition && [cap(x.condition)],
+      sort: x.sort && ['Fewest credits first'], length: dim('Length', x.length), width: dim('Width', x.width), thickness: dim('Thickness', x.thickness),
     };
-    chips.replaceChildren(...Object.entries(names).filter(([, text]) => text).map(([key, text]) => el('button', {
-      type: 'button', class: 'chip', 'aria-label': `Remove filter ${text}`,
+    const plain = (parts) => parts.map((p) => (typeof p === 'string' ? translate(p) : p.textContent)).join('');
+    chips.replaceChildren(...Object.entries(names).filter(([, parts]) => parts).map(([key, parts]) => el('button', {
+      type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
       onclick: () => { delete state.filter[key]; syncControls(); load(); },
-    }, text, el('span', { 'aria-hidden': true }, ' \u00d7'))));
+    }, parts, el('span', { 'aria-hidden': true }, ' \u00d7'))));
   }
 
   const panel = el('details', { class: 'filter-panel', open: state.filtersOpen ?? matchMedia('(min-width: 801px)').matches },
@@ -303,7 +308,7 @@ async function homePage() {
 
   const side = (l, text) => {
     const picture = el('div', { class: 'art' }, art(l));
-    return el('a', { href: `#/item/${l.id}`, class: 'deal-card', onclick: () => { state.clicked = picture; } }, picture, el('small', {}, text), el('b', {}, l.title));
+    return el('a', { href: `#/item/${l.id}`, class: 'deal-card', onclick: () => { state.clicked = picture; } }, picture, el('small', {}, text), el('b', {}, typed(l.title)));
   };
   const first = open[0];
   const second = first && open.find((l) => l.id !== first.id && (l.owner_id !== first.owner_id || l.material !== first.material));
@@ -330,7 +335,7 @@ function picker(legend, items, name, chosen, noneLabel) {
   return el('fieldset', { class: 'picks' }, el('legend', {}, legend),
     option('', el('span', { class: 'pick-art none' }), el('span', {}, noneLabel)),
     items.map((l) => option(l.id, el('span', { class: 'pick-art' }, art(l)),
-      el('span', {}, el('b', {}, l.title), el('small', {}, size(l)), l.match && el('em', {}, 'Matches what they want')))));
+      el('span', {}, el('b', {}, typed(l.title)), el('small', {}, size(l)), l.match && el('em', {}, 'Matches what they want')))));
 }
 
 // Credits as a direction plus a positive number. The API takes one signed number: positive means "I add".
@@ -354,8 +359,9 @@ function liveSummary(node, read) {
   const draw = () => {
     const d = Object.fromEntries(new FormData(node));
     const { give, get, credits } = read(d);
-    const part = (title, n) => [title, n > 0 && `${n} ${n === 1 ? 'credit' : 'credits'}`].filter(Boolean).join(' plus ') || 'nothing';
-    line.textContent = `You give ${part(give, credits)} and get ${part(get, -credits)}. Meet at: ${state.spots[d.spot]}.`;
+    // The inner words are translated here; the whole sentence is then fitted to one translated pattern.
+    const part = (title, n) => [title, n > 0 && translate(creditsText(n))].filter(Boolean).join(` ${translate('plus')} `) || translate('nothing');
+    line.textContent = `You give ${part(give, credits)} and get ${part(get, -credits)}. Meet at: ${translate(state.spots[d.spot] ?? '')}.`;
   };
   node.querySelector('[type=submit]').before(line);
   node.addEventListener('input', draw);
@@ -372,7 +378,7 @@ async function itemPage(id) {
   const mine = state.me && item.owner_id === state.me.id;
   const picture = el('div', { class: 'art big' }, art(item));
   const gallery = item.photos.length > 1 && el('div', { class: 'gallery' }, item.photos.map((src, i) => el('button', {
-    type: 'button', 'aria-label': `Show photo ${i + 1}`, 'aria-pressed': String(i === 0),
+    type: 'button', 'aria-label': translate(`Show photo ${i + 1}`), 'aria-pressed': String(i === 0),
     onclick: (e) => {
       picture.replaceChildren(art({ ...item, photo: src }));
       for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
@@ -405,7 +411,7 @@ async function itemPage(id) {
     options = [
       liveSummary(offer, (d) => ({ give: titleOf(own, d.give), get: item.title, credits: creditsFrom(d) })),
       el('div', { class: 'alt-way' },
-        el('p', {}, `No item to swap? You have ${state.me.credits} credits.`),
+        el('p', {}, 'No item to swap? ', `You have ${state.me.credits} credits.`),
         button(`Use ${item.credit_price} credits instead`, (e) => {
           const spot = e.target.closest('.options').querySelector('[name=spot]').value;
           send('', item.credit_price, spot);
@@ -429,21 +435,22 @@ async function itemPage(id) {
     el('div', { class: 'item' },
       el('div', { class: 'item-photo' }, picture, gallery),
       el('div', { class: 'item-main' },
-        el('h1', { 'data-rise': true }, item.title),
-        el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', {}, item.wants)),
+        el('h1', { 'data-rise': true, 'data-user': true }, item.title),
+        el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', { 'data-user': true }, item.wants)),
         el('p', { class: 'trader' }, item.owner
-          ? `${item.owner} · ${ownerSwaps} completed ${ownerSwaps === 1 ? 'trade' : 'trades'}${ownerRating ? ` · ${ownerRating.average} of 5 stars (${ownerRating.count})` : ''} · ${item.area}`
+          ? [typed(item.owner), ' · ', `${ownerSwaps} completed ${ownerSwaps === 1 ? 'trade' : 'trades'}`,
+            ownerRating && [' · ', `${ownerRating.average} of 5 stars (${ownerRating.count})`], ' · ', typed(item.area)]
           : 'Sign in to see who and where'),
         optionsBox),
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', size(item)), spec('Condition', cap(item.condition)),
-          spec('Weight', `${weightText(item.pounds)} (estimate)`)),
-        el('p', {}, item.description),
+          spec('Weight', [weightText(item.pounds), ' ', '(estimate)'])),
+        el('p', { 'data-user': true }, item.description),
         state.me && !mine && el('div', { class: 'row' },
           textButton('Report listing', () => reportDialog('listing', item.id)),
           textButton('Block trader', () => blockUser(item.owner_id, item.owner)))),
       offerBar),
-    similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, `More ${item.material}`), grid(similar)),
+    similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, `More ${materialWord(item.material)}`), grid(similar)),
   ];
 }
 
@@ -471,15 +478,15 @@ function photoUploader() {
   const draw = () => {
     count.textContent = `${photos.length} of ${MAX_PHOTOS} photos. The first one is the cover.`;
     thumbs.replaceChildren(...photos.map((src, i) => el('figure', {},
-      el('img', { src, alt: `Photo ${i + 1}` }),
+      el('img', { src, alt: translate(`Photo ${i + 1}`) }),
       el('figcaption', {},
         i === 0 ? el('b', {}, 'Cover') : textButton('Make cover', () => { photos.unshift(...photos.splice(i, 1)); draw(); }),
         textButton('Remove', () => { photos.splice(i, 1); draw(); })))));
   };
   const add = async (files) => {
     for (const file of files) {
-      if (photos.length >= MAX_PHOTOS) { toast(`Only ${MAX_PHOTOS} photos per listing.`, true); break; }
-      try { photos.push(await shrink(file)); } catch { toast(`Could not read ${file.name}. Try a JPEG or PNG.`, true); }
+      if (photos.length >= MAX_PHOTOS) { toast(translate(`Only ${MAX_PHOTOS} photos per listing.`), true); break; }
+      try { photos.push(await shrink(file)); } catch { toast(translate(`Could not read ${file.name}. Try a JPEG or PNG.`), true); }
       draw();
     }
   };
@@ -540,7 +547,7 @@ async function sellPage() {
       field('Title', 'title', { required: true, maxlength: 60 }),
       choices('Material', 'material', materialOptions(), state.materials[0]),
       length,
-      field('What do you want in return? (optional)', 'wants', { maxlength: 120, placeholder: 'About 7 ft of rope' }),
+      field('What do you want in return? (optional)', 'wants', { maxlength: 120, placeholder: translate(units() === 'metric' ? 'About 2 m of rope' : 'About 7 ft of rope') }),
       field('General area (no street address)', 'area', { maxlength: 40, placeholder: 'North side', value: lastArea }),
       place),
     el('details', { class: 'extra' }, el('summary', {}, 'More details (optional, helps matching)'),
@@ -562,10 +569,10 @@ async function minePage() {
   const blocked = await api('/blocked');
   return [heading('Your listings'), grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
     blocked.length > 0 && el('section', {}, el('h2', {}, 'Blocked people'),
-      blocked.map((b) => el('p', { class: 'row' }, `${b.name} `, textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${b.name} is unblocked.`))))),
+      blocked.map((b) => el('p', { class: 'row' }, typed(b.name), ' ', textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${b.name} is unblocked.`))))),
     el('section', {}, el('h2', {}, 'Delete my account'),
       el('p', {}, 'This removes your name, listings and wanted ads and signs you out. Your credits are lost. Finish or cancel accepted trades first.'),
-      form('sheet fields', (d) => confirm('Delete your account for good?') && run(() => api('/account/delete', d), 'Your account is deleted.', '#/'),
+      form('sheet fields', (d) => confirm(translate('Delete your account for good?')) && run(() => api('/account/delete', d), 'Your account is deleted.', '#/'),
         field('Password', 'password', { type: 'password', required: true, autocomplete: 'current-password' }), el('div', { class: 'wide' }, submit('Delete my account'))))];
 }
 
@@ -583,12 +590,12 @@ async function wantedPage() {
       const own = n.user_id === state.me.id;
       const picture = el('div', { class: 'art' }, art({ material: n.material }));
       return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` }, picture,
-        el('h3', {}, `${own ? 'You need' : `${n.owner} needs`} ${n.material}`),
+        el('h3', {}, own ? `You need ${materialWord(n.material)}` : `${n.owner} needs ${materialWord(n.material)}`),
         el('p', { class: 'meta' }, size(n)),
-        el('p', {}, n.note),
+        el('p', { 'data-user': true }, n.note),
         own ? [
           el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
-          n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}` }, m.title))),
+          n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true }, m.title))),
           textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
         ] : [
           linkButton('Offer mine', `#/offer/${n.id}`, 'ink'),
@@ -619,7 +626,7 @@ async function offerPage(needId) {
   select('Meet at', 'spot', spotOptions()),
   submit('Send offer', 'main'));
   return [
-    heading(`Offer to ${need.owner}`, `They need ${need.material}, ${size(need)}.`),
+    heading(`Offer to ${need.owner}`, `They need ${materialWord(need.material)}, ${size(need)}.`),
     liveSummary(offer, (d) => ({ give: titleOf(mine, d.give), get: titleOf(available, d.want), credits: creditsFrom(d) })),
   ];
 }
@@ -657,7 +664,7 @@ async function chatBox(t) {
   const list = await api(`/trades/${t.id}/messages`);
   return el('div', { class: 'chat-wrap' },
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
-      ? list.map((m) => el('p', { class: m.sender_id === state.me.id ? 'mine' : 'theirs' }, m.body))
+      ? list.map((m) => el('p', { class: m.sender_id === state.me.id ? 'mine' : 'theirs', 'data-user': true }, m.body))
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)),
       el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' }), submit('Send')));
@@ -672,7 +679,7 @@ async function tradeRow(t) {
     const l = look;
     return el('div', { class: 'side' },
       el('span', { class: 'pick-art' }, l ? art(l) : null),
-      el('b', {}, [title, credits > 0 && `${credits} credits`].filter(Boolean).join(' + ') || 'Nothing'));
+      el('b', {}, title || credits > 0 ? [title && typed(title), title && credits > 0 && ' + ', credits > 0 && creditsText(credits)] : 'Nothing'));
   };
   const confirmed = proposer ? t.proposer_received : t.recipient_received;
   const act = (name, done) => run(() => api(`/trades/${t.id}/${name}`, {}), done, null, `trade-${t.id}`);
@@ -689,7 +696,7 @@ async function tradeRow(t) {
     el('div', { class: 'swap' },
       el('div', {}, el('p', { class: 'meta' }, 'You give'), side(proposer ? t.giveTitle : t.wantTitle, proposer ? t.giveLook : t.wantLook, net)),
       el('div', {}, el('p', { class: 'meta' }, 'You get'), side(proposer ? t.wantTitle : t.giveTitle, proposer ? t.wantLook : t.giveLook, -net))),
-    el('p', { class: 'meta' }, `Meet at: ${state.spots[t.spot]}`),
+    el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
     t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
     mineTurn && el('div', { class: 'row' }, button('Accept', () => act('accept', 'Accepted. Items are locked.'), 'main'),
       !t.wish_id && linkButton('Counter', `#/counter/${t.id}`, 'line'), button('Decline', () => act('decline'), 'line')),
@@ -698,7 +705,7 @@ async function tradeRow(t) {
       el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
       el('div', { class: 'row' },
         confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${them}.`)
-          : button('I received my side', () => { if (confirm('Confirm only after the handoff happened. This cannot be undone.')) act('received'); }, 'main'),
+          : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main'),
         !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line')),
     ],
     t.status === 'completed' && (t.myRating
@@ -738,6 +745,9 @@ const PRESETS = {
   'Tote bag': [['fabric', 20, 16, '', 2], ['rope', 24, '', '', 2]],
 };
 
+// Presets are written in inches; the fields show the chosen unit.
+const fieldNumber = (inches) => (inches === '' ? '' : inchesForField(inches));
+
 function projectPage() {
   if (!state.me) return needSignIn();
   const rows = el('div', { class: 'pieces' });
@@ -745,9 +755,9 @@ function projectPage() {
   const addRow = ([material, length, width, thickness, count] = [state.materials[0], '', '', '', 1]) => {
     const row = el('div', { class: 'piece fields' },
       select('Material', 'material', materialOptions(), material),
-      field('Length (in)', 'length', { type: 'number', step: 'any', min: 0.1, required: true, value: length }),
-      field('Width (in)', 'width', { type: 'number', step: 'any', min: 0.1, value: width }),
-      field('Thickness (in)', 'thickness', { type: 'number', step: 'any', min: 0.01, value: thickness }),
+      field('Length (in)', 'length', { type: 'number', step: 'any', min: 0.1, required: true, value: fieldNumber(length) }),
+      field('Width (in)', 'width', { type: 'number', step: 'any', min: 0.1, value: fieldNumber(width) }),
+      field('Thickness (in)', 'thickness', { type: 'number', step: 'any', min: 0.01, value: fieldNumber(thickness) }),
       field('How many', 'count', { type: 'number', min: 1, max: 12, required: true, value: count }),
       textButton('Remove', () => row.remove()));
     rows.append(row);
@@ -766,8 +776,8 @@ function projectPage() {
           ? el('div', {}, listingCard(p.listing), plan.pieces.filter((q) => q.listing?.id === p.listing.id).length > 1
             ? el('p', { class: 'meta' }, `Supplies ${plan.pieces.filter((q) => q.listing?.id === p.listing.id).length} of your pieces.`) : null)
           : null)
-          : el('div', { class: 'empty' }, el('h3', {}, `Missing: ${p.material}`), el('p', {}, size(p)),
-            button('Post a wanted ad', () => run(() => api('/needs', { ...p, note: 'For a project' }), 'Wanted ad posted.', '#/wanted'), 'line'))))));
+          : el('div', { class: 'empty' }, el('h3', {}, `Missing: ${materialWord(p.material)}`), el('p', {}, size(p)),
+            button('Post a wanted ad', () => run(() => api('/needs', { material: p.material, length: p.length, width: p.width, thickness: p.thickness, note: 'For a project' }, true), 'Wanted ad posted.', '#/wanted'), 'line'))))));
       results.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
     } catch (e) {
       toast(e.message, true);
@@ -812,7 +822,7 @@ async function teachersPage() {
     const r = await api('/teacher/apply', d);
     state.teacherCode = r.devCode;
   }, state.demo ? 'Demo mode filled in your school code.' : 'Enter the code sent to your school email.'),
-  el('p', { class: 'wide' }, el('b', {}, 'Teacher verification, 3 steps: '), 'school email code, staff page check by an admin, then approval. Adults only.'),
+  el('p', { class: 'wide' }, el('b', {}, 'Teacher verification, 3 steps:'), ' ', 'school email code, staff page check by an admin, then approval. Adults only.'),
   field('School email', 'schoolEmail', { type: 'email', required: true, placeholder: 'name@district.k12.nc.us' }),
   schoolSearch(),
   field('Link to your school staff page', 'staffPage', { type: 'url', required: true, placeholder: 'https://' }),
@@ -833,7 +843,7 @@ async function teachersPage() {
       el('div', { class: 'wide' }, submit('Confirm school email'))),
     review: () => el('p', { class: 'note' }, `Waiting for an admin to check your staff page for ${me.school}.`),
     approved: () => form('sheet fields', (d) => run(() => api('/wishes', d), 'Added to your wishlist.'),
-      el('p', { class: 'wide' }, el('b', {}, `Verified teacher, ${me.school}. `), 'Add what your class needs.'),
+      el('p', { class: 'wide' }, el('b', {}, `Verified teacher, ${me.school}.`), ' ', 'Add what your class needs.'),
       ...dimensionFields(), field('What it is for', 'note', { required: true, maxlength: 200 }),
       el('div', { class: 'wide' }, submit('Add to wishlist'))),
   }[me.status];
@@ -842,9 +852,9 @@ async function teachersPage() {
     const own = w.teacher_id === state.me.id;
     const spot = select('Meet at', 'spot', spotOptions(), 'school');
     return el('article', { class: 'trade', 'data-card': true },
-      el('h3', {}, `${cap(w.material)}, ${size(w)}`),
+      el('h3', {}, cap(w.material), ', ', size(w)),
       el('p', { class: 'meta' }, `${w.teacher} · ${w.school}`),
-      el('p', {}, w.note),
+      el('p', { 'data-user': true }, w.note),
       own ? textButton('Remove from wishlist', () => run(() => api(`/wishes/${w.id}/close`, {})))
         : w.yours.length ? [spot, w.yours.map((l) => button(`Give my ${l.title}`, () => run(
           () => api(`/wishes/${w.id}/give`, { listingId: l.id, spot: spot.querySelector('select').value }),
@@ -869,6 +879,9 @@ async function impactPage() {
     el('div', { class: 'stats' }, stat(s.trades, 'completed trades'), stat(s.items, 'items reused'), (units() === 'metric' ? stat(Math.round((s.pounds / 2.20462) * 100) / 100, 'kilograms kept in use') : stat(s.pounds, 'pounds kept in use')), stat(s.saved, 'in new purchases avoided', '$'))];
 }
 
+const STATUS = { pending: 'Pending', approved: 'Approved', rejected: 'Rejected', review: 'In review', email: 'Awaiting email code' };
+const KIND = { listing: 'Listing', need: 'Wanted ad', trade: 'Trade' };
+
 async function adminPage() {
   if (state.me?.role !== 'admin') return [heading('Reports'), empty('Admins only', 'This page is for SwapYard admins.', linkButton('Back to listings', '#/', 'line'))];
   const [data, teacherList, schools] = await Promise.all([api('/admin'), api('/admin/teachers'), api('/admin/schools')]);
@@ -878,13 +891,13 @@ async function adminPage() {
   const ban = (id, banned) => run(() => api(`/admin/users/${id}`, { banned }), banned ? 'Account suspended.' : 'Account restored.');
   return [heading('Reports'),
     data.reports.length ? el('div', { class: 'trades' }, data.reports.map((r) => el('article', { class: 'trade', 'data-card': true },
-      el('h3', {}, `${cap(r.kind)} #${r.target_id}`),
+      el('h3', {}, KIND[r.kind] ?? cap(r.kind), ` #${r.target_id}`),
       el('p', { class: 'meta' }, `Reported by ${r.reporter}`),
-      el('p', {}, r.reason),
-      r.listing && el('p', {}, `${r.listing.title}. ${r.listing.description} Wants: ${r.listing.wants}`),
+      el('p', { 'data-user': true }, r.reason),
+      r.listing && el('p', {}, typed(`${r.listing.title}. ${r.listing.description}`), ' ', 'Wants:', ' ', typed(r.listing.wants)),
       r.photos?.length > 0 && el('div', { class: 'gallery' }, r.photos.map((src) => el('img', { src, alt: 'Reported listing photo' }))),
-      r.need && el('p', {}, `Wanted ${r.need.material}. ${r.need.note}`),
-      r.chat && el('div', { class: 'chat', 'data-lenis-prevent': true }, r.chat.map((m) => el('p', {}, `${m.sender}: ${m.body}`))),
+      r.need && el('p', {}, 'Wanted', ' ', materialWord(r.need.material), '. ', typed(r.need.note)),
+      r.chat && el('div', { class: 'chat', 'data-lenis-prevent': true }, r.chat.map((m) => el('p', { 'data-user': true }, `${m.sender}: ${m.body}`))),
       el('div', { class: 'row' },
         r.kind === 'listing' && button('Remove listing', () => resolve(r, 'remove-listing')),
         r.kind === 'need' && button('Remove ad', () => resolve(r, 'remove-need')),
@@ -894,8 +907,8 @@ async function adminPage() {
         button('Dismiss', () => resolve(r, 'dismiss'), 'line'))))) : empty('No open reports', 'New reports from traders show up here.', linkButton('Back to listings', '#/', 'line')),
     schools.length > 0 && el('section', {}, el('h2', {}, 'School requests'),
       el('div', { class: 'trades' }, schools.map((x) => el('article', { class: 'trade' },
-        el('h3', {}, x.school),
-        el('p', { class: 'meta' }, `@${x.domain} · ${x.status}`),
+        el('h3', { 'data-user': true }, x.school),
+        el('p', { class: 'meta' }, `@${x.domain} · `, STATUS[x.status] ?? x.status),
         el('p', {}, 'Search for the school yourself and confirm this is its real website and email domain:'),
         el('p', {}, el('a', { href: x.website, target: '_blank', rel: 'noopener noreferrer' }, x.website)),
         el('div', { class: 'row' },
@@ -904,7 +917,7 @@ async function adminPage() {
     teacherList.length > 0 && el('section', {}, el('h2', {}, 'Teacher applications'),
       el('div', { class: 'trades' }, teacherList.map((t) => el('article', { class: 'trade' },
         el('h3', {}, `${t.name}, ${t.school}`),
-        el('p', { class: 'meta' }, `${t.school_email} · ${t.status}`),
+        el('p', { class: 'meta' }, `${t.school_email} · `, STATUS[t.status] ?? t.status),
         el('p', {}, 'Check that this person is on the school staff page. Open it only if the address is the real school site:'),
         el('p', {}, el('a', { href: t.staff_page, target: '_blank', rel: 'noopener noreferrer' }, t.staff_page)),
         el('div', { class: 'row' },
@@ -982,7 +995,7 @@ function reportDialog(kind, targetId) {
 }
 
 function blockUser(userId, name) {
-  if (confirm(`Block ${name}? You will stop seeing each other's posts. You can unblock them under My listings.`)) {
+  if (confirm(translate(`Block ${name}? You will stop seeing each other's posts. You can unblock them under My listings.`))) {
     run(() => api(`/users/${userId}/block`, {}), `${name} is blocked.`, '#/');
   }
 }
@@ -993,10 +1006,11 @@ function legalPage(which) {
   const section = (title, items) => el('section', { class: 'legal-part' }, el('h2', {}, title), el('ul', {}, items.map((t) => el('li', {}, t))));
   const note = el('p', { class: 'lede' }, 'DRAFT. Written by the student team, not a lawyer. It needs review by an adult before real people use SwapYard.');
   return which === 'privacy' ? [heading('Privacy policy (draft)'), note,
-    section('What we keep', ['Your name, school email, age check and password (stored as a hash, never in plain text).', 'Your listings, photos, wanted posts, trade messages and credit history.', 'Reports and blocks, so admins can keep people safe.']),
+    section('What we keep', ['Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.', 'Your school email, only if you apply as a teacher, and any school request you send.', 'Your listings, photos, wanted posts, trade messages and credit history.', 'Ratings, reports and blocks, so admins can keep people safe.', 'If you share your location, listings keep a spot rounded to about 1 km, never an address.']),
+    section('What stays in your browser', ['Your approximate position, rounded to about 1 km. It is kept only in your browser.', 'Your language and unit choices.']),
     section('What we do not do', ['We do not sell your data, show ads or use tracking.', 'We do not send your data to outside services.']),
-    section('Who sees what', ['Other members see your first name and listings, not your email.', 'Admins can read reported listings and reported chats.']),
-    section('Your choices', ['You can block people and report listings or messages.', 'Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.'])]
+    section('Who sees what', ['Other members see your first name, last initial and listings, not your email or date of birth.', 'Admins can read reported listings and reported chats, and see school requests and teacher applications.']),
+    section('Your choices', ['You can block people and report listings or messages.', 'Location is optional. You can turn it off at any time.', 'You can delete your account under My listings. This removes your name, listings and wanted ads and signs you out.'])]
     : [heading('Terms of use (draft)'), note,
     section('Who can join', ['Members must be 16 or older. Teachers must be 18 or older, use a school email and be approved by an admin.']),
     section('Trading', ['Trades need both sides to accept and confirm. Meet at public meeting spots.', 'Credits cannot be bought, cashed out or sent without an item. Weekly limits apply.', 'No money offers and no banned items.']),
@@ -1027,7 +1041,7 @@ function drawShell(route) {
     el('div', { class: 'row account' },
       el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },
         LANGS.map(([c, name]) => el('option', { value: c, selected: c === language() }, name))),
-      me ? [el('span', { class: 'credits' }, `${me.first_name} · ${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
+      me ? [el('span', { class: 'credits' }, typed(me.first_name), ' · ', `${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
         : linkButton('Sign in', '#/signin', 'line'),
       linkButton('List an item', '#/sell', 'hot')));
   // on phones the tab bar scrolls sideways: keep the current tab in view
