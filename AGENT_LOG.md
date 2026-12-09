@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-09 (seventh run)
+- Nothing doable in To do (only the real-phone check). Audited speed: the database had no indexes besides primary keys, so owner, trade, message and session lookups scanned whole tables. Added 6 indexes (lib/db.js, IF NOT EXISTS, so old databases pick them up). `npm test` 20/20 on Node 22.23.5. Not benchmarked. Lead only.
+
 ## 2026-12-09 (sixth run)
 - Nothing doable in To do (only the real-phone check, which needs a person). Brought agent/next up to date with main (owner had merged). `npm test` 20/20 on Node 22.23.5. No code changed, no audit beyond that. Lead only.
 
