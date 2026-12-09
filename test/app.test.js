@@ -385,3 +385,13 @@ test('near me: only listings inside the radius show, coordinates stay private, f
   assert.equal((await sam('/listings', undefined, { 'x-where': 'garbage' })).status, 200);
   assert.ok(near);
 });
+
+test('a listing can be posted with no typed area at all', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const made = await sam('/listings', { title: 'Device placed', material: 'wood', length: 8, lat: 35.2301, lng: -80.8402 });
+  assert.equal(made.status, 200);
+  const { item } = (await sam(`/listings/${made.data.id}`, undefined, { 'x-where': '35.23,-80.84' })).data;
+  assert.equal(item.area, '');
+  assert.ok(item.distance_km <= 1);
+});

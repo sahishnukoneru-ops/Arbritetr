@@ -77,47 +77,82 @@ const choices = (legend, name, options, value) => el('fieldset', { class: 'choic
   options.map(([v, t]) => el('label', { class: 'choice' },
     el('input', { type: 'radio', name, value: v, checked: v === value }), el('span', {}, t))));
 
-/* ---------- location (asked first, shared never without a click) ---------- */
+/* ---------- location: follows the device, after the browser's own permission popup ---------- */
 
-// Asks the browser for the device position. Nothing is requested until the person presses a button.
-function askLocation() {
+const round2 = (n) => Math.round(n * 100) / 100;
+const spot = (p) => ({ lat: round2(p.coords.latitude), lng: round2(p.coords.longitude) });
+// About 2 km: smaller moves do not change what is nearby.
+const moved = (a, b) => !a || Math.abs(a.lat - b.lat) > 0.02 || Math.abs(a.lng - b.lng) > 0.02;
+let watching = null;
+
+function readPosition() {
   return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) { reject(new Error('This browser cannot share a location.')); return; }
-    navigator.geolocation.getCurrentPosition(
-      (p) => resolve({ lat: Math.round(p.coords.latitude * 100) / 100, lng: Math.round(p.coords.longitude * 100) / 100 }),
-      () => reject(new Error('Location is off. You can allow it in your browser settings.')),
-      { timeout: 15000, maximumAge: 600000 });
+    if (!navigator.geolocation) { reject(Object.assign(new Error('This browser cannot share a location.'), { code: 0 })); return; }
+    navigator.geolocation.getCurrentPosition((p) => resolve(spot(p)), reject, { timeout: 15000, maximumAge: 300000 });
   });
 }
 
-async function turnOnLocation() {
-  state.where = await askLocation();
-  write('where', state.where);
-  write('whereAsk', 'yes');
+function takePosition(next) {
+  if (!moved(state.where, next)) return false;
+  state.where = next;
+  write('where', next);
+  return true;
 }
-function turnOffLocation(remember) {
+
+// Asks for the position (the browser shows its permission popup the first time) and keeps it current.
+async function startLocation() {
+  if (!navigator.geolocation) return;
+  state.blocked = false;
+  try {
+    const first = await readPosition();
+    write('whereAsk', 'yes');
+    takePosition(first);
+  } catch (e) {
+    // code 1 means the person said no or the browser blocks it
+    state.blocked = e?.code === 1;
+    if (state.blocked) { state.where = null; write('where', null); }
+    return;
+  }
+  if (watching === null) {
+    watching = navigator.geolocation.watchPosition((p) => {
+      // Only the home page re-draws by itself, so forms are never wiped while someone types.
+      if (takePosition(spot(p)) && (location.hash === '' || location.hash === '#/')) render(false);
+    }, () => {}, { maximumAge: 300000 });
+  }
+}
+
+function stopLocation() {
+  if (watching !== null) navigator.geolocation.clearWatch(watching);
+  watching = null;
   state.where = null;
   write('where', null);
-  if (remember) write('whereAsk', 'no');
+  write('whereAsk', 'no');
 }
+
 const radiusOptions = () => (units() === 'metric'
   ? [['16.1', '10 km'], ['40.2', '25 km'], ['80.5', '50 km'], ['161', '100 km'], ['any', 'Anywhere']]
   : [['16.1', '10 mi'], ['40.2', '25 mi'], ['80.5', '50 mi'], ['161', '100 mi'], ['any', 'Anywhere']]);
 
-// Sell page: a hidden place that is filled only after the person shares their location.
+// Sell page: the item's place comes from the device, with nothing to type. Only a spot about 1 km wide is saved.
 function locationChoice() {
   const lat = el('input', { type: 'hidden', name: 'lat', value: state.where?.lat ?? '' });
   const lng = el('input', { type: 'hidden', name: 'lng', value: state.where?.lng ?? '' });
   const note = el('p', { class: 'meta wide', role: 'status' });
-  const say = () => { note.textContent = lat.value ? 'Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.' : 'No location: your item shows only to people who have not turned on location.'; };
-  const box = el('div', { class: 'wide place' }, lat, lng,
-    button('Use my location for this item', async () => {
-      try { await turnOnLocation(); lat.value = state.where.lat; lng.value = state.where.lng; } catch (e) { toast(e.message, true); }
-      say();
-    }, 'line'),
-    textButton('Do not share a location', () => { lat.value = ''; lng.value = ''; say(); }), note);
+  const say = () => {
+    note.textContent = lat.value
+      ? 'Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.'
+      : 'No location: your item shows only to people who have not turned on location.';
+  };
+  const retry = button('Use my location', async () => {
+    await startLocation();
+    lat.value = state.where?.lat ?? '';
+    lng.value = state.where?.lng ?? '';
+    retry.hidden = !!state.where;
+    say();
+  }, 'line');
+  retry.hidden = !!state.where;
   say();
-  return box;
+  return el('div', { class: 'wide place' }, lat, lng, retry, note);
 }
 
 /* ---------- listing cards ---------- */
@@ -143,25 +178,20 @@ const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-la
 
 const SIZE_KEYS = ['length', 'width', 'thickness'];
 
-// Shown once: the browser's own permission box only opens after this button is pressed.
+// One line: what the list is based on, and a way to change it.
 function nearPrompt() {
+  const again = () => textButton('Try again', async () => { await startLocation(); render(false); });
   if (state.where) {
     return el('p', { class: 'near-on' }, `Showing listings within ${radiusOptions().find(([v]) => v === state.radius)?.[1] ?? 'your area'} of you. `,
-      textButton('Stop using my location', () => { turnOffLocation(true); render(false); }));
+      textButton('Stop using my location', () => { stopLocation(); render(false); }));
+  }
+  if (state.blocked) {
+    return el('p', { class: 'near-on' }, 'Location is blocked in your browser. Allow it in the site settings, then try again. ', again());
   }
   if (read('whereAsk') === 'no') {
-    return el('p', { class: 'near-on' }, 'Showing listings from everywhere. ', textButton('Use my location', async () => {
-      try { await turnOnLocation(); render(false); } catch (e) { toast(e.message, true); }
-    }));
+    return el('p', { class: 'near-on' }, 'Showing listings from everywhere. ', textButton('Use my location', async () => { write('whereAsk', 'yes'); await startLocation(); render(false); }));
   }
-  return el('section', { class: 'near-ask' },
-    el('h2', {}, 'Show listings near you?'),
-    el('p', {}, 'Your browser will ask for permission first. We use your location only to find listings within 50 miles. Your exact position is never saved or shown to anyone.'),
-    el('div', { class: 'row' },
-      button('Use my location', async () => {
-        try { await turnOnLocation(); render(false); } catch (e) { toast(e.message, true); }
-      }, 'main'),
-      button('Not now', () => { turnOffLocation(true); render(false); }, 'line')));
+  return el('p', { class: 'near-on' }, 'Waiting for your location permission.');
 }
 
 async function homePage() {
@@ -511,7 +541,7 @@ async function sellPage() {
       choices('Material', 'material', materialOptions(), state.materials[0]),
       length,
       field('What do you want in return? (optional)', 'wants', { maxlength: 120, placeholder: 'About 7 ft of rope' }),
-      field('General area (no street address)', 'area', { required: true, maxlength: 40, placeholder: 'North side', value: lastArea }),
+      field('General area (no street address)', 'area', { maxlength: 40, placeholder: 'North side', value: lastArea }),
       place),
     el('details', { class: 'extra' }, el('summary', {}, 'More details (optional, helps matching)'),
       sheet('Details',
@@ -1088,3 +1118,5 @@ await setLanguage(savedLanguage());
 watch();
 fetch('/api/config').then((r) => r.json()).then((c) => { state.demo = c.demo; });
 render();
+// The browser's permission popup opens here the first time, unless the person turned location off before.
+if (read('whereAsk') !== 'no') startLocation().then(() => render(false));

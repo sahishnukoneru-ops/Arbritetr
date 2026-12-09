@@ -438,5 +438,7 @@
 "kilograms kept in use",
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.",
 "No location: your item shows only to people who have not turned on location.",
-"Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address."
+"Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.",
+"Waiting for your location permission.",
+"Location is blocked in your browser. Allow it in the site settings, then try again."
 ]

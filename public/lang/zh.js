@@ -439,4 +439,6 @@ export default {
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.": "你的物品会展示给所选距离范围内的人。只会保存一个约 1 km 宽的区域。",
 "No location: your item shows only to people who have not turned on location.": "无位置：你的物品只会展示给未开启定位的人。",
 "Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.": "位置是可选的。如果你分享，浏览器会发送精确到约 1 km 的位置。它只保存在你的浏览器中，商品只记录一个约 1 km 宽的区域，绝不记录地址。",
+"Waiting for your location permission.": "正在等待位置权限。",
+"Location is blocked in your browser. Allow it in the site settings, then try again.": "你的浏览器已阻止定位。请在网站设置中允许后再试。",
 };

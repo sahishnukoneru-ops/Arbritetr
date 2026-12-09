@@ -439,4 +439,6 @@ export default {
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.": "Ваша вещь будет видна людям в выбранном ими радиусе. Сохраняется только точка шириной около 1 км.",
 "No location: your item shows only to people who have not turned on location.": "Без геопозиции: ваша вещь видна только тем, кто не включил геопозицию.",
 "Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.": "Геопозиция необязательна. Если вы ею делитесь, браузер отправляет позицию, округлённую примерно до 1 км. Она хранится только в вашем браузере, а в объявлениях сохраняется точка шириной около 1 км, но никогда не адрес.",
+"Waiting for your location permission.": "Ожидаем разрешение на определение местоположения.",
+"Location is blocked in your browser. Allow it in the site settings, then try again.": "Местоположение заблокировано в браузере. Разрешите его в настройках сайта и попробуйте снова.",
 };

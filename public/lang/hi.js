@@ -439,4 +439,6 @@ export default {
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.": "आपकी चीज़ उन लोगों को दिखेगी जो उनकी चुनी हुई दूरी के अंदर हैं। सिर्फ़ करीब 1 km चौड़ी एक जगह सेव होती है।",
 "No location: your item shows only to people who have not turned on location.": "लोकेशन नहीं: आपकी चीज़ सिर्फ़ उन्हें दिखेगी जिन्होंने लोकेशन चालू नहीं की है।",
 "Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.": "लोकेशन देना आपकी मर्ज़ी है। शेयर करने पर आपका ब्राउज़र करीब 1 km तक पास की गोल की हुई जगह भेजता है। यह सिर्फ़ आपके ब्राउज़र में रहती है, और लिस्टिंग में करीब 1 km चौड़ी जगह सेव होती है, पता कभी नहीं।",
+"Waiting for your location permission.": "लोकेशन की अनुमति का इंतज़ार है।",
+"Location is blocked in your browser. Allow it in the site settings, then try again.": "आपके ब्राउज़र में लोकेशन ब्लॉक है। साइट सेटिंग में अनुमति दें और फिर कोशिश करें।",
 };

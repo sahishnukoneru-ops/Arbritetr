@@ -439,4 +439,6 @@ export default {
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.": "سيظهر غرضك للأشخاص ضمن المسافة التي يختارونها. يُحفظ فقط مكان بعرض 1 كم تقريبًا.",
 "No location: your item shows only to people who have not turned on location.": "بدون موقع: يظهر غرضك فقط للأشخاص الذين لم يفعّلوا الموقع.",
 "Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.": "مشاركة الموقع اختيارية. إذا شاركته، يرسل متصفحك موقعًا مقرّبًا إلى 1 كم تقريبًا. يبقى في متصفحك فقط، وتحفظ الإعلانات مكانًا بعرض 1 كم تقريبًا، وليس عنوانًا أبدًا.",
+"Waiting for your location permission.": "في انتظار إذن الموقع.",
+"Location is blocked in your browser. Allow it in the site settings, then try again.": "الموقع محظور في متصفحك. اسمح به من إعدادات الموقع ثم حاول مرة أخرى.",
 };

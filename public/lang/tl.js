@@ -439,4 +439,6 @@ export default {
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.": "Makikita ang item mo ng mga taong nasa loob ng distansyang pinili nila. Isang lugar na mga 1 km ang lapad lang ang sine-save.",
 "No location: your item shows only to people who have not turned on location.": "Walang lokasyon: makikita lang ang item mo ng mga taong hindi nag-on ng lokasyon.",
 "Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.": "Opsyonal ang lokasyon. Kung ibabahagi mo, magpapadala ang browser mo ng posisyong ni-round sa mga 1 km. Sa browser mo lang ito itinatago, at lugar na mga 1 km ang lapad ang sine-save ng mga listing, hindi kailanman address.",
+"Waiting for your location permission.": "Naghihintay ng pahintulot sa lokasyon.",
+"Location is blocked in your browser. Allow it in the site settings, then try again.": "Naka-block ang lokasyon sa browser mo. Payagan ito sa site settings at subukan ulit.",
 };

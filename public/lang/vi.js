@@ -439,4 +439,6 @@ export default {
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.": "Món đồ của bạn sẽ hiện với những người trong khoảng cách họ chọn. Chỉ lưu một điểm rộng khoảng 1 km.",
 "No location: your item shows only to people who have not turned on location.": "Không có vị trí: món đồ của bạn chỉ hiện với người chưa bật vị trí.",
 "Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.": "Vị trí là tùy chọn. Nếu chia sẻ, trình duyệt sẽ gửi vị trí làm tròn khoảng 1 km. Vị trí chỉ được giữ trong trình duyệt của bạn, và đồ đăng chỉ lưu một điểm rộng khoảng 1 km, không bao giờ lưu địa chỉ.",
+"Waiting for your location permission.": "Đang chờ quyền truy cập vị trí.",
+"Location is blocked in your browser. Allow it in the site settings, then try again.": "Trình duyệt đang chặn vị trí. Hãy cho phép trong cài đặt trang web rồi thử lại.",
 };

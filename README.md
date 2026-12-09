@@ -71,5 +71,6 @@ School names, cities and states in `lib/data/schools.tsv` come from the US Natio
 ## Languages, location and units
 
 - 12 languages, chosen in the header. Machine translations, not reviewed by native speakers. Phrases are matched by exact English text (`public/i18n.js`, files in `public/lang`).
+- Location adapts to the device: when the site opens, the browser shows its own permission popup, and the list follows the person as they move. Nothing is typed.
 - Location is optional. The browser asks first, the position is rounded to about 1 km and kept only in the browser, and listings store a spot about 1 km wide. With location on, only listings within 50 miles (or the chosen distance) are shown.
 - Imperial or metric units follow the browser region and can be changed in the footer. Everything is stored in inches and pounds.

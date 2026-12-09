@@ -439,4 +439,6 @@ export default {
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.": "Ton objet sera visible pour les personnes dans la distance qu'elles choisissent. Seul un point d'environ 1 km de large est enregistré.",
 "No location: your item shows only to people who have not turned on location.": "Sans position : ton objet n'est visible que pour les personnes qui n'ont pas activé la localisation.",
 "Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.": "La localisation est facultative. Si tu la partages, ton navigateur envoie une position arrondie à environ 1 km. Elle reste uniquement dans ton navigateur, et les annonces enregistrent un point d'environ 1 km de large, jamais une adresse.",
+"Waiting for your location permission.": "En attente de l'autorisation de localisation.",
+"Location is blocked in your browser. Allow it in the site settings, then try again.": "La localisation est bloquée dans ton navigateur. Autorise-la dans les réglages du site, puis réessaie.",
 };

@@ -439,4 +439,6 @@ export default {
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.": "アイテムは、相手が選んだ距離内の人に表示されます。保存されるのは約1km四方のエリアだけです。",
 "No location: your item shows only to people who have not turned on location.": "位置情報なし：アイテムは、位置情報をオンにしていない人にだけ表示されます。",
 "Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.": "位置情報は任意です。共有すると、ブラウザが約1kmに丸めた位置を送ります。それはブラウザ内にだけ保存され、出品には住所ではなく約1km四方のエリアだけが保存されます。",
+"Waiting for your location permission.": "位置情報の許可を待っています。",
+"Location is blocked in your browser. Allow it in the site settings, then try again.": "ブラウザで位置情報がブロックされています。サイトの設定で許可してから、もう一度お試しください。",
 };

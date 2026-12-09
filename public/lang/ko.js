@@ -439,4 +439,6 @@ export default {
 "Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.": "내 물건은 사람들이 고른 거리 안에 있을 때 보여요. 약 1km 범위의 지점만 저장돼요.",
 "No location: your item shows only to people who have not turned on location.": "위치 없음: 위치를 켜지 않은 사람에게만 내 물건이 보여요.",
 "Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.": "위치는 선택이에요. 공유하면 브라우저가 약 1km로 어림한 위치를 보내요. 위치는 브라우저에만 보관되고, 물건에는 약 1km 범위의 지점만 저장돼요. 주소는 절대 저장하지 않아요.",
+"Waiting for your location permission.": "위치 권한을 기다리는 중입니다.",
+"Location is blocked in your browser. Allow it in the site settings, then try again.": "브라우저에서 위치가 차단되어 있어요. 사이트 설정에서 허용한 뒤 다시 시도하세요.",
 };
