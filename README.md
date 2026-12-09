@@ -1,76 +1,84 @@
 # SwapYard
 
-Trade the materials you have spare for the ones you need. Built around reuse (theme: Rethinking Waste).
+A barter marketplace for spare materials. People list leftover wood, fabric, rope, metal, craft supplies and more, find what they need nearby, and swap item for item at public meeting spots. Built for Arbiter Hacks V1 (theme: Rethinking Waste, General track).
+
+## Theme: Rethinking Waste
+
+**The problem.** Usable leftovers (offcuts of wood, fabric remnants, spare rope, half a box of hardware, craft supplies) get thrown out because keeping and re-homing them is not worth the effort. Meanwhile someone nearby, often a student, a school shop class or a hobbyist, buys the same thing new. The waste is not the material. It is the missing link between the person who has it and the person who needs it.
+
+**What SwapYard does.** It lists leftovers with size, material and a photo, and matches them to needs. A project mode finds which listed pieces cover the parts a project needs, including one large board that can supply several pieces.
+
+**How success is measured.** The Impact page counts completed trades, items reused, weight kept in use (pounds or kilograms) and the estimated value of new purchases avoided. Trades only count after both sides confirm the handoff. Weight and value are estimates typed in by members (a listing with no weight gets a rough default per material and no value is claimed). They are not measurements. This repo contains no real usage numbers.
+
+## How it works
+
+- **Offers.** Offer one of your items for one of theirs. The other person accepts, declines or counters. Both sides must accept. On accept, both items lock and a chat for that trade opens.
+- **Credits.** Credits are a backup or a top-up when items are not equal. New accounts start with 5. They cannot be bought, cashed out, or sent without an item. A credit price on a listing is 1 to 20 (default 3). Two people can move at most 20 credits between them per week. Credits are held when an offer is accepted and refunded on cancel.
+- **Handoff confirmation.** The pair picks a public meeting spot from a fixed list (library, police safe-exchange area, community center, school front office, hardware or grocery store entrance). Both people confirm they received the item. Only then do items and credits change hands and the trade count toward impact.
+- **Project mode.** Pick a preset or list the pieces a project needs (material, size). The app shows matching listings, and one large listing can supply several pieces by remaining area. This is an area estimate, not a cutting layout, so sizes should be checked with the owner.
+- **Matches and wanted ads.** The Matches page suggests listings for your posted needs. You can also post a wanted ad.
+- **Teacher wishlists.** Verified teachers post classroom wishes. Donors give an item as a one-sided gift. After both confirm, the donor earns 3 credits (limited per week: 2 per donor and teacher pair, 5 per donor). Teacher verification has three steps: an adult (18+) account, a code sent to a school email, and an admin checking the school staff page. No ID documents are collected. School email domains are accepted if they end in `.edu`, match `.k12.xx.us`, are on the swot list, or were approved by an admin through "Request my school". A different admin must review each request.
+- **Ratings.** After a completed trade each side can give 1 to 5 stars once. A trader's average shows on their listings only after 3 ratings.
+- **Report, block, admin.** Anyone can report a listing or message and block a person (and unblock them later). Admins can suspend accounts, which refunds held credits, and can read a trade chat only when that trade has been reported. Members can delete their own account with a password; this is refused while a trade is accepted.
+
+## Safety design
+
+- Age 16 or older at sign-up, same access for everyone. Teachers must be 18 or older.
+- Open marketplace with no groups. Guests can browse but cannot see who owns an item or where.
+- Names show as first name and last initial.
+- Public meeting spots only, from a fixed list.
+- Money offers and a list of banned items (knives, firearms, fireworks, batteries, solvents, power tools and others) are blocked by a keyword filter.
+- Both sides must accept and confirm every trade. Credit caps are enforced on the server.
+- Cross-site form posts, blocked users and outsiders are refused; the server checks these in code and tests.
+
+## Languages, location and units
+
+- **Languages.** English plus 12 more, chosen in the header: Spanish, French, German, Portuguese, Chinese, Japanese, Korean, Vietnamese, Arabic (right to left), Hindi, Russian and Tagalog. All are machine translations, not reviewed by native speakers. Phrases are matched by exact English text (`public/i18n.js`, files in `public/lang`, check script `i18n/check.mjs`).
+- **Location.** When the site opens, the browser shows its own permission popup. If allowed, the app then follows the device as it moves, with nothing to type. Positions are rounded to about 1 km and kept in the browser. Listings store only a spot about 1 km wide, never an address. With location on, listings within 50 miles (or the chosen distance) are shown, and the nearest can be sorted first. Other people never receive coordinates (a test covers the listings endpoint). Location is optional; without it everything is still reachable.
+- **Units.** Metric or imperial follows the browser region and can be changed in the footer. Everything is stored in inches and pounds.
 
 ## Run
 
-Needs Node 24 (Node 22.13 or newer also works). Tests were last run on Node 22.23.5. No packages to install.
+Needs Node 24. No packages to install.
 
 ```bash
 npm run demo
 ```
 
-Open http://localhost:3000. Demo accounts are fake: `admin@demo.test`, `sam@demo.test`, `riley@demo.test`. Their password is `DEMO_PASSWORD` in `lib/db.js`.
-
-`npm start` runs without demo data. Verification codes print in the server log. Make the first admin with `node make-admin.js you@example.com`.
+Open http://localhost:3000. Demo accounts are fake: `admin@demo.test`, `sam@demo.test`, `riley@demo.test` and `jordan@demo.test`. The password is `DEMO_PASSWORD` in `lib/db.js`. Demo mode also seeds sample listings (marked "Sample listing") and shows verification codes on screen.
 
 ```bash
 npm test
 ```
 
-## How trading works
+`npm start` runs without demo data; verification codes print in the server log. Make the first admin with `node make-admin.js you@example.com`.
 
-1. Offer one of your items for one of theirs (the main way). Credits are a backup or a top-up.
-2. The other person accepts, declines or counters.
-3. On accept, items lock, credits are held and chat opens.
-4. Both confirm the handoff. Only then do credits move.
+**Try it in about 3 minutes:** sign in as `sam@demo.test`, search a material, offer a swap. In a private window sign in as `riley@demo.test`, accept, chat and confirm the handoff. Then try Project mode.
 
-## Rules enforced
+## Tech notes
 
-- Age 16 or older, with the same access for everyone.
-- Open marketplace with no groups. Guests can browse but cannot see who owns an item or where.
-- Handoffs use a fixed list of public meeting spots.
-- Credits cannot be bought, cashed out or sent without an item. New accounts start with 5. Two users can move at most 20 between them per week.
-- Money offers and banned items are blocked by a keyword filter.
-- Names show as first name and last initial.
-- Report and block. Admins can suspend accounts and read a chat only when that trade is reported.
+- Node 24 with built-in `node:sqlite` (SQLite). No dependencies, no outside services, no tracking.
+- Plain JavaScript front end in `public/`. GSAP (with ScrollTrigger and SplitText) and Lenis are copied into `public/vendor` with their license notes.
+- Safety rules are enforced on the server and covered by tests in `test/app.test.js`.
+- Parts of the code were written by AI agents under human direction; see `AGENT_LOG.md`.
 
-## Waste problem and how we measure it
+## Data sources and credits
 
-Usable leftover material gets thrown out while someone nearby buys the same thing new. SwapYard matches leftovers to needs. We measure completed trades, items reused, pounds kept in use and estimated new purchases avoided. Weight and value are member estimates.
+- School email check: the [JetBrains swot](https://github.com/JetBrains/swot) domain list (MIT; license in `lib/data/SWOT-LICENSE.txt`).
+- School names, cities and states in `lib/data/schools.tsv` come from the US National Center for Education Statistics (NCES) EDGE geocode files: public schools 2024-25 and private schools 2023-24.
+- Sample photos are public domain (CC0), found through Openverse: oak board and cotton rope from rawpixel; canvas, moving boxes, pine, cedar, walnut, birch plywood, denim and linen from StockSnap. They illustrate sample listings only.
+- Demo accounts and listings are made up. No real people or statistics are in this repo.
 
-## For judges
+## Known limits
 
-- **Problem:** leftover wood, fabric, paint and craft supplies are thrown out while neighbors buy the same things new.
-- **What to try (about 3 minutes):** run `npm run demo`, sign in as `sam@demo.test`, search for a material, offer a swap, then sign in as `riley@demo.test` in a private window to accept, chat and confirm the handoff. Try Project mode to see one board supply several pieces.
-- **Sample data:** the listings and accounts in demo mode are made up. No real people or statistics appear in this repo.
-- **Success measures:** completed trades, items reused, pounds kept in use, estimated purchases avoided (member estimates, shown in the app).
-- **Safety design:** 16+ only, public meeting spots, both sides confirm, no money offers, report/block/suspend, capped credits.
-- **Not verified:** the interface has not been reviewed in a browser by the automated agents that wrote parts of it. The code was partly written by AI agents under human direction; see `AGENT_LOG.md`.
-
-## Not ready for real users yet
-
-- No email delivery, so email ownership is not really verified.
+- No real email delivery yet, so email ownership is not really verified. Codes appear in the server log (or on screen in demo mode).
 - Age is self-reported and can be faked.
-- Keyword filters are easy to get around.
-- The privacy policy and terms are drafts that an adult must review.
-- Needs HTTPS hosting (set `SECURE_COOKIES=1`) and backups.
+- Keyword filters for money and banned items are easy to get around.
+- Machine translations have not been reviewed by native speakers.
+- Location has only been tested with a simulated position, not on a real phone.
+- The school list is US-only.
+- Not hosted. It runs locally. A real launch needs HTTPS (`SECURE_COOKIES=1`) and backups.
+- Privacy policy and terms are drafts that an adult must review.
 - Nobody approves new members or listings before they go live.
-- GSAP and Lenis are copied into `public/vendor` with their license notes.
-
-## Sample photo credits
-
-Public domain (CC0) photos found through Openverse: oak board and cotton rope from rawpixel; canvas, moving boxes, pine, cedar, walnut, birch plywood, denim and linen from StockSnap. They illustrate sample listings only.
-
-## School email check
-
-Teachers need a `.edu` or `.k12.(state).us` address, a domain on the [JetBrains swot](https://github.com/JetBrains/swot) list (MIT, license in `lib/data`), or a school an admin approved.
-
-School names, cities and states in `lib/data/schools.tsv` come from the US National Center for Education Statistics EDGE geocode files: public schools 2024-25 and private schools 2023-24.
-
-## Languages, location and units
-
-- 12 languages, chosen in the header. Machine translations, not reviewed by native speakers. Phrases are matched by exact English text (`public/i18n.js`, files in `public/lang`).
-- Location adapts to the device: when the site opens, the browser shows its own permission popup, and the list follows the person as they move. Nothing is typed.
-- Location is optional. The browser asks first, the position is rounded to about 1 km and kept only in the browser, and listings store a spot about 1 km wide. With location on, only listings within 50 miles (or the chosen distance) are shown.
-- Imperial or metric units follow the browser region and can be changed in the footer. Everything is stored in inches and pounds.
+- Weight and value figures are member estimates.
+- The interface has not been checked on real phones, and some screens were never viewed in a browser (see `TASKS.md`).

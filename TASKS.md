@@ -8,9 +8,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 3. Metric units: find any place that still shows inches, pounds or dollars when metric is on (admin screens, teacher wishlist, project cards, wanted ads, counter offer). Everything is stored in inches and pounds; only display and typing convert (see `lib` none, `public/ui.js` and `stored()` in `public/app.js`).
 4. Location now comes from the device automatically (no typed area, `startLocation()` in `public/app.js`). Check the sell page note, the nearest sort, distances in km and miles, and that wanted ads, project mode and matches respect the distance. Coordinates must never be sent to other people (a test covers `/listings`; extend it to every endpoint that returns listings).
 5. Worldwide: teacher verification and the school list are US-focused. Make the teacher page explain this clearly, and accept `.edu`, `.ac.xx` and swot-listed domains. Do not invent school data.
-6. Update README.md and SUBMISSION.md for judges: languages, location with permission, metric units, teacher wishlists, the sample photos' credits.
-7. Update the privacy draft text so it matches what the app really stores (location, language, units, ratings, school requests).
-8. Re-run an audit pass on phone width for every page after the language and location changes.
+6. Update the privacy draft text so it matches what the app really stores (location, language, units, ratings, school requests).
+7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -19,9 +18,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Hosting account.
 - Check the official hackathon rules, including AI-written code.
 - Photos for the remaining sample listings and a real starter inventory (OUTREACH.md).
-- Record the demo video.
+- Record the demo video (script in SUBMISSION.md).
+- Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- README.md and SUBMISSION.md rewritten for judges (theme paragraph, how it works, safety, 12 languages, location, units, run steps, data credits, known limits, 3 minute demo script). Written from reading the code; docs only, not run or viewed rendered, `npm test` not re-run for this change.
 - Demo data: 6 extra sample listings (seedDemoExtras, demo server only, marked "Sample listing"); all four project presets now find every piece for each of the 4 demo accounts. Test added.
 - Layout check (partial): at 375px and 1280px, no page scrolls sideways and the footer clears the phone bar, checked in headless Chromium with an overflow script; admin and project pages viewed as screenshots. Counter, report, teacher approval screens were not exercised with live data. Task not fully done: needs a person's eyes on real phones.
 - Ratings: after a completed trade each side can give 1 to 5 stars once; a trader's average shows on their listing only after 3 ratings. Test added; not viewed in a browser.

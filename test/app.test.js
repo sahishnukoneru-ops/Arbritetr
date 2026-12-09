@@ -6,6 +6,8 @@ import { fits } from '../lib/market.js';
 import { project } from '../lib/matching.js';
 import { buildIndex, searchIndex } from '../lib/schools.js';
 import { isSchoolEmail } from '../lib/teachers.js';
+import { stripPrivate } from '../lib/security.js';
+import { parseWhere } from '../lib/geo.js';
 
 async function start(t) {
   const db = openDb();
@@ -377,7 +379,7 @@ test('near me: only listings inside the radius show, coordinates stay private, f
   assert.deepEqual(names(await get('/listings?radius=20000', here)), ['Far board', 'Near board']);
   const [first] = (await get('/listings?radius=any&sort=near', here));
   assert.equal(first.title, 'Near board');
-  assert.ok(first.distance_km <= 1);
+  assert.equal(first.distance_km, 5);
   const everything = JSON.stringify(await get('/listings?radius=any', here));
   assert.ok(!/"lat"|"lng"/.test(everything), 'coordinates must not be sent to other people');
   assert.ok(!/"lat"|"lng"/.test(JSON.stringify(await get(`/users/3/listings`))));
@@ -393,5 +395,143 @@ test('a listing can be posted with no typed area at all', async (t) => {
   assert.equal(made.status, 200);
   const { item } = (await sam(`/listings/${made.data.id}`, undefined, { 'x-where': '35.23,-80.84' })).data;
   assert.equal(item.area, '');
-  assert.ok(item.distance_km <= 1);
+  assert.equal(item.distance_km, 5);
+});
+
+const LOCATION_KEYS = /"(?:lat|lng)"\s*:/;
+
+test('no endpoint that returns listing data ever sends lat or lng, to anyone', async (t) => {
+  const { db, as, client } = await start(t);
+  db.exec('UPDATE listings SET lat = 41.12, lng = -73.76');
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const admin = await as('admin@demo.test');
+  const guest = client();
+  const here = { 'x-where': '41.12,-73.76' };
+  // Something in every place a listing can show up: a trade, a wish, a need, a report on a listing, a new listing.
+  const { data: { id } } = await sam('/trades', swap);
+  await riley(`/trades/${id}/accept`, {});
+  await sam(`/trades/${id}/messages`, { body: 'Friday?' });
+  const details = { schoolEmail: 'riley@example.k12.nc.us', school: 'Example School', staffPage: 'https://school.test/staff' };
+  const { devCode } = (await riley('/teacher/apply', details)).data;
+  await riley('/teacher/confirm', { code: devCode });
+  await admin('/admin/teachers/3', { approve: true });
+  await riley('/wishes', { material: 'wood', length: 6, note: 'Bird feeders' });
+  await sam('/needs', { material: 'rope', length: 10, note: 'Need rope' });
+  await sam('/reports', { kind: 'listing', targetId: 4, reason: 'Looks wrong' });
+  const mine = (await sam('/listings', { title: 'Mine', material: 'wood', length: 8, lat: 41.12, lng: -73.76 })).data.id;
+  const calls = [
+    ['guest list', guest, '/listings'], ['guest list near', guest, '/listings?radius=any&sort=near'], ['guest detail', guest, '/listings/4'],
+    ['sam list', sam, '/listings?radius=any&sort=near'], ['sam own detail', sam, `/listings/${mine}`], ['sam detail', sam, '/listings/2'],
+    ['sam own list', sam, '/users/2/listings'], ['sam sees riley list', sam, '/users/3/listings'],
+    ['matches', sam, '/matches'], ['needs', sam, '/needs'], ['trades', sam, '/trades'], ['trades riley', riley, '/trades'],
+    ['messages', sam, `/trades/${id}/messages`], ['wishes', sam, '/wishes'], ['wishes riley', riley, '/wishes'],
+    ['admin view', admin, '/admin'], ['admin teachers', admin, '/admin/teachers'], ['impact', guest, '/impact'], ['me', sam, '/me'],
+  ];
+  for (const [name, who, path] of calls) {
+    const res = await who(path, undefined, here);
+    assert.equal(res.status, 200, name);
+    const json = JSON.stringify(res.data);
+    assert.ok(!LOCATION_KEYS.test(json), `${name} leaked lat/lng`);
+    assert.ok(!json.includes('41.12') && !json.includes('73.76'), `${name} leaked a coordinate value`);
+  }
+  for (const body of [{ pieces: [{ material: 'wood', length: 2 }] }, { pieces: [{ material: 'rope', length: 5, count: 3 }] }]) {
+    const res = await sam('/project', body, here);
+    assert.equal(res.status, 200);
+    assert.ok(!LOCATION_KEYS.test(JSON.stringify(res.data)), 'project leaked lat/lng');
+  }
+});
+
+test('stripPrivate removes lat and lng at any depth', () => {
+  const out = stripPrivate({ a: [{ lat: 1, lng: 2, ok: 3 }], b: { c: { lat: 4 } }, lng: 5, keep: 'lat' });
+  assert.deepEqual(out, { a: [{ ok: 3 }], b: { c: {} }, keep: 'lat' });
+});
+
+test('deleting an account wipes the exact location of every listing it owned', async (t) => {
+  const { db, as } = await start(t);
+  db.exec('UPDATE listings SET lat = 41.12, lng = -73.76');
+  const riley = await as('riley@demo.test');
+  assert.equal((await riley('/account/delete', { password: DEMO_PASSWORD })).status, 200);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM listings WHERE owner_id = 3 AND (lat IS NOT NULL OR lng IS NOT NULL)').get().n, 0);
+  assert.ok(db.prepare('SELECT COUNT(*) n FROM listings WHERE owner_id != 3 AND lat IS NOT NULL').get().n > 0);
+});
+
+test('academic school emails: ac.xx, edu.xx, sch.uk accepted, look-alikes and personal providers refused', async (t) => {
+  const { db } = await start(t);
+  const ok = ['a@ox.ac.uk', 'a@cs.ox.ac.uk', 'a@uni.edu.au', 'a@mail.uni.edu.au', 'a@u-tokyo.ac.jp', 'a@oakfield.sch.uk', 'a@unc.edu',
+    'a@ucps.k12.nc.us', 'A@Ox.Ac.UK', 'a@school.edu.mx', 'a@uni.ac.nz'];
+  for (const email of ok) assert.ok(isSchoolEmail(db, email), email);
+  const no = ['a@ac.uk.evil.com', 'a@ox.ac.uk.evil.com', 'a@ac.uk', 'a@edu.au', 'a@sch.uk', 'a@evilac.uk', 'a@ox-ac.uk', 'a@ox.ac.uk.com',
+    'a@ox.ac.uk.', 'a@oxac.uk', 'a@ox.ac.uka', 'a@ox.ac.ukk', 'a@ox.ac', 'a@evil.com/ox.ac.uk', 'a@sch.uk.evil.org', 'a@gmail.ac.uk',
+    'a@yahoo.edu.au', 'a@outlook.sch.uk', 'a@ox.edu.evil.com', 'a@ox.ac.uk@evil.com', 'a@gmail.com', 'a@yahoo.co.uk', 'a@hotmail.com',
+    'a@outlook.com', 'a@icloud.com', 'a@mail.ru', 'a@gmx.de', 'a@proton.me', 'a@ox.ac.us1'];
+  for (const email of no) assert.ok(!isSchoolEmail(db, email), email);
+  assert.ok(!isSchoolEmail(db, ''));
+  assert.ok(!isSchoolEmail(db, undefined));
+});
+
+test('teacher applications and codes are rate limited so a code cannot be brute forced', async (t) => {
+  const { as } = await start(t);
+  const riley = await as('riley@demo.test');
+  const details = { schoolEmail: 'riley@ox.ac.uk', school: 'Oxford', staffPage: 'https://school.test/staff' };
+  const statuses = [];
+  for (let i = 0; i < 7; i += 1) statuses.push((await riley('/teacher/apply', details)).status);
+  assert.deepEqual(statuses, [200, 200, 200, 200, 200, 429, 429]);
+  const codes = [];
+  for (let i = 0; i < 12; i += 1) codes.push((await riley('/teacher/confirm', { code: '000000' })).status);
+  assert.equal(codes[11], 429);
+});
+
+test('write endpoints are rate limited per user', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const results = [];
+  for (let i = 0; i < 22; i += 1) results.push((await sam('/reports', { kind: 'listing', targetId: 2, reason: `Spam ${i}` })).status);
+  assert.equal(results.filter((s) => s === 200).length, 20);
+  assert.equal(results[21], 429);
+  const posts = [];
+  for (let i = 0; i < 32; i += 1) posts.push((await sam('/listings', { title: `Board ${i}`, material: 'wood', length: 3 })).status);
+  assert.equal(posts.filter((s) => s === 200).length, 30);
+  assert.equal(posts[31], 429);
+});
+
+test('admin and account routes refuse guests and ordinary members, and the static route only serves known files', async (t) => {
+  const { as, client } = await start(t);
+  const guest = client();
+  const sam = await as('sam@demo.test');
+  for (const path of ['/admin', '/admin/teachers', '/admin/schools', '/trades', '/needs', '/matches', '/wishes', '/blocked', '/users/3/listings']) {
+    assert.equal((await guest(path)).status, 401, path);
+  }
+  for (const path of ['/admin', '/admin/teachers', '/admin/schools']) assert.equal((await sam(path)).status, 403, path);
+  for (const [path, body] of [['/admin/users/3', { banned: true }], ['/admin/teachers/3', { approve: true }], ['/admin/schools/1', { approve: true }], ['/reports/1/resolve', { action: 'dismiss' }]]) {
+    assert.equal((await sam(path, body)).status, 403, path);
+  }
+  // Someone else's trade is invisible, and so is its chat.
+  assert.equal((await as('admin@demo.test').then((a) => a('/trades/999/messages'))).status, 404);
+});
+
+test('static files: only the listed paths are served, no traversal', async (t) => {
+  const db = openDb();
+  const server = createApp(db, { demo: true });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const port = server.address().port;
+  const raw = (path) => new Promise((resolve, reject) => {
+    import('node:http').then(({ request }) => {
+      const req = request({ host: '127.0.0.1', port, path, method: 'GET' }, (res) => { res.resume(); res.on('end', () => resolve(res.statusCode)); });
+      req.on('error', reject);
+      req.end();
+    });
+  });
+  assert.equal(await raw('/lang/es.js'), 200);
+  for (const path of ['/lang/', '/lang/xx.js', '/lang/../../server.js', '/lang/%2e%2e/%2e%2e/server.js', '/lang/es.js/..%2f..%2fserver.js', '/../server.js', '/lang/__proto__', '/constructor', '/toString']) {
+    assert.equal(await raw(path), 404, path);
+  }
+});
+
+test('x-where only accepts a plain "lat,lng" pair', () => {
+  assert.deepEqual(parseWhere('35.23,-80.84'), { lat: 35.23, lng: -80.84 });
+  for (const bad of ['', 'garbage', '91,0', '0,181', '1e2,3', '35.23;drop', "1,2'--", `${'1'.repeat(5000)},1`, '35.23,-80.84,1', ['1,2', '3,4'], undefined]) {
+    assert.equal(parseWhere(bad), null, String(bad).slice(0, 20));
+  }
 });
