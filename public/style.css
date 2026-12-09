@@ -20,8 +20,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t-15
 :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 a { color: inherit; text-underline-offset: 3px; touch-action: manipulation; }
 b, strong { font-weight: 600; }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: var(--s-8); top: var(--s-8); z-index: 30; background: var(--surface); padding: var(--s-8) var(--s-12); border-radius: var(--r-control); }
+.skip { position: absolute; left: var(--s-8); top: -100px; }
+.skip:focus { top: var(--s-8); z-index: 30; background: var(--surface); padding: var(--s-8) var(--s-12); border-radius: var(--r-control); }
 h1, h2 { font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 var(--s-12); text-wrap: balance; overflow-wrap: anywhere; }
 h1 { font-size: var(--t-36); }
 h2 { font-size: var(--t-26); }
@@ -365,3 +365,11 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .suggest button:hover, .suggest button:focus-visible { background: #eeedfc; }
 .suggest span { color: var(--muted); }
 .school-search { grid-column: 1 / -1; max-width: 520px; }
+
+.lang-picker { width: auto; min-height: 36px; padding: 4px 8px; font-size: var(--t-13); border-radius: var(--r-control); }
+[dir="rtl"] body { text-align: right; }
+
+.near-ask, .near-on { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-16); margin-top: var(--s-24); }
+.near-ask h2 { font-size: var(--t-20); margin-bottom: var(--s-8); }
+.near-on { padding: var(--s-8) var(--s-16); font-size: var(--t-13); }
+.place { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; }

@@ -335,7 +335,7 @@ test('demo extras: every project preset finds all its pieces for each demo accou
   seedDemo(db);
   seedDemoExtras(db);
   seedDemoExtras(db);
-  assert.equal(db.prepare('SELECT COUNT(*) n FROM listings').get().n, 14);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM listings').get().n, 22);
   const presets = [[['wood', 8, 5, 4], ['wood', 6, 5, 2]], [['wood', 18, 5, 1], ['wood', 6, 5, 2]], [['rope', 80, null, 1], ['wood', 6, 6, 1]], [['fabric', 20, 16, 2], ['rope', 24, null, 2]]];
   for (const id of [1, 2, 3, 4]) {
     const user = db.prepare('SELECT * FROM users WHERE id = ?').get(id);
@@ -357,4 +357,31 @@ test('a completed trade still shows what was traded', async (t) => {
   const [done] = (await sam('/trades')).data;
   assert.equal(done.status, 'completed');
   assert.deepEqual([done.giveLook.material, done.wantLook.material], ['wood', 'rope']);
+});
+
+test('near me: only listings inside the radius show, coordinates stay private, far away still reachable', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const base = { material: 'wood', length: 10, area: 'Test' };
+  const near = (await riley('/listings', { ...base, title: 'Near board', lat: 35.2301, lng: -80.8402 })).data.id;
+  const far = (await riley('/listings', { ...base, title: 'Far board', lat: 38.72, lng: -9.14 })).data.id;
+  await riley('/listings', { ...base, title: 'No place board' });
+  assert.equal((await riley('/listings', { ...base, title: 'Half', lat: 35 })).status, 400);
+  const here = { 'x-where': '35.23,-80.84' };
+  const get = async (path, headers) => (await sam(path, undefined, headers)).data;
+  const names = (rows) => rows.filter((l) => ['Near board', 'Far board', 'No place board'].includes(l.title)).map((l) => l.title).sort();
+  assert.deepEqual(names(await get('/listings')), ['Far board', 'Near board', 'No place board']);
+  assert.deepEqual(names(await get('/listings', here)), ['Near board']);
+  assert.deepEqual(names(await get('/listings?radius=any', here)), ['Far board', 'Near board', 'No place board']);
+  assert.deepEqual(names(await get('/listings?radius=20000', here)), ['Far board', 'Near board']);
+  const [first] = (await get('/listings?radius=any&sort=near', here));
+  assert.equal(first.title, 'Near board');
+  assert.ok(first.distance_km <= 1);
+  const everything = JSON.stringify(await get('/listings?radius=any', here));
+  assert.ok(!/"lat"|"lng"/.test(everything), 'coordinates must not be sent to other people');
+  assert.ok(!/"lat"|"lng"/.test(JSON.stringify(await get(`/users/3/listings`))));
+  assert.equal((await get(`/listings/${far}`, here)).item.title, 'Far board');
+  assert.equal((await sam('/listings', undefined, { 'x-where': 'garbage' })).status, 200);
+  assert.ok(near);
 });

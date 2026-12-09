@@ -28,7 +28,19 @@ export const form = (cls, onsubmit, ...kids) => el('form', {
   onsubmit: (e) => { e.preventDefault(); onsubmit(Object.fromEntries(new FormData(e.target)), e.target); },
 }, ...kids);
 
-export const size = (x) => [x.length, x.width, x.thickness].filter((n) => n != null).map((n) => `${n} in`).join(' × ');
+// Everything is stored in inches, pounds and kilometres. People see and type their own units.
+const prefs = { units: 'imperial' };
+const KM_PER_MILE = 1.609344;
+export function setUnits(units) { prefs.units = units === 'metric' ? 'metric' : 'imperial'; }
+export const units = () => prefs.units;
+const tidy = (n) => String(Math.round(n * 100) / 100);
+export const lengthText = (inches) => (prefs.units === 'metric' ? `${tidy(inches * 2.54)} cm` : `${inches} in`);
+export const weightText = (pounds) => (prefs.units === 'metric' ? `${tidy(pounds / 2.20462)} kg` : `${pounds} lb`);
+export const distanceText = (km) => (prefs.units === 'metric' ? `${km} km` : `${Math.round(km / KM_PER_MILE)} mi`);
+export const size = (x) => [x.length, x.width, x.thickness].filter((n) => n != null).map(lengthText).join(' × ');
+// What the person typed, back to the stored units. Used on the way to the server.
+export const toInches = (v) => (prefs.units === 'metric' ? Math.round((Number(v) / 2.54) * 1000) / 1000 : v);
+export const toPounds = (v) => (prefs.units === 'metric' ? Math.round(Number(v) * 2.20462 * 1000) / 1000 : v);
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Drawn stand-ins for listings without a photo: one flat object on one pale ground per material,

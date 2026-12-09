@@ -60,10 +60,16 @@ Usable leftover material gets thrown out while someone nearby buys the same thin
 
 ## Sample photo credits
 
-Public domain (CC0) photos found through Openverse: oak board and cotton rope from rawpixel, canvas and moving boxes from StockSnap. They illustrate sample listings only.
+Public domain (CC0) photos found through Openverse: oak board and cotton rope from rawpixel; canvas, moving boxes, pine, cedar, walnut, birch plywood, denim and linen from StockSnap. They illustrate sample listings only.
 
 ## School email check
 
 Teachers need a `.edu` or `.k12.(state).us` address, a domain on the [JetBrains swot](https://github.com/JetBrains/swot) list (MIT, license in `lib/data`), or a school an admin approved.
 
 School names, cities and states in `lib/data/schools.tsv` come from the US National Center for Education Statistics EDGE geocode files: public schools 2024-25 and private schools 2023-24.
+
+## Languages, location and units
+
+- 12 languages, chosen in the header. Machine translations, not reviewed by native speakers. Phrases are matched by exact English text (`public/i18n.js`, files in `public/lang`).
+- Location is optional. The browser asks first, the position is rounded to about 1 km and kept only in the browser, and listings store a spot about 1 km wide. With location on, only listings within 50 miles (or the chosen distance) are shown.
+- Imperial or metric units follow the browser region and can be changed in the footer. Everything is stored in inches and pounds.

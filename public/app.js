@@ -1,12 +1,42 @@
-import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon } from './ui.js';
+import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon, setUnits, units, toInches, toPounds, distanceText, weightText } from './ui.js';
+import { LANGS, setLanguage, language, savedLanguage, watch, useMetric } from './i18n.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 
-const state = { me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
+const state = { where: null, radius: String(Math.round(50 * 1.609344 * 10) / 10), me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
+
+// Where the person is, kept only in this browser. It is sent as a rounded header so the server can pick nearby listings.
+const read = (key) => { try { return JSON.parse(localStorage.getItem(key) ?? 'null'); } catch { return null; } };
+const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* not remembered */ } };
+const IMPERIAL_REGIONS = new Set(['US', 'GB', 'LR', 'MM']);
+const regionUnits = () => (IMPERIAL_REGIONS.has((navigator.language ?? '').split('-')[1]?.toUpperCase()) ? 'imperial' : 'metric');
+const MILE_KM = 1.609344;
+
+function chooseUnits(next) {
+  setUnits(next);
+  useMetric(next === 'metric');
+  write('units', next);
+}
+chooseUnits(read('units') ?? regionUnits());
+
+// Typed sizes and weights go to the server in inches and pounds.
+const SIZE_FIELDS = ['length', 'width', 'thickness'];
+function stored(body) {
+  if (!body || typeof body !== 'object') return body;
+  const out = Array.isArray(body) ? [] : { ...body };
+  for (const [k, v] of Object.entries(body)) {
+    if (SIZE_FIELDS.includes(k) && v !== '' && v != null) out[k] = toInches(v);
+    else if (k === 'pounds' && v !== '' && v != null) out[k] = toPounds(v);
+    else if (k === 'pieces' && Array.isArray(v)) out[k] = v.map(stored);
+  }
+  return out;
+}
+const searchQuery = (filter) => new URLSearchParams(Object.entries(stored(filter)).filter(([, v]) => v));
 
 async function api(path, body) {
+  const headers = state.where ? { 'x-where': `${state.where.lat},${state.where.lng}` } : {};
   const res = await fetch(`/api${path}`, body
-    ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
-    : undefined);
+    ? { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(stored(body)) }
+    : { headers });
   const data = await res.json();
   if (!res.ok) throw Object.assign(new Error(data.error), { status: res.status });
   return data;
@@ -47,6 +77,49 @@ const choices = (legend, name, options, value) => el('fieldset', { class: 'choic
   options.map(([v, t]) => el('label', { class: 'choice' },
     el('input', { type: 'radio', name, value: v, checked: v === value }), el('span', {}, t))));
 
+/* ---------- location (asked first, shared never without a click) ---------- */
+
+// Asks the browser for the device position. Nothing is requested until the person presses a button.
+function askLocation() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) { reject(new Error('This browser cannot share a location.')); return; }
+    navigator.geolocation.getCurrentPosition(
+      (p) => resolve({ lat: Math.round(p.coords.latitude * 100) / 100, lng: Math.round(p.coords.longitude * 100) / 100 }),
+      () => reject(new Error('Location is off. You can allow it in your browser settings.')),
+      { timeout: 15000, maximumAge: 600000 });
+  });
+}
+
+async function turnOnLocation() {
+  state.where = await askLocation();
+  write('where', state.where);
+  write('whereAsk', 'yes');
+}
+function turnOffLocation(remember) {
+  state.where = null;
+  write('where', null);
+  if (remember) write('whereAsk', 'no');
+}
+const radiusOptions = () => (units() === 'metric'
+  ? [['16.1', '10 km'], ['40.2', '25 km'], ['80.5', '50 km'], ['161', '100 km'], ['any', 'Anywhere']]
+  : [['16.1', '10 mi'], ['40.2', '25 mi'], ['80.5', '50 mi'], ['161', '100 mi'], ['any', 'Anywhere']]);
+
+// Sell page: a hidden place that is filled only after the person shares their location.
+function locationChoice() {
+  const lat = el('input', { type: 'hidden', name: 'lat', value: state.where?.lat ?? '' });
+  const lng = el('input', { type: 'hidden', name: 'lng', value: state.where?.lng ?? '' });
+  const note = el('p', { class: 'meta wide', role: 'status' });
+  const say = () => { note.textContent = lat.value ? 'Your item will show for people within the distance they choose. Only a spot about 1 km wide is saved.' : 'No location: your item shows only to people who have not turned on location.'; };
+  const box = el('div', { class: 'wide place' }, lat, lng,
+    button('Use my location for this item', async () => {
+      try { await turnOnLocation(); lat.value = state.where.lat; lng.value = state.where.lng; } catch (e) { toast(e.message, true); }
+      say();
+    }, 'line'),
+    textButton('Do not share a location', () => { lat.value = ''; lng.value = ''; say(); }), note);
+  say();
+  return box;
+}
+
 /* ---------- listing cards ---------- */
 
 function listingCard(l) {
@@ -59,7 +132,7 @@ function listingCard(l) {
       el('div', { class: 'card-body' },
         el('h3', {}, l.title),
         el('p', { class: 'meta' }, `${size(l)} · ${cap(l.condition)}`),
-        el('p', { class: 'meta' }, l.area ?? 'Sign in to see who and where')),
+        el('p', { class: 'meta' }, [l.area ?? 'Sign in to see who and where', l.distance_km != null && distanceText(l.distance_km)].filter(Boolean).join(' · '))),
       el('p', { class: 'wants' }, swapIcon(), el('span', {}, l.wants))));
 }
 const grid = (list, fallback) => (list.length ? el('div', { class: 'grid' }, list.map(listingCard)) : fallback);
@@ -69,6 +142,27 @@ const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-la
 /* ---------- home ---------- */
 
 const SIZE_KEYS = ['length', 'width', 'thickness'];
+
+// Shown once: the browser's own permission box only opens after this button is pressed.
+function nearPrompt() {
+  if (state.where) {
+    return el('p', { class: 'near-on' }, `Showing listings within ${radiusOptions().find(([v]) => v === state.radius)?.[1] ?? 'your area'} of you. `,
+      textButton('Stop using my location', () => { turnOffLocation(true); render(false); }));
+  }
+  if (read('whereAsk') === 'no') {
+    return el('p', { class: 'near-on' }, 'Showing listings from everywhere. ', textButton('Use my location', async () => {
+      try { await turnOnLocation(); render(false); } catch (e) { toast(e.message, true); }
+    }));
+  }
+  return el('section', { class: 'near-ask' },
+    el('h2', {}, 'Show listings near you?'),
+    el('p', {}, 'Your browser will ask for permission first. We use your location only to find listings within 50 miles. Your exact position is never saved or shown to anyone.'),
+    el('div', { class: 'row' },
+      button('Use my location', async () => {
+        try { await turnOnLocation(); render(false); } catch (e) { toast(e.message, true); }
+      }, 'main'),
+      button('Not now', () => { turnOffLocation(true); render(false); }, 'line')));
+}
 
 async function homePage() {
   const [stats, everything] = await Promise.all([api('/impact'), api('/listings')]);
@@ -80,7 +174,7 @@ async function homePage() {
   const load = async (showWait = true) => {
     const ticket = ++latest;
     drawChips();
-    const query = new URLSearchParams(Object.entries(state.filter).filter(([, v]) => v));
+    const query = searchQuery({ ...state.filter, radius: state.where ? state.radius : '' });
     const slow = showWait && setTimeout(() => results.replaceChildren(skeletons()), 250);
     const show = async (...nodes) => {
       const update = () => results.replaceChildren(...nodes);
@@ -120,7 +214,8 @@ async function homePage() {
 
   const f = state.filter;
   const condition = select('Condition', 'condition', [['', 'Any'], ['new', 'New'], ['good', 'Good'], ['used', 'Used']], f.condition);
-  const sort = select('Sort by', 'sort', [['', 'Newest'], ['credits', 'Fewest credits']], f.sort);
+  const sort = select('Sort by', 'sort', [['', 'Newest'], ['credits', 'Fewest credits'], ...(state.where ? [['near', 'Nearest']] : [])], f.sort);
+  const radius = state.where ? select('Distance', 'radius', radiusOptions(), state.radius) : null;
   const sizeFields = [
     field('Length (in)', 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
     field('Width (in)', 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
@@ -128,12 +223,17 @@ async function homePage() {
   ];
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
-  const filters = form('filters', () => {}, condition, sort, el('h3', {}, 'Fits my size'), sizeBox,
+  const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox,
     textButton('Clear all', () => { state.filter = {}; syncControls(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
     clearTimeout(timer);
-    timer = setTimeout(() => { Object.assign(state.filter, Object.fromEntries(new FormData(filters))); load(); }, 250);
+    timer = setTimeout(() => {
+      const data = Object.fromEntries(new FormData(filters));
+      if (data.radius) { state.radius = data.radius; delete data.radius; }
+      Object.assign(state.filter, data);
+      load();
+    }, 250);
   });
 
   // Brings every control in line with state.filter after a category, chip or "Clear all" change.
@@ -187,6 +287,7 @@ async function homePage() {
       second && el('div', { class: 'deal', 'data-fade': true }, side(first, 'You give'), el('span', { class: 'swap-mark', 'aria-hidden': true }, swapIcon()), side(second, 'You get'))),
     forYou,
     tiles,
+    nearPrompt(),
     el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), chips, results)),
   ];
 }
@@ -306,7 +407,7 @@ async function itemPage(id) {
         optionsBox),
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', size(item)), spec('Condition', cap(item.condition)),
-          spec('Weight', `${item.pounds} lb (estimate)`)),
+          spec('Weight', `${weightText(item.pounds)} (estimate)`)),
         el('p', {}, item.description),
         state.me && !mine && el('div', { class: 'row' },
           textButton('Report listing', () => reportDialog('listing', item.id)),
@@ -385,6 +486,8 @@ async function sellPage() {
   const sheet = (legend, ...kids) => el('fieldset', { class: 'sheet' }, el('legend', {}, legend), el('div', { class: 'fields' }, kids));
   let sending = false;
   const [length, width, thickness] = sizeInputs();
+  // The item's place is only ever stored rounded to about 1 km, and only if the person shares it.
+  const place = locationChoice();
   return [
     heading('List an item', 'Photo, name, size, done. Not allowed: blades, power tools, chemicals, batteries or weapons. Keep faces and addresses out of photos.'),
     form('sell', async (d) => {
@@ -408,7 +511,8 @@ async function sellPage() {
       choices('Material', 'material', materialOptions(), state.materials[0]),
       length,
       field('What do you want in return? (optional)', 'wants', { maxlength: 120, placeholder: 'About 7 ft of rope' }),
-      field('General area (no street address)', 'area', { required: true, maxlength: 40, placeholder: 'North side', value: lastArea })),
+      field('General area (no street address)', 'area', { required: true, maxlength: 40, placeholder: 'North side', value: lastArea }),
+      place),
     el('details', { class: 'extra' }, el('summary', {}, 'More details (optional, helps matching)'),
       sheet('Details',
         width, thickness,
@@ -732,7 +836,7 @@ async function impactPage() {
   const s = await api('/impact');
   const stat = (value, text, prefix = '') => el('div', { class: 'stat', 'data-card': true }, el('b', {}, prefix, el('span', { 'data-count': value }, String(value))), el('span', {}, text));
   return [heading('Impact', 'Weight and value are estimates entered by traders.'),
-    el('div', { class: 'stats' }, stat(s.trades, 'completed trades'), stat(s.items, 'items reused'), stat(s.pounds, 'pounds kept in use'), stat(s.saved, 'in new purchases avoided', '$'))];
+    el('div', { class: 'stats' }, stat(s.trades, 'completed trades'), stat(s.items, 'items reused'), (units() === 'metric' ? stat(Math.round((s.pounds / 2.20462) * 100) / 100, 'kilograms kept in use') : stat(s.pounds, 'pounds kept in use')), stat(s.saved, 'in new purchases avoided', '$'))];
 }
 
 async function adminPage() {
@@ -862,7 +966,7 @@ function legalPage(which) {
     section('What we keep', ['Your name, school email, age check and password (stored as a hash, never in plain text).', 'Your listings, photos, wanted posts, trade messages and credit history.', 'Reports and blocks, so admins can keep people safe.']),
     section('What we do not do', ['We do not sell your data, show ads or use tracking.', 'We do not send your data to outside services.']),
     section('Who sees what', ['Other members see your first name and listings, not your email.', 'Admins can read reported listings and reported chats.']),
-    section('Your choices', ['You can block people and report listings or messages.', 'Account deletion is planned and not built yet.'])]
+    section('Your choices', ['You can block people and report listings or messages.', 'Location is optional. If you share it, your browser sends a position rounded to about 1 km. It is kept only in your browser, and listings store a spot about 1 km wide, never an address.'])]
     : [heading('Terms of use (draft)'), note,
     section('Who can join', ['Members must be 16 or older. Teachers must be 18 or older, use a school email and be approved by an admin.']),
     section('Trading', ['Trades need both sides to accept and confirm. Meet at public meeting spots.', 'Credits cannot be bought, cashed out or sent without an item. Weekly limits apply.', 'No money offers and no banned items.']),
@@ -891,13 +995,17 @@ function drawShell(route) {
     el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'),
       link('impact', 'Impact'), me?.role === 'admin' && link('admin', 'Admin')),
     el('div', { class: 'row account' },
+      el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },
+        LANGS.map(([c, name]) => el('option', { value: c, selected: c === language() }, name))),
       me ? [el('span', { class: 'credits' }, `${me.first_name} · ${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
         : linkButton('Sign in', '#/signin', 'line'),
       linkButton('List an item', '#/sell', 'hot')));
   // on phones the tab bar scrolls sideways: keep the current tab in view
   $('head').querySelector('nav a[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
-  if (!$('foot').firstChild) {
-    $('foot').replaceChildren(el('p', {}, 'Trades and credits only. Credits cannot be bought or cashed out.'), el('p', {}, el('a', { href: '#/privacy' }, 'Privacy (draft)'), ' · ', el('a', { href: '#/terms' }, 'Terms (draft)')), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
+  {
+    $('foot').replaceChildren(el('p', {}, 'Trades and credits only. Credits cannot be bought or cashed out.'),
+      el('p', {}, el('label', {}, 'Units ', el('select', { class: 'lang-picker', onchange: (e) => { chooseUnits(e.target.value); render(); } },
+        [['imperial', 'Imperial (mi, in, lb)'], ['metric', 'Metric (km, cm, kg)']].map(([v, t]) => el('option', { value: v, selected: v === units() }, t))))), el('p', {}, el('a', { href: '#/privacy' }, 'Privacy (draft)'), ' · ', el('a', { href: '#/terms' }, 'Terms (draft)')), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
   }
 }
 
@@ -975,5 +1083,8 @@ async function render(fresh = true) {
 addEventListener('hashchange', () => { if (location.hash !== '#main') render(); });
 startSmoothScroll();
 hideHeaderOnScroll($('head'));
+state.where = read('where');
+await setLanguage(savedLanguage());
+watch();
 fetch('/api/config').then((r) => r.json()).then((c) => { state.demo = c.demo; });
 render();
