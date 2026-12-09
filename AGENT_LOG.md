@@ -3,6 +3,7 @@
 Newest first.
 
 ## 2026-12-09
+- Task 7: ratings (POST /api/trades/:id/rate, stars buttons on completed trades, average on listing page from 3 ratings, deleted with account). `npm test` 18/18 on Node 22.23.5. Not viewed in a browser. Lead only. Remaining: tasks 1 and 4.
 - Tasks 9 and 10: README judges section, stale not-ready line fixed; SUBMISSION.md with description and demo script. Docs only; `npm test` passes. Lead only, no subagents.
 
 ## 2026-12-08

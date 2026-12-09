@@ -305,3 +305,26 @@ test('account deletion needs the password, blocks while a trade is accepted, the
   assert.equal((await c('/login', { email: 'riley@demo.test', password: DEMO_PASSWORD })).status, 401);
   assert.ok((await sam('/listings')).data.every((l) => l.owner_id !== 3));
 });
+
+test('ratings: only after completion, once each, 1 to 5, average shown from 3 ratings', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  await riley(`/trades/${id}/accept`, {});
+  assert.equal((await sam(`/trades/${id}/rate`, { stars: 5 })).status, 409);
+  await sam(`/trades/${id}/received`, {});
+  await riley(`/trades/${id}/received`, {});
+  assert.equal((await sam(`/trades/${id}/rate`, { stars: 6 })).status, 400);
+  assert.equal((await sam(`/trades/${id}/rate`, { stars: 4 })).status, 200);
+  assert.equal((await sam(`/trades/${id}/rate`, { stars: 5 })).status, 409);
+  assert.equal((await sam('/trades')).data[0].myRating, 4);
+  assert.equal((await riley('/listings/6')).data.ownerRating, null);
+  const jordan = await as('jordan@demo.test');
+  assert.equal((await jordan(`/trades/${id}/rate`, { stars: 5 })).status, 404);
+  const add = db.prepare("INSERT INTO ratings (trade_id, rater_id, ratee_id, stars, created) VALUES (?, 3, 2, 5, 0)");
+  assert.equal((await riley('/listings/6')).data.ownerRating, null);
+  add.run(901); add.run(902);
+  db.prepare('INSERT INTO ratings (trade_id, rater_id, ratee_id, stars, created) VALUES (903, 4, 2, 4, 0)').run();
+  assert.deepEqual((await riley('/listings/6')).data.ownerRating, { average: 4.7, count: 3 });
+});

@@ -237,7 +237,7 @@ const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.tit
 /* ---------- item page ---------- */
 
 async function itemPage(id) {
-  const { item, similar, ownerSwaps } = await api(`/listings/${id}`);
+  const { item, similar, ownerSwaps, ownerRating } = await api(`/listings/${id}`);
   const mine = state.me && item.owner_id === state.me.id;
   const picture = el('div', { class: 'art big' }, art(item));
   const gallery = item.photos.length > 1 && el('div', { class: 'gallery' }, item.photos.map((src, i) => el('button', {
@@ -301,7 +301,7 @@ async function itemPage(id) {
         el('h1', { 'data-rise': true }, item.title),
         el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', {}, item.wants)),
         el('p', { class: 'trader' }, item.owner
-          ? `${item.owner} · ${ownerSwaps} completed ${ownerSwaps === 1 ? 'trade' : 'trades'} · ${item.area}`
+          ? `${item.owner} · ${ownerSwaps} completed ${ownerSwaps === 1 ? 'trade' : 'trades'}${ownerRating ? ` · ${ownerRating.average} of 5 stars (${ownerRating.count})` : ''} · ${item.area}`
           : 'Sign in to see who and where'),
         optionsBox),
       el('div', { class: 'item-details' },
@@ -542,6 +542,7 @@ async function tradeRow(t, listingsById) {
   };
   const confirmed = proposer ? t.proposer_received : t.recipient_received;
   const act = (name, done) => run(() => api(`/trades/${t.id}/${name}`, {}), done, null, `trade-${t.id}`);
+  const act2 = (name, body, done) => run(() => api(`/trades/${t.id}/${name}`, body), done, null, `trade-${t.id}`);
   const mineTurn = t.status === 'pending' && t.turn_id === state.me.id;
   const label = { pending: mineTurn ? 'Your move' : `Waiting for ${them}`, accepted: 'Accepted, meet up', completed: 'Completed', declined: 'Declined', cancelled: 'Cancelled' }[t.status];
   // Steps reached so far; the next one is "now". Declined and cancelled trades show only their status.
@@ -566,6 +567,10 @@ async function tradeRow(t, listingsById) {
           : button('I received my side', () => { if (confirm('Confirm only after the handoff happened. This cannot be undone.')) act('received'); }, 'main'),
         !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line')),
     ],
+    t.status === 'completed' && (t.myRating
+      ? el('p', { class: 'meta' }, `You rated ${them} ${t.myRating} of 5 stars.`)
+      : el('div', { class: 'row' }, el('span', { class: 'meta' }, `Rate ${them}:`),
+        [1, 2, 3, 4, 5].map((n) => button(`${n} ${n === 1 ? 'star' : 'stars'}`, () => act2('rate', { stars: n }, 'Thanks for rating.'), 'line')))),
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
     el('details', { class: 'more' }, el('summary', {}, 'More'),
       el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id)), textButton('Block trader', () => blockUser(themId, them)))));
