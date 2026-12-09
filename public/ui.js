@@ -140,6 +140,16 @@ export function art(item) {
   return svg;
 }
 
+// The SwapYard sign: a signpost with two boards pointing opposite ways.
+export function signpost() {
+  const svg = shape('svg', { viewBox: '0 0 64 64', width: 36, height: 36, 'aria-hidden': 'true', class: 'signpost' });
+  svg.append(shape('rect', { x: 29, y: 8, width: 6, height: 52, rx: 2, fill: '#7a5a3a' }),
+    shape('path', { d: 'M8 14h34l12 11-12 11H8z', fill: '#FF6B4A' }),
+    shape('path', { d: 'M56 34H22L10 45l12 11h34z', fill: '#3730C9' }),
+    line('M17 25h22M47 45H25', '#FFFFFF', 3));
+  return svg;
+}
+
 // The credit symbol: a coral coin with swap arrows.
 export function coinIcon() {
   const svg = shape('svg', { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': 'true', class: 'coin' });

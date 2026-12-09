@@ -1,4 +1,4 @@
-import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon, coinIcon, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
+import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon, coinIcon, signpost, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 
@@ -1034,7 +1034,7 @@ function drawShell(route) {
   const link = (key, text) => el('a', { href: `#/${key}`, 'aria-current': route === key ? 'page' : null }, text);
   const me = state.me;
   $('head').replaceChildren(
-    el('a', { href: '#/', class: 'wordmark' }, el('span', { class: 'logo', 'aria-hidden': true }, swapIcon()), 'SwapYard'),
+    el('a', { href: '#/', class: 'wordmark' }, el('span', { class: 'logo', 'aria-hidden': true }, signpost()), 'SwapYard'),
     searchBar(),
     el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'),
       link('impact', 'Impact'), me?.role === 'admin' && link('admin', 'Admin')),
