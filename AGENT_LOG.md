@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 2026-12-09 (second run)
+- Task 4: seedDemoExtras adds 6 sample listings for the demo server; presets now find all pieces for every demo account (was 2/6 to 4/6 for some). Test added; `npm test` 19/19 on Node 22.23.5. Lead only.
+- Task 1 (partial): headless Chromium at 375 and 1280 px found no page-level sideways scroll; footer is not covered by the phone bar. Viewed admin and project screenshots only. Counter, report and teacher approval screens were not checked with live data, and no real phone was used. Remaining items are left in TASKS.md.
+
 ## 2026-12-09
 - Task 7: ratings (POST /api/trades/:id/rate, stars buttons on completed trades, average on listing page from 3 ratings, deleted with account). `npm test` 18/18 on Node 22.23.5. Not viewed in a browser. Lead only. Remaining: tasks 1 and 4.
 - Tasks 9 and 10: README judges section, stale not-ready line fixed; SUBMISSION.md with description and demo script. Docs only; `npm test` passes. Lead only, no subagents.

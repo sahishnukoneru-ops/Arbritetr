@@ -3,8 +3,7 @@
 Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the top of "To do".
 
 ## To do
-1. Check every page at phone and desktop width and fix layout bugs. Include admin, counter, report and teacher approval screens.
-4. Add better demo data so each project preset finds most of its pieces. Keep it clearly sample data.
+1. Look through the layout on a real phone (counter, report and teacher approval screens with real data). Agents checked overflow only.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -14,6 +13,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Record the demo video.
 
 ## Done
+- Demo data: 6 extra sample listings (seedDemoExtras, demo server only, marked "Sample listing"); all four project presets now find every piece for each of the 4 demo accounts. Test added.
+- Layout check (partial): at 375px and 1280px, no page scrolls sideways and the footer clears the phone bar, checked in headless Chromium with an overflow script; admin and project pages viewed as screenshots. Counter, report, teacher approval screens were not exercised with live data. Task not fully done: needs a person's eyes on real phones.
 - Ratings: after a completed trade each side can give 1 to 5 stars once; a trader's average shows on their listing only after 3 ratings. Test added; not viewed in a browser.
 - README judges section and SUBMISSION.md (description, limits, demo video script for the owner to record). Not viewed rendered.
 - Draft privacy policy and terms pages (#/privacy, #/terms), labelled drafts needing adult review, linked from footer. Not viewed in a browser.

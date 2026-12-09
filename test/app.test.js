@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { openDb, seedDemo, DEMO_PASSWORD } from '../lib/db.js';
+import { openDb, seedDemo, seedDemoExtras, DEMO_PASSWORD } from '../lib/db.js';
 import { createApp } from '../lib/app.js';
 import { fits } from '../lib/market.js';
+import { project } from '../lib/matching.js';
 import { buildIndex, searchIndex } from '../lib/schools.js';
 import { isSchoolEmail } from '../lib/teachers.js';
 
@@ -327,4 +328,20 @@ test('ratings: only after completion, once each, 1 to 5, average shown from 3 ra
   add.run(901); add.run(902);
   db.prepare('INSERT INTO ratings (trade_id, rater_id, ratee_id, stars, created) VALUES (903, 4, 2, 4, 0)').run();
   assert.deepEqual((await riley('/listings/6')).data.ownerRating, { average: 4.7, count: 3 });
+});
+
+test('demo extras: every project preset finds all its pieces for each demo account', () => {
+  const db = openDb();
+  seedDemo(db);
+  seedDemoExtras(db);
+  seedDemoExtras(db);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM listings').get().n, 14);
+  const presets = [[['wood', 8, 5, 4], ['wood', 6, 5, 2]], [['wood', 18, 5, 1], ['wood', 6, 5, 2]], [['rope', 80, null, 1], ['wood', 6, 6, 1]], [['fabric', 20, 16, 2], ['rope', 24, null, 2]]];
+  for (const id of [1, 2, 3, 4]) {
+    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(id);
+    for (const preset of presets) {
+      const plan = project(db, user, { pieces: preset.map(([material, length, width, count]) => ({ material, length, width, count })) });
+      assert.equal(plan.found, plan.total, `user ${id}`);
+    }
+  }
 });
