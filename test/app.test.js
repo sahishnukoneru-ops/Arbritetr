@@ -657,13 +657,13 @@ test('credit lots: free credits go first, only purchased credits become cashable
   assert.equal(early.free, 10);
   assert.equal(early.earnedWaiting, 3);
   assert.equal(early.cashable, 0);
-  assert.equal(takeCashable(db, 3, 1), false, 'nothing is cashable during the hold');
+  assert.equal(takeCashable(db, 3, 1), null, 'nothing is cashable during the hold');
 
   // After the hold, only the 3 cash-backed credits can be cashed out, never the 10 free ones.
   db.exec('UPDATE credit_lots SET release_at = 1');
   assert.equal(balances(db, 3).cashable, 3);
-  assert.equal(takeCashable(db, 3, 4), false);
-  assert.equal(takeCashable(db, 3, 3), true);
+  assert.equal(takeCashable(db, 3, 4), null);
+  assert.equal(takeCashable(db, 3, 3).length, 1);
   assert.equal(balances(db, 3).total, 10);
   assert.equal(balances(db, 3).cashable, 0);
   assert.ok(spend);
@@ -773,4 +773,94 @@ test('the demo-only buy route does not exist when demo mode is off', async (t) =
   const res = await fetch(`${base}/api/wallet/demo-buy`, { method: 'POST', headers: { 'Content-Type': 'application/json', cookie }, body: JSON.stringify({ credits: 10 }) });
   assert.equal(res.status, 404);
   assert.equal(db.prepare('SELECT credits FROM users WHERE id = 2').get().credits, 5);
+});
+
+async function startReal(t, who = 'sam@demo.test') {
+  const db = openDb();
+  seedDemo(db);
+  const server = createApp(db, { demo: false });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const login = await fetch(`${base}/api/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: who, password: DEMO_PASSWORD }) });
+  const cookie = login.headers.get('set-cookie').split(';')[0];
+  const call = async (path, body) => {
+    const res = await fetch(`${base}/api${path}`, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', cookie }, body: body && JSON.stringify(body) });
+    return { status: res.status, data: await res.json() };
+  };
+  return { db, call };
+}
+
+test('cash-out: 18 and older, credits ready only, minimum, rolls back when Stripe says no', async (t) => {
+  const payments = await import('../lib/payments.js');
+  const { balances } = await import('../lib/credits.js');
+  const { db, call } = await startReal(t);
+  const ready = (credits) => {
+    db.prepare('UPDATE users SET credits = credits + ? WHERE id = 2').run(credits);
+    db.prepare("INSERT INTO credit_lots (user_id, kind, amount_left, release_at, created) VALUES (2, 'earned', ?, 1, 1)").run(credits);
+  };
+  process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
+  const calls = [];
+  let account = { payouts_enabled: true, details_submitted: true };
+  let failTransfer = false;
+  const old = payments.setStripe(async (method, path, params, options) => {
+    calls.push({ method, path, params, options });
+    if (path === 'accounts') return { id: 'acct_1' };
+    if (path === 'account_links') return { url: 'https://stripe.test/onboard' };
+    if (path.startsWith('accounts/')) return account;
+    if (failTransfer) throw new Error('Stripe is down');
+    return { id: 'tr_1' };
+  });
+  try {
+    ready(25);
+    assert.equal((await call('/wallet/cashout', { credits: 10 })).status, 400, 'below the minimum');
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 409, 'payouts not set up yet');
+    assert.equal((await call('/wallet/connect', {})).data.url, 'https://stripe.test/onboard');
+    assert.equal(db.prepare('SELECT stripe_account FROM users WHERE id = 2').get().stripe_account, 'acct_1');
+    assert.equal(calls.find((c) => c.path === 'accounts').params.capabilities.transfers.requested, 'true');
+
+    account = { payouts_enabled: false, details_submitted: true };
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 409, 'Stripe has not finished checking');
+    account = { payouts_enabled: true, details_submitted: true };
+
+    assert.equal((await call('/wallet/cashout', { credits: 30 })).status, 409, 'more than is ready');
+    failTransfer = true;
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 502);
+    assert.equal(balances(db, 2).cashable, 25, 'a failed payout puts the same credits back');
+    assert.equal(db.prepare("SELECT status FROM payouts ORDER BY id DESC").get().status, 'failed');
+    failTransfer = false;
+
+    const ok = await call('/wallet/cashout', { credits: 20 });
+    assert.equal(ok.status, 200);
+    assert.equal(ok.data.cents, 1000);
+    const transfer = calls.filter((c) => c.path === 'transfers').at(-1);
+    assert.equal(transfer.params.amount, 1000);
+    assert.equal(transfer.params.destination, 'acct_1');
+    assert.match(transfer.options.idempotencyKey, /^payout-\d+$/);
+    assert.equal(balances(db, 2).cashable, 5);
+
+    db.prepare('UPDATE users SET dob = ? WHERE id = 2').run(`${new Date().getUTCFullYear() - 17}-01-01`);
+    ready(20);
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 403, 'under 18');
+    db.prepare('UPDATE users SET dob = ?, cashout_blocked = 1 WHERE id = 2').run('2000-01-01');
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 403, 'blocked after a dispute');
+  } finally {
+    payments.setStripe(old);
+    delete process.env.STRIPE_SECRET_KEY;
+  }
+});
+
+test('demo cash-out and demo buying work without Stripe, and only in demo mode', async (t) => {
+  const { balances } = await import('../lib/credits.js');
+  const { db, as } = await start(t);
+  const sam = await as('sam@demo.test');
+  assert.equal((await sam('/wallet/demo-buy', { credits: 25 })).status, 200);
+  assert.equal(balances(db, 2).bought, 25, 'bought credits are spendable but not cashable');
+  assert.equal(balances(db, 2).cashable, 0);
+  assert.equal((await sam('/wallet/cashout', { credits: 20 })).status, 409);
+  db.prepare("INSERT INTO credit_lots (user_id, kind, amount_left, release_at, created) VALUES (2, 'earned', 20, 1, 1)").run();
+  db.prepare('UPDATE users SET credits = credits + 20 WHERE id = 2').run();
+  const out = await sam('/wallet/cashout', { credits: 20 });
+  assert.equal(out.status, 200);
+  assert.equal(db.prepare('SELECT status FROM payouts').get().status, 'demo paid');
 });
