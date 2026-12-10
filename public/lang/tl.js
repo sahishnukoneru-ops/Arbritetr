@@ -517,4 +517,5 @@ export default {
 "School name": "Pangalan ng school",
 "Weight (lb)": "Timbang (lb)",
 "What you want in return": "Ano ang gusto mo bilang kapalit",
+"Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.": "Bukas sa mga guro saanman. Tinatanggap ang mga school email na nagtatapos sa .edu, .ac.xx, .edu.xx o .sch.uk, mga email ng distrito sa US, at mga unibersidad sa pampublikong listahan. Ang ibang paaralan ay maaaring gumamit ng “Hilingin ang aking paaralan” sa ibaba, at susuriin ito ng admin.",
 };

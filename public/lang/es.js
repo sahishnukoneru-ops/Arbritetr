@@ -517,4 +517,5 @@ export default {
 "School name": "Nombre del colegio",
 "Weight (lb)": "Peso (lb)",
 "What you want in return": "Qué quieres a cambio",
+"Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.": "Abierto a docentes de cualquier país. Se aceptan correos escolares que terminan en .edu, .ac.xx, .edu.xx o .sch.uk, correos de distritos de EE. UU. y universidades de una lista pública. Cualquier otra escuela puede usar «Solicitar mi escuela» más abajo, y un administrador la revisa.",
 };

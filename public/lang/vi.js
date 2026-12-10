@@ -517,4 +517,5 @@ export default {
 "School name": "Tên trường",
 "Weight (lb)": "Cân nặng (lb)",
 "What you want in return": "Bạn muốn nhận lại gì",
+"Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.": "Mở cho giáo viên ở mọi nơi. Chấp nhận email trường kết thúc bằng .edu, .ac.xx, .edu.xx hoặc .sch.uk, email của học khu Hoa Kỳ và các trường đại học trong danh sách công khai. Trường khác có thể dùng “Yêu cầu thêm trường của tôi” bên dưới, và quản trị viên sẽ kiểm tra.",
 };

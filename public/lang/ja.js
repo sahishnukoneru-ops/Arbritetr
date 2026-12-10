@@ -517,4 +517,5 @@ export default {
 "School name": "学校名",
 "Weight (lb)": "重さ (lb)",
 "What you want in return": "お返しに欲しいもの",
+"Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.": "世界中の教員が利用できます。.edu、.ac.xx、.edu.xx、.sch.uk で終わる学校のメール、米国の学区のメール、公開リストにある大学のメールを受け付けます。それ以外の学校は下の「学校を申請する」を使うと、管理者が確認します。",
 };

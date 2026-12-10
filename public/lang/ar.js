@@ -517,4 +517,5 @@ export default {
 "School name": "اسم المدرسة",
 "Weight (lb)": "الوزن (lb)",
 "What you want in return": "ما الذي تريده بالمقابل",
+"Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.": "متاح للمعلمين في أي مكان. تُقبل رسائل البريد المدرسية المنتهية بـ .edu أو .ac.xx أو .edu.xx أو .sch.uk، وبريد المناطق التعليمية الأمريكية، والجامعات الواردة في قائمة عامة. يمكن لأي مدرسة أخرى استخدام «طلب إضافة مدرستي» أدناه، ويراجعه مشرف.",
 };

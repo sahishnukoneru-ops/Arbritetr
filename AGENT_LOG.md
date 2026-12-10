@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10
+- Merged main into agent/next. Task 5: teacher form now explains which school emails are accepted worldwide (domain rules were already in lib/teachers.js); new phrase added to keys.json and 12 languages (machine translated, unreviewed). Checked tasks 3 and 4 by reading code: metric labels/units and the all-endpoint lat/lng leak test already exist, so no change; left in TASKS.md for a browser check. `npm test` 33/33 on Node 22.23.5. Not viewed in a browser. Lead only.
+
 ## 2026-12-09 (eighth run)
 - Brought agent/next up to date with main (owner's new commits: translations, rate limits, school domains). `npm test` 31/31 on Node 22.23.5; `node i18n/check.mjs` 12 languages 0 problems. Checked task 3 by reading code: form labels (in)/(lb) already switch to cm/kg through unitLabels in public/i18n.js. No code changed. Remaining To do items need a browser or person; not done. Lead only.
 

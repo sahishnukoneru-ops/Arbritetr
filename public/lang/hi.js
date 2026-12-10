@@ -517,4 +517,5 @@ export default {
 "School name": "स्कूल का नाम",
 "Weight (lb)": "वज़न (lb)",
 "What you want in return": "बदले में आप क्या चाहते हैं",
+"Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.": "दुनिया भर के शिक्षकों के लिए खुला है। .edu, .ac.xx, .edu.xx या .sch.uk पर खत्म होने वाले स्कूल ईमेल, अमेरिकी जिलों के ईमेल और सार्वजनिक सूची के विश्वविद्यालय स्वीकार किए जाते हैं। कोई भी अन्य स्कूल नीचे “मेरा स्कूल जोड़ने का अनुरोध” का उपयोग कर सकता है, और एक एडमिन उसकी जाँच करता है।",
 };

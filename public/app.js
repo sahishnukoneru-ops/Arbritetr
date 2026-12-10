@@ -823,6 +823,7 @@ async function teachersPage() {
     state.teacherCode = r.devCode;
   }, state.demo ? 'Demo mode filled in your school code.' : 'Enter the code sent to your school email.'),
   el('p', { class: 'wide' }, el('b', {}, 'Teacher verification, 3 steps:'), ' ', 'school email code, staff page check by an admin, then approval. Adults only.'),
+  el('p', { class: 'wide note' }, 'Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.'),
   field('School email', 'schoolEmail', { type: 'email', required: true, placeholder: 'name@district.k12.nc.us' }),
   schoolSearch(),
   field('Link to your school staff page', 'staffPage', { type: 'url', required: true, placeholder: 'https://' }),
