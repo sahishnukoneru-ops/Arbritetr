@@ -3,7 +3,7 @@
 Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the top of "To do".
 
 ## To do
-0. HOSTING (top priority, owner decision Dec 10): the site goes live as `swapyard.netlify.app` (pages on Netlify) with the Node server on Render (persistent disk), Netlify passing `/api/*` through. The owner does the accounts; see DEPLOY.md. Code work for the agent, on `agent/next` as usual:
+0. HOSTING (top priority, owner decision Dec 10): the site goes live as `swapyard-app.netlify.app` (pages on Netlify) with the Node server on Render (persistent disk), Netlify passing `/api/*` through. The owner does the accounts; see DEPLOY.md. Code work for the agent, on `agent/next` as usual:
    a. Add `public/_redirects` with one line: `/api/*  https://SWAPYARD-API-HOST/api/:splat  200`. Leave the placeholder `SWAPYARD-API-HOST` exactly as written; the owner fills it in after Render gives an address. Add a test that the file exists and has that line shape.
    b. Add `public/_headers` so Netlify sends the same security headers the server sends (copy the Content-Security-Policy, X-Content-Type-Options and Referrer-Policy values from `lib/app.js` exactly). Keep the server's static allowlist unchanged; `_redirects` and `_headers` must not be served by the Node server.
    c. Add `render.yaml` (Render blueprint): web service, runtime node, build command none or `echo ok`, start `node server.js`, a 1 GB disk mounted at `/var/data`, env `HOST=0.0.0.0`, `SECURE_COOKIES=1`, `DB_PATH=/var/data/market.db`, `NODE_VERSION=24`, and `GMAIL_USER` / `GMAIL_APP_PASSWORD` as `sync: false` (values typed by the owner in Render, never in the repo). No Stripe keys.

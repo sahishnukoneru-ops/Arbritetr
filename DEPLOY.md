@@ -1,6 +1,6 @@
 # Putting SwapYard online
 
-The plan: people open `https://swapyard.netlify.app` (or your own domain). Netlify serves the pages.
+The plan: people open `https://swapyard-app.netlify.app` (or your own domain). Netlify serves the pages.
 Every `/api/...` call is passed through to the SwapYard server running on Render, which keeps the
 database on a disk that is never wiped. To the browser it is all one site, so sign-in and location work.
 
@@ -56,6 +56,9 @@ Do the steps in order. Prices change, so check each one on the site before you p
 
 ## 3. Netlify: the link
 
+Done on Dec 10: the Netlify project `swapyard-app` exists, deploys `main` from GitHub, is set to Private,
+and `netlify.toml` makes it publish only `public`. Skip to step 4 unless you start over.
+
 1. Go to netlify.com and sign up with **GitHub**.
 2. **Add new site > Import an existing project > GitHub**, pick `Arbritetr`.
 3. Settings:
@@ -65,7 +68,7 @@ Do the steps in order. Prices change, so check each one on the site before you p
    - Publish directory: `public`
 4. Press **Deploy**.
 5. **Site configuration > Change site name**: type `swapyard`. If it is taken, pick another, like
-   `swapyard-app`. Your link is then `https://swapyard.netlify.app`.
+   `swapyard-app`. Your link is then `https://swapyard-app.netlify.app`.
 
 ## 4. Check it works
 
