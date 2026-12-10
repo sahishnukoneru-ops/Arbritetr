@@ -63,7 +63,7 @@ main:focus { outline: 0; }
 .btn-label { display: block; overflow: hidden; line-height: 22px; height: 22px; pointer-events: none; }
 .roll { display: block; position: relative; white-space: nowrap; }
 .roll::after { content: attr(data-text) / ''; position: absolute; left: 0; right: 0; top: 100%; text-align: center; }
-.text-btn { background: none; border: 0; padding: var(--s-8) 0; margin-right: var(--s-12); font: 400 var(--t-13) var(--font); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.text-btn { background: none; border: 0; padding: var(--s-8) 0; margin-inline-end: var(--s-12); font: 400 var(--t-13) var(--font); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* basic state changes; motion.css may override */
 .site-head { transition: translate 350ms var(--ease-smooth-out), box-shadow 200ms; }
@@ -212,7 +212,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .trader { color: var(--muted); font-size: var(--t-15); margin: 0 0 var(--s-16); }
 .specs { display: grid; grid-template-columns: auto 1fr; margin: 0 0 var(--s-16); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-4) var(--s-16); }
 .specs dt, .specs dd { margin: 0; padding: var(--s-12) 0; border-bottom: 1px solid var(--line); }
-.specs dt { color: var(--muted); padding-right: var(--s-24); }
+.specs dt { color: var(--muted); padding-inline-end: var(--s-24); }
 .specs dt:last-of-type, .specs dd:last-of-type { border: 0; }
 /* the swap tag: a coral label with a punched hole */
 .wanted-box { position: relative; display: grid; gap: var(--s-4); background: var(--coral-tint); border-radius: var(--r-card); padding: var(--s-16) var(--s-16) var(--s-16) 40px; margin-bottom: var(--s-16); overflow-wrap: anywhere; }
@@ -361,7 +361,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .pieces .piece.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); align-items: end; }
 
 .suggest { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: grid; gap: 2px; }
-.suggest button { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-control); padding: var(--s-8) var(--s-12); font: inherit; font-size: var(--t-13); color: inherit; cursor: pointer; }
+.suggest button { width: 100%; text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-control); padding: var(--s-8) var(--s-12); font: inherit; font-size: var(--t-13); color: inherit; cursor: pointer; }
 .suggest button:hover, .suggest button:focus-visible { background: #eeedfc; }
 .suggest span { color: var(--muted); }
 .school-search { grid-column: 1 / -1; max-width: 520px; }
