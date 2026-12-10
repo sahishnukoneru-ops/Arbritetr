@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (fourteenth run)
+- Task 4 audit by reading lib/market.js and lib/matching.js: the coordinate-leak test already covers every listing endpoint; matches and project use listings() with the distance filter but had no test. Added one (Sydney vs home position). No app code changed. `npm test` 45/45 on Node 22.23.5. Sell page note and km/miles display not checked in a browser. Lead only.
+
 ## 2026-12-10 (thirteenth run)
 - Task 3 audit: checked app.js and ui.js for inches/pounds shown in metric mode; display and form labels were already converted. Found one real gap: validation errors such as "Length (cm) must be from 0.1 to 1000" kept the inch limits. `translate()` in public/i18n.js now converts the limits to cm and kg. Test added; `npm test` 44/44 on Node 22.23.5. Not viewed in a browser. Admin screens and wanted ads not exercised with live data. Lead only.
 

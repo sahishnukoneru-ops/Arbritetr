@@ -6,7 +6,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 0. HOSTING: done by the owner session on Dec 10 (see Done). Do not redo it. Only remaining code step: the owner session replaces `SWAPYARD-API-HOST` in `public/_redirects` once Render gives an address. Leave that file alone.
 1. Translations: all 440 phrases are done in 12 languages. When you add new on-screen English text, add it to `i18n/keys.json` and to every `public/lang/*.js`, then run `node i18n/check.mjs es fr de pt zh ja ko vi ar hi ru tl`.
 2. Look at every page in several languages, especially Arabic (right to left), Russian and German (long words), at phone and desktop width. Fix overflow and cut-off text. Add keys for any English text still showing.
-4. Location now comes from the device automatically (no typed area, `startLocation()` in `public/app.js`). Check the sell page note, the nearest sort, distances in km and miles, and that wanted ads, project mode and matches respect the distance. Coordinates must never be sent to other people (a test covers `/listings`; extend it to every endpoint that returns listings).
+4. Location now comes from the device automatically (no typed area, `startLocation()` in `public/app.js`). Check the sell page note, the nearest sort, distances in km and miles, and that wanted ads, project mode and matches respect the distance. Still unchecked: the sell page note and km/miles display in a browser. (Server side is covered by tests: no endpoint leaks coordinates, matches and project respect distance.)
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Needs a person (agents skip these)
@@ -20,6 +20,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Location server checks: test added that matches and project mode ignore listings outside the distance (wanted ads and teacher wishes carry no location). `npm test` 45/45. Not viewed in a browser.
 - Metric units audit (by reading code only): sizes use `size()`/`lengthText`, weights `weightText`, form labels `lbl()` and `stored()` convert typed values for listings, wanted ads, wishlist, project pieces and filters; filter chips show typed units; impact stats switch to kilograms. Counter offer and admin screens show no sizes. The only `$` left is the "new purchases avoided" estimate, which is money, not a unit. Not viewed in a browser.
 - Privacy draft now matches the app: position is sent with each request (not stored unless put on a listing) and an email service delivers codes when configured. Machine-translated into 12 languages; not viewed in a browser.
 - Worldwide teacher page: a note on the teacher form explains accepted domains (.edu, .ac.xx, .edu.xx, .sch.uk, US districts, swot list, Request my school); domain checks already existed. Added to keys.json and all 12 languages (machine translated); `node i18n/check.mjs` passes. Not viewed in a browser.

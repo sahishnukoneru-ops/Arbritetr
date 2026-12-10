@@ -408,6 +408,19 @@ test('a listing can be posted with no typed area at all', async (t) => {
   assert.equal(item.distance_km, 5);
 });
 
+test('matches and project mode only use listings inside the distance', async (t) => {
+  const { db, as } = await start(t);
+  db.exec('UPDATE listings SET lat = 41.12, lng = -73.76');
+  const sam = await as('sam@demo.test');
+  const near = { 'x-where': '41.12,-73.76' };
+  const far = { 'x-where': '-33.87,151.21' }; // Sydney
+  const piece = { pieces: [{ material: 'wood', length: 6 }] };
+  assert.ok((await sam('/matches', undefined, near)).data.length > 0);
+  assert.equal((await sam('/matches', undefined, far)).data.length, 0);
+  assert.equal((await sam('/project', piece, near)).data.found, 1);
+  assert.equal((await sam('/project', piece, far)).data.found, 0);
+});
+
 const LOCATION_KEYS = /"(?:lat|lng)"\s*:/;
 
 test('no endpoint that returns listing data ever sends lat or lng, to anyone', async (t) => {
