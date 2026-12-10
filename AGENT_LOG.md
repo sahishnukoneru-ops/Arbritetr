@@ -45,6 +45,12 @@ Newest first.
 ## 2026-12-09 (eighth run)
 - Brought agent/next up to date with main (owner's new commits: translations, rate limits, school domains). `npm test` 31/31 on Node 22.23.5; `node i18n/check.mjs` 12 languages 0 problems. Checked task 3 by reading code: form labels (in)/(lb) already switch to cm/kg through unitLabels in public/i18n.js. No code changed. Remaining To do items need a browser or person; not done. Lead only.
 
+## 2026-12-10
+- Merged main (owner's hosting commit) into agent/next; one conflict in TASKS.md Done list, kept both sides. `npm test` 43/43 on Node 22.23.5.
+- Audit (task 2/7, partial): headless Chromium, signed-out pages (home, counter, credits, project, wanted, sign in, privacy, terms, sell, trades, mine, wallet) in ar, de, ru, vi, hi at 375 and 1280 px: no page-level sideways scroll; Arabic sets dir=rtl. Only wide thing is the home filter chips, which is a deliberate sideways scroller. Not checked: signed-in screens with live data, screenshots were not looked at, no real phone. No code changed.
+- Task 4 (coordinates): read the code; every API response passes through `stripPrivate`, and an existing test already covers ~20 listing-returning endpoints, so nothing to add. The sell page note, distance units and radius filters were not checked.
+- Lead only.
+
 ## 2026-12-09 (seventh run)
 - Nothing doable in To do (only the real-phone check). Audited speed: the database had no indexes besides primary keys, so owner, trade, message and session lookups scanned whole tables. Added 6 indexes (lib/db.js, IF NOT EXISTS, so old databases pick them up). `npm test` 20/20 on Node 22.23.5. Not benchmarked. Lead only.
 
