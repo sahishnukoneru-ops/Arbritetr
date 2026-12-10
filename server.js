@@ -30,8 +30,12 @@ if (demo) {
   if (marked()) { seedDemoExtras(db); attachDemoPlaces(db); attachDemoPhotos(db); }
 }
 
-createApp(db, { demo, secure: process.env.SECURE_COOKIES === '1' })
+// Optional HTTPS for testing on a phone (TLS_KEY and TLS_CERT are file paths).
+const tls = process.env.TLS_KEY && process.env.TLS_CERT
+  ? { key: readFileSync(process.env.TLS_KEY), cert: readFileSync(process.env.TLS_CERT) } : null;
+
+createApp(db, { demo, secure: process.env.SECURE_COOKIES === '1' || Boolean(tls), tls })
   .listen(port, host, () => {
-    console.log(`SwapYard running at http://localhost:${port}${demo ? ' (demo mode)' : ''}`);
+    console.log(`SwapYard running at ${tls ? 'https' : 'http'}://localhost:${port}${demo ? ' (demo mode)' : ''}`);
     console.log(mailConfigured() ? 'Email codes: ON (sent by email).' : 'Email codes: OFF (codes are printed here instead).');
   });

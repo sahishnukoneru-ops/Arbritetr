@@ -3,6 +3,15 @@
 Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the top of "To do".
 
 ## To do
+0. HOSTING (top priority, owner decision Dec 10): the site goes live as `swapyard.netlify.app` (pages on Netlify) with the Node server on Render (persistent disk), Netlify passing `/api/*` through. The owner does the accounts; see DEPLOY.md. Code work for the agent, on `agent/next` as usual:
+   a. Add `public/_redirects` with one line: `/api/*  https://SWAPYARD-API-HOST/api/:splat  200`. Leave the placeholder `SWAPYARD-API-HOST` exactly as written; the owner fills it in after Render gives an address. Add a test that the file exists and has that line shape.
+   b. Add `public/_headers` so Netlify sends the same security headers the server sends (copy the Content-Security-Policy, X-Content-Type-Options and Referrer-Policy values from `lib/app.js` exactly). Keep the server's static allowlist unchanged; `_redirects` and `_headers` must not be served by the Node server.
+   c. Add `render.yaml` (Render blueprint): web service, runtime node, build command none or `echo ok`, start `node server.js`, a 1 GB disk mounted at `/var/data`, env `HOST=0.0.0.0`, `SECURE_COOKIES=1`, `DB_PATH=/var/data/market.db`, `NODE_VERSION=24`, and `GMAIL_USER` / `GMAIL_APP_PASSWORD` as `sync: false` (values typed by the owner in Render, never in the repo). No Stripe keys.
+   d. Add a `SAMPLE_DATA=1` setting in `server.js` that loads the sample people, listings, photos and places in normal (non-demo) mode, using the same rules as demo mode (only into a database with no users, remembered in `meta`). Sample accounts must not be able to sign in on a public site: give them unusable password hashes when SAMPLE_DATA is used outside demo mode. Demo mode stays 127.0.0.1-only and keeps showing codes on screen; never let DEMO=1 bind publicly. Add tests.
+   e. Confirm every `throttle()` key is per email or per user, never per IP (behind Netlify every visitor shares an address). Today they are; add a short comment in `lib/security.js` saying so and keep it that way.
+   f. Add `GET /api/health` returning `{ ok: true }` (public, no data) for Render's health check.
+   g. Make sure nothing breaks when the page and API are on the same origin through the proxy (cookies are `SameSite=Strict; Secure`, the `x-where` header must pass through). Write down in DEPLOY.md anything you could not test without the real hosts.
+   Do not add real keys, change payments, or touch the owner-only rules. `npm test` must pass.
 0. Payments: phases 1 to 4 are built and pushed by the owner session (credit lots, Stripe Checkout in test mode, signed webhook, wallet page, Connect cash-out, demo buttons). Remaining for the agent: review `lib/credits.js`, `lib/payments.js` and their tests for bugs and edge cases (races, rounding, refunds after cash-out, deleted accounts), keep `PAYMENTS.md` accurate, and check the wallet page at phone width and in other languages. Never add real keys or weaken a safety rule in `PAYMENTS.md`.
 1. Translations: all 440 phrases are done in 12 languages. When you add new on-screen English text, add it to `i18n/keys.json` and to every `public/lang/*.js`, then run `node i18n/check.mjs es fr de pt zh ja ko vi ar hi ru tl`.
 2. Look at every page in several languages, especially Arabic (right to left), Russian and German (long words), at phone and desktop width. Fix overflow and cut-off text. Add keys for any English text still showing.
@@ -16,7 +25,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
 - Real photos for sample listings that still show drawings.
-- Hosting account.
+- Hosting accounts (Netlify and Render) and the domain: owner follows DEPLOY.md.
 - Check the official hackathon rules, including AI-written code.
 - Photos for the remaining sample listings and a real starter inventory (OUTREACH.md).
 - Record the demo video (script in SUBMISSION.md).
