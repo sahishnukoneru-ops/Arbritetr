@@ -3,6 +3,12 @@
 Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the top of "To do".
 
 ## To do
+0. **TOP PRIORITY: payments.** The owner is building phases in this order together with Claude in a live session and pushes to `main` as each phase lands. Before starting a phase, merge `main` and check which phases are already done; only build the next one. Read `PAYMENTS.md` (owner decision: buy credits and cash out at the same $0.50 rate, with a visible 10% service fee at checkout). Build it in phases, one phase per run, with tests and `npm test` passing each time:
+   - Phase 1: credit lots, spending order, cancel restore, 14-day hold, cashable calculation, ledger. No Stripe yet. Database migration for old databases.
+   - Phase 2: buy credits through Stripe Checkout in test mode, signed idempotent webhook, wallet page (buy section, balances, history), demo-mode test credits.
+   - Phase 3: cash-out through Stripe Connect Express (18+, minimum, hold), payouts table, demo-mode test cash-out, refunds and disputes.
+   - Phase 4: item-page "Buy credits" link, all translations, docs, terms and privacy text, README and SUBMISSION updates.
+   Test mode only. Never add real keys. Do not weaken any safety rule in `PAYMENTS.md`.
 1. Translations: all 440 phrases are done in 12 languages. When you add new on-screen English text, add it to `i18n/keys.json` and to every `public/lang/*.js`, then run `node i18n/check.mjs es fr de pt zh ja ko vi ar hi ru tl`.
 2. Look at every page in several languages, especially Arabic (right to left), Russian and German (long words), at phone and desktop width. Fix overflow and cut-off text. Add keys for any English text still showing.
 3. Metric units: find any place that still shows inches, pounds or dollars when metric is on (admin screens, teacher wishlist, project cards, wanted ads, counter offer). Everything is stored in inches and pounds; only display and typing convert (see `lib` none, `public/ui.js` and `stored()` in `public/app.js`).
