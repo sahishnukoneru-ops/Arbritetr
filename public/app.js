@@ -1009,8 +1009,8 @@ function legalPage(which) {
   const note = el('p', { class: 'lede' }, 'DRAFT. Written by the student team, not a lawyer. It needs review by an adult before real people use SwapYard.');
   return which === 'privacy' ? [heading('Privacy policy (draft)'), note,
     section('What we keep', ['Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.', 'Your school email, only if you apply as a teacher, and any school request you send.', 'Your listings, photos, wanted posts, trade messages and credit history.', 'Ratings, reports and blocks, so admins can keep people safe.', 'If you share your location, listings keep a spot rounded to about 1 km, never an address.']),
-    section('What stays in your browser', ['Your approximate position, rounded to about 1 km. It is kept only in your browser.', 'Your language and unit choices.']),
-    section('What we do not do', ['We do not sell your data, show ads or use tracking.', 'We do not send your data to outside services.']),
+    section('What stays in your browser', ['Your approximate position, rounded to about 1 km. Your browser sends it with each request so we can sort and filter by distance. We do not store it unless you put it on a listing.', 'Your language and unit choices.']),
+    section('What we do not do', ['We do not sell your data, show ads or use tracking.', 'We do not send your data to outside services, except an email service that delivers your sign-up and reset codes when the site is set up with one.']),
     section('Who sees what', ['Other members see your first name, last initial and listings, not your email or date of birth.', 'Admins can read reported listings and reported chats, and see school requests and teacher applications.']),
     section('Your choices', ['You can block people and report listings or messages.', 'Location is optional. You can turn it off at any time.', 'You can delete your account under My listings. This removes your name, listings and wanted ads and signs you out.'])]
     : [heading('Terms of use (draft)'), note,

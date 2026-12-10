@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (fifth run)
+- Task 6: the privacy draft said the position stays only in the browser and that no data goes to outside services. Both were wrong (the browser sends the position in an `x-where` header on each request; the email provider gets the address when mail is configured). Reworded both lines, in keys.json and all 12 languages (machine translation, not native-reviewed). Also read the lat/lng leak tests: they already cover every listing endpoint, so task 4 stays open only for a manual look. `npm test` 33/33 and `node i18n/check.mjs` 0 problems on Node 22.23.5. Not viewed in a browser. Lead only.
+
 ## 2026-12-10 (fourth run)
 - Task 3 (read-only check): wishlist form, counter offer, project presets, wanted ads and cards all go through `size()`, `weightText()` and the shared size inputs, so they follow the metric setting. The only fixed unit left is the "in new purchases avoided" dollar figure on the impact page (currency, not a unit). No code changed. Not viewed in a browser; admin screens were not opened. `npm test` 33/33 on Node 22.23.5. Lead only.
 
