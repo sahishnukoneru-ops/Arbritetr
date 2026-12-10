@@ -877,3 +877,26 @@ test('no secret file is tracked by Git and no key-like value sits in tracked fil
     assert.ok(!/GMAIL_APP_PASSWORD=[a-z]{16}\b/.test(text), `${f} looks like it holds a Gmail app password`);
   }
 });
+
+test('hosting: health check, Netlify files, sample data is locked on a public site', async (t) => {
+  const { readFileSync } = await import('node:fs');
+  const { seedSamples } = await import('../lib/db.js');
+  const db = openDb();
+  seedSamples(db, { lock: true });
+  const server = createApp(db);
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  assert.deepEqual(await (await fetch(`${base}/api/health`)).json(), { ok: true });
+  assert.ok((await (await fetch(`${base}/api/listings`)).json()).length > 0, 'sample listings load');
+  const login = await fetch(`${base}/api/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'sam@demo.test', password: DEMO_PASSWORD }) });
+  assert.equal(login.status, 401, 'sample accounts cannot sign in on a public site');
+  seedSamples(db, { lock: true });
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM users').get().n, 4, 'seeding twice adds nothing');
+  assert.equal((await fetch(`${base}/_redirects`)).status, 404, 'Netlify files are not served by Node');
+  const redirects = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
+  assert.match(redirects, /^\/api\/\*\s+https:\/\/\S+\/api\/:splat\s+200$/m);
+  const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  assert.ok(headers.includes("default-src 'self'; img-src 'self' data:; frame-ancestors 'none'"));
+});

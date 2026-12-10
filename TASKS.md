@@ -3,7 +3,7 @@
 Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the top of "To do".
 
 ## To do
-0. Payments: phases 1 to 4 are built and pushed by the owner session (credit lots, Stripe Checkout in test mode, signed webhook, wallet page, Connect cash-out, demo buttons). Remaining for the agent: review `lib/credits.js`, `lib/payments.js` and their tests for bugs and edge cases (races, rounding, refunds after cash-out, deleted accounts), keep `PAYMENTS.md` accurate, and check the wallet page at phone width and in other languages. Never add real keys or weaken a safety rule in `PAYMENTS.md`.
+0. HOSTING: done by the owner session on Dec 10 (see Done). Do not redo it. Only remaining code step: the owner session replaces `SWAPYARD-API-HOST` in `public/_redirects` once Render gives an address. Leave that file alone.
 1. Translations: all 440 phrases are done in 12 languages. When you add new on-screen English text, add it to `i18n/keys.json` and to every `public/lang/*.js`, then run `node i18n/check.mjs es fr de pt zh ja ko vi ar hi ru tl`.
 2. Look at every page in several languages, especially Arabic (right to left), Russian and German (long words), at phone and desktop width. Fix overflow and cut-off text. Add keys for any English text still showing.
 4. Location now comes from the device automatically (no typed area, `startLocation()` in `public/app.js`). Check the sell page note, the nearest sort, distances in km and miles, and that wanted ads, project mode and matches respect the distance. Coordinates must never be sent to other people (a test covers `/listings`; extend it to every endpoint that returns listings).
@@ -13,7 +13,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
 - Real photos for sample listings that still show drawings.
-- Hosting account.
+- Hosting accounts (Netlify and Render) and the domain: owner follows DEPLOY.md.
 - Check the official hackathon rules, including AI-written code.
 - Photos for the remaining sample listings and a real starter inventory (OUTREACH.md).
 - Record the demo video (script in SUBMISSION.md).
@@ -23,6 +23,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Metric units audit (by reading code only): sizes use `size()`/`lengthText`, weights `weightText`, form labels `lbl()` and `stored()` convert typed values for listings, wanted ads, wishlist, project pieces and filters; filter chips show typed units; impact stats switch to kilograms. Counter offer and admin screens show no sizes. The only `$` left is the "new purchases avoided" estimate, which is money, not a unit. Not viewed in a browser.
 - Privacy draft now matches the app: position is sent with each request (not stored unless put on a listing) and an email service delivers codes when configured. Machine-translated into 12 languages; not viewed in a browser.
 - Worldwide teacher page: a note on the teacher form explains accepted domains (.edu, .ac.xx, .edu.xx, .sch.uk, US districts, swot list, Request my school); domain checks already existed. Added to keys.json and all 12 languages (machine translated); `node i18n/check.mjs` passes. Not viewed in a browser.
+- Hosting code (owner session, Dec 10): `public/_redirects` (placeholder host), `public/_headers` (same security headers as the server), `netlify.toml` (publish `public`), `render.yaml` (starter plan, 1 GB disk at /var/data, secrets typed in Render), `SAMPLE_DATA=1` via `seedSamples()` with sample accounts locked on a public site, `GET /api/health`, throttle keys documented as per email/user. Test added; smoke-run locally. Not yet run on real Netlify or Render.
 - README.md and SUBMISSION.md rewritten for judges (theme paragraph, how it works, safety, 12 languages, location, units, run steps, data credits, known limits, 3 minute demo script). Written from reading the code; docs only, not run or viewed rendered, `npm test` not re-run for this change.
 - Demo data: 6 extra sample listings (seedDemoExtras, demo server only, marked "Sample listing"); all four project presets now find every piece for each of the 4 demo accounts. Test added.
 - Layout check (partial): at 375px and 1280px, no page scrolls sideways and the footer clears the phone bar, checked in headless Chromium with an overflow script; admin and project pages viewed as screenshots. Counter, report, teacher approval screens were not exercised with live data. Task not fully done: needs a person's eyes on real phones.

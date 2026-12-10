@@ -1,0 +1,28 @@
+# Render blueprint for the SwapYard server. Secrets are typed into Render, never stored here.
+services:
+  - type: web
+    name: swapyard-api
+    runtime: node
+    plan: starter
+    buildCommand: echo ok
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    disk:
+      name: swapyard-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: HOST
+        value: 0.0.0.0
+      - key: SECURE_COOKIES
+        value: "1"
+      - key: DB_PATH
+        value: /var/data/market.db
+      - key: SAMPLE_DATA
+        value: "1"
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false

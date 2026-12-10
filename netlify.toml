@@ -1,0 +1,4 @@
+# Netlify serves only the browser files. The Node server runs on Render (see DEPLOY.md).
+[build]
+  publish = "public"
+  command = ""
