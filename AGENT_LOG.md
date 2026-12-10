@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (fifteenth run)
+- Nothing doable in To do (remaining items need a browser check or a real phone, already covered by earlier runs). agent/next already contains main. `npm test` 45/45 on Node 22.23.5. No code changed. Lead only.
+
 ## 2026-12-10 (fourteenth run)
 - Task 4 audit by reading lib/market.js and lib/matching.js: the coordinate-leak test already covers every listing endpoint; matches and project use listings() with the distance filter but had no test. Added one (Sydney vs home position). No app code changed. `npm test` 45/45 on Node 22.23.5. Sell page note and km/miles display not checked in a browser. Lead only.
 
