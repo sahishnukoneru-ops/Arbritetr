@@ -182,6 +182,13 @@ const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-la
 
 const SIZE_KEYS = ['length', 'width', 'thickness'];
 
+// Industries and their items, loaded once.
+let industries = null;
+async function loadIndustries() {
+  industries ??= await api('/industries').catch(() => []);
+  return industries;
+}
+
 // One line: what the list is based on, and a way to change it.
 function nearPrompt() {
   const again = () => textButton('Try again', async () => { await startLocation(); render(false); });
@@ -240,6 +247,28 @@ async function homePage() {
       el('span', {}, l.yours ? `Wants your ${l.yours}` : 'Fits your wanted ad'),
       l.yours && l.needed && el('em', {}, 'And fits your wanted ad')))));
 
+  const industryList = await loadIndustries();
+  const byItem = new Map(industryList.flatMap((i) => i.items.map((x) => [x.id, x])));
+  const pickRow = el('div', { class: 'industry-pick' });
+  // Row one: industries. Row two appears once one is chosen: its 25 items.
+  function drawIndustry() {
+    const chosen = industryList.find((i) => i.id === state.filter.industry);
+    const chip = (text, pressed, onclick) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(pressed), onclick }, text);
+    pickRow.replaceChildren(
+      el('h2', {}, 'Shop by industry'),
+      el('div', { class: 'chips', role: 'group', 'aria-label': 'Industry' },
+        chip('All industries', !chosen, () => { delete state.filter.industry; delete state.filter.item; drawIndustry(); drawChips(); load(); }),
+        industryList.map((i) => chip(i.name, chosen?.id === i.id, () => {
+          state.filter.industry = i.id; delete state.filter.item; drawIndustry(); drawChips(); load();
+        }))),
+      chosen && el('div', { class: 'chips items', role: 'group', 'aria-label': 'Items' },
+        chip(`All ${chosen.items.length} items`, !state.filter.item, () => { delete state.filter.item; drawIndustry(); drawChips(); load(); }),
+        chosen.items.map((x) => chip(x.name, state.filter.item === x.id, () => {
+          state.filter.item = state.filter.item === x.id ? undefined : x.id; drawIndustry(); drawChips(); load();
+        }))));
+  }
+  drawIndustry();
+
   const tiles = el('div', { class: 'cats', role: 'group', 'aria-label': 'Category' },
     [['', 'All'], ...materialOptions()].map(([value, text]) => el('button', {
       type: 'button', class: 'cat', 'data-fade': true, 'data-material': value,
@@ -258,7 +287,7 @@ async function homePage() {
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
   const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox,
-    textButton('Clear all', () => { state.filter = {}; syncControls(); load(); }));
+    textButton('Clear all', () => { state.filter = {}; syncControls(); drawIndustry(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
     clearTimeout(timer);
@@ -287,13 +316,13 @@ async function homePage() {
     const x = state.filter;
     const dim = (word, v) => v && [word, ` ${v} ${lengthUnit()}`];
     const names = {
-      q: x.q && [typed(`"${x.q}"`)], material: x.material && [cap(x.material)], condition: x.condition && [cap(x.condition)],
+      q: x.q && [typed(`"${x.q}"`)], industry: x.industry && [industryList.find((i) => i.id === x.industry)?.name ?? ''], item: x.item && [byItem.get(x.item)?.name ?? ''], material: x.material && [cap(x.material)], condition: x.condition && [cap(x.condition)],
       sort: x.sort && ['Fewest credits first'], length: dim('Length', x.length), width: dim('Width', x.width), thickness: dim('Thickness', x.thickness),
     };
     const plain = (parts) => parts.map((p) => (typeof p === 'string' ? translate(p) : p.textContent)).join('');
     chips.replaceChildren(...Object.entries(names).filter(([, parts]) => parts).map(([key, parts]) => el('button', {
       type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
-      onclick: () => { delete state.filter[key]; syncControls(); load(); },
+      onclick: () => { delete state.filter[key]; if (key === 'industry') delete state.filter.item; syncControls(); drawIndustry(); load(); },
     }, parts, el('span', { 'aria-hidden': true }, ' \u00d7'))));
   }
 
@@ -321,6 +350,7 @@ async function homePage() {
         el('p', { class: 'meta', 'data-fade': true }, el('b', { 'data-count': stats.open }, String(stats.open)), ' items open to trade right now')),
       second && el('div', { class: 'deal', 'data-fade': true }, side(first, 'You give'), el('span', { class: 'swap-mark', 'aria-hidden': true }, swapIcon()), side(second, 'You get'))),
     forYou,
+    pickRow,
     tiles,
     nearPrompt(),
     el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), chips, results)),
@@ -523,6 +553,11 @@ async function sellPage() {
   const sheet = (legend, ...kids) => el('fieldset', { class: 'sheet' }, el('legend', {}, legend), el('div', { class: 'fields' }, kids));
   let sending = false;
   const [length, width, thickness] = sizeInputs();
+  // Optional: what kind of item it is, grouped by industry. People in that industry can then find it by item.
+  const industryList = await loadIndustries();
+  const kindPick = el('label', { class: 'field' }, el('span', {}, 'What kind of item is it? (optional)'),
+    el('select', { name: 'kind' }, el('option', { value: '' }, 'Not sure'),
+      industryList.map((i) => el('optgroup', { label: translate(i.name) }, i.items.map((x) => el('option', { value: x.id }, translate(x.name)))))));
   // The item's place is only ever stored rounded to about 1 km, and only if the person shares it.
   const place = locationChoice();
   return [
@@ -546,6 +581,7 @@ async function sellPage() {
     sheet('Quick listing', uploader.node,
       field('Title', 'title', { required: true, maxlength: 60 }),
       choices('Material', 'material', materialOptions(), state.materials[0]),
+      kindPick,
       length,
       field('What do you want in return? (optional)', 'wants', { maxlength: 120, placeholder: translate(units() === 'metric' ? 'About 2 m of rope' : 'About 7 ft of rope') }),
       field('General area (no street address)', 'area', { maxlength: 40, placeholder: 'North side', value: lastArea }),

@@ -376,3 +376,9 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 
 .credits { display: inline-flex; align-items: center; gap: var(--s-4); }
 .coin { flex: none; }
+
+/* shop by industry */
+.industry-pick { margin-top: var(--s-24); }
+.industry-pick h2 { font-size: var(--t-20); margin-bottom: var(--s-8); }
+.industry-pick .chips { display: flex; gap: var(--s-8); overflow-x: auto; padding-bottom: var(--s-8); }
+.industry-pick .items { flex-wrap: wrap; overflow: visible; max-height: 220px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-12); }

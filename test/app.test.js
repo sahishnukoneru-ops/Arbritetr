@@ -597,3 +597,24 @@ test('the Gmail sender speaks SMTP correctly and cannot be given a header-inject
     await assert.rejects(() => smtpSend({ host: '127.0.0.1', port: server.address().port, secure: false, user: 'a@b.co', pass: 'x', to: 'x@y.co\r\nBcc: z@z.co', subject: 's', text: 't' }), /bad recipient/);
   } finally { server.close(); }
 });
+
+test('industries: 10 lists of 25 items, filter by industry or item, seller can pick the item kind', async (t) => {
+  const { as, client } = await start(t);
+  const guest = client();
+  const list = (await guest('/industries')).data;
+  assert.equal(list.length, 10);
+  assert.ok(list.every((i) => i.items.length === 25));
+  assert.ok(list.some((i) => i.name.startsWith('Education')));
+  assert.ok(!JSON.stringify(list).includes('"words"'));
+  const sam = await as('sam@demo.test');
+  const titles = async (q) => (await sam(`/listings?${q}`)).data.map((l) => l.title);
+  assert.ok((await titles('item=construction-1')).includes('Plywood offcut'));
+  assert.ok(!(await titles('industry=agriculture')).includes('Plywood offcut'));
+  assert.ok((await titles('industry=construction')).includes('Plywood offcut'));
+  assert.deepEqual(await titles('item=not-real'), []);
+  const base = { title: 'Odd thing', material: 'craft', length: 5 };
+  assert.equal((await sam('/listings', { ...base, kind: 'nope' })).status, 400);
+  assert.equal((await sam('/listings', { ...base, kind: 'agriculture-20' })).status, 200);
+  assert.ok((await titles('item=agriculture-20')).includes('Odd thing'));
+  assert.ok(!(await titles('item=education-1')).includes('Odd thing'));
+});
