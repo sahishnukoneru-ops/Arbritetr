@@ -442,6 +442,7 @@ async function itemPage(id) {
       liveSummary(offer, (d) => ({ give: titleOf(own, d.give), get: item.title, credits: creditsFrom(d) })),
       el('div', { class: 'alt-way' },
         el('p', {}, 'No item to swap? ', `You have ${state.me.credits} credits.`),
+        state.me.credits < item.credit_price && textButton('Buy credits', () => { location.hash = '#/wallet'; }),
         button(`Use ${item.credit_price} credits instead`, (e) => {
           const spot = e.target.closest('.options').querySelector('[name=spot]').value;
           send('', item.credit_price, spot);
@@ -908,6 +909,73 @@ async function teachersPage() {
 
 /* ---------- impact, admin, sign in ---------- */
 
+/* ---------- wallet: buy credits, cash out ---------- */
+
+const money = (cents, currency = 'USD') => new Intl.NumberFormat(language(), { style: 'currency', currency }).format(cents / 100);
+const day = (ms) => new Date(ms).toLocaleDateString(language(), { month: 'short', day: 'numeric' });
+
+async function walletPage() {
+  if (!state.me) return needSignIn();
+  const w = await api('/wallet');
+  const card = (value, label, note) => el('div', { class: 'stat', 'data-card': true }, el('b', {}, el('span', {}, String(value))), el('span', {}, label), note && el('small', { class: 'meta' }, note));
+  const buy = async (bundle) => {
+    progress.start();
+    try {
+      if (w.cardsOn) { const { url } = await api('/wallet/checkout', { credits: bundle.credits }); location.href = url; return; }
+      await api('/wallet/demo-buy', { credits: bundle.credits });
+      toast('Test credits added.');
+      render(false);
+    } catch (e) { toast(e.message, true); } finally { progress.done(); }
+  };
+  const canBuy = w.cardsOn || w.demo;
+  const bundles = el('div', { class: 'grid bundles' }, w.bundles.map((b) => el('article', { class: 'listing bundle', 'data-card': true },
+    el('h3', {}, coinIcon(), translate(`${b.credits} credits`)),
+    el('p', { class: 'meta' }, 'Credits', ' ', money(b.baseCents)),
+    el('p', { class: 'meta' }, translate(`Service fee (${w.rate.feePercent}%)`), ' ', money(b.feeCents)),
+    el('p', {}, el('b', {}, 'Total'), ' ', money(b.totalCents)),
+    canBuy ? button(w.cardsOn ? 'Buy' : 'Add test credits (demo)', () => buy(b), w.cardsOn ? 'main' : 'line') : null)));
+
+  const amountInput = field('Credits to cash out', 'credits', { type: 'number', min: w.cashout.minCredits, max: Math.max(w.cashout.minCredits, w.cashable), step: 1, required: true, value: w.cashable >= w.cashout.minCredits ? w.cashable : w.cashout.minCredits });
+  const worth = el('p', { class: 'meta', 'aria-live': 'polite' });
+  const showWorth = () => { worth.textContent = money(Number(amountInput.querySelector('input').value || 0) * w.rate.creditCents); };
+  amountInput.addEventListener('input', showWorth);
+  showWorth();
+  let cashOutPart;
+  if (!w.cashout.adult) cashOutPart = el('p', { class: 'note' }, translate(`Cashing out is for people ${w.cashout.minAge} or older.`));
+  else if (w.cashout.blocked) cashOutPart = el('p', { class: 'note' }, 'Cash-out is paused for your account. Contact an admin.');
+  else {
+    cashOutPart = [
+      !w.demo && !w.cashout.connected && el('p', {}, button('Set up payouts', async () => {
+        try { const { url } = await api('/wallet/connect', {}); location.href = url; } catch (e) { toast(e.message, true); }
+      }, 'line')),
+      form('offer sheet', (d) => {
+        if (confirm(translate('Cash out now? The money is sent to your bank through Stripe and this cannot be undone.'))) {
+          run(() => api('/wallet/cashout', { credits: Number(d.credits) }), 'Cash-out sent.');
+        }
+      }, amountInput, worth, submit('Cash out', 'main')),
+    ];
+  }
+
+  return [
+    heading('Wallet', translate(`1 credit is worth ${money(w.rate.creditCents)}, whether you buy or cash out.`)),
+    el('div', { class: 'stats' },
+      card(w.total, 'credits in all'),
+      card(w.bought, 'from purchases'),
+      card(w.earnedWaiting, 'earned, waiting', w.nextRelease ? translate(`Next ready ${day(w.nextRelease)}`) : null),
+      card(w.cashable, 'ready to cash out')),
+    el('section', {}, el('h2', {}, 'Buy credits'),
+      el('p', { class: 'meta' }, w.cardsOn
+        ? 'You pay through Stripe. It shows the price in your own currency when it can. SwapYard never sees your card.'
+        : w.demo ? 'Demo mode: these buttons add test credits and take no money.' : 'Card payments are not switched on yet.'),
+      bundles),
+    el('section', {}, el('h2', {}, 'Cash out'),
+      el('p', { class: 'meta' }, 'Only credits earned from sales that came from real purchases can be cashed out, after 14 days. Free credits and gift credits cannot. There is no fee to cash out.'),
+      cashOutPart),
+    w.history.length > 0 && el('section', {}, el('h2', {}, 'History'),
+      el('ul', { class: 'history' }, w.history.map((h) => el('li', {}, `${day(h.created)} `, h.kind, ` ${h.credits > 0 ? '+' : ''}${h.credits} credits`, h.cents ? ` (${money(h.cents, (h.currency ?? 'usd').toUpperCase())})` : '')))),
+  ];
+}
+
 async function impactPage() {
   const s = await api('/impact');
   const stat = (value, text, prefix = '') => el('div', { class: 'stat', 'data-card': true }, el('b', {}, prefix, el('span', { 'data-count': value }, String(value))), el('span', {}, text));
@@ -1042,19 +1110,19 @@ function legalPage(which) {
   const section = (title, items) => el('section', { class: 'legal-part' }, el('h2', {}, title), el('ul', {}, items.map((t) => el('li', {}, t))));
   const note = el('p', { class: 'lede' }, 'DRAFT. Written by the student team, not a lawyer. It needs review by an adult before real people use SwapYard.');
   return which === 'privacy' ? [heading('Privacy policy (draft)'), note,
-    section('What we keep', ['Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.', 'Your school email, only if you apply as a teacher, and any school request you send.', 'Your listings, photos, wanted posts, trade messages and credit history.', 'Ratings, reports and blocks, so admins can keep people safe.', 'If you share your location, listings keep a spot rounded to about 1 km, never an address.']),
+    section('What we keep', ['Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.', 'Your school email, only if you apply as a teacher, and any school request you send.', 'Your listings, photos, wanted posts, trade messages, credit history, purchases and payouts.', 'Card payments and payouts are handled by Stripe. SwapYard never sees your card number. To pay you out, Stripe checks your identity, and your email is shared with Stripe for that.', 'Ratings, reports and blocks, so admins can keep people safe.', 'If you share your location, listings keep a spot rounded to about 1 km, never an address.']),
     section('What stays in your browser', ['Your approximate position, rounded to about 1 km. It is kept only in your browser.', 'Your language and unit choices.']),
     section('What we do not do', ['We do not sell your data, show ads or use tracking.', 'We do not send your data to outside services.']),
     section('Who sees what', ['Other members see your first name, last initial and listings, not your email or date of birth.', 'Admins can read reported listings and reported chats, and see school requests and teacher applications.']),
     section('Your choices', ['You can block people and report listings or messages.', 'Location is optional. You can turn it off at any time.', 'You can delete your account under My listings. This removes your name, listings and wanted ads and signs you out.'])]
     : [heading('Terms of use (draft)'), note,
     section('Who can join', ['Members must be 16 or older. Teachers must be 18 or older, use a school email and be approved by an admin.']),
-    section('Trading', ['Trades need both sides to accept and confirm. Meet at public meeting spots.', 'Credits cannot be bought, cashed out or sent without an item. Weekly limits apply.', 'No money offers and no banned items.']),
+    section('Trading', ['Trades need both sides to accept and confirm. Meet at public meeting spots.', 'Credits can be bought and cashed out at the same rate, 50 US cents each. Only credits that came from real purchases can be cashed out, after a 14-day wait, and only by people 18 or older. Credits cannot be sent without an item. Weekly limits apply.', 'No money offers and no banned items.']),
     section('Safety', ['Reported or unsafe accounts can be suspended by an admin.', 'Trade at your own risk. Check items before you accept them.'])];
 }
 const legalRoute = (which) => () => legalPage(which);
 
-const PAGES = { privacy: legalRoute('privacy'), terms: legalRoute('terms'),  '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
+const PAGES = { privacy: legalRoute('privacy'), terms: legalRoute('terms'),  '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, wallet: walletPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
 
 function searchBar() {
   return form('search', (d) => {
@@ -1077,13 +1145,13 @@ function drawShell(route) {
     el('div', { class: 'row account' },
       el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },
         LANGS.map(([c, name]) => el('option', { value: c, selected: c === language() }, name))),
-      me ? [el('span', { class: 'credits' }, coinIcon(), typed(me.first_name), ' · ', `${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
+      me ? [el('a', { class: 'credits', href: '#/wallet' }, coinIcon(), typed(me.first_name), ' · ', `${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
         : linkButton('Sign in', '#/signin', 'line'),
       linkButton('List an item', '#/sell', 'hot')));
   // on phones the tab bar scrolls sideways: keep the current tab in view
   $('head').querySelector('nav a[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   {
-    $('foot').replaceChildren(el('p', {}, 'Trades and credits only. Credits cannot be bought or cashed out.'),
+    $('foot').replaceChildren(el('p', {}, 'Trades and credits. 1 credit is worth 50 US cents when you buy and when you cash out.'),
       el('p', {}, el('label', {}, 'Units ', el('select', { class: 'lang-picker', onchange: (e) => { chooseUnits(e.target.value); render(); } },
         [['imperial', 'Imperial (mi, in, lb)'], ['metric', 'Metric (km, cm, kg)']].map(([v, t]) => el('option', { value: v, selected: v === units() }, t))))), el('p', {}, el('a', { href: '#/privacy' }, 'Privacy (draft)'), ' · ', el('a', { href: '#/terms' }, 'Terms (draft)')), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
   }

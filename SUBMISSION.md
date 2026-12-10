@@ -1,7 +1,7 @@
 # SwapYard submission (draft for the owner to edit)
 
 ## Project description (about 190 words)
-SwapYard is a barter marketplace for spare materials. People list leftover wood, fabric, rope, metal and craft supplies, find what they need nearby, and swap item for item at public meeting spots. An offer needs both sides to accept, and a trade only counts after both confirm the handoff. Credits are a backup for uneven swaps. They cannot be bought or cashed out, and they only move with an item.
+SwapYard is a barter marketplace for spare materials. People list leftover wood, fabric, rope, metal and craft supplies, find what they need nearby, and swap item for item at public meeting spots. An offer needs both sides to accept, and a trade only counts after both confirm the handoff. Credits are a backup for uneven swaps and only move with an item. They can be bought and cashed out at one fair rate, 50 cents each, with a visible service fee on purchases; only credits from real purchases can be cashed out, after a 14-day wait.
 
 Project mode lists the pieces a project needs and finds matches, including one large board that covers several pieces. Verified teachers can post classroom wishlists, and donors can give items and earn a few credits. Teacher checks use a school email code and an admin review.
 

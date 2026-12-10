@@ -382,3 +382,10 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .industry-pick h2 { font-size: var(--t-20); margin-bottom: var(--s-8); }
 .industry-pick .chips { display: flex; gap: var(--s-8); overflow-x: auto; padding-bottom: var(--s-8); }
 .industry-pick .items { flex-wrap: wrap; overflow: visible; max-height: 220px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-12); }
+
+.credits { text-decoration: none; color: inherit; }
+.bundles { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.bundle { padding: var(--s-16); display: grid; gap: var(--s-4); align-content: start; }
+.bundle h3 { display: flex; gap: var(--s-8); align-items: center; font-size: var(--t-20); }
+.history { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+.stat small { display: block; }
