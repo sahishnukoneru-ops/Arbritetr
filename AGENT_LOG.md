@@ -1,6 +1,9 @@
 # Agent log
 
 Newest first.
+## 2026-12-10 (eighth run)
+- Nothing doable in To do (only items needing a person or a real phone). Audited correctness of the new SMTP sender (lib/smtp.js) by reading: recipient is validated, subject and name have line breaks removed, body dots are escaped, the password is read from an ignored .env file; no real problem found. agent/next already contains main. `npm test` 33/33 on Node 22.23.5. No code changed, SMTP not run against a real server. Lead only.
+
 ## 2026-12-10 (seventh run)
 - Audit (RTL, task 2): three rules used physical sides that look wrong in Arabic: `.text-btn` margin, `.specs dt` padding and `.suggest button` text alignment. Switched to `margin-inline-end`, `padding-inline-end` and `text-align: start` (public/style.css). No change in left-to-right layouts. Found by reading CSS only; not viewed in a browser or on a real phone. `npm test` 33/33 on Node 22.23.5. Lead only.
 
