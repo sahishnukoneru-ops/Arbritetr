@@ -519,7 +519,7 @@ export default {
 "What you want in return": "Was du dafür möchtest",
 "Shop by industry": "Nach Branche stöbern",
 "All industries": "Alle Branchen",
-"All {0} items": "Alle {0}-Artikel",
+"All {0} items": "Alle {0} Artikel",
 "Industry": "Branche",
 "Items": "Artikel",
 "What kind of item is it? (optional)": "Was für ein Artikel ist das? (optional)",

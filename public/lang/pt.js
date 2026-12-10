@@ -519,7 +519,7 @@ export default {
 "What you want in return": "O que você quer em troca",
 "Shop by industry": "Comprar por setor",
 "All industries": "Todos os setores",
-"All {0} items": "Todos os itens de {0}",
+"All {0} items": "Todos os {0} itens",
 "Industry": "Setor",
 "Items": "Itens",
 "What kind of item is it? (optional)": "Que tipo de item é? (opcional)",

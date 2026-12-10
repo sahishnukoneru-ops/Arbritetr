@@ -519,7 +519,7 @@ export default {
 "What you want in return": "ما الذي تريده بالمقابل",
 "Shop by industry": "تسوّق حسب المجال",
 "All industries": "كل المجالات",
-"All {0} items": "كل عناصر {0}",
+"All {0} items": "كل {0} عنصرًا",
 "Industry": "المجال",
 "Items": "العناصر",
 "What kind of item is it? (optional)": "ما نوع العنصر؟ (اختياري)",
