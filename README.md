@@ -72,7 +72,7 @@ npm test
 ## Known limits
 
 - Verification codes go by email only. Text-message (SMS) codes were left out on purpose: every SMS costs money, and a free workaround (carrier email-to-text) is unreliable.
-- No real email delivery yet, so email ownership is not really verified. Codes appear in the server log (or on screen in demo mode).
+- Email codes are sent from a Gmail account when it is set up in `.env` (tested once with a real inbox). A normal Gmail account sends about 500 emails a day. Without that setup, codes only appear in the server log (or on screen in demo mode).
 - Age is self-reported and can be faked.
 - Keyword filters for money and banned items are easy to get around.
 - Machine translations have not been reviewed by native speakers.
