@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (second run)
+- agent/next already up to date with main. Checked task 6 (privacy draft) against lib/db.js and public/app.js legalPage by reading: the listed items (name, hashed password, date of birth, school email/requests, listings, ratings, reports, blocks, rounded location, language/units in browser) match the schema; no change made because new text would need 12 translations. `npm test` run on Node 22.23.5, no code changed. Not viewed in a browser. Lead only.
+
 ## 2026-12-10
 - Merged main into agent/next. Task 5: teacher form now explains which school emails are accepted worldwide (domain rules were already in lib/teachers.js); new phrase added to keys.json and 12 languages (machine translated, unreviewed). Checked tasks 3 and 4 by reading code: metric labels/units and the all-endpoint lat/lng leak test already exist, so no change; left in TASKS.md for a browser check. `npm test` 33/33 on Node 22.23.5. Not viewed in a browser. Lead only.
 
