@@ -864,3 +864,16 @@ test('demo cash-out and demo buying work without Stripe, and only in demo mode',
   assert.equal(out.status, 200);
   assert.equal(db.prepare('SELECT status FROM payouts').get().status, 'demo paid');
 });
+
+test('no secret file is tracked by Git and no key-like value sits in tracked files', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { readFileSync } = await import('node:fs');
+  const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+  const bad = files.filter((f) => /(^|\/)\.env/.test(f) && f !== '.env.example');
+  assert.deepEqual(bad, [], 'secret files must stay out of Git');
+  for (const f of files.filter((x) => /\.(js|json|md|html|css|txt|svg)$/.test(x) && !x.startsWith('public/vendor/') && !x.startsWith('public/lang/'))) {
+    const text = readFileSync(f, 'utf8');
+    assert.ok(!/sk_(live|test)_[A-Za-z0-9]{16,}/.test(text), `${f} looks like it holds a Stripe key`);
+    assert.ok(!/GMAIL_APP_PASSWORD=[a-z]{16}\b/.test(text), `${f} looks like it holds a Gmail app password`);
+  }
+});
