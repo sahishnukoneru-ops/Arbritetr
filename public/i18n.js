@@ -65,7 +65,8 @@ function translateWords(text) {
   if (hit !== undefined) return lead + hit + trail;
   for (const [pattern, out] of patterns) {
     const m = pattern.exec(core);
-    if (m) return lead + out.replace(/\{(\d)\}/g, (_, i) => m[Number(i) + 1] ?? '') + trail;
+    // Pieces such as a field name inside "{0} is required." are translated too.
+    if (m) return lead + out.replace(/\{(\d)\}/g, (_, i) => translateWords(m[Number(i) + 1] ?? '')) + trail;
   }
   return text;
 }

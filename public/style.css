@@ -39,7 +39,7 @@ main:focus { outline: 0; }
 .site-head.scrolled { box-shadow: var(--shadow); }
 .site-head.away { translate: 0 -100%; }
 .wordmark { display: flex; gap: var(--s-8); align-items: center; font-size: var(--t-20); font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
-.logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-control); background: var(--indigo); color: #fff; }
+.logo { display: grid; place-items: center; width: 36px; height: 36px; }
 .search { display: flex; border: 1px solid var(--line-strong); border-radius: var(--r-control); overflow: hidden; background: var(--surface); }
 .search:focus-within { border-color: var(--indigo); box-shadow: 0 0 0 2px var(--indigo); }
 .search input { flex: 1; min-width: 0; border: 0; border-radius: 0; min-height: 44px; }
@@ -373,3 +373,6 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .near-ask h2 { font-size: var(--t-20); margin-bottom: var(--s-8); }
 .near-on { padding: var(--s-8) var(--s-16); font-size: var(--t-13); }
 .place { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; }
+
+.credits { display: inline-flex; align-items: center; gap: var(--s-4); }
+.coin { flex: none; }

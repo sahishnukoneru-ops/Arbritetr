@@ -140,6 +140,24 @@ export function art(item) {
   return svg;
 }
 
+// The SwapYard sign: a signpost with two boards pointing opposite ways.
+export function signpost() {
+  const svg = shape('svg', { viewBox: '0 0 64 64', width: 36, height: 36, 'aria-hidden': 'true', class: 'signpost' });
+  svg.append(shape('rect', { x: 29, y: 8, width: 6, height: 52, rx: 2, fill: '#7a5a3a' }),
+    shape('path', { d: 'M8 14h34l12 11-12 11H8z', fill: '#FF6B4A' }),
+    shape('path', { d: 'M56 34H22L10 45l12 11h34z', fill: '#3730C9' }),
+    line('M17 25h22M47 45H25', '#FFFFFF', 3));
+  return svg;
+}
+
+// The credit symbol: a coral coin with swap arrows.
+export function coinIcon() {
+  const svg = shape('svg', { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': 'true', class: 'coin' });
+  svg.append(shape('circle', { cx: 12, cy: 12, r: 11, fill: '#FF6B4A' }), shape('circle', { cx: 12, cy: 12, r: 8.6, fill: 'none', stroke: '#1A1830', 'stroke-width': 1 }),
+    line('M7.5 10.2h9l-2-2M16.5 13.8h-9l2 2', '#1A1830', 1.8));
+  return svg;
+}
+
 export function swapIcon() {
   const svg = shape('svg', { viewBox: '0 0 24 24', width: 22, height: 22 });
   svg.append(line('M4 8h14l-4-4M20 16H6l4 4', 'currentColor', 2.4));

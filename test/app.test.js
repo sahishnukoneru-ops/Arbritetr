@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { openDb, seedDemo, seedDemoExtras, DEMO_PASSWORD } from '../lib/db.js';
 import { createApp } from '../lib/app.js';
 import { fits } from '../lib/market.js';
+import { setMailer } from '../lib/mail.js';
+import { signup, requestReset } from '../lib/accounts.js';
 import { project } from '../lib/matching.js';
 import { buildIndex, searchIndex } from '../lib/schools.js';
 import { isSchoolEmail } from '../lib/teachers.js';
@@ -534,4 +536,64 @@ test('x-where only accepts a plain "lat,lng" pair', () => {
   for (const bad of ['', 'garbage', '91,0', '0,181', '1e2,3', '35.23;drop', "1,2'--", `${'1'.repeat(5000)},1`, '35.23,-80.84,1', ['1,2', '3,4'], undefined]) {
     assert.equal(parseWhere(bad), null, String(bad).slice(0, 20));
   }
+});
+
+test('codes are emailed through the mail account and never returned to the page', async () => {
+  const sent = [];
+  const old = setMailer(async (m) => { sent.push(m); return true; });
+  try {
+    const db = openDb();
+    const body = { email: 'mailtest@example.org', password: 'long-enough-pass', firstName: 'Mia', lastInitial: 'T', dob: '2000-01-01' };
+    assert.deepEqual(signup(db, body, { demo: false }), {});
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].to, 'mailtest@example.org');
+    const code = /\b(\d{6})\b/.exec(sent[0].text)[1];
+    assert.equal(db.prepare('SELECT code FROM users WHERE email = ?').get('mailtest@example.org').code, code);
+    db.prepare('UPDATE users SET verified = 1 WHERE email = ?').run('mailtest@example.org');
+    assert.deepEqual(requestReset(db, { email: 'mailtest@example.org' }, { demo: false }), {});
+    assert.deepEqual(requestReset(db, { email: 'nobody@example.org' }, { demo: false }), {});
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(sent.length, 2);
+    assert.match(sent[1].subject, /reset/i);
+  } finally { setMailer(old); }
+});
+
+test('the Gmail sender speaks SMTP correctly and cannot be given a header-injecting address', async () => {
+  const net = await import('node:net');
+  const seen = [];
+  const server = net.createServer((socket) => {
+    let mode = 'cmd';
+    let data = '';
+    socket.write('220 fake ready\r\n');
+    socket.on('data', (chunk) => {
+      data += chunk.toString();
+      if (mode === 'body') {
+        if (!data.endsWith('\r\n.\r\n')) return;
+        seen.push(['BODY', data]);
+        data = ''; mode = 'cmd'; socket.write('250 queued\r\n'); return;
+      }
+      for (const line of data.split('\r\n').slice(0, -1)) {
+        seen.push([line]);
+        if (line.startsWith('EHLO')) socket.write('250 hello\r\n');
+        else if (line.startsWith('AUTH')) socket.write('235 ok\r\n');
+        else if (line.startsWith('MAIL') || line.startsWith('RCPT')) socket.write('250 ok\r\n');
+        else if (line === 'DATA') { socket.write('354 go\r\n'); mode = 'body'; }
+        else if (line === 'QUIT') socket.end('221 bye\r\n');
+      }
+      data = '';
+    });
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const { smtpSend } = await import('../lib/smtp.js');
+  try {
+    const ok = await smtpSend({ host: '127.0.0.1', port: server.address().port, secure: false, user: 'sender@example.org', pass: 'app-password', to: 'kid@example.org', subject: 'Your code', text: 'Your SwapYard code is 123456.\n.hidden dot line' });
+    assert.equal(ok, true);
+    const lines = seen.map((s) => s[0]);
+    assert.ok(lines.includes('MAIL FROM:<sender@example.org>'));
+    assert.ok(lines.includes('RCPT TO:<kid@example.org>'));
+    const body = seen.find((s) => s[0] === 'BODY')[1];
+    assert.match(Buffer.from(body.split('\r\n\r\n')[1].replace(/\r\n\.\r\n$/, '').replace(/\r\n/g, ''), 'base64').toString(), /123456/);
+    await assert.rejects(() => smtpSend({ host: '127.0.0.1', port: server.address().port, secure: false, user: 'a@b.co', pass: 'x', to: 'x@y.co\r\nBcc: z@z.co', subject: 's', text: 't' }), /bad recipient/);
+  } finally { server.close(); }
 });
