@@ -618,3 +618,59 @@ test('industries: 10 lists of 25 items, filter by industry or item, seller can p
   assert.ok((await titles('item=agriculture-20')).includes('Odd thing'));
   assert.ok(!(await titles('item=education-1')).includes('Odd thing'));
 });
+
+test('credit lots: free credits go first, only purchased credits become cashable after the hold, cancel restores', async (t) => {
+  const { db, as } = await start(t);
+  const { addBought, balances, spend, takeCashable } = await import('../lib/credits.js');
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  db.exec('UPDATE users SET credits = 5'); // five free credits each
+  addBought(db, 2, 10); // sam now has 15: 5 free + 10 bought
+  assert.deepEqual(balances(db, 2), { total: 15, free: 5, bought: 10, earnedWaiting: 0, nextRelease: null, cashable: 0 });
+
+  // Sam pays 8 credits for Riley's rope. 5 free + 3 bought are used.
+  const claim = { recipientId: 3, wantListing: 2, credits: 8, spot: 'library' };
+  const { data: { id } } = await sam('/trades', claim);
+  assert.equal((await riley(`/trades/${id}/accept`, {})).status, 200);
+  assert.deepEqual(balances(db, 2), { total: 7, free: 0, bought: 7, earnedWaiting: 0, nextRelease: null, cashable: 0 });
+  assert.equal(db.prepare('SELECT backed FROM trades WHERE id = ?').get(id).backed, 3);
+
+  // Cancelling puts everything back where it was.
+  assert.equal((await sam(`/trades/${id}/cancel`, {})).status, 200);
+  assert.deepEqual(balances(db, 2), { total: 15, free: 5, bought: 10, earnedWaiting: 0, nextRelease: null, cashable: 0 });
+
+  // Do it again and finish it. Riley earns 8 credits but only 3 are cash-backed, and they wait.
+  const again = (await sam('/trades', claim)).data.id;
+  await riley(`/trades/${again}/accept`, {});
+  await sam(`/trades/${again}/received`, {});
+  await riley(`/trades/${again}/received`, {});
+  const early = balances(db, 3);
+  assert.equal(early.total, 13);
+  assert.equal(early.free, 10);
+  assert.equal(early.earnedWaiting, 3);
+  assert.equal(early.cashable, 0);
+  assert.equal(takeCashable(db, 3, 1), false, 'nothing is cashable during the hold');
+
+  // After the hold, only the 3 cash-backed credits can be cashed out, never the 10 free ones.
+  db.exec('UPDATE credit_lots SET release_at = 1');
+  assert.equal(balances(db, 3).cashable, 3);
+  assert.equal(takeCashable(db, 3, 4), false);
+  assert.equal(takeCashable(db, 3, 3), true);
+  assert.equal(balances(db, 3).total, 10);
+  assert.equal(balances(db, 3).cashable, 0);
+  assert.ok(spend);
+});
+
+test('credits from free sources never become cashable', async (t) => {
+  const { db, as } = await start(t);
+  const { balances } = await import('../lib/credits.js');
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', { recipientId: 3, wantListing: 2, credits: 4, spot: 'library' });
+  await riley(`/trades/${id}/accept`, {});
+  await sam(`/trades/${id}/received`, {});
+  await riley(`/trades/${id}/received`, {});
+  db.exec('UPDATE credit_lots SET release_at = 1');
+  assert.equal(balances(db, 3).cashable, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM credit_lots').get().n, 0);
+});
