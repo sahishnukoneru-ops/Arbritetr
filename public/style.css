@@ -293,7 +293,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   section { margin-top: var(--s-32); }
   body { padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
   main { padding-top: var(--s-16); padding-bottom: var(--s-48); }
-  .site-head { grid-template-columns: 1fr auto; padding: var(--s-8) var(--pad); }
+  .site-head { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-8); padding: var(--s-8) var(--pad); }
   /* any translate on the header would carry the fixed tab bar away with it */
   .site-head, .site-head.away { translate: none !important; transform: none !important; filter: none; backdrop-filter: none; }
   .site-head .search { grid-column: 1 / -1; order: 2; }
@@ -303,7 +303,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   .site-head nav a { flex: 1 0 auto; min-width: 76px; font-size: var(--t-13); display: grid; place-content: center; height: var(--tabbar); padding: var(--s-4); text-align: center; line-height: 1.2; white-space: normal; border-bottom: 0; border-top: 3px solid transparent; }
   .site-head nav a[aria-current] { background: var(--indigo-tint); }
   .site-head nav .nav-line { top: -3px; bottom: auto; } /* motion.css underline sits on the tab's top edge */
-  .site-head .account { flex-wrap: nowrap; justify-content: flex-end; gap: var(--s-8); }
+  .site-head .account { flex-wrap: wrap; justify-content: flex-end; gap: var(--s-8); min-width: 0; }
   .site-head .account .btn { padding: 0 var(--s-12); font-size: var(--t-13); }
   .site-head .account .text-btn { margin: 0; }
   .credits { display: none; }

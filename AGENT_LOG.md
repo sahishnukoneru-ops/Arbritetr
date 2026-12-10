@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (sixth run)
+- Audit (phone layout, task 2): in headless Chromium at 375px, Arabic, German, Russian, Vietnamese and Tagalog all scrolled sideways by 110 to 140px on every page, because the header's account row (language picker, Sign in, List an item) could not shrink. Header grid now lets that row wrap (public/style.css, phone rule only). Re-ran the same check: no sideways scroll on 9 pages in those 5 languages at 375 and 1280px. Viewed German and English home screenshots at 375px; header is two to three rows tall there. Other pages not viewed, no real phone, signed-in header not checked. `npm test` 33/33 on Node 22.23.5. Lead only.
+
 ## 2026-12-10 (fifth run)
 - Task 6: the privacy draft said the position stays only in the browser and that no data goes to outside services. Both were wrong (the browser sends the position in an `x-where` header on each request; the email provider gets the address when mail is configured). Reworded both lines, in keys.json and all 12 languages (machine translation, not native-reviewed). Also read the lat/lng leak tests: they already cover every listing endpoint, so task 4 stays open only for a manual look. `npm test` 33/33 and `node i18n/check.mjs` 0 problems on Node 22.23.5. Not viewed in a browser. Lead only.
 
