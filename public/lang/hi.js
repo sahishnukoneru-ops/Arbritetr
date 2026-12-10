@@ -84,6 +84,7 @@ export default {
 "Description": "विवरण",
 "Wanted material (for matching)": "चाहिए वाली सामग्री (मैचिंग के लिए)",
 "Estimated weight (lb)": "अनुमानित वज़न (lb)",
+"Estimated weight (kg)": "अनुमानित वज़न (kg)",
 "Price if bought new (estimate)": "नया खरीदने पर कीमत (अनुमान)",
 "Credit price (1 to 20, default 3)": "क्रेडिट कीमत (1 से 20, डिफ़ॉल्ट 3)",
 "Publish listing": "लिस्टिंग प्रकाशित करें",

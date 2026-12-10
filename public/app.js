@@ -556,7 +556,7 @@ async function sellPage() {
         choices('Condition', 'condition', [['new', 'New'], ['good', 'Good'], ['used', 'Used']], 'good'),
         area('Description', 'description', { maxlength: 400 }),
         select('Wanted material (for matching)', 'wantsMaterial', [['', 'Open to offers'], ...materialOptions()]),
-        field('Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
+        field(units() === 'metric' ? 'Estimated weight (kg)' : 'Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),
         field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }))),
     el('div', {}, submit('Publish listing', 'main'))),

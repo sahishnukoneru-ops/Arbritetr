@@ -84,6 +84,7 @@
 "Description",
 "Wanted material (for matching)",
 "Estimated weight (lb)",
+"Estimated weight (kg)",
 "Price if bought new (estimate)",
 "Credit price (1 to 20, default 3)",
 "Publish listing",

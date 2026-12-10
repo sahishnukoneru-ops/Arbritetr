@@ -84,6 +84,7 @@ export default {
 "Description": "الوصف",
 "Wanted material (for matching)": "المادة المطلوبة (للمطابقة)",
 "Estimated weight (lb)": "الوزن التقديري (رطل)",
+"Estimated weight (kg)": "الوزن التقديري (كغ)",
 "Price if bought new (estimate)": "السعر لو اشتُري جديدًا (تقديري)",
 "Credit price (1 to 20, default 3)": "سعر الرصيد (من 1 إلى 20، الافتراضي 3)",
 "Publish listing": "انشر الإعلان",

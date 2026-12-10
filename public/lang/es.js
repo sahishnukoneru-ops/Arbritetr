@@ -84,6 +84,7 @@ export default {
 "Description": "Descripción",
 "Wanted material (for matching)": "Material buscado (para coincidencias)",
 "Estimated weight (lb)": "Peso estimado (lb)",
+"Estimated weight (kg)": "Peso estimado (kg)",
 "Price if bought new (estimate)": "Precio si fuera nuevo (estimado)",
 "Credit price (1 to 20, default 3)": "Precio en créditos (1 a 20, por defecto 3)",
 "Publish listing": "Publicar anuncio",

@@ -84,6 +84,7 @@ export default {
 "Description": "Paglalarawan",
 "Wanted material (for matching)": "Hinahanap na materyal (para sa pag-match)",
 "Estimated weight (lb)": "Tinatayang bigat (lb)",
+"Estimated weight (kg)": "Tinatayang bigat (kg)",
 "Price if bought new (estimate)": "Presyo kung bibilhing bago (tantiya)",
 "Credit price (1 to 20, default 3)": "Presyo sa credit (1 hanggang 20, default 3)",
 "Publish listing": "I-publish ang listing",

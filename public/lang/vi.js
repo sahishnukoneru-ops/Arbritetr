@@ -84,6 +84,7 @@ export default {
 "Description": "Mô tả",
 "Wanted material (for matching)": "Vật liệu cần tìm (để ghép)",
 "Estimated weight (lb)": "Cân nặng ước tính (lb)",
+"Estimated weight (kg)": "Cân nặng ước tính (kg)",
 "Price if bought new (estimate)": "Giá nếu mua mới (ước tính)",
 "Credit price (1 to 20, default 3)": "Giá tín dụng (1 đến 20, mặc định 3)",
 "Publish listing": "Đăng bài",

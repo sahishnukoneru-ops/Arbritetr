@@ -84,6 +84,7 @@ export default {
 "Description": "説明",
 "Wanted material (for matching)": "ほしい素材（マッチング用）",
 "Estimated weight (lb)": "重さの目安（ポンド）",
+"Estimated weight (kg)": "重さの目安（キログラム）",
 "Price if bought new (estimate)": "新品の価格（目安）",
 "Credit price (1 to 20, default 3)": "クレジット価格（1〜20、初期値3）",
 "Publish listing": "出品を公開",

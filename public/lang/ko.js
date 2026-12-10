@@ -84,6 +84,7 @@ export default {
 "Description": "설명",
 "Wanted material (for matching)": "원하는 재료(매칭용)",
 "Estimated weight (lb)": "예상 무게(파운드)",
+"Estimated weight (kg)": "예상 무게 (킬로그램)",
 "Price if bought new (estimate)": "새로 살 때 가격(추정)",
 "Credit price (1 to 20, default 3)": "크레딧 가격(1~20, 기본 3)",
 "Publish listing": "물건 올리기",

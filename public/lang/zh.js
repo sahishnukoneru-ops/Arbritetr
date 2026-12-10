@@ -84,6 +84,7 @@ export default {
 "Description": "描述",
 "Wanted material (for matching)": "想要的材料（用于匹配）",
 "Estimated weight (lb)": "预估重量（磅）",
+"Estimated weight (kg)": "预估重量（千克）",
 "Price if bought new (estimate)": "全新购买的价格（估计）",
 "Credit price (1 to 20, default 3)": "积分价格（1 到 20，默认 3）",
 "Publish listing": "发布物品",

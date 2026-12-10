@@ -84,6 +84,7 @@ export default {
 "Description": "Описание",
 "Wanted material (for matching)": "Нужный материал (для подбора)",
 "Estimated weight (lb)": "Примерный вес (lb)",
+"Estimated weight (kg)": "Примерный вес (кг)",
 "Price if bought new (estimate)": "Цена нового (примерно)",
 "Credit price (1 to 20, default 3)": "Цена в кредитах (от 1 до 20, по умолчанию 3)",
 "Publish listing": "Опубликовать",

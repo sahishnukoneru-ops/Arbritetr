@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (second run)
+- Task 3 (part): the sell form asked for weight in lb even with metric on. It now asks in kg (new phrase "Estimated weight (kg)" in keys.json and all 12 languages; typed value is still converted to pounds before saving). `npm test` 33/33 and `node i18n/check.mjs` 0 problems on Node 22.23.5. Not viewed in a browser. Rest of task 3 (admin screens, teacher wishlist, wanted ads, counter offer) not checked. Lead only.
+
 ## 2026-12-10
 - Nothing doable in To do (task 4's coordinate checks already have tests that cover every endpoint, stripPrivate runs on all JSON replies; the rest needs a person or a real phone). agent/next already matches main. `npm test` 33/33 and the translation check (519 keys, 12 languages) pass on Node 22.23.5. No code changed. Lead only.
 
