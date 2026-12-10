@@ -273,7 +273,7 @@ async function homePage() {
     [['', 'All'], ...materialOptions()].map(([value, text]) => el('button', {
       type: 'button', class: 'cat', 'data-fade': true, 'data-material': value,
       onclick: () => { state.filter.material = value; syncControls(); load(); },
-    }, el('span', { class: 'cat-art', 'aria-hidden': true }, art({ material: value || 'craft' })), el('span', {}, text))));
+    }, el('span', {}, text))));
 
   const f = state.filter;
   const condition = select('Condition', 'condition', [['', 'Any'], ['new', 'New'], ['good', 'Good'], ['used', 'Used']], f.condition);
@@ -1120,9 +1120,16 @@ function legalPage(which) {
     section('Trading', ['Trades need both sides to accept and confirm. Meet at public meeting spots.', 'Credits can be bought and cashed out at the same rate, 50 US cents each. Only credits that came from real purchases can be cashed out, after a 14-day wait, and only by people 18 or older. Credits cannot be sent without an item. Weekly limits apply.', 'No money offers and no banned items.']),
     section('Safety', ['Reported or unsafe accounts can be suspended by an admin.', 'Trade at your own risk. Check items before you accept them.'])];
 }
+async function creditsPage() {
+  const rows = await api('/photo-credits');
+  return [heading('Photo credits', 'Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.'),
+    el('ul', { class: 'credit-list' }, rows.map((r) => el('li', {}, el('a', { href: r.page, target: '_blank', rel: 'noopener noreferrer' }, r.title), ' ',
+      translate('Photo by {0}. License: {1}.').replace('{0}', r.author).replace('{1}', r.license))))];
+}
+
 const legalRoute = (which) => () => legalPage(which);
 
-const PAGES = { privacy: legalRoute('privacy'), terms: legalRoute('terms'),  '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, wallet: walletPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
+const PAGES = { credits: creditsPage, privacy: legalRoute('privacy'), terms: legalRoute('terms'),  '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, wallet: walletPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
 
 function searchBar() {
   return form('search', (d) => {
@@ -1153,7 +1160,7 @@ function drawShell(route) {
   {
     $('foot').replaceChildren(el('p', {}, 'Trades and credits. 1 credit is worth 50 US cents when you buy and when you cash out.'),
       el('p', {}, el('label', {}, 'Units ', el('select', { class: 'lang-picker', onchange: (e) => { chooseUnits(e.target.value); render(); } },
-        [['imperial', 'Imperial (mi, in, lb)'], ['metric', 'Metric (km, cm, kg)']].map(([v, t]) => el('option', { value: v, selected: v === units() }, t))))), el('p', {}, el('a', { href: '#/privacy' }, 'Privacy (draft)'), ' · ', el('a', { href: '#/terms' }, 'Terms (draft)')), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
+        [['imperial', 'Imperial (mi, in, lb)'], ['metric', 'Metric (km, cm, kg)']].map(([v, t]) => el('option', { value: v, selected: v === units() }, t))))), el('p', {}, el('a', { href: '#/privacy' }, 'Privacy (draft)'), ' · ', el('a', { href: '#/terms' }, 'Terms (draft)'), ' · ', el('a', { href: '#/credits' }, 'Photo credits')), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
   }
 }
 

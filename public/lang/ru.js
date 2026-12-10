@@ -485,7 +485,6 @@ export default {
 "Main": "Главное",
 "for": "по запросу",
 "(estimate)": "(оценка)",
-"Drawing of {0}, no photo yet": "Рисунок: {0}, фото пока нет",
 "Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.": "Ваше имя, пароль (хранится в виде хеша, никогда открытым текстом) и дата рождения. Дата рождения нужна только для проверки возраста.",
 "Your school email, only if you apply as a teacher, and any school request you send.": "Ваша школьная почта (только если вы подаёте заявку как учитель) и все отправленные запросы на добавление школы.",
 "Ratings, reports and blocks, so admins can keep people safe.": "Оценки, жалобы и блокировки, чтобы админы могли защищать людей.",
@@ -789,4 +788,8 @@ export default {
 "The minimum cash-out is {0} credits.": "Минимальный вывод: {0} кредитов.",
 "Not found.": "Не найдено.",
 "Bad signature.": "Неверная подпись.",
+"No photo yet": "Фото пока нет",
+"Photo credits": "Авторы фотографий",
+"Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "Фото примеров объявлений взяты из Викисклада. Дополнительные виды — увеличенные фрагменты того же фото.",
+"Photo by {0}. License: {1}.": "Фото: {0}. Лицензия: {1}.",
 };

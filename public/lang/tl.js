@@ -485,7 +485,6 @@ export default {
 "Main": "Pangunahin",
 "for": "para sa",
 "(estimate)": "(tantiya)",
-"Drawing of {0}, no photo yet": "Drowing ng {0}, wala pang larawan",
 "Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.": "Ang pangalan mo, password (naka-hash, hindi kailanman plain text) at petsa ng kapanganakan. Ang petsa ng kapanganakan ay para lang sa pagsusuri ng edad.",
 "Your school email, only if you apply as a teacher, and any school request you send.": "Ang school email mo (kung mag-a-apply ka lang bilang guro) at anumang kahilingan sa paaralan na ipinadala mo.",
 "Ratings, reports and blocks, so admins can keep people safe.": "Mga rating, report at block, para mapanatiling ligtas ng mga admin ang mga tao.",
@@ -789,4 +788,8 @@ export default {
 "The minimum cash-out is {0} credits.": "Ang pinakamababang cash-out ay {0} credit.",
 "Not found.": "Hindi nahanap.",
 "Bad signature.": "Maling signature.",
+"No photo yet": "Wala pang larawan",
+"Photo credits": "Mga kredito ng larawan",
+"Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "Ang mga larawan ng sample na listing ay galing sa Wikimedia Commons. Ang dagdag na tanawin ay mga close-up na kinuha sa parehong larawan.",
+"Photo by {0}. License: {1}.": "Larawan ni {0}. Lisensya: {1}.",
 };

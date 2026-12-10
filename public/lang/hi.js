@@ -485,7 +485,6 @@ export default {
 "Main": "मुख्य",
 "for": "के लिए",
 "(estimate)": "(अनुमान)",
-"Drawing of {0}, no photo yet": "{0} का चित्र, अभी फ़ोटो नहीं",
 "Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.": "आपका नाम, पासवर्ड (हैश के रूप में सहेजा जाता है, सादे टेक्स्ट में कभी नहीं) और जन्मतिथि। जन्मतिथि सिर्फ़ उम्र जाँचने के लिए इस्तेमाल होती है।",
 "Your school email, only if you apply as a teacher, and any school request you send.": "आपका स्कूल ईमेल (सिर्फ़ तब जब आप शिक्षक के रूप में आवेदन करें) और आपके भेजे स्कूल अनुरोध।",
 "Ratings, reports and blocks, so admins can keep people safe.": "रेटिंग, रिपोर्ट और ब्लॉक, ताकि एडमिन लोगों को सुरक्षित रख सकें।",
@@ -789,4 +788,8 @@ export default {
 "The minimum cash-out is {0} credits.": "कम से कम {0} क्रेडिट निकाले जा सकते हैं।",
 "Not found.": "नहीं मिला।",
 "Bad signature.": "सिग्नेचर गलत है।",
+"No photo yet": "अभी तक कोई फ़ोटो नहीं",
+"Photo credits": "फ़ोटो श्रेय",
+"Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "नमूना लिस्टिंग की फ़ोटो विकिमीडिया कॉमन्स से हैं। अतिरिक्त दृश्य उसी फ़ोटो से काटे गए क्लोज़-अप हैं।",
+"Photo by {0}. License: {1}.": "फ़ोटो: {0}। लाइसेंस: {1}।",
 };

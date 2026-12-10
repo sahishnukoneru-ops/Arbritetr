@@ -485,7 +485,6 @@ export default {
 "Main": "メイン",
 "for": "：",
 "(estimate)": "（目安）",
-"Drawing of {0}, no photo yet": "{0}のイラスト（写真はまだありません）",
 "Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.": "お名前、パスワード（ハッシュで保存し、平文では保存しません）、生年月日。生年月日は年齢確認だけに使います。",
 "Your school email, only if you apply as a teacher, and any school request you send.": "学校のメール（先生として申請した場合のみ）と、送信した学校の追加リクエスト。",
 "Ratings, reports and blocks, so admins can keep people safe.": "評価、報告、ブロック。管理者がみんなの安全を守るために使います。",
@@ -789,4 +788,8 @@ export default {
 "The minimum cash-out is {0} credits.": "最低出金額は{0}クレジットです。",
 "Not found.": "見つかりません。",
 "Bad signature.": "署名が正しくありません。",
+"No photo yet": "写真はまだありません",
+"Photo credits": "写真のクレジット",
+"Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "サンプル出品の写真はウィキメディア・コモンズのものです。追加の画像は同じ写真から切り出した拡大です。",
+"Photo by {0}. License: {1}.": "写真：{0}。ライセンス：{1}。",
 };

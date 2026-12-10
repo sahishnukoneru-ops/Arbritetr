@@ -389,3 +389,10 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .bundle h3 { display: flex; gap: var(--s-8); align-items: center; font-size: var(--t-20); }
 .history { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
 .stat small { display: block; }
+
+/* Listings without a photo: a plain tile with a label, no drawing. */
+.nophoto { display: grid; place-items: center; width: 100%; height: 100%; background: var(--bg); color: var(--muted, #6b6b80); font-size: 0.85rem; text-align: center; padding: var(--s-8); box-sizing: border-box; }
+.pick-art .nophoto, .match .art .nophoto { font-size: 0.7rem; }
+.side .pick-art .nophoto { font-size: 0.75rem; }
+
+.credit-list { display: grid; gap: var(--s-8); padding-left: var(--s-16, 1rem); max-width: 60ch; }

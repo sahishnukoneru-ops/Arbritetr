@@ -485,7 +485,6 @@ export default {
 "Main": "메인",
 "for": "검색:",
 "(estimate)": "(추정)",
-"Drawing of {0}, no photo yet": "{0} 그림, 아직 사진 없음",
 "Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.": "이름, 비밀번호(해시로 저장하며 평문으로는 저장하지 않음), 생년월일. 생년월일은 나이 확인에만 써요.",
 "Your school email, only if you apply as a teacher, and any school request you send.": "학교 이메일(교사로 신청할 때만)과 보낸 학교 등록 요청.",
 "Ratings, reports and blocks, so admins can keep people safe.": "평점, 신고, 차단 기록. 관리자가 사람들을 안전하게 지키는 데 써요.",
@@ -789,4 +788,8 @@ export default {
 "The minimum cash-out is {0} credits.": "최소 현금화 금액은 {0}크레딧이에요.",
 "Not found.": "찾을 수 없어요.",
 "Bad signature.": "서명이 올바르지 않아요.",
+"No photo yet": "아직 사진 없음",
+"Photo credits": "사진 출처",
+"Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "샘플 게시물 사진은 위키미디어 공용에서 가져왔습니다. 추가 보기는 같은 사진을 잘라 확대한 것입니다.",
+"Photo by {0}. License: {1}.": "사진: {0}. 라이선스: {1}.",
 };

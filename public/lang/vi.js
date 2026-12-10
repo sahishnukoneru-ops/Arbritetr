@@ -485,7 +485,6 @@ export default {
 "Main": "Chính",
 "for": "cho",
 "(estimate)": "(ước tính)",
-"Drawing of {0}, no photo yet": "Hình vẽ {0}, chưa có ảnh",
 "Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.": "Tên, mật khẩu (lưu dưới dạng băm, không bao giờ lưu dạng văn bản thường) và ngày sinh. Ngày sinh chỉ dùng để kiểm tra tuổi.",
 "Your school email, only if you apply as a teacher, and any school request you send.": "Email trường (chỉ khi bạn đăng ký làm giáo viên) và mọi yêu cầu thêm trường bạn gửi.",
 "Ratings, reports and blocks, so admins can keep people safe.": "Đánh giá, báo cáo và chặn, để quản trị viên giữ mọi người an toàn.",
@@ -789,4 +788,8 @@ export default {
 "The minimum cash-out is {0} credits.": "Số tiền rút tối thiểu là {0} tín dụng.",
 "Not found.": "Không tìm thấy.",
 "Bad signature.": "Chữ ký không hợp lệ.",
+"No photo yet": "Chưa có ảnh",
+"Photo credits": "Nguồn ảnh",
+"Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "Ảnh của các tin đăng mẫu lấy từ Wikimedia Commons. Các góc xem thêm là ảnh cắt cận cảnh từ cùng một bức ảnh.",
+"Photo by {0}. License: {1}.": "Ảnh của {0}. Giấy phép: {1}.",
 };

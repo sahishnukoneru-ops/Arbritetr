@@ -485,7 +485,6 @@ export default {
 "Main": "Principal",
 "for": "para",
 "(estimate)": "(estimativa)",
-"Drawing of {0}, no photo yet": "Desenho de {0}, ainda sem foto",
 "Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.": "Seu nome, sua senha (guardada como hash, nunca em texto simples) e sua data de nascimento. A data de nascimento é usada só para verificar a idade.",
 "Your school email, only if you apply as a teacher, and any school request you send.": "Seu e-mail escolar, só se você se candidatar como professor, e qualquer pedido de escola que enviar.",
 "Ratings, reports and blocks, so admins can keep people safe.": "Avaliações, denúncias e bloqueios, para que os admins mantenham todos seguros.",
@@ -789,4 +788,8 @@ export default {
 "The minimum cash-out is {0} credits.": "O saque mínimo é de {0} créditos.",
 "Not found.": "Não encontrado.",
 "Bad signature.": "Assinatura inválida.",
+"No photo yet": "Ainda sem foto",
+"Photo credits": "Créditos das fotos",
+"Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "As fotos dos anúncios de exemplo vêm do Wikimedia Commons. As vistas extras são recortes aproximados da mesma foto.",
+"Photo by {0}. License: {1}.": "Foto de {0}. Licença: {1}.",
 };

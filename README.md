@@ -66,7 +66,7 @@ npm test
 
 - School email check: the [JetBrains swot](https://github.com/JetBrains/swot) domain list (MIT; license in `lib/data/SWOT-LICENSE.txt`).
 - School names, cities and states in `lib/data/schools.tsv` come from the US National Center for Education Statistics (NCES) EDGE geocode files: public schools 2024-25 and private schools 2023-24.
-- Sample photos are public domain (CC0), found through Openverse: oak board and cotton rope from rawpixel; canvas, moving boxes, pine, cedar, walnut, birch plywood, denim and linen from StockSnap. They illustrate sample listings only.
+- Sample photos are public domain (CC0), found through Openverse: oak board and cotton rope from rawpixel; canvas, moving boxes, pine, cedar, walnut, birch plywood, denim and linen from StockSnap. They illustrate sample listings only. More sample photos come from Wikimedia Commons under CC BY, CC BY-SA or CC0 (names and licenses are listed in the app under Photo credits and in `lib/data/photo-credits.json`). Each sample listing's extra views are close-ups cropped from the same photo, because different angles of the exact same item are not available.
 - Demo accounts and listings are made up. No real people or statistics are in this repo.
 
 ## Known limits

@@ -485,7 +485,6 @@ export default {
 "Main": "الرئيسية",
 "for": "عن",
 "(estimate)": "(تقدير)",
-"Drawing of {0}, no photo yet": "رسم لـ {0}، لا توجد صورة بعد",
 "Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.": "اسمك وكلمة المرور (تُخزَّن كتجزئة وليس كنص عادي) وتاريخ ميلادك. يُستخدم تاريخ الميلاد للتحقق من العمر فقط.",
 "Your school email, only if you apply as a teacher, and any school request you send.": "بريدك المدرسي (فقط إذا قدّمت كمعلم) وأي طلب مدرسة ترسله.",
 "Ratings, reports and blocks, so admins can keep people safe.": "التقييمات والبلاغات وعمليات الحظر، ليتمكن المشرفون من حماية الجميع.",
@@ -789,4 +788,8 @@ export default {
 "The minimum cash-out is {0} credits.": "الحد الأدنى للسحب هو {0} رصيد.",
 "Not found.": "غير موجود.",
 "Bad signature.": "التوقيع غير صالح.",
+"No photo yet": "لا توجد صورة بعد",
+"Photo credits": "حقوق الصور",
+"Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "صور الإعلانات التجريبية من ويكيميديا كومنز. المشاهد الإضافية لقطات مقرّبة مقتطعة من الصورة نفسها.",
+"Photo by {0}. License: {1}.": "الصورة بواسطة {0}. الترخيص: {1}.",
 };

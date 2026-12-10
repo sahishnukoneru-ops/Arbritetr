@@ -485,7 +485,6 @@ export default {
 "Main": "主导航",
 "for": "关于",
 "(estimate)": "（估计）",
-"Drawing of {0}, no photo yet": "{0}的示意图，还没有照片",
 "Your name, password (stored as a hash, never in plain text) and date of birth. The date of birth is used only for the age check.": "你的姓名、密码（以哈希形式存储，绝不保存明文）和出生日期。出生日期只用于年龄检查。",
 "Your school email, only if you apply as a teacher, and any school request you send.": "你的学校邮箱（仅在你申请成为教师时），以及你提交的学校申请。",
 "Ratings, reports and blocks, so admins can keep people safe.": "评分、举报和屏蔽记录，方便管理员保障大家的安全。",
@@ -789,4 +788,8 @@ export default {
 "The minimum cash-out is {0} credits.": "最低提现额为 {0} 积分。",
 "Not found.": "未找到。",
 "Bad signature.": "签名无效。",
+"No photo yet": "暂无照片",
+"Photo credits": "照片来源",
+"Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "示例商品的照片来自维基共享资源。额外的视图是从同一张照片裁剪的特写。",
+"Photo by {0}. License: {1}.": "照片作者：{0}。许可：{1}。",
 };
