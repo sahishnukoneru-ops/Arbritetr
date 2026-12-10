@@ -51,8 +51,17 @@ function unitLabels(out, source) {
   return swap(swap(out, INCH_WORDS, 'cm'), POUND_WORDS, 'kg');
 }
 
+// "Length (in) must be from 0.1 to 1000." states its limits in inches; show them in cm or kg for metric.
+function metricLimits(text) {
+  const m = metric && /^(.*\((in|lb)\b.*\)) must be from ([\d.]+) to ([\d.]+)\.$/.exec(text ?? '');
+  if (!m) return text;
+  const conv = (v) => String(Math.round((m[2] === 'in' ? v * 2.54 : v / 2.20462) * 1000) / 1000);
+  return `${m[1]} must be from ${conv(Number(m[3]))} to ${conv(Number(m[4]))}.`;
+}
+
 export function translate(text) {
-  return unitLabels(translateWords(text), text);
+  const t = metricLimits(text);
+  return unitLabels(translateWords(t), t);
 }
 
 function translateWords(text) {

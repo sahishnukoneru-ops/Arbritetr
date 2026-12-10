@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (thirteenth run)
+- Task 3 audit: checked app.js and ui.js for inches/pounds shown in metric mode; display and form labels were already converted. Found one real gap: validation errors such as "Length (cm) must be from 0.1 to 1000" kept the inch limits. `translate()` in public/i18n.js now converts the limits to cm and kg. Test added; `npm test` 44/44 on Node 22.23.5. Not viewed in a browser. Admin screens and wanted ads not exercised with live data. Lead only.
+
 ## 2026-12-10 (twelfth run)
 - Task 3 (metric units) was already off the To do list on agent/next. Re-read the unit code in public/app.js and public/ui.js: lengths, weights and labels convert; the only inch or dollar text left is one seed sample description and the dollar value in impact stats (currency, not a unit). No code change. Not checked in a browser. `npm test` 43/43 and `node i18n/check.mjs` 0 problems on Node 22.23.5. Lead only.
 

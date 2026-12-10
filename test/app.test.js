@@ -900,3 +900,13 @@ test('hosting: health check, Netlify files, sample data is locked on a public si
   const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
   assert.ok(headers.includes("default-src 'self'; img-src 'self' data:; frame-ancestors 'none'"));
 });
+
+test('metric users see size limits in cm and kg', async () => {
+  const i18n = await import('../public/i18n.js');
+  i18n.useMetric(true);
+  try {
+    assert.equal(i18n.translate('Length (in) must be from 0.1 to 1000.'), 'Length (cm) must be from 0.254 to 2540.');
+    assert.equal(i18n.translate('Weight (lb) must be from 0.01 to 500.'), 'Weight (kg) must be from 0.005 to 226.796.');
+  } finally { i18n.useMetric(false); }
+  assert.equal(i18n.translate('Length (in) must be from 0.1 to 1000.'), 'Length (in) must be from 0.1 to 1000.');
+});
