@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (twelfth run)
+- Task 3 (metric units) was already off the To do list on agent/next. Re-read the unit code in public/app.js and public/ui.js: lengths, weights and labels convert; the only inch or dollar text left is one seed sample description and the dollar value in impact stats (currency, not a unit). No code change. Not checked in a browser. `npm test` 43/43 and `node i18n/check.mjs` 0 problems on Node 22.23.5. Lead only.
+
 ## 2026-12-10 (eleventh run)
 - Audit (phone layout, wallet): signed in as a demo account in headless Chromium, wallet page at 375px in English, Arabic and German and at 1280px in Russian: no sideways scroll. Viewed the German 375px screenshot only (balance cards stack cleanly). Buy and cash-out forms were not exercised, no real phone. No code changed. `npm test` 43/43 on Node 22.23.5. Lead only.
 
