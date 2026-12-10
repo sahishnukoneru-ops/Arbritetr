@@ -18,8 +18,17 @@ const port = Number(process.env.PORT) || 3000;
 const host = demo ? '127.0.0.1' : process.env.HOST || '127.0.0.1';
 
 mkdirSync(new URL('./data', import.meta.url), { recursive: true });
-const db = openDb(fileURLToPath(new URL(`./data/${demo ? 'market-demo' : 'market'}.db`, import.meta.url)));
-if (demo) { seedDemo(db); seedDemoExtras(db); attachDemoPhotos(db); attachDemoPlaces(db); }
+// One database for everything, in both modes. Demo mode only adds sample people and listings when
+// the database has no users at all, and remembers that it did, so sample data never mixes into real accounts.
+const db = openDb(fileURLToPath(new URL('./data/market.db', import.meta.url)));
+if (demo) {
+  const marked = () => db.prepare("SELECT 1 FROM meta WHERE key = 'demo_seeded'").get();
+  if (!marked() && db.prepare('SELECT COUNT(*) n FROM users').get().n === 0) {
+    seedDemo(db);
+    db.prepare("INSERT INTO meta (key, value) VALUES ('demo_seeded', '1')").run();
+  }
+  if (marked()) { seedDemoExtras(db); attachDemoPhotos(db); attachDemoPlaces(db); }
+}
 
 createApp(db, { demo, secure: process.env.SECURE_COOKIES === '1' })
   .listen(port, host, () => {
