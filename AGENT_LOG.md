@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (fourth run)
+- Task 3 (read-only check): wishlist form, counter offer, project presets, wanted ads and cards all go through `size()`, `weightText()` and the shared size inputs, so they follow the metric setting. The only fixed unit left is the "in new purchases avoided" dollar figure on the impact page (currency, not a unit). No code changed. Not viewed in a browser; admin screens were not opened. `npm test` 33/33 on Node 22.23.5. Lead only.
+
 ## 2026-12-10 (third run)
 - Task 3 (part): size fields (sell form, filters, wanted ads, edit) said "(in)" even with metric on, while the typed value was already converted. They now say "(cm)". 5 new phrases in keys.json and all 12 languages (unit word swapped from the existing translation, not reviewed by a native speaker). `npm test` 33/33 and `node i18n/check.mjs` 0 problems on Node 22.23.5. Not viewed in a browser. Still unchecked in task 3: admin screens, teacher wishlist, counter offer. Lead only.
 
