@@ -18,6 +18,7 @@ async function start(t) {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   t.after(() => server.close());
   const base = `http://127.0.0.1:${server.address().port}`;
+  globalThis.__base = base;
 
   function client() {
     let cookie = '';
@@ -38,6 +39,13 @@ async function start(t) {
   }
   const credits = async (c) => (await c('/me')).data.user.credits;
   return { db, client, as, credits };
+}
+
+
+async function startWithBase(t) {
+  const ctx = await start(t);
+  const server = [...(globalThis.__servers ?? [])].at(-1);
+  return { ...ctx, base: globalThis.__base };
 }
 
 const swap = { recipientId: 3, wantListing: 2, giveListing: 1, credits: 0, spot: 'library' };
@@ -596,4 +604,276 @@ test('the Gmail sender speaks SMTP correctly and cannot be given a header-inject
     assert.match(Buffer.from(body.split('\r\n\r\n')[1].replace(/\r\n\.\r\n$/, '').replace(/\r\n/g, ''), 'base64').toString(), /123456/);
     await assert.rejects(() => smtpSend({ host: '127.0.0.1', port: server.address().port, secure: false, user: 'a@b.co', pass: 'x', to: 'x@y.co\r\nBcc: z@z.co', subject: 's', text: 't' }), /bad recipient/);
   } finally { server.close(); }
+});
+
+test('industries: 10 lists of 25 items, filter by industry or item, seller can pick the item kind', async (t) => {
+  const { as, client } = await start(t);
+  const guest = client();
+  const list = (await guest('/industries')).data;
+  assert.equal(list.length, 10);
+  assert.ok(list.every((i) => i.items.length === 25));
+  assert.ok(list.some((i) => i.name.startsWith('Education')));
+  assert.ok(!JSON.stringify(list).includes('"words"'));
+  const sam = await as('sam@demo.test');
+  const titles = async (q) => (await sam(`/listings?${q}`)).data.map((l) => l.title);
+  assert.ok((await titles('item=construction-1')).includes('Plywood offcut'));
+  assert.ok(!(await titles('industry=agriculture')).includes('Plywood offcut'));
+  assert.ok((await titles('industry=construction')).includes('Plywood offcut'));
+  assert.deepEqual(await titles('item=not-real'), []);
+  const base = { title: 'Odd thing', material: 'craft', length: 5 };
+  assert.equal((await sam('/listings', { ...base, kind: 'nope' })).status, 400);
+  assert.equal((await sam('/listings', { ...base, kind: 'agriculture-20' })).status, 200);
+  assert.ok((await titles('item=agriculture-20')).includes('Odd thing'));
+  assert.ok(!(await titles('item=education-1')).includes('Odd thing'));
+});
+
+test('credit lots: free credits go first, only purchased credits become cashable after the hold, cancel restores', async (t) => {
+  const { db, as } = await start(t);
+  const { addBought, balances, spend, takeCashable } = await import('../lib/credits.js');
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  db.exec('UPDATE users SET credits = 5'); // five free credits each
+  addBought(db, 2, 10); // sam now has 15: 5 free + 10 bought
+  assert.deepEqual(balances(db, 2), { total: 15, free: 5, bought: 10, earnedWaiting: 0, nextRelease: null, cashable: 0 });
+
+  // Sam pays 8 credits for Riley's rope. 5 free + 3 bought are used.
+  const claim = { recipientId: 3, wantListing: 2, credits: 8, spot: 'library' };
+  const { data: { id } } = await sam('/trades', claim);
+  assert.equal((await riley(`/trades/${id}/accept`, {})).status, 200);
+  assert.deepEqual(balances(db, 2), { total: 7, free: 0, bought: 7, earnedWaiting: 0, nextRelease: null, cashable: 0 });
+  assert.equal(db.prepare('SELECT backed FROM trades WHERE id = ?').get(id).backed, 3);
+
+  // Cancelling puts everything back where it was.
+  assert.equal((await sam(`/trades/${id}/cancel`, {})).status, 200);
+  assert.deepEqual(balances(db, 2), { total: 15, free: 5, bought: 10, earnedWaiting: 0, nextRelease: null, cashable: 0 });
+
+  // Do it again and finish it. Riley earns 8 credits but only 3 are cash-backed, and they wait.
+  const again = (await sam('/trades', claim)).data.id;
+  await riley(`/trades/${again}/accept`, {});
+  await sam(`/trades/${again}/received`, {});
+  await riley(`/trades/${again}/received`, {});
+  const early = balances(db, 3);
+  assert.equal(early.total, 13);
+  assert.equal(early.free, 10);
+  assert.equal(early.earnedWaiting, 3);
+  assert.equal(early.cashable, 0);
+  assert.equal(takeCashable(db, 3, 1), null, 'nothing is cashable during the hold');
+
+  // After the hold, only the 3 cash-backed credits can be cashed out, never the 10 free ones.
+  db.exec('UPDATE credit_lots SET release_at = 1');
+  assert.equal(balances(db, 3).cashable, 3);
+  assert.equal(takeCashable(db, 3, 4), null);
+  assert.equal(takeCashable(db, 3, 3).length, 1);
+  assert.equal(balances(db, 3).total, 10);
+  assert.equal(balances(db, 3).cashable, 0);
+  assert.ok(spend);
+});
+
+test('credits from free sources never become cashable', async (t) => {
+  const { db, as } = await start(t);
+  const { balances } = await import('../lib/credits.js');
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', { recipientId: 3, wantListing: 2, credits: 4, spot: 'library' });
+  await riley(`/trades/${id}/accept`, {});
+  await sam(`/trades/${id}/received`, {});
+  await riley(`/trades/${id}/received`, {});
+  db.exec('UPDATE credit_lots SET release_at = 1');
+  assert.equal(balances(db, 3).cashable, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM credit_lots').get().n, 0);
+});
+
+test('buying credits: bundles, test-key rule, signed idempotent webhook, refund takes them back', async (t) => {
+  const crypto = await import('node:crypto');
+  const payments = await import('../lib/payments.js');
+  const { balances } = await import('../lib/credits.js');
+  const { db, base, as } = await startWithBase(t);
+  const sam = await as('sam@demo.test');
+  assert.deepEqual(payments.priceOf(10), { credits: 10, baseCents: 500, feeCents: 50, totalCents: 550 });
+  const wallet = (await sam('/wallet')).data;
+  assert.equal(wallet.cardsOn, false);
+  assert.deepEqual(wallet.bundles.map((b) => b.credits), [10, 25, 50, 100]);
+  assert.equal((await sam('/wallet/checkout', { credits: 10 })).status, 503);
+
+  process.env.STRIPE_SECRET_KEY = 'sk_live_not_allowed';
+  assert.equal(payments.paymentsConfigured(), false, 'live keys are refused');
+  process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
+  process.env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  const calls = [];
+  const old = payments.setStripe(async (method, path, params) => { calls.push({ method, path, params }); return { id: 'cs_test_1', url: 'https://stripe.test/pay' }; });
+  try {
+    assert.equal((await sam('/wallet/checkout', { credits: 7 })).status, 400);
+    const made = await sam('/wallet/checkout', { credits: 10 });
+    assert.equal(made.data.url, 'https://stripe.test/pay');
+    const items = calls[0].params.line_items;
+    assert.equal(items[0].price_data.unit_amount, 500);
+    assert.equal(items[1].price_data.unit_amount, 50);
+    assert.equal(calls[0].params.metadata.user_id, '2');
+
+    const send = (event, signed = true, secret = 'whsec_test') => {
+      const raw = JSON.stringify(event);
+      const ts = Math.floor(Date.now() / 1000);
+      const sig = crypto.createHmac('sha256', secret).update(`${ts}.${raw}`).digest('hex');
+      return fetch(`${base}/api/stripe/webhook`, { method: 'POST', headers: { 'stripe-signature': signed ? `t=${ts},v1=${sig}` : 'junk' }, body: raw });
+    };
+    const paid = { id: 'evt_1', type: 'checkout.session.completed', data: { object: { id: 'cs_test_1', payment_status: 'paid', payment_intent: 'pi_1', currency: 'eur', metadata: { user_id: '2', credits: '10' } } } };
+    assert.equal((await send(paid, false)).status, 400);
+    assert.equal((await send(paid, true, 'whsec_wrong')).status, 400);
+    assert.equal((await send(paid)).status, 200);
+    assert.equal(balances(db, 2).bought, 10);
+    assert.equal(balances(db, 2).total, 15);
+    assert.equal((await send(paid)).status, 200);
+    assert.equal(balances(db, 2).total, 15, 'the same event never credits twice');
+    // An event that says something different from our own record is ignored.
+    db.prepare("INSERT INTO purchases (session_id, user_id, credits, cents, status, created) VALUES ('cs_test_2', 2, 10, 550, 'pending', 1)").run();
+    await send({ ...paid, id: 'evt_2', data: { object: { ...paid.data.object, id: 'cs_test_2', metadata: { user_id: '2', credits: '100' } } } });
+    assert.equal(balances(db, 2).total, 15);
+
+    // Refund: unspent credits are taken back.
+    await send({ id: 'evt_3', type: 'charge.refunded', data: { object: { payment_intent: 'pi_1' } } });
+    assert.equal(balances(db, 2).bought, 0);
+    assert.equal(balances(db, 2).total, 5);
+    assert.equal(db.prepare('SELECT cashout_blocked FROM users WHERE id = 2').get().cashout_blocked, 0);
+  } finally {
+    payments.setStripe(old);
+    delete process.env.STRIPE_SECRET_KEY;
+    delete process.env.STRIPE_WEBHOOK_SECRET;
+  }
+});
+
+test('a refund after the credits were spent blocks cash-out for that person', async (t) => {
+  const payments = await import('../lib/payments.js');
+  const crypto = await import('node:crypto');
+  const { db, base } = await startWithBase(t);
+  const { addBought } = await import('../lib/credits.js');
+  process.env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  try {
+    db.prepare("INSERT INTO purchases (session_id, user_id, credits, cents, status, payment_intent, created) VALUES ('cs_x', 2, 10, 550, 'paid', 'pi_x', 1)").run();
+    addBought(db, 2, 10, Date.now(), 'cs_x');
+    db.prepare('UPDATE credit_lots SET amount_left = 4 WHERE purchase_id = ?').run('cs_x'); // 6 already spent
+    const raw = JSON.stringify({ id: 'evt_9', type: 'charge.dispute.created', data: { object: { payment_intent: 'pi_x' } } });
+    const ts = Math.floor(Date.now() / 1000);
+    const sig = crypto.createHmac('sha256', 'whsec_test').update(`${ts}.${raw}`).digest('hex');
+    assert.equal((await fetch(`${base}/api/stripe/webhook`, { method: 'POST', headers: { 'stripe-signature': `t=${ts},v1=${sig}` }, body: raw })).status, 200);
+    assert.equal(db.prepare('SELECT cashout_blocked FROM users WHERE id = 2').get().cashout_blocked, 1);
+    assert.equal(db.prepare('SELECT status FROM purchases WHERE session_id = ?').get('cs_x').status, 'reversed');
+  } finally { delete process.env.STRIPE_WEBHOOK_SECRET; }
+  assert.ok(payments);
+});
+
+test('the demo-only buy route does not exist when demo mode is off', async (t) => {
+  const db = openDb();
+  seedDemo(db);
+  const server = createApp(db, { demo: false });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const login = await fetch(`${base}/api/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'sam@demo.test', password: DEMO_PASSWORD }) });
+  const cookie = login.headers.get('set-cookie').split(';')[0];
+  const res = await fetch(`${base}/api/wallet/demo-buy`, { method: 'POST', headers: { 'Content-Type': 'application/json', cookie }, body: JSON.stringify({ credits: 10 }) });
+  assert.equal(res.status, 404);
+  assert.equal(db.prepare('SELECT credits FROM users WHERE id = 2').get().credits, 5);
+});
+
+async function startReal(t, who = 'sam@demo.test') {
+  const db = openDb();
+  seedDemo(db);
+  const server = createApp(db, { demo: false });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const login = await fetch(`${base}/api/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: who, password: DEMO_PASSWORD }) });
+  const cookie = login.headers.get('set-cookie').split(';')[0];
+  const call = async (path, body) => {
+    const res = await fetch(`${base}/api${path}`, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', cookie }, body: body && JSON.stringify(body) });
+    return { status: res.status, data: await res.json() };
+  };
+  return { db, call };
+}
+
+test('cash-out: 18 and older, credits ready only, minimum, rolls back when Stripe says no', async (t) => {
+  const payments = await import('../lib/payments.js');
+  const { balances } = await import('../lib/credits.js');
+  const { db, call } = await startReal(t);
+  const ready = (credits) => {
+    db.prepare('UPDATE users SET credits = credits + ? WHERE id = 2').run(credits);
+    db.prepare("INSERT INTO credit_lots (user_id, kind, amount_left, release_at, created) VALUES (2, 'earned', ?, 1, 1)").run(credits);
+  };
+  process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
+  const calls = [];
+  let account = { payouts_enabled: true, details_submitted: true };
+  let failTransfer = false;
+  const old = payments.setStripe(async (method, path, params, options) => {
+    calls.push({ method, path, params, options });
+    if (path === 'accounts') return { id: 'acct_1' };
+    if (path === 'account_links') return { url: 'https://stripe.test/onboard' };
+    if (path.startsWith('accounts/')) return account;
+    if (failTransfer) throw new Error('Stripe is down');
+    return { id: 'tr_1' };
+  });
+  try {
+    ready(25);
+    assert.equal((await call('/wallet/cashout', { credits: 10 })).status, 400, 'below the minimum');
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 409, 'payouts not set up yet');
+    assert.equal((await call('/wallet/connect', {})).data.url, 'https://stripe.test/onboard');
+    assert.equal(db.prepare('SELECT stripe_account FROM users WHERE id = 2').get().stripe_account, 'acct_1');
+    assert.equal(calls.find((c) => c.path === 'accounts').params.capabilities.transfers.requested, 'true');
+
+    account = { payouts_enabled: false, details_submitted: true };
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 409, 'Stripe has not finished checking');
+    account = { payouts_enabled: true, details_submitted: true };
+
+    assert.equal((await call('/wallet/cashout', { credits: 30 })).status, 409, 'more than is ready');
+    failTransfer = true;
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 502);
+    assert.equal(balances(db, 2).cashable, 25, 'a failed payout puts the same credits back');
+    assert.equal(db.prepare("SELECT status FROM payouts ORDER BY id DESC").get().status, 'failed');
+    failTransfer = false;
+
+    const ok = await call('/wallet/cashout', { credits: 20 });
+    assert.equal(ok.status, 200);
+    assert.equal(ok.data.cents, 1000);
+    const transfer = calls.filter((c) => c.path === 'transfers').at(-1);
+    assert.equal(transfer.params.amount, 1000);
+    assert.equal(transfer.params.destination, 'acct_1');
+    assert.match(transfer.options.idempotencyKey, /^payout-\d+$/);
+    assert.equal(balances(db, 2).cashable, 5);
+
+    db.prepare('UPDATE users SET dob = ? WHERE id = 2').run(`${new Date().getUTCFullYear() - 17}-01-01`);
+    ready(20);
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 403, 'under 18');
+    db.prepare('UPDATE users SET dob = ?, cashout_blocked = 1 WHERE id = 2').run('2000-01-01');
+    assert.equal((await call('/wallet/cashout', { credits: 20 })).status, 403, 'blocked after a dispute');
+  } finally {
+    payments.setStripe(old);
+    delete process.env.STRIPE_SECRET_KEY;
+  }
+});
+
+test('demo cash-out and demo buying work without Stripe, and only in demo mode', async (t) => {
+  const { balances } = await import('../lib/credits.js');
+  const { db, as } = await start(t);
+  const sam = await as('sam@demo.test');
+  assert.equal((await sam('/wallet/demo-buy', { credits: 25 })).status, 200);
+  assert.equal(balances(db, 2).bought, 25, 'bought credits are spendable but not cashable');
+  assert.equal(balances(db, 2).cashable, 0);
+  assert.equal((await sam('/wallet/cashout', { credits: 20 })).status, 409);
+  db.prepare("INSERT INTO credit_lots (user_id, kind, amount_left, release_at, created) VALUES (2, 'earned', 20, 1, 1)").run();
+  db.prepare('UPDATE users SET credits = credits + 20 WHERE id = 2').run();
+  const out = await sam('/wallet/cashout', { credits: 20 });
+  assert.equal(out.status, 200);
+  assert.equal(db.prepare('SELECT status FROM payouts').get().status, 'demo paid');
+});
+
+test('no secret file is tracked by Git and no key-like value sits in tracked files', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { readFileSync } = await import('node:fs');
+  const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+  const bad = files.filter((f) => /(^|\/)\.env/.test(f) && f !== '.env.example');
+  assert.deepEqual(bad, [], 'secret files must stay out of Git');
+  for (const f of files.filter((x) => /\.(js|json|md|html|css|txt|svg)$/.test(x) && !x.startsWith('public/vendor/') && !x.startsWith('public/lang/'))) {
+    const text = readFileSync(f, 'utf8');
+    assert.ok(!/sk_(live|test)_[A-Za-z0-9]{16,}/.test(text), `${f} looks like it holds a Stripe key`);
+    assert.ok(!/GMAIL_APP_PASSWORD=[a-z]{16}\b/.test(text), `${f} looks like it holds a Gmail app password`);
+  }
 });

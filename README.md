@@ -13,7 +13,7 @@ A barter marketplace for spare materials. People list leftover wood, fabric, rop
 ## How it works
 
 - **Offers.** Offer one of your items for one of theirs. The other person accepts, declines or counters. Both sides must accept. On accept, both items lock and a chat for that trade opens.
-- **Credits.** Credits are a backup or a top-up when items are not equal. New accounts start with 5. They cannot be bought, cashed out, or sent without an item. A credit price on a listing is 1 to 20 (default 3). Two people can move at most 20 credits between them per week. Credits are held when an offer is accepted and refunded on cancel.
+- **Credits.** Credits are a backup or a top-up when items are not equal. New accounts start with 5. They cannot be sent without an item. Credits can be bought (Stripe Checkout, test mode) and cashed out (Stripe Connect, 18+) at the same rate, 1 credit = $0.50, with a visible 10% service fee added to purchases only. Only credits that came from real purchases are cashable, after a 14-day hold; free and gift credits are not. See PAYMENTS.md. A credit price on a listing is 1 to 20 (default 3). Two people can move at most 20 credits between them per week. Credits are held when an offer is accepted and refunded on cancel.
 - **Handoff confirmation.** The pair picks a public meeting spot from a fixed list (library, police safe-exchange area, community center, school front office, hardware or grocery store entrance). Both people confirm they received the item. Only then do items and credits change hands and the trade count toward impact.
 - **Project mode.** Pick a preset or list the pieces a project needs (material, size). The app shows matching listings, and one large listing can supply several pieces by remaining area. This is an area estimate, not a cutting layout, so sizes should be checked with the owner.
 - **Matches and wanted ads.** The Matches page suggests listings for your posted needs. You can also post a wanted ad.
@@ -66,12 +66,13 @@ npm test
 
 - School email check: the [JetBrains swot](https://github.com/JetBrains/swot) domain list (MIT; license in `lib/data/SWOT-LICENSE.txt`).
 - School names, cities and states in `lib/data/schools.tsv` come from the US National Center for Education Statistics (NCES) EDGE geocode files: public schools 2024-25 and private schools 2023-24.
-- Sample photos are public domain (CC0), found through Openverse: oak board and cotton rope from rawpixel; canvas, moving boxes, pine, cedar, walnut, birch plywood, denim and linen from StockSnap. They illustrate sample listings only.
+- Sample photos are public domain (CC0), found through Openverse: oak board and cotton rope from rawpixel; canvas, moving boxes, pine, cedar, walnut, birch plywood, denim and linen from StockSnap. They illustrate sample listings only. More sample photos come from Wikimedia Commons under CC BY, CC BY-SA or CC0 (names and licenses are listed in the app under Photo credits and in `lib/data/photo-credits.json`). Each sample listing's extra views are close-ups cropped from the same photo, because different angles of the exact same item are not available.
 - Demo accounts and listings are made up. No real people or statistics are in this repo.
 
 ## Known limits
 
-- No real email delivery yet, so email ownership is not really verified. Codes appear in the server log (or on screen in demo mode).
+- Verification codes go by email only. Text-message (SMS) codes were left out on purpose: every SMS costs money, and a free workaround (carrier email-to-text) is unreliable.
+- Email codes are sent from a Gmail account when it is set up in `.env` (tested once with a real inbox). A normal Gmail account sends about 500 emails a day. Without that setup, codes only appear in the server log (or on screen in demo mode).
 - Age is self-reported and can be faked.
 - Keyword filters for money and banned items are easy to get around.
 - Machine translations have not been reviewed by native speakers.
@@ -100,3 +101,7 @@ GMAIL_USER=name@gmail.com GMAIL_APP_PASSWORD=your-16-letter-password npm start
 ```
 
 Without them, codes only appear in the server log (and on the page in demo mode). Sending is capped at 300 emails an hour. Email addresses and codes pass through the mail provider, so list it in the privacy policy before real users sign up.
+
+## Database
+
+There is one database file, `data/market.db`, for both modes. `npm run demo` adds sample people and listings only when the database has no users at all. Delete the file to start over.

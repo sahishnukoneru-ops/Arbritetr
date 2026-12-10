@@ -3,6 +3,7 @@
 Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the top of "To do".
 
 ## To do
+0. Payments: phases 1 to 4 are built and pushed by the owner session (credit lots, Stripe Checkout in test mode, signed webhook, wallet page, Connect cash-out, demo buttons). Remaining for the agent: review `lib/credits.js`, `lib/payments.js` and their tests for bugs and edge cases (races, rounding, refunds after cash-out, deleted accounts), keep `PAYMENTS.md` accurate, and check the wallet page at phone width and in other languages. Never add real keys or weaken a safety rule in `PAYMENTS.md`.
 1. Translations: all 440 phrases are done in 12 languages. When you add new on-screen English text, add it to `i18n/keys.json` and to every `public/lang/*.js`, then run `node i18n/check.mjs es fr de pt zh ja ko vi ar hi ru tl`.
 2. Look at every page in several languages, especially Arabic (right to left), Russian and German (long words), at phone and desktop width. Fix overflow and cut-off text. Add keys for any English text still showing.
 4. Location now comes from the device automatically (no typed area, `startLocation()` in `public/app.js`). Check the sell page note, the nearest sort, distances in km and miles, and that wanted ads, project mode and matches respect the distance. Coordinates must never be sent to other people (a test covers `/listings`; extend it to every endpoint that returns listings).
