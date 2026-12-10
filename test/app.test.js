@@ -18,6 +18,7 @@ async function start(t) {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   t.after(() => server.close());
   const base = `http://127.0.0.1:${server.address().port}`;
+  globalThis.__base = base;
 
   function client() {
     let cookie = '';
@@ -38,6 +39,13 @@ async function start(t) {
   }
   const credits = async (c) => (await c('/me')).data.user.credits;
   return { db, client, as, credits };
+}
+
+
+async function startWithBase(t) {
+  const ctx = await start(t);
+  const server = [...(globalThis.__servers ?? [])].at(-1);
+  return { ...ctx, base: globalThis.__base };
 }
 
 const swap = { recipientId: 3, wantListing: 2, giveListing: 1, credits: 0, spot: 'library' };
@@ -673,4 +681,96 @@ test('credits from free sources never become cashable', async (t) => {
   db.exec('UPDATE credit_lots SET release_at = 1');
   assert.equal(balances(db, 3).cashable, 0);
   assert.equal(db.prepare('SELECT COUNT(*) n FROM credit_lots').get().n, 0);
+});
+
+test('buying credits: bundles, test-key rule, signed idempotent webhook, refund takes them back', async (t) => {
+  const crypto = await import('node:crypto');
+  const payments = await import('../lib/payments.js');
+  const { balances } = await import('../lib/credits.js');
+  const { db, base, as } = await startWithBase(t);
+  const sam = await as('sam@demo.test');
+  assert.deepEqual(payments.priceOf(10), { credits: 10, baseCents: 500, feeCents: 50, totalCents: 550 });
+  const wallet = (await sam('/wallet')).data;
+  assert.equal(wallet.cardsOn, false);
+  assert.deepEqual(wallet.bundles.map((b) => b.credits), [10, 25, 50, 100]);
+  assert.equal((await sam('/wallet/checkout', { credits: 10 })).status, 503);
+
+  process.env.STRIPE_SECRET_KEY = 'sk_live_not_allowed';
+  assert.equal(payments.paymentsConfigured(), false, 'live keys are refused');
+  process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
+  process.env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  const calls = [];
+  const old = payments.setStripe(async (method, path, params) => { calls.push({ method, path, params }); return { id: 'cs_test_1', url: 'https://stripe.test/pay' }; });
+  try {
+    assert.equal((await sam('/wallet/checkout', { credits: 7 })).status, 400);
+    const made = await sam('/wallet/checkout', { credits: 10 });
+    assert.equal(made.data.url, 'https://stripe.test/pay');
+    const items = calls[0].params.line_items;
+    assert.equal(items[0].price_data.unit_amount, 500);
+    assert.equal(items[1].price_data.unit_amount, 50);
+    assert.equal(calls[0].params.metadata.user_id, '2');
+
+    const send = (event, signed = true, secret = 'whsec_test') => {
+      const raw = JSON.stringify(event);
+      const ts = Math.floor(Date.now() / 1000);
+      const sig = crypto.createHmac('sha256', secret).update(`${ts}.${raw}`).digest('hex');
+      return fetch(`${base}/api/stripe/webhook`, { method: 'POST', headers: { 'stripe-signature': signed ? `t=${ts},v1=${sig}` : 'junk' }, body: raw });
+    };
+    const paid = { id: 'evt_1', type: 'checkout.session.completed', data: { object: { id: 'cs_test_1', payment_status: 'paid', payment_intent: 'pi_1', currency: 'eur', metadata: { user_id: '2', credits: '10' } } } };
+    assert.equal((await send(paid, false)).status, 400);
+    assert.equal((await send(paid, true, 'whsec_wrong')).status, 400);
+    assert.equal((await send(paid)).status, 200);
+    assert.equal(balances(db, 2).bought, 10);
+    assert.equal(balances(db, 2).total, 15);
+    assert.equal((await send(paid)).status, 200);
+    assert.equal(balances(db, 2).total, 15, 'the same event never credits twice');
+    // An event that says something different from our own record is ignored.
+    db.prepare("INSERT INTO purchases (session_id, user_id, credits, cents, status, created) VALUES ('cs_test_2', 2, 10, 550, 'pending', 1)").run();
+    await send({ ...paid, id: 'evt_2', data: { object: { ...paid.data.object, id: 'cs_test_2', metadata: { user_id: '2', credits: '100' } } } });
+    assert.equal(balances(db, 2).total, 15);
+
+    // Refund: unspent credits are taken back.
+    await send({ id: 'evt_3', type: 'charge.refunded', data: { object: { payment_intent: 'pi_1' } } });
+    assert.equal(balances(db, 2).bought, 0);
+    assert.equal(balances(db, 2).total, 5);
+    assert.equal(db.prepare('SELECT cashout_blocked FROM users WHERE id = 2').get().cashout_blocked, 0);
+  } finally {
+    payments.setStripe(old);
+    delete process.env.STRIPE_SECRET_KEY;
+    delete process.env.STRIPE_WEBHOOK_SECRET;
+  }
+});
+
+test('a refund after the credits were spent blocks cash-out for that person', async (t) => {
+  const payments = await import('../lib/payments.js');
+  const crypto = await import('node:crypto');
+  const { db, base } = await startWithBase(t);
+  const { addBought } = await import('../lib/credits.js');
+  process.env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  try {
+    db.prepare("INSERT INTO purchases (session_id, user_id, credits, cents, status, payment_intent, created) VALUES ('cs_x', 2, 10, 550, 'paid', 'pi_x', 1)").run();
+    addBought(db, 2, 10, Date.now(), 'cs_x');
+    db.prepare('UPDATE credit_lots SET amount_left = 4 WHERE purchase_id = ?').run('cs_x'); // 6 already spent
+    const raw = JSON.stringify({ id: 'evt_9', type: 'charge.dispute.created', data: { object: { payment_intent: 'pi_x' } } });
+    const ts = Math.floor(Date.now() / 1000);
+    const sig = crypto.createHmac('sha256', 'whsec_test').update(`${ts}.${raw}`).digest('hex');
+    assert.equal((await fetch(`${base}/api/stripe/webhook`, { method: 'POST', headers: { 'stripe-signature': `t=${ts},v1=${sig}` }, body: raw })).status, 200);
+    assert.equal(db.prepare('SELECT cashout_blocked FROM users WHERE id = 2').get().cashout_blocked, 1);
+    assert.equal(db.prepare('SELECT status FROM purchases WHERE session_id = ?').get('cs_x').status, 'reversed');
+  } finally { delete process.env.STRIPE_WEBHOOK_SECRET; }
+  assert.ok(payments);
+});
+
+test('the demo-only buy route does not exist when demo mode is off', async (t) => {
+  const db = openDb();
+  seedDemo(db);
+  const server = createApp(db, { demo: false });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const login = await fetch(`${base}/api/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'sam@demo.test', password: DEMO_PASSWORD }) });
+  const cookie = login.headers.get('set-cookie').split(';')[0];
+  const res = await fetch(`${base}/api/wallet/demo-buy`, { method: 'POST', headers: { 'Content-Type': 'application/json', cookie }, body: JSON.stringify({ credits: 10 }) });
+  assert.equal(res.status, 404);
+  assert.equal(db.prepare('SELECT credits FROM users WHERE id = 2').get().credits, 5);
 });
