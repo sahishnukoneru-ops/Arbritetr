@@ -519,4 +519,9 @@ export default {
 "Weight (lb)": "Poids (lb)",
 "What you want in return": "Ce que tu veux en échange",
 "Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.": "Ouvert aux enseignants du monde entier. Les e-mails scolaires se terminant par .edu, .ac.xx, .edu.xx ou .sch.uk, les e-mails de districts américains et les universités d’une liste publique sont acceptés. Toute autre école peut utiliser « Demander mon école » ci-dessous, et un administrateur la vérifie.",
+"Length (cm)": "Longueur (cm)",
+"Width (cm)": "Largeur (cm)",
+"Thickness (cm)": "Épaisseur (cm)",
+"Width (cm, optional)": "Largeur (cm, facultatif)",
+"Thickness (cm, optional)": "Épaisseur (cm, facultatif)",
 };

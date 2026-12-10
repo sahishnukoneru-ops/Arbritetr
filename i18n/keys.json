@@ -518,5 +518,10 @@
 "School name",
 "Weight (lb)",
 "What you want in return",
-"Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it."
+"Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.",
+"Length (cm)",
+"Width (cm)",
+"Thickness (cm)",
+"Width (cm, optional)",
+"Thickness (cm, optional)"
 ]

@@ -76,6 +76,7 @@ const empty = (title, why, action) => el('div', { class: 'empty' }, el('h3', {},
 const needSignIn = () => [heading('Your account'), empty('Sign in first', 'Browsing is open to everyone. Trading and listing need an account.', linkButton('Sign in or join', '#/signin', 'main'))];
 // Text typed by people is wrapped like this, so the translator never touches it.
 const typed = (text) => el('span', { 'data-user': true }, text);
+const lbl = (t) => (units() === 'metric' ? t.replace('(in', '(cm') : t);
 const creditsText = (n) => `${n} ${n === 1 ? 'credit' : 'credits'}`;
 const choices = (legend, name, options, value) => el('fieldset', { class: 'choices wide' }, el('legend', {}, legend),
   options.map(([v, t]) => el('label', { class: 'choice' },
@@ -251,9 +252,9 @@ async function homePage() {
   const sort = select('Sort by', 'sort', [['', 'Newest'], ['credits', 'Fewest credits'], ...(state.where ? [['near', 'Nearest']] : [])], f.sort);
   const radius = state.where ? select('Distance', 'radius', radiusOptions(), state.radius) : null;
   const sizeFields = [
-    field('Length (in)', 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
-    field('Width (in)', 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
-    field('Thickness (in)', 'thickness', { type: 'number', step: 'any', min: 0.01, value: f.thickness }),
+    field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
+    field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
+    field(lbl('Thickness (in)'), 'thickness', { type: 'number', step: 'any', min: 0.01, value: f.thickness }),
   ];
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
@@ -509,9 +510,9 @@ function photoUploader() {
 }
 
 const sizeInputs = () => [
-  field('Length (in)', 'length', { type: 'number', step: 'any', min: 0.1, required: true }),
-  field('Width (in, optional)', 'width', { type: 'number', step: 'any', min: 0.1 }),
-  field('Thickness (in, optional)', 'thickness', { type: 'number', step: 'any', min: 0.01 }),
+  field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, required: true }),
+  field(lbl('Width (in, optional)'), 'width', { type: 'number', step: 'any', min: 0.1 }),
+  field(lbl('Thickness (in, optional)'), 'thickness', { type: 'number', step: 'any', min: 0.01 }),
 ];
 const dimensionFields = () => [select('Material', 'material', materialOptions()), ...sizeInputs()];
 
@@ -755,9 +756,9 @@ function projectPage() {
   const addRow = ([material, length, width, thickness, count] = [state.materials[0], '', '', '', 1]) => {
     const row = el('div', { class: 'piece fields' },
       select('Material', 'material', materialOptions(), material),
-      field('Length (in)', 'length', { type: 'number', step: 'any', min: 0.1, required: true, value: fieldNumber(length) }),
-      field('Width (in)', 'width', { type: 'number', step: 'any', min: 0.1, value: fieldNumber(width) }),
-      field('Thickness (in)', 'thickness', { type: 'number', step: 'any', min: 0.01, value: fieldNumber(thickness) }),
+      field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, required: true, value: fieldNumber(length) }),
+      field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: fieldNumber(width) }),
+      field(lbl('Thickness (in)'), 'thickness', { type: 'number', step: 'any', min: 0.01, value: fieldNumber(thickness) }),
       field('How many', 'count', { type: 'number', min: 1, max: 12, required: true, value: count }),
       textButton('Remove', () => row.remove()));
     rows.append(row);

@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (third run)
+- Task 3 (part): size fields (sell form, filters, wanted ads, edit) said "(in)" even with metric on, while the typed value was already converted. They now say "(cm)". 5 new phrases in keys.json and all 12 languages (unit word swapped from the existing translation, not reviewed by a native speaker). `npm test` 33/33 and `node i18n/check.mjs` 0 problems on Node 22.23.5. Not viewed in a browser. Still unchecked in task 3: admin screens, teacher wishlist, counter offer. Lead only.
+
 ## 2026-12-10 (second run)
 - Task 3 (part): the sell form asked for weight in lb even with metric on. It now asks in kg (new phrase "Estimated weight (kg)" in keys.json and all 12 languages; typed value is still converted to pounds before saving). `npm test` 33/33 and `node i18n/check.mjs` 0 problems on Node 22.23.5. Not viewed in a browser. Rest of task 3 (admin screens, teacher wishlist, wanted ads, counter offer) not checked. Lead only.
 

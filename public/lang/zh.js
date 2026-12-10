@@ -519,4 +519,9 @@ export default {
 "Weight (lb)": "重量 (lb)",
 "What you want in return": "你想换什么",
 "Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.": "面向全球教师开放。接受以 .edu、.ac.xx、.edu.xx 或 .sch.uk 结尾的学校邮箱、美国学区邮箱以及公开名单中的大学。其他学校可使用下方的“申请添加我的学校”，由管理员审核。",
+"Length (cm)": "长度（厘米）",
+"Width (cm)": "宽度（厘米）",
+"Thickness (cm)": "厚度（厘米）",
+"Width (cm, optional)": "宽度（厘米，选填）",
+"Thickness (cm, optional)": "厚度（厘米，选填）",
 };

@@ -519,4 +519,9 @@ export default {
 "Weight (lb)": "무게 (lb)",
 "What you want in return": "받고 싶은 것",
 "Open to teachers anywhere. School emails ending in .edu, .ac.xx, .edu.xx or .sch.uk, US district emails and universities on a public list are accepted. Any other school can use Request my school below, and an admin checks it.": "전 세계 교사가 이용할 수 있습니다. .edu, .ac.xx, .edu.xx, .sch.uk로 끝나는 학교 이메일, 미국 학군 이메일, 공개 목록에 있는 대학을 받습니다. 그 밖의 학교는 아래 「내 학교 요청」을 사용하면 관리자가 확인합니다.",
+"Length (cm)": "길이(센티미터)",
+"Width (cm)": "너비(센티미터)",
+"Thickness (cm)": "두께(센티미터)",
+"Width (cm, optional)": "너비(센티미터, 선택)",
+"Thickness (cm, optional)": "두께(센티미터, 선택)",
 };
