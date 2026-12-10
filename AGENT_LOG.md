@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-10 (eleventh run)
+- Audit (phone layout, wallet): signed in as a demo account in headless Chromium, wallet page at 375px in English, Arabic and German and at 1280px in Russian: no sideways scroll. Viewed the German 375px screenshot only (balance cards stack cleanly). Buy and cash-out forms were not exercised, no real phone. No code changed. `npm test` 43/43 on Node 22.23.5. Lead only.
+
 ## 2026-12-10 (tenth run)
 - Merged main into agent/next (conflicts in keys.json, app.js, 12 language files resolved by keeping both sides; the privacy text now has the Stripe line and the reworded browser/outside-services lines; two superseded phrases dropped from keys.json). `node i18n/check.mjs` 0 problems. The credentials file named earlier is no longer in main's tree (still in history; owner should still revoke that app password).
 - Task 0 (review of lib/credits.js and lib/payments.js): found one real bug. In `cashOut`, if the Stripe transfer succeeded but the follow-up database write failed, the catch block gave the credits back, so the same credits could be cashed out twice. Split it: only a failed transfer restores credits; a database error after a successful transfer now surfaces without restoring. Not covered by a new test (needs a failing database write); an unclear Stripe timeout still restores credits, which could in theory pay twice, and is left for the owner to decide. Wallet page at phone width and in other languages not checked. `npm test` 42/42 on Node 22.23.5. Lead only.
