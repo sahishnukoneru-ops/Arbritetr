@@ -854,4 +854,5 @@ export default {
 "Offer sent": "オファーを送信済み",
 "See your offers": "自分のオファーを見る",
 "Recently viewed": "最近見た商品"
+"Skip to content": "コンテンツへスキップ",
 };

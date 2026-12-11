@@ -854,4 +854,5 @@ export default {
 "Offer sent": "تم إرسال العرض",
 "See your offers": "اطّلع على عروضك",
 "Recently viewed": "تمت مشاهدتها مؤخرًا"
+"Skip to content": "تخطَّ إلى المحتوى",
 };

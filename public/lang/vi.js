@@ -853,4 +853,5 @@ export default {
 "Common reasons": "Lý do thường gặp",
 "Offer sent": "Đã gửi đề nghị",
 "Recently viewed": "Đã xem gần đây"
+"Skip to content": "Bỏ qua đến nội dung",
 };

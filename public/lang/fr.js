@@ -854,4 +854,5 @@ export default {
 "Offer sent": "Offre envoyée",
 "Condition guide": "Guide de l’état",
 "Recently viewed": "Vus récemment"
+"Skip to content": "Aller au contenu",
 };

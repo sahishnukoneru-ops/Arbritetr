@@ -853,4 +853,5 @@ export default {
 "Common reasons": "आम कारण",
 "Offer sent": "ऑफ़र भेज दिया गया",
 "Recently viewed": "हाल ही में देखे गए"
+"Skip to content": "सामग्री पर जाएँ",
 };

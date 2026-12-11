@@ -855,4 +855,5 @@ export default {
 "See your offers": "Посмотреть ваши предложения",
 "Condition guide": "Описание состояния",
 "Recently viewed": "Недавно просмотренные"
+"Skip to content": "Перейти к содержимому",
 };

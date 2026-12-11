@@ -854,4 +854,5 @@ export default {
 "Offer sent": "Angebot gesendet",
 "Condition guide": "Zustandsführer",
 "Recently viewed": "Zuletzt angesehen"
+"Skip to content": "Zum Inhalt springen",
 };

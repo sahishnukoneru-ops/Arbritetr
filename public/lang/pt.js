@@ -853,4 +853,5 @@ export default {
 "Common reasons": "Motivos comuns",
 "Offer sent": "Oferta enviada",
 "Recently viewed": "Vistos recentemente"
+"Skip to content": "Ir para o conteúdo",
 };

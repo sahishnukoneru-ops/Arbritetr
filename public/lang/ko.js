@@ -853,4 +853,5 @@ export default {
 "Common reasons": "자주 쓰는 사유",
 "Offer sent": "제안 보냄",
 "Recently viewed": "최근 본 항목"
+"Skip to content": "본문으로 건너뛰기",
 };

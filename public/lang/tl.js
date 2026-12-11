@@ -854,4 +854,5 @@ export default {
 "Offer sent": "Naipadala ang alok",
 "See your offers": "Tingnan ang iyong mga alok",
 "Recently viewed": "Kamakailang tiningnan"
+"Skip to content": "Lumaktaw sa nilalaman",
 };

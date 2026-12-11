@@ -854,4 +854,5 @@ export default {
 "Offer sent": "已发送报价",
 "Condition guide": "成色说明",
 "Recently viewed": "最近浏览"
+"Skip to content": "跳到内容",
 };
