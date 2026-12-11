@@ -228,6 +228,8 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .gallery button { flex: none; padding: 0; border: 2px solid transparent; border-radius: var(--r-control); background: none; cursor: pointer; }
 .gallery button[aria-pressed="true"] { border-color: var(--indigo); }
 .gallery img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; display: block; }
+/* Keeps the label and its separator from splitting across lines. */
+.new-member { font-weight: 600; white-space: nowrap; }
 .trader { color: var(--muted); font-size: var(--t-15); margin: 0 0 var(--s-16); }
 .trader-checks { list-style: none; padding: 0; margin: calc(-1 * var(--s-8)) 0 var(--s-16); display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-16); color: var(--muted); font-size: var(--t-15); }
 .specs { display: grid; grid-template-columns: auto 1fr; margin: 0 0 var(--s-16); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-4) var(--s-16); }

@@ -468,7 +468,7 @@ const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.tit
 /* ---------- item page ---------- */
 
 async function itemPage(id) {
-  const { item, similar, ownerSwaps, ownerRating, ownerVerified } = await api(`/listings/${id}`);
+  const { item, similar, ownerSwaps, ownerNew, ownerRating, ownerVerified } = await api(`/listings/${id}`);
   recordRecent(item.id);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
@@ -594,6 +594,7 @@ async function itemPage(id) {
         el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', {}, wantsText(item.wants))),
         el('p', { class: 'trader' }, item.owner
           ? [el('a', { href: `#/trader/${item.owner_id}` }, who(item.owner)), ' · ', fill(ownerSwaps === 1 ? '{0} completed trade' : '{0} completed trades', ltr(ownerSwaps)),
+            ownerNew && [' · ', el('span', { class: 'new-member' }, 'New member')],
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
         agoLine(item),
@@ -1359,10 +1360,11 @@ function legalPage(which) {
 }
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, rating, listings, active } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, listings, active } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
+      newMember && [' · ', el('span', { class: 'new-member' }, 'New member')],
       rating && [' · ', fill('{0} of 5 stars ({1})', ltr(rating.average), ltr(rating.count))]),
     active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
     el('h2', {}, 'Open listings'),

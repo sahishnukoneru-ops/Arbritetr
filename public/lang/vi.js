@@ -863,4 +863,5 @@ export default {
 "Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Mang theo túi vải. Vải, dây thừng và dây điện dễ mang nhất khi cuộn lại.",
 "Bring a small box or bag so loose pieces do not get lost.": "Mang theo hộp hoặc túi nhỏ để không làm mất các chi tiết rời.",
 "Bring a bag and check the item together before you swap.": "Mang theo túi và cùng kiểm tra món đồ trước khi trao đổi.",
+"New member": "Thành viên mới",
 };

@@ -951,6 +951,20 @@ test('last active is a coarse bucket, never an exact time', async () => {
   assert.equal(activityBucket(null, now), null);
 });
 
+test('newMember is true with no completed trades or a fresh account, and false for an old active one', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  const ids = db.prepare('SELECT id FROM users WHERE id > 1').all().map((u) => u.id);
+  for (const id of ids) {
+    const r = (await sam(`/users/${id}/profile`)).data;
+    assert.equal(r.newMember, r.completed === 0, 'created is 0 for demo accounts, so trades decide');
+    db.prepare('UPDATE users SET created = ? WHERE id = ?').run(Date.now() - 3 * 86400000, id);
+    assert.equal((await sam(`/users/${id}/profile`)).data.newMember, true, 'under 14 days');
+    db.prepare('UPDATE users SET created = ? WHERE id = ?').run(Date.now() - 30 * 86400000, id);
+    assert.equal((await sam(`/users/${id}/profile`)).data.newMember, r.completed === 0);
+  }
+});
+
 test('saved items are private, can be removed, and never leak coordinates', async (t) => {
   const { as } = await start(t);
   const sam = await as('sam@demo.test');

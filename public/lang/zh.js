@@ -864,4 +864,5 @@ export default {
 "Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "带一个布袋。布料、绳子和电线卷起来最方便携带。",
 "Bring a small box or bag so loose pieces do not get lost.": "带一个小盒子或袋子，避免零散的小件丢失。",
 "Bring a bag and check the item together before you swap.": "带上袋子，交换前一起检查物品。",
+"New member": "新成员",
 };

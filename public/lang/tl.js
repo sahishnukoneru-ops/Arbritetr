@@ -864,4 +864,5 @@ export default {
 "Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Magdala ng bag. Mas madaling dalhin ang tela, lubid at alambre kung nakarolyo.",
 "Bring a small box or bag so loose pieces do not get lost.": "Magdala ng maliit na kahon o supot para hindi mawala ang maliliit na piraso.",
 "Bring a bag and check the item together before you swap.": "Magdala ng bag at suriin nang magkasama ang gamit bago magpalitan.",
+"New member": "Bagong miyembro",
 };

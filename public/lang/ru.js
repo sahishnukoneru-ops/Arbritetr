@@ -865,4 +865,5 @@ export default {
 "Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Возьмите сумку. Ткань, верёвку и провод удобнее носить свёрнутыми.",
 "Bring a small box or bag so loose pieces do not get lost.": "Возьмите небольшую коробку или пакет, чтобы не потерять мелкие детали.",
 "Bring a bag and check the item together before you swap.": "Возьмите сумку и вместе осмотрите вещь перед обменом.",
+"New member": "Новый участник",
 };

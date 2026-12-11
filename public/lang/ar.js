@@ -864,4 +864,5 @@ export default {
 "Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "أحضر حقيبة قماشية. القماش والحبل والسلك أسهل في النقل ملفوفة.",
 "Bring a small box or bag so loose pieces do not get lost.": "أحضر صندوقًا أو كيسًا صغيرًا حتى لا تضيع القطع الصغيرة.",
 "Bring a bag and check the item together before you swap.": "أحضر كيسًا وافحصا الغرض معًا قبل التبادل.",
+"New member": "عضو جديد",
 };

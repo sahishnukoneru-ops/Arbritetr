@@ -864,4 +864,5 @@ export default {
 "Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Apporte un sac. Le tissu, la corde et le fil se transportent mieux roulés ou enroulés.",
 "Bring a small box or bag so loose pieces do not get lost.": "Apporte une petite boîte ou un sac pour ne pas perdre les pièces en vrac.",
 "Bring a bag and check the item together before you swap.": "Apporte un sac et examinez l’objet ensemble avant d’échanger.",
+"New member": "Nouveau membre",
 };

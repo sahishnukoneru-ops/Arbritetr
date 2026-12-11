@@ -863,4 +863,5 @@ export default {
 "Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "एक थैला लाएँ। कपड़ा, रस्सी और तार लपेटकर ले जाना आसान होता है।",
 "Bring a small box or bag so loose pieces do not get lost.": "छोटे खुले हिस्से खो न जाएँ, इसलिए एक छोटा डिब्बा या थैली लाएँ।",
 "Bring a bag and check the item together before you swap.": "एक थैला लाएँ और अदला-बदली से पहले साथ मिलकर चीज़ जाँचें।",
+"New member": "नया सदस्य",
 };
