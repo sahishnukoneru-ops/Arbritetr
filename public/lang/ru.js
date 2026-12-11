@@ -809,7 +809,7 @@ export default {
 "This trader has no open listings.": "У этого пользователя нет открытых объявлений.",
 "Share link": "Поделиться ссылкой",
 "Link copied.": "Ссылка скопирована.",
-"Copy this link: ": "Скопируйте эту ссылку: ",
+"Copy this link:": "Скопируйте эту ссылку: ",
 "Save": "Сохранить",
 "Saved": "Сохранено",
 "Saved items": "Сохранённые вещи",
@@ -842,4 +842,13 @@ export default {
 "Good: used a little, no damage that affects use.": "Хорошее: немного использовалось, повреждений, мешающих применению, нет.",
 "Used: clear wear or marks, still usable. Check the photos.": "Б/у: заметный износ или следы, но пригодно. Посмотрите фото.",
 "Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "Безопасность: встречайтесь в общественном месте, осмотрите вещь до подтверждения и никогда не отправляйте и не просите деньги.",
+"Last active today": "Был активен сегодня",
+"Last active this week": "Был активен на этой неделе",
+"Last active this month": "Был активен в этом месяце",
+"Last active over a month ago": "Был активен более месяца назад",
+"Prohibited item": "Запрещённый предмет",
+"Looks like a scam": "Похоже на мошенничество",
+"Wrong photos": "Неверные фото",
+"Asks for money": "Просит деньги",
+"Common reasons": "Частые причины"
 };

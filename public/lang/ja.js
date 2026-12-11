@@ -809,7 +809,7 @@ export default {
 "This trader has no open listings.": "このユーザーに公開中の出品はありません。",
 "Share link": "リンクを共有",
 "Link copied.": "リンクをコピーしました。",
-"Copy this link: ": "このリンクをコピー：",
+"Copy this link:": "このリンクをコピー：",
 "Save": "保存",
 "Saved": "保存済み",
 "Saved items": "保存したアイテム",
@@ -842,4 +842,13 @@ export default {
 "Good: used a little, no damage that affects use.": "良好：少し使用、使用に支障のある傷みなし。",
 "Used: clear wear or marks, still usable. Check the photos.": "中古：目立つ使用感や傷があるが使用可能。写真を確認してください。",
 "Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "取引の安全：公共の場所で会い、確認前に品物を点検し、お金の送受信や要求は絶対にしないでください。",
+"Last active today": "今日アクティブ",
+"Last active this week": "今週アクティブ",
+"Last active this month": "今月アクティブ",
+"Last active over a month ago": "1か月以上前にアクティブ",
+"Prohibited item": "禁止されている品物",
+"Looks like a scam": "詐欺のようだ",
+"Wrong photos": "写真が違う",
+"Asks for money": "お金を要求される",
+"Common reasons": "よくある理由"
 };

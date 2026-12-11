@@ -809,7 +809,7 @@ export default {
 "This trader has no open listings.": "Walang bukas na listing ang user na ito.",
 "Share link": "I-share ang link",
 "Link copied.": "Nakopya na ang link.",
-"Copy this link: ": "Kopyahin ang link na ito: ",
+"Copy this link:": "Kopyahin ang link na ito: ",
 "Save": "I-save",
 "Saved": "Naka-save",
 "Saved items": "Mga naka-save na item",
@@ -842,4 +842,13 @@ export default {
 "Good: used a little, no damage that affects use.": "Maganda: bahagyang nagamit, walang pinsalang makakaapekto sa gamit.",
 "Used: clear wear or marks, still usable. Check the photos.": "Gamit na: malinaw ang gasgas o marka, magagamit pa. Tingnan ang mga larawan.",
 "Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "Kaligtasan: magkita sa pampublikong lugar, suriin ang item bago kumpirmahin, at huwag magpadala o humingi ng pera.",
+"Last active today": "Aktibo ngayong araw",
+"Last active this week": "Aktibo ngayong linggo",
+"Last active this month": "Aktibo ngayong buwan",
+"Last active over a month ago": "Aktibo mahigit isang buwan na ang nakalipas",
+"Prohibited item": "Bawal na gamit",
+"Looks like a scam": "Mukhang scam",
+"Wrong photos": "Maling mga larawan",
+"Asks for money": "Humihingi ng pera",
+"Common reasons": "Karaniwang dahilan"
 };

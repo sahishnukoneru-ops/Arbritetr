@@ -160,3 +160,8 @@ Newest first.
 - Researcher 1 (from own knowledge, no web browsing): 5 new ideas added. Researcher 2 (headless Chromium check): had not reported when this was written; nothing recorded from it.
 - A first batch of 3 developers started from old `main` and rebuilt meeting-spot chips, sell checklist and focus rings that already existed on agent/next; that work was discarded. Playwright was not available to the developers, so none of the new UI was viewed.
 - Researcher 2 (report arrived after the push): headless Chromium at 375px in en, ar, de on home, sort buttons, item, photo viewer, trader, mine, wanted. No console errors, no page-level sideways scroll. Found an untranslated share-link toast, a toast that outlives navigation, and a probable reversed size in Arabic wanted ads; all listed in TASKS.md Ideas. Not checked: signed-out, desktop, trade chat, Nearest sort, saved state. The three new features of this run were not in that check.
+
+## 2026-12-11 (run 5)
+- Merged main into agent/next (pushed first). Shipped: share toast fix + Arabic wanted sizes (Dev A), report reason chips (Dev B), trader "Last active" line + test (Dev C). `npm test` 51/51 on Node 22.23.5; i18n check 0 problems.
+- Researcher 1: added 4 ideas from own knowledge (no web search ran). Researcher 2 (headless Chromium check): had not reported when this was written.
+- Not verified: none of the new UI was viewed in a browser; translations are machine-written. Developers shared files with Python/sed edits and one stash; lead checked the combined diff and tests after.

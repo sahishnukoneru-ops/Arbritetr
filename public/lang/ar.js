@@ -809,7 +809,7 @@ export default {
 "This trader has no open listings.": "ليس لدى هذا المستخدم إعلانات مفتوحة.",
 "Share link": "مشاركة الرابط",
 "Link copied.": "تم نسخ الرابط.",
-"Copy this link: ": "انسخ هذا الرابط: ",
+"Copy this link:": "انسخ هذا الرابط: ",
 "Save": "حفظ",
 "Saved": "تم الحفظ",
 "Saved items": "العناصر المحفوظة",
@@ -842,4 +842,13 @@ export default {
 "Good: used a little, no damage that affects use.": "جيد: استُخدم قليلاً دون ضرر يؤثر على الاستخدام.",
 "Used: clear wear or marks, still usable. Check the photos.": "مستعمل: علامات استخدام واضحة لكنه صالح للاستخدام. تحقق من الصور.",
 "Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "أمان التبادل: التقِ في مكان عام، افحص الغرض قبل التأكيد، ولا ترسل المال ولا تطلبه أبداً.",
+"Last active today": "نشط اليوم",
+"Last active this week": "نشط هذا الأسبوع",
+"Last active this month": "نشط هذا الشهر",
+"Last active over a month ago": "كان نشطًا قبل أكثر من شهر",
+"Prohibited item": "غرض محظور",
+"Looks like a scam": "يبدو احتيالاً",
+"Wrong photos": "صور غير صحيحة",
+"Asks for money": "يطلب مالاً",
+"Common reasons": "أسباب شائعة"
 };

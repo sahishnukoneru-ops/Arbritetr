@@ -809,7 +809,7 @@ export default {
 "This trader has no open listings.": "Ce membre n'a aucune annonce ouverte.",
 "Share link": "Partager le lien",
 "Link copied.": "Lien copié.",
-"Copy this link: ": "Copiez ce lien : ",
+"Copy this link:": "Copiez ce lien : ",
 "Save": "Enregistrer",
 "Saved": "Enregistré",
 "Saved items": "Articles enregistrés",
@@ -842,4 +842,13 @@ export default {
 "Good: used a little, no damage that affects use.": "Bon : peu utilisé, aucun dommage gênant l'usage.",
 "Used: clear wear or marks, still usable. Check the photos.": "Usagé : usure ou marques visibles, encore utilisable. Regardez les photos.",
 "Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "Sécurité : rencontrez-vous dans un lieu public, examinez l'article avant de confirmer, et n'envoyez ni ne demandez jamais d'argent.",
+"Last active today": "Actif aujourd’hui",
+"Last active this week": "Actif cette semaine",
+"Last active this month": "Actif ce mois-ci",
+"Last active over a month ago": "Actif il y a plus d’un mois",
+"Prohibited item": "Objet interdit",
+"Looks like a scam": "Ressemble à une arnaque",
+"Wrong photos": "Mauvaises photos",
+"Asks for money": "Demande de l'argent",
+"Common reasons": "Motifs courants"
 };

@@ -789,7 +789,7 @@ async function wantedPage() {
       const picture = el('div', { class: 'art' }, art({ material: n.material }));
       return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` }, picture,
         el('h3', {}, own ? `You need ${materialWord(n.material)}` : `${n.owner} needs ${materialWord(n.material)}`),
-        el('p', { class: 'meta' }, size(n)),
+        el('p', { class: 'meta' }, el('bdi', { dir: 'ltr' }, size(n))),
         el('p', { 'data-user': true, dir: 'auto' }, n.note),
         own ? [
           el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
@@ -1278,10 +1278,20 @@ function signInPage() {
 
 function reportDialog(kind, targetId) {
   const dialog = $('dialog');
+  const reasons = ['Prohibited item', 'Looks like a scam', 'Wrong photos', 'Asks for money'];
+  const chips = el('div', { class: 'trades-filter', role: 'group', 'aria-label': 'Common reasons' }, reasons.map((r) => el('button', {
+    type: 'button', class: 'chip', 'aria-pressed': 'false',
+    onclick: (e) => {
+      const box = dialog.querySelector('textarea[name="reason"]');
+      box.value = translate(r);
+      chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === e.currentTarget)));
+      box.focus();
+    },
+  }, r)));
   dialog.replaceChildren(el('h2', {}, 'Report'), form('fields', async (d) => {
     await run(() => api('/reports', { kind, targetId, reason: d.reason }), 'Report sent to the admins.');
     dialog.close();
-  }, area('What happened?', 'reason', { required: true, maxlength: 500 }),
+  }, chips, area('What happened?', 'reason', { required: true, maxlength: 500 }),
   el('div', { class: 'row wide' }, submit('Send report'), button('Close', () => dialog.close(), 'line'))));
   dialog.showModal();
 }
@@ -1310,11 +1320,12 @@ function legalPage(which) {
 }
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, rating, listings } = await api(`/users/${id}/profile`);
+  const { trader, completed, rating, listings, active } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
       rating && [' · ', fill('{0} of 5 stars ({1})', ltr(rating.average), ltr(rating.count))]),
+    active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
 }
@@ -1468,6 +1479,11 @@ async function shareListing() {
     await navigator.clipboard.writeText(url);
     toast('Link copied.');
   } catch {
-    toast('Copy this link: ' + url);
+    // The words are translated on their own; the address is added after, so it is never altered.
+    linkToast = `${translate('Copy this link:').trim()} ${url}`;
+    toast(linkToast);
   }
 }
+// A copy-link message belongs to the page it was made on, so it goes when the route changes.
+let linkToast = '';
+addEventListener('hashchange', () => { if (linkToast && $('toast').textContent === linkToast) toast(''); linkToast = ''; });

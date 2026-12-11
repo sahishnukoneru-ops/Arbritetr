@@ -809,7 +809,7 @@ export default {
 "This trader has no open listings.": "该用户目前没有开放的商品。",
 "Share link": "分享链接",
 "Link copied.": "链接已复制。",
-"Copy this link: ": "请复制此链接：",
+"Copy this link:": "请复制此链接：",
 "Save": "收藏",
 "Saved": "已收藏",
 "Saved items": "已收藏的物品",
@@ -842,4 +842,13 @@ export default {
 "Good: used a little, no damage that affects use.": "良好：轻微使用，没有影响使用的损坏。",
 "Used: clear wear or marks, still usable. Check the photos.": "二手：有明显磨损或痕迹，仍可使用。请查看照片。",
 "Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "交易安全：在公共场所见面，确认前先检查物品，切勿汇款或索要钱款。",
+"Last active today": "今天活跃",
+"Last active this week": "本周活跃",
+"Last active this month": "本月活跃",
+"Last active over a month ago": "超过一个月前活跃",
+"Prohibited item": "违禁物品",
+"Looks like a scam": "像是骗局",
+"Wrong photos": "照片不符",
+"Asks for money": "要求付钱",
+"Common reasons": "常见原因"
 };

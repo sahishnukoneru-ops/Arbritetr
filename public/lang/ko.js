@@ -809,7 +809,7 @@ export default {
 "This trader has no open listings.": "이 사용자는 진행 중인 등록이 없습니다.",
 "Share link": "링크 공유",
 "Link copied.": "링크를 복사했어요.",
-"Copy this link: ": "이 링크를 복사하세요: ",
+"Copy this link:": "이 링크를 복사하세요: ",
 "Save": "저장",
 "Saved": "저장됨",
 "Saved items": "저장한 물품",
@@ -842,4 +842,13 @@ export default {
 "Good: used a little, no damage that affects use.": "좋음: 조금 사용했고 사용에 지장을 주는 손상이 없습니다.",
 "Used: clear wear or marks, still usable. Check the photos.": "중고: 뚜렷한 마모나 흔적이 있지만 사용 가능합니다. 사진을 확인하세요.",
 "Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "거래 안전: 공공장소에서 만나고, 확정하기 전에 물건을 확인하며, 돈을 보내거나 요구하지 마세요.",
+"Last active today": "오늘 활동",
+"Last active this week": "이번 주 활동",
+"Last active this month": "이번 달 활동",
+"Last active over a month ago": "한 달 넘게 전에 활동",
+"Prohibited item": "금지 품목",
+"Looks like a scam": "사기로 보임",
+"Wrong photos": "사진이 다름",
+"Asks for money": "돈을 요구함",
+"Common reasons": "자주 쓰는 사유"
 };

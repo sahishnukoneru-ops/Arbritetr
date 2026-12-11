@@ -29,15 +29,15 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer page: side-by-side "Your offer / Their item" summary card (photo, size, condition, credits) above Send (public/app.js, public/style.css). Fewer mistaken offers.
 - Pickup window chips (weekday evenings, weekends) on the sell page, shown on the item page (public/app.js, lib/market.js). Shows if schedules can work before offering.
 - Item page: "Measure check" line comparing size to a familiar object (public/app.js itemPage). Helps judge fit without a tape measure.
-- Report form: reason chips (Prohibited item, Looks like a scam, Wrong photos, Asks for money) (public/app.js report flow). Faster reports; moderators see why at a glance.
 - Item page: "Still available?" quick-message button with a preset first message (public/app.js itemPage). Saves a trader writing the first message.
-- Trader profile: "Last active" line (today / this week / over a month) from existing timestamps (lib/market.js, public/app.js). Tells a trader if an offer will be answered.
 - My listings: "Mark as pending" one tap with a Pending ribbon on cards (public/app.js, lib/market.js). Stops offers on items already promised.
 - My listings: "Bump" for open listings older than 14 days, once a week (public/app.js, lib/market.js). Keeps stale items findable.
-- Share link toast: translate the "Copy this link: " prefix and append the URL separately, and clear toasts on route change (public/app.js shareListing, toast). BUG found in run 4 in ar and de; the full string never matches the key.
-- Arabic wanted ads: size text shows as "cm 15.24" (reversed) and wraps; wrap sizes in bdi or dir=ltr (public/app.js wantedPage). Probable bug seen in a screenshot, not confirmed in code.
 - Photo viewer: "2 of 5" counter and swipe (public/app.js viewer, public/style.css). Buyers see how many photos exist.
 - Quick sort: short skeleton shimmer while load() runs (public/motion.css, public/app.js). Shows the sort took effect.
+- Sell page: "Pick up only / Can meet halfway" toggle shown as a chip on cards and the item page (public/app.js sellPage and listingCard, lib/market.js). Freecycle and Craigslist posts state handoff terms up front; saves a trader a chat before offering.
+- Item page: "Price check" line comparing the credits ask with the median of open listings of the same category (public/app.js itemPage, lib/market.js, uses existing listings only). Vinted-style fairness cue; no outside data and no money.
+- Trade page: "Handoff receipt" summary after both sides confirm (items, date, public spot, both first names) with a Print/Save button via window.print (public/app.js tradesPage, public/style.css print rules). Gives both traders a record, like Buy Nothing gifting threads.
+- Home: "Wanted near you" teaser row of up to 3 wanted ads that match the viewer's open listings, shown above the listings (public/app.js home, uses existing `matches` data). Depop/OLX style "people want this" prompt; helps traders offer what is already requested.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -50,6 +50,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 5 (Dec 11): share-link toast prefix now translated (key had a trailing space) and cleared on route change; Arabic wanted-ad sizes wrapped in bdi dir=ltr; report dialog has 4 reason chips; trader profile shows a coarse "Last active" bucket (today / week / month / older, no exact times; test added). 9 phrases in 12 languages. `npm test` 51/51, i18n check 0 problems. Not viewed in a browser: chips, toast clearing, Arabic sizes, Last active line.
 - Item page (Dec 11, run 4): tap-to-expand "Condition guide" and a one-line trade safety tip. 5 phrases in 12 languages. `npm test` 49/49. Not viewed in a browser; translations machine-written.
 - Trades page (Dec 11, run 4): Active / Waiting for me / Done filter chips with counts. 5 phrases in 12 languages. Not viewed in a browser; Arabic count display not checked.
 - Home (Dec 11, run 4): "Free to take" chip (0-credit listings, client-side filter). 1 phrase in 12 languages. Not viewed in a browser; no check that sample data has 0-credit listings.

@@ -937,6 +937,17 @@ test('trader profile shows name, trades, rating and open listings, never private
   assert.ok(res.data.listings.every((l) => l.owner_id === 3 && l.status === 'open'));
   assert.ok(!/"lat"|"lng"|email|dob|password/.test(text), 'no private fields');
   assert.equal((await sam('/users/9999/profile')).status, 404);
+  assert.ok([null, 'today', 'week', 'month', 'older'].includes(res.data.active));
+});
+
+test('last active is a coarse bucket, never an exact time', async () => {
+  const { activityBucket } = await import('../lib/market.js');
+  const now = Date.UTC(2026, 11, 11, 12), h = 3600000, d = 24 * h;
+  assert.equal(activityBucket(now - 2 * h, now), 'today');
+  assert.equal(activityBucket(now - 3 * d, now), 'week');
+  assert.equal(activityBucket(now - 15 * d, now), 'month');
+  assert.equal(activityBucket(now - 45 * d, now), 'older');
+  assert.equal(activityBucket(null, now), null);
 });
 
 test('saved items are private, can be removed, and never leak coordinates', async (t) => {

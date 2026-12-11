@@ -809,7 +809,7 @@ export default {
 "This trader has no open listings.": "इस व्यक्ति की कोई खुली लिस्टिंग नहीं है।",
 "Share link": "लिंक साझा करें",
 "Link copied.": "लिंक कॉपी हो गया।",
-"Copy this link: ": "यह लिंक कॉपी करें: ",
+"Copy this link:": "यह लिंक कॉपी करें: ",
 "Save": "सहेजें",
 "Saved": "सहेजा गया",
 "Saved items": "सहेजे गए आइटम",
@@ -842,4 +842,13 @@ export default {
 "Good: used a little, no damage that affects use.": "अच्छा: थोड़ा इस्तेमाल हुआ, उपयोग पर असर डालने वाली कोई क्षति नहीं।",
 "Used: clear wear or marks, still usable. Check the photos.": "इस्तेमाल किया हुआ: साफ घिसावट या निशान, फिर भी उपयोगी। तस्वीरें देखें।",
 "Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "लेन-देन सुरक्षा: सार्वजनिक जगह मिलें, पुष्टि से पहले वस्तु जाँचें, और कभी पैसे न भेजें न माँगें।",
+"Last active today": "आज सक्रिय",
+"Last active this week": "इस सप्ताह सक्रिय",
+"Last active this month": "इस महीने सक्रिय",
+"Last active over a month ago": "एक महीने से अधिक पहले सक्रिय",
+"Prohibited item": "प्रतिबंधित वस्तु",
+"Looks like a scam": "धोखाधड़ी जैसा लगता है",
+"Wrong photos": "गलत फ़ोटो",
+"Asks for money": "पैसे माँगता है",
+"Common reasons": "आम कारण"
 };

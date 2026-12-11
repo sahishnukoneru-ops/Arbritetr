@@ -809,7 +809,7 @@ export default {
 "This trader has no open listings.": "Người này chưa có tin nào đang mở.",
 "Share link": "Chia sẻ liên kết",
 "Link copied.": "Đã sao chép liên kết.",
-"Copy this link: ": "Hãy sao chép liên kết này: ",
+"Copy this link:": "Hãy sao chép liên kết này: ",
 "Save": "Lưu",
 "Saved": "Đã lưu",
 "Saved items": "Món đã lưu",
@@ -842,4 +842,13 @@ export default {
 "Good: used a little, no damage that affects use.": "Tốt: dùng ít, không hư hỏng ảnh hưởng đến việc sử dụng.",
 "Used: clear wear or marks, still usable. Check the photos.": "Đã dùng: có vết mòn hoặc dấu rõ ràng, vẫn dùng được. Hãy xem ảnh.",
 "Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "An toàn giao dịch: gặp ở nơi công cộng, kiểm tra món đồ trước khi xác nhận, và không bao giờ gửi hay đòi tiền.",
+"Last active today": "Hoạt động hôm nay",
+"Last active this week": "Hoạt động tuần này",
+"Last active this month": "Hoạt động tháng này",
+"Last active over a month ago": "Hoạt động hơn một tháng trước",
+"Prohibited item": "Món đồ bị cấm",
+"Looks like a scam": "Có vẻ là lừa đảo",
+"Wrong photos": "Ảnh không đúng",
+"Asks for money": "Đòi tiền",
+"Common reasons": "Lý do thường gặp"
 };
