@@ -799,4 +799,5 @@ export default {
 "Photo credits": "حقوق الصور",
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "صور الإعلانات التجريبية من ويكيميديا كومنز. المشاهد الإضافية لقطات مقرّبة مقتطعة من الصورة نفسها.",
 "Photo by {0}. License: {1}.": "الصورة بواسطة {0}. الترخيص: {1}.",
+"Photos": "صور",
 };

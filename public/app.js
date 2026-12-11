@@ -165,7 +165,8 @@ function locationChoice() {
 function listingCard(l) {
   const mine = state.me && l.owner_id === state.me.id;
   const flag = l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : null;
-  const picture = el('div', { class: 'art' }, art(l), flag && el('span', { class: 'flag' }, flag));
+  const picture = el('div', { class: 'art' }, art(l), flag && el('span', { class: 'flag' }, flag),
+    l.photo_count > 1 && el('span', { class: 'photo-count', title: translate('Photos') }, el('span', { class: 'sr' }, 'Photos'), ` ${l.photo_count}`));
   return el('article', { class: 'listing', 'data-card': true, 'data-id': `listing-${l.id}` },
     el('a', { href: `#/item/${l.id}`, onclick: () => { state.clicked = picture; } },
       picture,
@@ -413,6 +414,12 @@ async function itemPage(id) {
     onclick: (e) => {
       picture.replaceChildren(art({ ...item, photo: src }));
       for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
+    },
+    // Left and right arrows move between photos.
+    onkeydown: (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      const next = step && e.currentTarget.parentNode.children[i + step];
+      if (next) { e.preventDefault(); next.focus(); next.click(); }
     },
   }, el('img', { src, alt: '' }))));
   const spec = (k, v) => [el('dt', {}, k), el('dd', {}, v)];

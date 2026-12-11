@@ -799,4 +799,5 @@ export default {
 "Photo credits": "Fotonachweise",
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "Die Fotos der Beispielanzeigen stammen von Wikimedia Commons. Die zusätzlichen Ansichten sind Ausschnitte desselben Fotos.",
 "Photo by {0}. License: {1}.": "Foto von {0}. Lizenz: {1}.",
+"Photos": "Fotos",
 };

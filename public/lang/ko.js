@@ -799,4 +799,5 @@ export default {
 "Photo credits": "사진 출처",
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "샘플 게시물 사진은 위키미디어 공용에서 가져왔습니다. 추가 보기는 같은 사진을 잘라 확대한 것입니다.",
 "Photo by {0}. License: {1}.": "사진: {0}. 라이선스: {1}.",
+"Photos": "사진",
 };

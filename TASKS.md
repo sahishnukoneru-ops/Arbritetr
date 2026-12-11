@@ -10,8 +10,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Item page photos: swipe between photos on phones, arrow keys on desktop, and tap the big photo to open a full-screen view with a close button (public/app.js itemPage, public/style.css). Helps buyers inspect the item.
-- Listing cards: small "1/3" photo-count badge when a listing has more than one photo (cards in public/app.js, needs photo count from lib/market.js listings()). Tells people there is more to see.
+- Item page photos: swipe between photos on phones and tap the big photo to open a full-screen view with a close button (public/app.js itemPage, public/style.css). Helps buyers inspect the item.
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Search: suggestions under the search box from listing titles and industry items, keyboard-selectable (public/app.js, public/ui.js). Faster finding.
 - Saved items: heart button on cards and item page, "Saved" list under My listings (new table in lib/db.js, routes in lib/app.js, test). Lets people come back to a piece.
@@ -32,6 +31,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Listing cards show a photo-count badge when a listing has 2 or more photos (`photo_count` from lib/market.js, `.photo-count` in style.css); item page thumbnails now move with the left and right arrow keys. Test added. Badge seen in a 375px headless Chromium run (count and text only; screenshot looked at the top of the page only, not the cards); arrow keys and RTL placement not exercised.
 - Location server checks: test added that matches and project mode ignore listings outside the distance (wanted ads and teacher wishes carry no location). `npm test` 45/45. Not viewed in a browser.
 - Metric units audit (by reading code only): sizes use `size()`/`lengthText`, weights `weightText`, form labels `lbl()` and `stored()` convert typed values for listings, wanted ads, wishlist, project pieces and filters; filter chips show typed units; impact stats switch to kilograms. Counter offer and admin screens show no sizes. The only `$` left is the "new purchases avoided" estimate, which is money, not a unit. Not viewed in a browser.
 - Privacy draft now matches the app: position is sent with each request (not stored unless put on a listing) and an email service delivers codes when configured. Machine-translated into 12 languages; not viewed in a browser.

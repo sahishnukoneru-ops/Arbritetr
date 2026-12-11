@@ -799,4 +799,5 @@ export default {
 "Photo credits": "Nguồn ảnh",
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "Ảnh của các tin đăng mẫu lấy từ Wikimedia Commons. Các góc xem thêm là ảnh cắt cận cảnh từ cùng một bức ảnh.",
 "Photo by {0}. License: {1}.": "Ảnh của {0}. Giấy phép: {1}.",
+"Photos": "Ảnh",
 };

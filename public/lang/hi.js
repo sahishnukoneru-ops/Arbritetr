@@ -799,4 +799,5 @@ export default {
 "Photo credits": "फ़ोटो श्रेय",
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "नमूना लिस्टिंग की फ़ोटो विकिमीडिया कॉमन्स से हैं। अतिरिक्त दृश्य उसी फ़ोटो से काटे गए क्लोज़-अप हैं।",
 "Photo by {0}. License: {1}.": "फ़ोटो: {0}। लाइसेंस: {1}।",
+"Photos": "फ़ोटो",
 };

@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-11
+- Merged main into agent/next. Built photo-count badge on listing cards and arrow-key navigation for item thumbnails (new key "Photos" in 12 languages, i18n check passes). `npm test` 45/45 on Node 22.23.5. Headless Chromium at 375px found the badges in the DEMO build; arrow keys, Arabic placement and real phones not checked. Saw the word "undefined" under the industry chips in one screenshot; could not reproduce it in three later runs, so it is unexplained. Lead only; researchers skipped because Ideas already has 9 unbuilt items.
+
 ## 2026-12-11 (nineteenth run)
 - Nothing doable in To do (remaining items need a browser check or a real phone). agent/next already contains main. `npm test` 45/45 on Node 22.23.5. No code changed. Lead only.
 

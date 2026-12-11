@@ -200,6 +200,8 @@ test('a listing keeps several photos in order, with the first as cover', async (
   const { item: saved } = (await sam(`/listings/${made.data.id}`)).data;
   assert.deepEqual(saved.photos.map((p) => p.at(-1)), ['A', 'B', 'C']);
   assert.equal(saved.photo, saved.photos[0]);
+  const row = (await sam('/listings')).data.find((l) => l.id === made.data.id);
+  assert.equal(row.photo_count, 3);
   assert.equal((await sam('/listings', { ...item, photos: Array(9).fill('data:image/jpeg;base64,AAAA') })).status, 400);
   assert.equal((await sam('/listings', { ...item, photos: ['data:text/html;base64,AAAA'] })).status, 400);
 });

@@ -799,4 +799,5 @@ export default {
 "Photo credits": "Mga kredito ng larawan",
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "Ang mga larawan ng sample na listing ay galing sa Wikimedia Commons. Ang dagdag na tanawin ay mga close-up na kinuha sa parehong larawan.",
 "Photo by {0}. License: {1}.": "Larawan ni {0}. Lisensya: {1}.",
+"Photos": "Mga larawan",
 };
