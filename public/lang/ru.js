@@ -825,4 +825,5 @@ export default {
 "Size filled in": "Размер указан",
 "Condition chosen": "Состояние выбрано",
 "Meeting area noted": "Район встречи указан",
+"More from {0}": "Ещё от {0}",
 };

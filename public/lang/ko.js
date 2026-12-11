@@ -825,4 +825,5 @@ export default {
 "Size filled in": "크기 입력됨",
 "Condition chosen": "상태 선택됨",
 "Meeting area noted": "만날 지역 입력됨",
+"More from {0}": "{0}님의 다른 물품",
 };

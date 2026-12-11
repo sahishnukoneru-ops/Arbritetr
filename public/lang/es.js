@@ -825,4 +825,5 @@ export default {
 "Size filled in": "Medida indicada",
 "Condition chosen": "Estado elegido",
 "Meeting area noted": "Zona de encuentro indicada",
+"More from {0}": "Más de {0}",
 };

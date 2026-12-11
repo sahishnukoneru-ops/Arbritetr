@@ -469,6 +469,10 @@ async function itemPage(id) {
     },
   }, el('img', { src, alt: '' }))));
   const spec = (k, v) => [el('dt', {}, k), el('dd', {}, v)];
+  // Other open listings from the same trader (signed-in viewers only; hidden when there are none).
+  const fromTrader = state.me && !mine && item.owner_id
+    ? (await api(`/users/${item.owner_id}/profile`).catch(() => ({ listings: [] }))).listings.filter((l) => l.id !== item.id).slice(0, 6)
+    : [];
 
   let options;
   if (!state.me) {
@@ -536,6 +540,8 @@ async function itemPage(id) {
           textButton('Report listing', () => reportDialog('listing', item.id)),
           textButton('Block trader', () => blockUser(item.owner_id, item.owner)))),
       offerBar),
+    fromTrader.length > 0 && el('section', { class: 'more-from-trader' },
+      el('h2', { 'data-rise': true }, translate('More from {0}').replace('{0}', item.owner)), grid(fromTrader)),
     similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, `More ${materialWord(item.material)}`), grid(similar)),
   ];
 }

@@ -825,4 +825,5 @@ export default {
 "Size filled in": "Nailagay ang sukat",
 "Condition chosen": "Napili ang kondisyon",
 "Meeting area noted": "Nailagay ang lugar ng tagpuan",
+"More from {0}": "Higit pa mula kay {0}",
 };

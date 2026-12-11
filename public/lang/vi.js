@@ -825,4 +825,5 @@ export default {
 "Size filled in": "Đã điền kích thước",
 "Condition chosen": "Đã chọn tình trạng",
 "Meeting area noted": "Đã ghi khu vực gặp",
+"More from {0}": "Thêm từ {0}",
 };
