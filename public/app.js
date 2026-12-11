@@ -903,9 +903,16 @@ async function counterPage(tradeId) {
 
 // Tap-to-fill openers about a public meetup. They never mention prices or money.
 const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?'];
+// Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
+const OFFSITE = /(\+?\d[\d\s().-]{7,}\d|https?:\/\/|www\.|\b[\w-]+\.(com|net|org|io|me|ly)\b|whats\s?app|telegram|paypal|venmo|cash\s?app)/i;
+const offSite = (text) => OFFSITE.test(text || '');
+const OFFSITE_NOTE = 'Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.';
 
 async function chatBox(t) {
   const list = await api(`/trades/${t.id}/messages`);
+  const warn = el('p', { class: 'note', role: 'status', hidden: !list.some((m) => m.sender_id !== state.me.id && offSite(m.body)) }, OFFSITE_NOTE);
+  const input = el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' });
+  input.addEventListener('input', () => { warn.hidden = !(offSite(input.value) || list.some((m) => m.sender_id !== state.me.id && offSite(m.body))); });
   return el('div', { class: 'chat-wrap' },
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
       ? list.map((m) => el('p', { class: m.sender_id === state.me.id ? 'mine' : 'theirs', 'data-user': true, dir: 'auto' }, m.body))
@@ -914,10 +921,11 @@ async function chatBox(t) {
       QUICK_MESSAGES.map((m) => button(m, (e) => {
         const box = e.target.closest('.chat-wrap').querySelector('input[name=body]');
         box.value = translate(m);
+        box.dispatchEvent(new Event('input'));
         box.focus();
       }, 'line'))),
-    t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)),
-      el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' }), submit('Send')));
+    warn,
+    t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }
 
 async function tradeRow(t) {

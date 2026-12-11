@@ -864,4 +864,5 @@ export default {
 "Bring a small box or bag so loose pieces do not get lost.": "Lleva una caja o bolsa pequeña para que no se pierdan las piezas sueltas.",
 "Bring a bag and check the item together before you swap.": "Lleva una bolsa y revisen juntos el artículo antes de intercambiar.",
 "New member": "Miembro nuevo",
+"Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "Mantén todo en SwapYard. Los chats fuera de la app no están cubiertos por denuncias ni bloqueos. Quedad en el lugar indicado y nunca envíes dinero.",
 };

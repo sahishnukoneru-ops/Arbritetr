@@ -864,4 +864,5 @@ export default {
 "Bring a small box or bag so loose pieces do not get lost.": "Mang theo hộp hoặc túi nhỏ để không làm mất các chi tiết rời.",
 "Bring a bag and check the item together before you swap.": "Mang theo túi và cùng kiểm tra món đồ trước khi trao đổi.",
 "New member": "Thành viên mới",
+"Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "Hãy giữ trao đổi trong SwapYard. Cuộc trò chuyện ngoài ứng dụng không được báo cáo hay chặn bảo vệ. Gặp ở địa điểm đã nêu và không bao giờ gửi tiền.",
 };

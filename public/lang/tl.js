@@ -865,4 +865,5 @@ export default {
 "Bring a small box or bag so loose pieces do not get lost.": "Magdala ng maliit na kahon o supot para hindi mawala ang maliliit na piraso.",
 "Bring a bag and check the item together before you swap.": "Magdala ng bag at suriin nang magkasama ang gamit bago magpalitan.",
 "New member": "Bagong miyembro",
+"Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "Manatili sa SwapYard. Ang mga chat sa labas ng app ay hindi sakop ng mga ulat o pag-block. Magkita sa nakalistang lugar at huwag magpadala ng pera.",
 };

@@ -865,4 +865,5 @@ export default {
 "Bring a small box or bag so loose pieces do not get lost.": "带一个小盒子或袋子，避免零散的小件丢失。",
 "Bring a bag and check the item together before you swap.": "带上袋子，交换前一起检查物品。",
 "New member": "新成员",
+"Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "请留在 SwapYard 内沟通。应用外的聊天不受举报和屏蔽保护。请在指定地点见面，切勿汇款。",
 };

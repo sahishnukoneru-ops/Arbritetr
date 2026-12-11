@@ -865,4 +865,5 @@ export default {
 "Bring a small box or bag so loose pieces do not get lost.": "أحضر صندوقًا أو كيسًا صغيرًا حتى لا تضيع القطع الصغيرة.",
 "Bring a bag and check the item together before you swap.": "أحضر كيسًا وافحصا الغرض معًا قبل التبادل.",
 "New member": "عضو جديد",
+"Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "ابقَ داخل SwapYard. المحادثات خارج التطبيق لا تشملها البلاغات أو الحظر. التقِ في المكان المحدد ولا ترسل المال أبدًا.",
 };
