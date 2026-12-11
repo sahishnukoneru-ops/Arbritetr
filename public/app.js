@@ -349,7 +349,7 @@ async function homePage() {
         el('h1', { 'data-rise': true }, 'Swap it, don\u2019t shop it'),
         el('p', { class: 'lede', 'data-fade': true }, 'Trade leftover materials for the ones you need. No buying, no selling, no cash.'),
         el('div', { class: 'row', 'data-fade': true }, linkButton('List an item', '#/sell', 'hot'), linkButton('Build a project', '#/project', 'line')),
-        el('p', { class: 'meta', 'data-fade': true }, el('b', { 'data-count': stats.open }, String(stats.open)), ' items open to trade right now')),
+        el('p', { class: 'meta', 'data-fade': true }, el('b', { 'data-count': stats.open }, String(stats.open)), ' items open to trade right now', stats.trades > 0 && [' \u00b7 ', el('b', { 'data-count': stats.trades }, String(stats.trades)), ' completed trades'])),
       second && el('div', { class: 'deal', 'data-fade': true }, side(first, 'You give'), el('span', { class: 'swap-mark', 'aria-hidden': true }, swapIcon()), side(second, 'You get'))),
     forYou,
     pickRow,
