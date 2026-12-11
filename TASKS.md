@@ -34,6 +34,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader profile: "Last active" line (today / this week / over a month) from existing timestamps (lib/market.js, public/app.js). Tells a trader if an offer will be answered.
 - My listings: "Mark as pending" one tap with a Pending ribbon on cards (public/app.js, lib/market.js). Stops offers on items already promised.
 - My listings: "Bump" for open listings older than 14 days, once a week (public/app.js, lib/market.js). Keeps stale items findable.
+- Share link toast: translate the "Copy this link: " prefix and append the URL separately, and clear toasts on route change (public/app.js shareListing, toast). BUG found in run 4 in ar and de; the full string never matches the key.
+- Arabic wanted ads: size text shows as "cm 15.24" (reversed) and wraps; wrap sizes in bdi or dir=ltr (public/app.js wantedPage). Probable bug seen in a screenshot, not confirmed in code.
+- Photo viewer: "2 of 5" counter and swipe (public/app.js viewer, public/style.css). Buyers see how many photos exist.
+- Quick sort: short skeleton shimmer while load() runs (public/motion.css, public/app.js). Shows the sort took effect.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
