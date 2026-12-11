@@ -3,7 +3,7 @@
 Newest first.
 
 ## 2026-12-11 (full team run 3)
-- Researcher 1: 5 ideas added; browser check at 375px (en, ar, de) found no sideways scroll and no console errors; general knowledge only, no web fetch. Researcher 2: see below if reported.
+- Researcher 1: 5 ideas added; browser check at 375px (en, ar, de) found no sideways scroll and no console errors; general knowledge only, no web fetch. Researcher 2: 4 more ideas and 3 bugs added to Ideas; checked ru, hi, ar at 375px: no sideways scroll, no console errors; general knowledge only.
 - Dev A: built trades filter chips, but main already had the same feature, so the branch was dropped (wasted work). Dev B: "Offer sent" chip on item page (its Condition guide duplicated main and was dropped). Dev C: Home "Recently viewed" strip.
 - Lead: merged B and C, resolved conflicts, removed orphan keys. `npm test` 51/51, i18n check 0 problems on Node 22.23.5. Not checked: Arabic/German rendering of new parts, real phone.
 

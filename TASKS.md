@@ -42,6 +42,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trade chat: "Running 10 minutes late" and "I'm here" quick messages added to QUICK_MESSAGES (public/app.js tradesPage, keys.json). Fewer no-shows, no location shared.
 - Item page: show a count of how many people saved the item, count only, never names (lib/market.js, public/app.js itemPage). Shows demand.
 - My listings: "Relist like this" button that pre-fills the sell form without photos (public/app.js minePage, sellPage). Faster for similar items.
+- Trades page: a "Next step for you" line on each trade card from existing status (public/app.js tradesPage, 4-5 keys). Removes guessing whose move it is.
+- Nav: small unread dot on the Trades tab when something new arrived since the last visit, last-seen kept in localStorage in try/catch (public/app.js, public/style.css). No email or push needed.
+- Guests: replace the "Sign in first" dead end on wanted, trades and teachers with a one-line preview of the page plus the sign-in button (public/app.js needSignIn, 3 keys).
+- Sell page: "Listing live" card after posting with Share link and "Post another like this" (public/app.js sellPage, 3 keys).
+- BUG (ru, hi): guest line "Sign in to see who and where" is cut with an ellipsis on cards (public/style.css line ~181 nowrap rule); search placeholder cut at 375px in ru, ar; "Skip to content" in public/index.html is not translated; trades page defaults to empty "Active" when only Done has trades.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
