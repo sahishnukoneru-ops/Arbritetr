@@ -178,6 +178,21 @@ function locationChoice() {
 // The stored default phrase is ours, so it is translated. Anything a person typed is left alone.
 const wantsText = (w) => (w === 'Open to offers' ? translate(w) : typed(w));
 
+/* ---------- listing age ---------- */
+
+// "3 days ago" in the app language, from the listing's created time. Returns null when the date is missing or invalid.
+function agoLine(l) {
+  const t = Number(l?.created);
+  if (!Number.isFinite(t) || t <= 0) return null;
+  const secs = Math.round((t - Date.now()) / 1000);
+  const steps = [['year', 31_536_000], ['month', 2_592_000], ['week', 604_800], ['day', 86_400], ['hour', 3600], ['minute', 60]];
+  const [unit, size] = steps.find(([, n]) => Math.abs(secs) >= n) ?? ['second', 1];
+  try {
+    const text = new Intl.RelativeTimeFormat(language(), { numeric: 'auto' }).format(Math.min(0, Math.round(secs / size)), unit);
+    return el('p', { class: 'meta ago' }, text);
+  } catch { return null; }
+}
+
 function listingCard(l) {
   const mine = state.me && l.owner_id === state.me.id;
   const fresh = l.created && Date.now() - l.created < 86_400_000;
@@ -191,6 +206,7 @@ function listingCard(l) {
         el('h3', {}, typed(l.title)),
         el('p', { class: 'meta size-line' }, ltr(size(l)), ' · ', cap(l.condition)),
         el('p', { class: 'meta' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
+        agoLine(l),
       el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))));
 }
 const grid = (list, fallback) => (list.length ? el('div', { class: 'grid' }, list.map(listingCard)) : fallback);
@@ -546,6 +562,7 @@ async function itemPage(id) {
           ? [el('a', { href: `#/trader/${item.owner_id}` }, who(item.owner)), ' · ', fill(ownerSwaps === 1 ? '{0} completed trade' : '{0} completed trades', ltr(ownerSwaps)),
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
+        agoLine(item),
         optionsBox),
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', size(item)), spec('Condition', cap(item.condition)),
