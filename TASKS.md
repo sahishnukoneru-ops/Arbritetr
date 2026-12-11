@@ -9,6 +9,18 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 4. Location now comes from the device automatically (no typed area, `startLocation()` in `public/app.js`). Check the sell page note, the nearest sort, distances in km and miles, and that wanted ads, project mode and matches respect the distance. Still unchecked: the sell page note and km/miles display in a browser. (Server side is covered by tests: no endpoint leaks coordinates, matches and project respect distance.)
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
+## Ideas (researchers add, developers build from the top)
+- Item page photos: swipe between photos on phones, arrow keys on desktop, and tap the big photo to open a full-screen view with a close button (public/app.js itemPage, public/style.css). Helps buyers inspect the item.
+- Listing cards: small "1/3" photo-count badge when a listing has more than one photo (cards in public/app.js, needs photo count from lib/market.js listings()). Tells people there is more to see.
+- Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
+- Search: suggestions under the search box from listing titles and industry items, keyboard-selectable (public/app.js, public/ui.js). Faster finding.
+- Saved items: heart button on cards and item page, "Saved" list under My listings (new table in lib/db.js, routes in lib/app.js, test). Lets people come back to a piece.
+- Trade page: a clear step tracker (Offer, Accepted, Meet, Both confirmed) with the current step highlighted (public/app.js tradesPage). Trust and clarity.
+- Trader profile page: first name, member since, completed trades, rating, open listings (route + page; never email, date of birth or location). Trust.
+- Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
+- Home page: "Recently traded" strip and the impact numbers near the top, so first-time visitors see it works (impact data already exists).
+- Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.

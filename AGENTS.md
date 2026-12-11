@@ -16,12 +16,21 @@ separate files. The lead reviews, merges their work, tests and writes the log.
 Branch `agent/lock`, file `.agent-lock`, holds a UTC time or `free`. If it is under 90 minutes old, stop.
 Set it at the start of a run and set it to `free` at the end.
 
-## Each run
+## Each run (owner rule, Dec 11: every run must ship a real improvement; "nothing doable" is not allowed)
 1. If the date is after 2026-12-20, do nothing.
-2. Pick tasks from the top of "To do" in TASKS.md. Skip "Needs a person".
-3. If nothing is doable, audit one area (phone layout, accessibility, correctness, wording, speed) and fix the best real problem.
-4. `npm test` must pass before any push. If it cannot, push nothing and record why.
-5. Move finished tasks to "Done" and add a short entry to AGENT_LOG.md.
+2. Researchers (in parallel with developers): study good marketplace and trading sites (eBay, Facebook Marketplace,
+   Depop, Vinted, Craigslist, Freecycle, Buy Nothing, OLX) and UI/motion references for patterns that would make
+   SwapYard clearer, faster, more trustworthy or nicer to use. Add each idea to "Ideas" in TASKS.md as one line:
+   what to build, which file, why it helps a trader. Only ideas that fit the rules below. Keep the list topped up
+   to at least 6 unbuilt ideas. Never copy other sites' text, images or logos.
+3. Developers: build from the top of "To do" first, then the top of "Ideas". A task that needs a browser check is
+   still buildable: build it, test what `npm test` can test, render the page in headless Chromium if available,
+   and write down what was not checked. Each developer takes different files. Aim for 1 to 3 finished
+   improvements per run.
+4. New on-screen English text goes into `i18n/keys.json` and all 12 `public/lang/*.js` files
+   (`node i18n/check.mjs es fr de pt zh ja ko vi ar hi ru tl` must pass).
+5. `npm test` must pass before any push. If it cannot, push nothing and record why.
+6. Move finished items to "Done", add a short entry to AGENT_LOG.md, and update the pull request summary.
 
 ## Must not change without the owner saying so
 - Age 16+ minimum; teachers 18+ with school domain email and admin approval.
