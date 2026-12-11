@@ -3,7 +3,7 @@ import { mailConfigured } from './lib/mail.js';
 import { fileURLToPath } from 'node:url';
 import { openDb, seedSamples, seedDemoTrades } from './lib/db.js';
 import { createApp } from './lib/app.js';
-import { backupConfig, restoreIfMissing, startBackups } from './lib/backup.js';
+import { backupConfig, restoreIfMissing, startBackups, keyKind } from './lib/backup.js';
 
 // Optional .env file next to server.js (never committed): lines like GMAIL_USER=name@gmail.com
 if (existsSync(new URL('./.env', import.meta.url))) {
@@ -38,7 +38,7 @@ const tls = process.env.TLS_KEY && process.env.TLS_CERT
 const backups = backup ? startBackups(db, backup) : null;
 if (backups) {
   await backups.flush();
-  console.log('Backups: ON (encrypted copy saved to outside storage on every change and before shutdown).');
+  console.log(`Backups: ON (encrypted copy saved to outside storage on every change and before shutdown). Storage key: ${keyKind(backup.key)}.`);
 }
 
 const server = createApp(db, { demo, secure: process.env.SECURE_COOKIES === '1' || Boolean(tls), tls });
