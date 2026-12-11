@@ -815,4 +815,6 @@ export default {
 "Saved items": "已收藏的物品",
 "Nothing saved yet": "还没有收藏",
 "Press Save on an item to keep it here.": "在物品上点“收藏”，它就会保存在这里。",
+"Your listings that fit:": "适合的你的商品：",
+"None of your listings fit this yet.": "你的商品暂时都不合适。",
 };

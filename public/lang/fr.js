@@ -815,4 +815,6 @@ export default {
 "Saved items": "Articles enregistrés",
 "Nothing saved yet": "Rien d'enregistré pour l'instant",
 "Press Save on an item to keep it here.": "Appuyez sur Enregistrer sur un article pour le garder ici.",
+"Your listings that fit:": "Vos annonces qui conviennent :",
+"None of your listings fit this yet.": "Aucune de vos annonces ne convient pour l’instant.",
 };

@@ -12,7 +12,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 ## Ideas (researchers add, developers build from the top)
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Listing sort chips: "Newest" and "Nearest" quick toggles above results (public/app.js home). Faster scanning.
-- Wanted ads: show how many open listings already match each ad (public/app.js wantedPage, lib/market.js). Helps a trader see where to start.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
 - Home page: "Recently traded" strip and the impact numbers near the top, so first-time visitors see it works (impact data already exists).
 - Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
@@ -28,6 +27,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Wanted ads from other people now show which of your own open listings fit (links) or "None of your listings fit this yet" (public/app.js wantedPage, 2 phrases in 12 languages, uses existing `matches` data). `node --check` and `npm test` pass; not viewed in a browser.
 - Saved items (Dec 11): Save/Saved button on the item page, "Saved items" section under My listings, private `saved` table, GET /api/saved and POST /api/listings/:id/save, deleted with the account. Test added. Not done: heart on cards.
 - Search suggestions (Dec 11): the search box offers up to 200 open listing titles and industry item names through a native datalist (arrow keys and Enter work, no new text). Checked in headless Chromium at 375px: 200 options loaded, no script errors, no sideways scroll. Not checked: how each browser draws the list, touch keyboards, Arabic.
 - Item page "Share link" button (copies the page link, falls back to showing it; 3 new strings in 12 languages). `npm test` and i18n check pass; not viewed in a browser, clipboard not tested.

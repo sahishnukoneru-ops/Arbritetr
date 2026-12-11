@@ -686,6 +686,9 @@ async function wantedPage() {
           n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true }, m.title))),
           textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
         ] : [
+          (() => { const fits = n.matches.filter((m) => m.owner_id === state.me.id); return fits.length
+            ? [el('p', { class: 'meta' }, 'Your listings that fit:'), fits.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true }, m.title)))]
+            : el('p', { class: 'meta' }, 'None of your listings fit this yet.'); })(),
           linkButton('Offer mine', `#/offer/${n.id}`, 'ink'),
           textButton('Report', () => reportDialog('need', n.id)),
         ]);

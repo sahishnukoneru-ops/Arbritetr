@@ -815,4 +815,6 @@ export default {
 "Saved items": "सहेजे गए आइटम",
 "Nothing saved yet": "अभी कुछ सहेजा नहीं गया",
 "Press Save on an item to keep it here.": "किसी आइटम पर सहेजें दबाएँ, वह यहाँ रहेगा।",
+"Your listings that fit:": "आपकी मेल खाती लिस्टिंग:",
+"None of your listings fit this yet.": "आपकी कोई लिस्टिंग अभी मेल नहीं खाती।",
 };

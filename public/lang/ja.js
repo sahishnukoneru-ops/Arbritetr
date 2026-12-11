@@ -815,4 +815,6 @@ export default {
 "Saved items": "保存したアイテム",
 "Nothing saved yet": "まだ保存したものはありません",
 "Press Save on an item to keep it here.": "アイテムの「保存」を押すと、ここに残ります。",
+"Your listings that fit:": "条件に合うあなたの出品：",
+"None of your listings fit this yet.": "条件に合うあなたの出品はまだありません。",
 };

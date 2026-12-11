@@ -815,4 +815,6 @@ export default {
 "Saved items": "Gemerkte Artikel",
 "Nothing saved yet": "Noch nichts gemerkt",
 "Press Save on an item to keep it here.": "Tippe bei einem Artikel auf Merken, um ihn hier zu behalten.",
+"Your listings that fit:": "Deine passenden Anzeigen:",
+"None of your listings fit this yet.": "Keine deiner Anzeigen passt bisher.",
 };

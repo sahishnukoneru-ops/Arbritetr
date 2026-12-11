@@ -815,4 +815,6 @@ export default {
 "Saved items": "Сохранённые вещи",
 "Nothing saved yet": "Пока ничего не сохранено",
 "Press Save on an item to keep it here.": "Нажмите «Сохранить» на вещи, и она появится здесь.",
+"Your listings that fit:": "Ваши подходящие объявления:",
+"None of your listings fit this yet.": "Пока ни одно ваше объявление не подходит.",
 };

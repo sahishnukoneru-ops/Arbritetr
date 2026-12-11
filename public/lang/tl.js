@@ -815,4 +815,6 @@ export default {
 "Saved items": "Mga naka-save na item",
 "Nothing saved yet": "Wala pang naka-save",
 "Press Save on an item to keep it here.": "Pindutin ang I-save sa isang item para manatili ito rito.",
+"Your listings that fit:": "Mga listing mo na pasok:",
+"None of your listings fit this yet.": "Wala pang listing mo na pasok dito.",
 };

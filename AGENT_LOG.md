@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-11 (wanted ads run)
+- Wanted ads by other people now list your own listings that fit, or say none fit yet (public/app.js, 2 phrases x 12 languages). `npm test` 47/47 and i18n check pass on Node 22.23.5. Not viewed in a browser (syntax checked only); translations machine-written. Lead only; Ideas list has 5 unbuilt, researchers skipped.
+
 ## 2026-12-11 (saved items run)
 - Built Saved items (item page button, Saved items on My listings, 5 new phrases x 12 languages, test). `npm test` 47/47 and i18n check pass on Node 22.23.5. Headless Chromium at 375px: saved an item, it appeared on My listings, no sideways scroll, no page errors. Not checked: Arabic layout, real phone, heart on cards (not built). New translations are machine-written. Lead only; Ideas list has 5 unbuilt, researchers skipped.
 
