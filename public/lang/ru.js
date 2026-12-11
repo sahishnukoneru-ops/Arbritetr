@@ -854,8 +854,5 @@ export default {
 "Offer sent": "Предложение отправлено",
 "See your offers": "Посмотреть ваши предложения",
 "Condition guide": "Описание состояния",
-"New: unused, in original shape.": "Новое: не использовалось, в исходном виде.",
-"Good: used a little, no damage that matters.": "Хорошее: мало использовалось, без серьёзных повреждений.",
-"Used: visible wear, still works for its job.": "Б/у: заметный износ, но свою задачу выполняет.",
 "Recently viewed": "Недавно просмотренные"
 };

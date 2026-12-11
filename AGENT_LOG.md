@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 (full team run 3)
+- Researcher 1: 5 ideas added; browser check at 375px (en, ar, de) found no sideways scroll and no console errors; general knowledge only, no web fetch. Researcher 2: see below if reported.
+- Dev A: built trades filter chips, but main already had the same feature, so the branch was dropped (wasted work). Dev B: "Offer sent" chip on item page (its Condition guide duplicated main and was dropped). Dev C: Home "Recently viewed" strip.
+- Lead: merged B and C, resolved conflicts, removed orphan keys. `npm test` 51/51, i18n check 0 problems on Node 22.23.5. Not checked: Arabic/German rendering of new parts, real phone.
+
 ## 2026-12-11 (full team run 2)
 - Researcher 1 and 2: 9 new ideas added; browser checks at 375px (en/ar/de, en/ru/ar) found no sideways scroll and no script errors; bugs noted in Ideas (Russian "Offer yours" button clipped, Arabic name punctuation). Researcher 1 viewed 3 screenshots, Researcher 2 viewed 3; the rest were checked by script only.
 - Dev A: bdi/size-line wrap fixes. Dev B: meeting-spot buttons and quick messages (5 phrases x 12 languages). Dev C: sell draft in sessionStorage and "Open to offers" translation. Devs B and C did not view their work in a browser.

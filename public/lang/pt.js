@@ -852,8 +852,5 @@ export default {
 "Asks for money": "Pede dinheiro",
 "Common reasons": "Motivos comuns",
 "Offer sent": "Oferta enviada",
-"New: unused, in original shape.": "Novo: sem uso, em sua forma original.",
-"Good: used a little, no damage that matters.": "Bom: pouco usado, sem danos importantes.",
-"Used: visible wear, still works for its job.": "Usado: desgaste visível, ainda serve para sua função.",
 "Recently viewed": "Vistos recentemente"
 };

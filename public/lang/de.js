@@ -853,8 +853,5 @@ export default {
 "Common reasons": "Häufige Gründe",
 "Offer sent": "Angebot gesendet",
 "Condition guide": "Zustandsführer",
-"New: unused, in original shape.": "Neu: unbenutzt, im Originalzustand.",
-"Good: used a little, no damage that matters.": "Gut: wenig benutzt, keine nennenswerten Schäden.",
-"Used: visible wear, still works for its job.": "Gebraucht: sichtbare Gebrauchsspuren, erfüllt noch seinen Zweck.",
 "Recently viewed": "Zuletzt angesehen"
 };

@@ -853,8 +853,5 @@ export default {
 "Common reasons": "よくある理由",
 "Offer sent": "オファーを送信済み",
 "See your offers": "自分のオファーを見る",
-"New: unused, in original shape.": "新品：未使用で元のままの状態。",
-"Good: used a little, no damage that matters.": "良好：少し使用、問題になる傷みはなし。",
-"Used: visible wear, still works for its job.": "使用済み：目立つ使用感はあるが、用途には使える。",
 "Recently viewed": "最近見た商品"
 };

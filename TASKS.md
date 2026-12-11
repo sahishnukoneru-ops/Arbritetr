@@ -16,12 +16,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
 - Item page: dismissible "Trade safety tips" note (public/app.js itemPage). Fewer scams.
 - Trader profile: "Replies within" hint from existing trade/message timestamps (lib/market.js, public/app.js). Tells a trader whether an offer is worth sending.
-- Item page: a "Condition guide" tap-to-expand line explaining Good/Fair (public/app.js itemPage, 1-3 keys). Fewer "not as described" disputes.
 - Trade page: a "Confirm the item first" checklist before tapping "Met" (public/app.js tradesPage). Slows bad handoffs; both sides still confirm.
-- Home: "Recently viewed" strip of up to 6 listings kept only in localStorage (try/catch) (public/app.js home). Easy return to compared items.
 - Sell page: one-line "Photo tips" under the uploader (public/app.js sellPage, keys.json). Better photos, fewer questions.
-- Item page: "Offer sent" chip and disabled duplicate offer button when the viewer has an open offer (public/app.js itemPage). Stops double offers.
-- Trades page: filter row (Active, Waiting for me, Done) with counts (public/app.js tradesPage, 3-4 keys). Pending offers are not buried under old trades.
 
 - Trade page: "No-show" button next to "Met" so a trader waiting at a public spot can cancel without losing credits (public/app.js tradesPage, lib/market.js). Both sides still accept and confirm any completed trade.
 - Item page: "Trader checklist" row of verified facts from existing data (email verified, completed trades, joined month) next to the trader name (public/app.js itemPage). Trust at a glance, hidden when data is missing.
@@ -41,6 +37,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - BUG (run 5 check, de at 375px): trade step bar breaks "Angenommen" mid-word; fix with smaller font, hyphens or overflow-wrap in public/style.css step rules.
 - BUG: skip link "Skip to content" is hard-coded in public/index.html and has no translation key; add a key and translate it in public/i18n.js.
 - Minor: German search placeholder is clipped at 375px; bottom nav may cover the last content at the scroll end (unconfirmed).
+- Offer page: a "What to bring" line chosen from the item's material (public/app.js offerPage, 1 key per category). Fewer failed handoffs.
+- Home: "Clear all filters" chip when any filter or sort is active (public/app.js home, 1 key). Saves a trip into Filters.
+- Trade chat: "Running 10 minutes late" and "I'm here" quick messages added to QUICK_MESSAGES (public/app.js tradesPage, keys.json). Fewer no-shows, no location shared.
+- Item page: show a count of how many people saved the item, count only, never names (lib/market.js, public/app.js itemPage). Shows demand.
+- My listings: "Relist like this" button that pre-fills the sell form without photos (public/app.js minePage, sellPage). Faster for similar items.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -53,6 +54,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 11 run 3: Home "Recently viewed" strip (ids in localStorage only, try/catch, up to 6, 1 phrase x 12 languages); item page "Offer sent" chip and disabled duplicate offer buttons (3 phrases x 12). Checked in headless Chromium at 375px, English only; Arabic, German and real phone not checked. Trades filter row and Condition guide were already on main, so those were not rebuilt.
 - Run 5 (Dec 11): share-link toast prefix now translated (key had a trailing space) and cleared on route change; Arabic wanted-ad sizes wrapped in bdi dir=ltr; report dialog has 4 reason chips; trader profile shows a coarse "Last active" bucket (today / week / month / older, no exact times; test added). 9 phrases in 12 languages. `npm test` 51/51, i18n check 0 problems. Not viewed in a browser: chips, toast clearing, Arabic sizes, Last active line.
 - Item page (Dec 11, run 4): tap-to-expand "Condition guide" and a one-line trade safety tip. 5 phrases in 12 languages. `npm test` 49/49. Not viewed in a browser; translations machine-written.
 - Trades page (Dec 11, run 4): Active / Waiting for me / Done filter chips with counts. 5 phrases in 12 languages. Not viewed in a browser; Arabic count display not checked.

@@ -853,8 +853,5 @@ export default {
 "Common reasons": "常见原因",
 "Offer sent": "已发送报价",
 "Condition guide": "成色说明",
-"New: unused, in original shape.": "全新：未使用，保持原样。",
-"Good: used a little, no damage that matters.": "良好：轻微使用，没有明显损坏。",
-"Used: visible wear, still works for its job.": "二手：有明显磨损，但仍可正常使用。",
 "Recently viewed": "最近浏览"
 };

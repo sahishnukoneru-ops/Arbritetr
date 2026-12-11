@@ -852,8 +852,5 @@ export default {
 "Asks for money": "पैसे माँगता है",
 "Common reasons": "आम कारण",
 "Offer sent": "ऑफ़र भेज दिया गया",
-"New: unused, in original shape.": "नया: इस्तेमाल नहीं हुआ, मूल हालत में।",
-"Good: used a little, no damage that matters.": "अच्छा: थोड़ा इस्तेमाल हुआ, कोई ज़रूरी नुकसान नहीं।",
-"Used: visible wear, still works for its job.": "पुराना: घिसावट दिखती है, फिर भी काम का है।",
 "Recently viewed": "हाल ही में देखे गए"
 };
