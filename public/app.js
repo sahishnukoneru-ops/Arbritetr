@@ -71,6 +71,14 @@ async function inPlace(update) {
 
 const materialOptions = () => state.materials.map((m) => [m, cap(m)]);
 const spotOptions = () => Object.entries(state.spots);
+// "Meet at" with one-tap shortcuts for the busiest public spots. Only listed spots exist, so nothing private can be picked.
+const SUGGESTED_SPOTS = ['library', 'school', 'police'];
+function spotPicker(value) {
+  const pick = select('Meet at', 'spot', spotOptions(), value);
+  const menu = pick.querySelector('select');
+  return [pick, el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Suggested meeting spots:'),
+    SUGGESTED_SPOTS.filter((k) => state.spots[k]).map((k) => button(state.spots[k], () => { menu.value = k; menu.dispatchEvent(new Event('change', { bubbles: true })); }, 'line')))];
+}
 const heading = (text, lede) => el('div', { class: 'page-head' }, el('h1', { 'data-rise': true }, text), lede && el('p', { class: 'lede', 'data-fade': true }, lede));
 const empty = (title, why, action) => el('div', { class: 'empty' }, el('h3', {}, title), el('p', {}, why), action);
 const needSignIn = () => [heading('Your account'), empty('Sign in first', 'Browsing is open to everyone. Trading and listing need an account.', linkButton('Sign in or join', '#/signin', 'main'))];
@@ -490,7 +498,7 @@ async function itemPage(id) {
       picker('Offer one of your items', own, 'give', first?.id, 'No item, credits only'),
       !own.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
       el('details', {}, el('summary', {}, 'Add or ask for credits'), creditChoice()),
-      select('Meet at', 'spot', spotOptions()),
+      spotPicker(),
       submit('Offer this trade', 'main'));
     options = [
       liveSummary(offer, (d) => ({ give: titleOf(own, d.give), get: item.title, credits: creditsFrom(d) })),
@@ -721,7 +729,7 @@ async function offerPage(needId) {
     picker('You get', available, 'want', '', 'No item, credits instead')),
   !mine.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
   creditChoice(),
-  select('Meet at', 'spot', spotOptions()),
+  spotPicker(),
   submit('Send offer', 'main'));
   return [
     heading(`Offer to ${need.owner}`, `They need ${materialWord(need.material)}, ${size(need)}.`),
@@ -748,7 +756,7 @@ async function counterPage(tradeId) {
     picker('You give', mine, 'mine', proposer ? t.give_listing : t.want_listing, 'No item'),
     picker('You get', available, 'theirs', proposer ? t.want_listing : t.give_listing, 'No item')),
   creditChoice(t.credits * sign),
-  select('Meet at', 'spot', spotOptions(), t.spot),
+  spotPicker(t.spot),
   submit('Send counter', 'main'));
   return [
     heading('Counter offer', `Change the terms. ${proposer ? t.recipient : t.proposer} can then accept, decline or counter.`),
@@ -758,12 +766,21 @@ async function counterPage(tradeId) {
 
 /* ---------- trades ---------- */
 
+// Tap-to-fill openers about a public meetup. They never mention prices or money.
+const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?'];
+
 async function chatBox(t) {
   const list = await api(`/trades/${t.id}/messages`);
   return el('div', { class: 'chat-wrap' },
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
       ? list.map((m) => el('p', { class: m.sender_id === state.me.id ? 'mine' : 'theirs', 'data-user': true }, m.body))
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
+    t.status === 'accepted' && el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),
+      QUICK_MESSAGES.map((m) => button(m, (e) => {
+        const box = e.target.closest('.chat-wrap').querySelector('input[name=body]');
+        box.value = translate(m);
+        box.focus();
+      }, 'line'))),
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)),
       el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' }), submit('Send')));
 }

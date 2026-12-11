@@ -820,4 +820,9 @@ export default {
 "Just listed": "Kaka-post lang",
 "(includes sample data)": "(may kasamang sample na datos)",
 "Includes {0} sample trades made between demo accounts.": "Kasama ang {0} sample na palitan sa pagitan ng mga demo account.",
+"Suggested meeting spots:": "Mga iminumungkahing lugar ng tagpuan:",
+"Quick messages:": "Mabilis na mensahe:",
+"Can we meet at the library entrance?": "Pwede ba tayong magkita sa pasukan ng aklatan?",
+"Is the school front office okay for the handoff?": "Okay ba ang front office ng paaralan para sa palitan?",
+"I can meet in daylight at a public spot. What time works for you?": "Pwede akong makipagkita sa araw sa pampublikong lugar. Anong oras ang bagay sa iyo?",
 };

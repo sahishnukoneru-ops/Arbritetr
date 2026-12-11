@@ -820,4 +820,9 @@ export default {
 "Just listed": "新着",
 "(includes sample data)": "（サンプルデータを含む）",
 "Includes {0} sample trades made between demo accounts.": "デモアカウント同士のサンプル交換 {0} 件を含みます。",
+"Suggested meeting spots:": "おすすめの待ち合わせ場所：",
+"Quick messages:": "クイックメッセージ：",
+"Can we meet at the library entrance?": "図書館の入口で会えますか？",
+"Is the school front office okay for the handoff?": "受け渡しは学校の事務室で大丈夫ですか？",
+"I can meet in daylight at a public spot. What time works for you?": "昼間なら公共の場所で会えます。何時が都合いいですか？",
 };

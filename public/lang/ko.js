@@ -820,4 +820,9 @@ export default {
 "Just listed": "방금 등록됨",
 "(includes sample data)": "(샘플 데이터 포함)",
 "Includes {0} sample trades made between demo accounts.": "데모 계정 간 샘플 교환 {0}건이 포함되어 있습니다.",
+"Suggested meeting spots:": "추천 만남 장소:",
+"Quick messages:": "빠른 메시지:",
+"Can we meet at the library entrance?": "도서관 입구에서 만날 수 있을까요?",
+"Is the school front office okay for the handoff?": "학교 행정실에서 전달해도 괜찮을까요?",
+"I can meet in daylight at a public spot. What time works for you?": "낮에 공공장소에서 만날 수 있어요. 몇 시가 편하세요?",
 };

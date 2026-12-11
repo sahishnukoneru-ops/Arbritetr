@@ -820,4 +820,9 @@ export default {
 "Just listed": "Acabou de ser publicado",
 "(includes sample data)": "(inclui dados de exemplo)",
 "Includes {0} sample trades made between demo accounts.": "Inclui {0} trocas de exemplo entre contas de demonstração.",
+"Suggested meeting spots:": "Locais de encontro sugeridos:",
+"Quick messages:": "Mensagens rápidas:",
+"Can we meet at the library entrance?": "Podemos nos encontrar na entrada da biblioteca?",
+"Is the school front office okay for the handoff?": "A secretaria da escola serve para a entrega?",
+"I can meet in daylight at a public spot. What time works for you?": "Posso encontrar de dia num local público. Que horas ficam bem para você?",
 };

@@ -820,4 +820,9 @@ export default {
 "Just listed": "Vừa đăng",
 "(includes sample data)": "(gồm dữ liệu mẫu)",
 "Includes {0} sample trades made between demo accounts.": "Gồm {0} giao dịch mẫu giữa các tài khoản demo.",
+"Suggested meeting spots:": "Địa điểm gặp gợi ý:",
+"Quick messages:": "Tin nhắn nhanh:",
+"Can we meet at the library entrance?": "Mình gặp ở cửa thư viện được không?",
+"Is the school front office okay for the handoff?": "Văn phòng trường có tiện để trao đồ không?",
+"I can meet in daylight at a public spot. What time works for you?": "Mình có thể gặp ban ngày ở nơi công cộng. Bạn rảnh lúc nào?",
 };

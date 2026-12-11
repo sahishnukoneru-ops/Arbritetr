@@ -820,4 +820,9 @@ export default {
 "Just listed": "अभी जोड़ा गया",
 "(includes sample data)": "(नमूना डेटा सहित)",
 "Includes {0} sample trades made between demo accounts.": "डेमो खातों के बीच {0} नमूना अदला-बदली शामिल हैं।",
+"Suggested meeting spots:": "सुझाए गए मिलने के स्थान:",
+"Quick messages:": "त्वरित संदेश:",
+"Can we meet at the library entrance?": "क्या हम पुस्तकालय के प्रवेश द्वार पर मिल सकते हैं?",
+"Is the school front office okay for the handoff?": "क्या लेन-देन के लिए स्कूल का फ्रंट ऑफिस ठीक रहेगा?",
+"I can meet in daylight at a public spot. What time works for you?": "मैं दिन में किसी सार्वजनिक जगह पर मिल सकता हूँ। आपके लिए कौन सा समय ठीक है?",
 };

@@ -820,4 +820,9 @@ export default {
 "Just listed": "刚刚发布",
 "(includes sample data)": "（含示例数据）",
 "Includes {0} sample trades made between demo accounts.": "包含 {0} 笔演示账户之间的示例交换。",
+"Suggested meeting spots:": "推荐的见面地点：",
+"Quick messages:": "快捷消息：",
+"Can we meet at the library entrance?": "我们可以在图书馆入口见面吗？",
+"Is the school front office okay for the handoff?": "在学校前台交接可以吗？",
+"I can meet in daylight at a public spot. What time works for you?": "我可以白天在公共场所见面。你什么时间方便？",
 };

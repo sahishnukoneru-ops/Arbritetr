@@ -820,4 +820,9 @@ export default {
 "Just listed": "Neu eingestellt",
 "(includes sample data)": "(enthält Beispieldaten)",
 "Includes {0} sample trades made between demo accounts.": "Enthält {0} Beispieltausche zwischen Demokonten.",
+"Suggested meeting spots:": "Vorgeschlagene Treffpunkte:",
+"Quick messages:": "Kurznachrichten:",
+"Can we meet at the library entrance?": "Können wir uns am Eingang der Bibliothek treffen?",
+"Is the school front office okay for the handoff?": "Passt das Schulsekretariat für die Übergabe?",
+"I can meet in daylight at a public spot. What time works for you?": "Ich kann tagsüber an einem öffentlichen Ort. Welche Uhrzeit passt dir?",
 };
