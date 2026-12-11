@@ -837,4 +837,9 @@ export default {
 "Nothing here": "यहाँ कुछ नहीं है",
 "Trades in this group show up here.": "इस समूह के ट्रेड यहाँ दिखेंगे।",
 "Free to take": "मुफ़्त में लें",
+"Condition guide": "स्थिति गाइड",
+"New: unused, still in its original state.": "नया: इस्तेमाल नहीं हुआ, मूल हालत में।",
+"Good: used a little, no damage that affects use.": "अच्छा: थोड़ा इस्तेमाल हुआ, उपयोग पर असर डालने वाली कोई क्षति नहीं।",
+"Used: clear wear or marks, still usable. Check the photos.": "इस्तेमाल किया हुआ: साफ घिसावट या निशान, फिर भी उपयोगी। तस्वीरें देखें।",
+"Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "लेन-देन सुरक्षा: सार्वजनिक जगह मिलें, पुष्टि से पहले वस्तु जाँचें, और कभी पैसे न भेजें न माँगें।",
 };

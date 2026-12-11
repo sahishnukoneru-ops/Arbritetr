@@ -837,4 +837,9 @@ export default {
 "Nothing here": "这里没有内容",
 "Trades in this group show up here.": "此分组的交易会显示在这里。",
 "Free to take": "免费领取",
+"Condition guide": "成色指南",
+"New: unused, still in its original state.": "全新：未使用，保持原样。",
+"Good: used a little, no damage that affects use.": "良好：轻微使用，没有影响使用的损坏。",
+"Used: clear wear or marks, still usable. Check the photos.": "二手：有明显磨损或痕迹，仍可使用。请查看照片。",
+"Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "交易安全：在公共场所见面，确认前先检查物品，切勿汇款或索要钱款。",
 };

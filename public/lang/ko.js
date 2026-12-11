@@ -837,4 +837,9 @@ export default {
 "Nothing here": "여기에는 아무것도 없습니다",
 "Trades in this group show up here.": "이 그룹의 거래가 여기에 표시됩니다.",
 "Free to take": "무료 나눔",
+"Condition guide": "상태 안내",
+"New: unused, still in its original state.": "새 제품: 사용하지 않았고 원래 상태 그대로입니다.",
+"Good: used a little, no damage that affects use.": "좋음: 조금 사용했고 사용에 지장을 주는 손상이 없습니다.",
+"Used: clear wear or marks, still usable. Check the photos.": "중고: 뚜렷한 마모나 흔적이 있지만 사용 가능합니다. 사진을 확인하세요.",
+"Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "거래 안전: 공공장소에서 만나고, 확정하기 전에 물건을 확인하며, 돈을 보내거나 요구하지 마세요.",
 };

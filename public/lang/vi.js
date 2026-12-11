@@ -837,4 +837,9 @@ export default {
 "Nothing here": "Chưa có gì ở đây",
 "Trades in this group show up here.": "Các giao dịch trong nhóm này sẽ hiện ở đây.",
 "Free to take": "Miễn phí mang đi",
+"Condition guide": "Hướng dẫn tình trạng",
+"New: unused, still in its original state.": "Mới: chưa dùng, còn nguyên trạng thái ban đầu.",
+"Good: used a little, no damage that affects use.": "Tốt: dùng ít, không hư hỏng ảnh hưởng đến việc sử dụng.",
+"Used: clear wear or marks, still usable. Check the photos.": "Đã dùng: có vết mòn hoặc dấu rõ ràng, vẫn dùng được. Hãy xem ảnh.",
+"Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "An toàn giao dịch: gặp ở nơi công cộng, kiểm tra món đồ trước khi xác nhận, và không bao giờ gửi hay đòi tiền.",
 };

@@ -837,4 +837,9 @@ export default {
 "Nothing here": "Здесь пусто",
 "Trades in this group show up here.": "Обмены из этой группы появятся здесь.",
 "Free to take": "Отдам бесплатно",
+"Condition guide": "Справка о состоянии",
+"New: unused, still in its original state.": "Новое: не использовалось, в исходном состоянии.",
+"Good: used a little, no damage that affects use.": "Хорошее: немного использовалось, повреждений, мешающих применению, нет.",
+"Used: clear wear or marks, still usable. Check the photos.": "Б/у: заметный износ или следы, но пригодно. Посмотрите фото.",
+"Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "Безопасность: встречайтесь в общественном месте, осмотрите вещь до подтверждения и никогда не отправляйте и не просите деньги.",
 };

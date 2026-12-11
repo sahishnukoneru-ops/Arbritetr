@@ -837,4 +837,9 @@ export default {
 "Nothing here": "ここには何もありません",
 "Trades in this group show up here.": "このグループの取引がここに表示されます。",
 "Free to take": "無料で譲ります",
+"Condition guide": "状態ガイド",
+"New: unused, still in its original state.": "新品：未使用で、元の状態のまま。",
+"Good: used a little, no damage that affects use.": "良好：少し使用、使用に支障のある傷みなし。",
+"Used: clear wear or marks, still usable. Check the photos.": "中古：目立つ使用感や傷があるが使用可能。写真を確認してください。",
+"Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "取引の安全：公共の場所で会い、確認前に品物を点検し、お金の送受信や要求は絶対にしないでください。",
 };

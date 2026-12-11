@@ -837,4 +837,9 @@ export default {
 "Nothing here": "لا شيء هنا",
 "Trades in this group show up here.": "ستظهر هنا المقايضات الخاصة بهذه المجموعة.",
 "Free to take": "مجاني للأخذ",
+"Condition guide": "دليل الحالة",
+"New: unused, still in its original state.": "جديد: غير مستخدم وبحالته الأصلية.",
+"Good: used a little, no damage that affects use.": "جيد: استُخدم قليلاً دون ضرر يؤثر على الاستخدام.",
+"Used: clear wear or marks, still usable. Check the photos.": "مستعمل: علامات استخدام واضحة لكنه صالح للاستخدام. تحقق من الصور.",
+"Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "أمان التبادل: التقِ في مكان عام، افحص الغرض قبل التأكيد، ولا ترسل المال ولا تطلبه أبداً.",
 };

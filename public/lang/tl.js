@@ -837,4 +837,9 @@ export default {
 "Nothing here": "Walang laman dito",
 "Trades in this group show up here.": "Lalabas dito ang mga trade sa grupong ito.",
 "Free to take": "Libre kunin",
+"Condition guide": "Gabay sa kondisyon",
+"New: unused, still in its original state.": "Bago: hindi pa nagagamit, nasa orihinal na kalagayan.",
+"Good: used a little, no damage that affects use.": "Maganda: bahagyang nagamit, walang pinsalang makakaapekto sa gamit.",
+"Used: clear wear or marks, still usable. Check the photos.": "Gamit na: malinaw ang gasgas o marka, magagamit pa. Tingnan ang mga larawan.",
+"Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "Kaligtasan: magkita sa pampublikong lugar, suriin ang item bago kumpirmahin, at huwag magpadala o humingi ng pera.",
 };

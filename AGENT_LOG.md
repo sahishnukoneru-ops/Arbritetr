@@ -154,3 +154,8 @@ Newest first.
 - Merged main (already included). Shipped: wanted page tidy + invisible Offer mine button fix (Dev A), dir=auto/overflow-wrap on typed text + bdi in More from (Dev B), listing age line (Dev C). `npm test` 49/49 on Node 22.23.5; i18n check 0 problems (no new text).
 - Researcher 1 (marketplace patterns, from own knowledge, no web search ran): 4 ideas added. Researcher 2 (headless check at 375px, en/ar/de, 8 routes): found the invisible button and confirmed the Arabic stray period; no console errors or sideways scroll. Not checked: signed-out, desktop, trade chat, RTL badges.
 - Not verified: Dev B changes in a browser with data. Lead merged and tested.
+
+## 2026-12-11 (run 4)
+- Shipped: Condition guide + safety tip on item page (Dev A), trades filter chips (Dev B), Free to take chip (Dev C). `npm test` 49/49 on Node 22.23.5; i18n check 0 problems for 12 languages.
+- Researcher 1 (from own knowledge, no web browsing): 5 new ideas added. Researcher 2 (headless Chromium check): had not reported when this was written; nothing recorded from it.
+- A first batch of 3 developers started from old `main` and rebuilt meeting-spot chips, sell checklist and focus rings that already existed on agent/next; that work was discarded. Playwright was not available to the developers, so none of the new UI was viewed.

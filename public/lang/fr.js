@@ -837,4 +837,9 @@ export default {
 "Nothing here": "Rien ici",
 "Trades in this group show up here.": "Les échanges de ce groupe apparaissent ici.",
 "Free to take": "Gratuit à emporter",
+"Condition guide": "Guide de l'état",
+"New: unused, still in its original state.": "Neuf : jamais utilisé, dans son état d'origine.",
+"Good: used a little, no damage that affects use.": "Bon : peu utilisé, aucun dommage gênant l'usage.",
+"Used: clear wear or marks, still usable. Check the photos.": "Usagé : usure ou marques visibles, encore utilisable. Regardez les photos.",
+"Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.": "Sécurité : rencontrez-vous dans un lieu public, examinez l'article avant de confirmer, et n'envoyez ni ne demandez jamais d'argent.",
 };

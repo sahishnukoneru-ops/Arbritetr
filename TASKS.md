@@ -29,6 +29,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer page: side-by-side "Your offer / Their item" summary card (photo, size, condition, credits) above Send (public/app.js, public/style.css). Fewer mistaken offers.
 - Pickup window chips (weekday evenings, weekends) on the sell page, shown on the item page (public/app.js, lib/market.js). Shows if schedules can work before offering.
 - Item page: "Measure check" line comparing size to a familiar object (public/app.js itemPage). Helps judge fit without a tape measure.
+- Report form: reason chips (Prohibited item, Looks like a scam, Wrong photos, Asks for money) (public/app.js report flow). Faster reports; moderators see why at a glance.
+- Item page: "Still available?" quick-message button with a preset first message (public/app.js itemPage). Saves a trader writing the first message.
+- Trader profile: "Last active" line (today / this week / over a month) from existing timestamps (lib/market.js, public/app.js). Tells a trader if an offer will be answered.
+- My listings: "Mark as pending" one tap with a Pending ribbon on cards (public/app.js, lib/market.js). Stops offers on items already promised.
+- My listings: "Bump" for open listings older than 14 days, once a week (public/app.js, lib/market.js). Keeps stale items findable.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -41,6 +46,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Item page (Dec 11, run 4): tap-to-expand "Condition guide" and a one-line trade safety tip. 5 phrases in 12 languages. `npm test` 49/49. Not viewed in a browser; translations machine-written.
+- Trades page (Dec 11, run 4): Active / Waiting for me / Done filter chips with counts. 5 phrases in 12 languages. Not viewed in a browser; Arabic count display not checked.
+- Home (Dec 11, run 4): "Free to take" chip (0-credit listings, client-side filter). 1 phrase in 12 languages. Not viewed in a browser; no check that sample data has 0-credit listings.
 - Dec 11 run 3: wanted page post form collapsed, "Offer mine" button was white on white (fixed, now full width and wraps); typed text uses dir=auto and wraps; "More from" name wrapped in bdi (fix for Arabic stray period); "listed N ago" line on cards and item page via Intl.RelativeTimeFormat. Seen in 375px headless Chromium: wanted en/ru, ago line en/ar. Not seen: dir=auto/bdi fix rendered, German, 3-day-plus ages, real phone.
 - Bidi/size fixes (Dec 11): card size line wraps and numbers/names are isolated with bdi (`who`, `ltr`, `fill` helpers in public/app.js, one rule in style.css). Checked at 375px en and ar on cards only; signed-in trader page and item trader line not viewed, German not checked.
 - Suggested meeting spots buttons on offer, wanted-offer and counter pages, plus 3 tap-to-fill quick messages in trade chat (5 phrases x 12 languages, machine-written). Not viewed in a browser at phone width or RTL. Quick messages are written in the sender's language.
