@@ -14,19 +14,21 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
 - Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
-- "Listed N days ago" on cards and item page using `Intl.RelativeTimeFormat` and existing `created` (public/app.js). Shows freshness, no new keys.
 - Item page: dismissible "Trade safety tips" note (public/app.js itemPage). Fewer scams.
 - Trader profile: "Replies within" hint from existing trade/message timestamps (lib/market.js, public/app.js). Tells a trader whether an offer is worth sending.
-- Search placeholder is cut at 375px in ar/de: shorten or shrink (public/app.js searchBar, i18n). 
 - Item page: a "Condition guide" tap-to-expand line explaining Good/Fair (public/app.js itemPage, 1-3 keys). Fewer "not as described" disputes.
 - Trade page: a "Confirm the item first" checklist before tapping "Met" (public/app.js tradesPage). Slows bad handoffs; both sides still confirm.
 - Home: "Recently viewed" strip of up to 6 listings kept only in localStorage (try/catch) (public/app.js home). Easy return to compared items.
 - Sell page: one-line "Photo tips" under the uploader (public/app.js sellPage, keys.json). Better photos, fewer questions.
 - Item page: "Offer sent" chip and disabled duplicate offer button when the viewer has an open offer (public/app.js itemPage). Stops double offers.
-- Wanted page: collapse the "Post a wanted ad" form so ads come first; make "Offer yours" full width on phones; Russian button is clipped at 375px (public/app.js wantedPage, public/style.css .want).
-- User-typed text (descriptions, wanted notes, chat) with dir="auto", unicode-bidi plaintext and overflow-wrap:anywhere (public/app.js typed(), public/style.css). Arabic punctuation, long words.
 - Trades page: filter row (Active, Waiting for me, Done) with counts (public/app.js tradesPage, 3-4 keys). Pending offers are not buried under old trades.
-- Arabic "More from {name}" heading shows a stray period; wrap name in bdi at public/app.js itemPage (More from row).
+
+- Trade page: "No-show" button next to "Met" so a trader waiting at a public spot can cancel without losing credits (public/app.js tradesPage, lib/market.js). Both sides still accept and confirm any completed trade.
+- Item page: "Trader checklist" row of verified facts from existing data (email verified, completed trades, joined month) next to the trader name (public/app.js itemPage). Trust at a glance, hidden when data is missing.
+- Home: "Save this search" keeps current filters and shows a "new since your last visit" count, localStorage only with try/catch (public/app.js home).
+- Offer page: side-by-side "Your offer / Their item" summary card (photo, size, condition, credits) above Send (public/app.js, public/style.css). Fewer mistaken offers.
+- Pickup window chips (weekday evenings, weekends) on the sell page, shown on the item page (public/app.js, lib/market.js). Shows if schedules can work before offering.
+- Item page: "Measure check" line comparing size to a familiar object (public/app.js itemPage). Helps judge fit without a tape measure.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -39,6 +41,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 11 run 3: wanted page post form collapsed, "Offer mine" button was white on white (fixed, now full width and wraps); typed text uses dir=auto and wraps; "More from" name wrapped in bdi (fix for Arabic stray period); "listed N ago" line on cards and item page via Intl.RelativeTimeFormat. Seen in 375px headless Chromium: wanted en/ru, ago line en/ar. Not seen: dir=auto/bdi fix rendered, German, 3-day-plus ages, real phone.
 - Bidi/size fixes (Dec 11): card size line wraps and numbers/names are isolated with bdi (`who`, `ltr`, `fill` helpers in public/app.js, one rule in style.css). Checked at 375px en and ar on cards only; signed-in trader page and item trader line not viewed, German not checked.
 - Suggested meeting spots buttons on offer, wanted-offer and counter pages, plus 3 tap-to-fill quick messages in trade chat (5 phrases x 12 languages, machine-written). Not viewed in a browser at phone width or RTL. Quick messages are written in the sender's language.
 - Sell page keeps its text fields in sessionStorage (no photos, cleared after posting); stored "Open to offers" is translated. Not exercised end to end in a browser; sell page loads without errors.

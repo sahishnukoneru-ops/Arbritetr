@@ -149,3 +149,8 @@ Newest first.
 - Task 6: password reset (POST /api/reset-request, /api/reset, Forgot password form). `npm test` 16/16 on Node 22.23.5. Not viewed in a browser.
 - Task 8: draft privacy and terms pages linked from the footer. `npm test` 16/16 on Node 22.23.5. Not viewed in a browser; text needs adult review.
 - Pull request: https://github.com/sahishnukoneru-ops/Arbritetr/pull/1
+
+## 2026-12-11 (run 3)
+- Merged main (already included). Shipped: wanted page tidy + invisible Offer mine button fix (Dev A), dir=auto/overflow-wrap on typed text + bdi in More from (Dev B), listing age line (Dev C). `npm test` 49/49 on Node 22.23.5; i18n check 0 problems (no new text).
+- Researcher 1 (marketplace patterns, from own knowledge, no web search ran): 4 ideas added. Researcher 2 (headless check at 375px, en/ar/de, 8 routes): found the invisible button and confirmed the Arabic stray period; no console errors or sideways scroll. Not checked: signed-out, desktop, trade chat, RTL badges.
+- Not verified: Dev B changes in a browser with data. Lead merged and tested.
