@@ -437,3 +437,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 
 /* typed text: people write in any script, so each piece picks its own direction and long words wrap */
 [data-user] { unicode-bidi: plaintext; overflow-wrap: anywhere; }
+/* listing age ("3 days ago") */
+.ago { font-size: var(--t-13); color: var(--muted); margin: 0; }
+.listing .ago { margin-top: var(--s-4, 4px); }
+.item-main .ago { margin: var(--s-8) 0; }
