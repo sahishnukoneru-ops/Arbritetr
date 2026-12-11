@@ -10,20 +10,23 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Trade page: a "Suggested meeting spots" shortcut list (library, school office, police-station lobby) when proposing a meet (public/app.js tradesPage). Safer meetups.
 - Item page: "More from this trader" row under the item (public/app.js itemPage, uses existing profile route). Lets buyers bundle one trade.
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
 - Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
-- Cards: let the size line wrap and isolate numbers with `<bdi>`/dir=ltr so thickness is not cut and Arabic order is not scrambled (public/style.css `.meta`, public/app.js listingCard). Traders need the full size before offering. (Bug seen in ar and de at 375px.)
-- Trader and item pages: wrap names ("Riley C.") and user titles inside translated sentences in `<bdi>` so Arabic does not show ".Riley C" (public/app.js trader page, itemPage, matches strip). Bug seen in ar.
-- Translate stored "Open to offers" (listing `wants`) when it equals the known phrase (public/app.js listingCard `typed(l.wants)`). Shows English in ar/de today.
-- Trade chat and offer form: 3 tap-to-fill quick messages about meeting at a public spot, no prices (public/app.js tradesPage, itemPage offer form, keys.json). Faster on a phone, keeps meetups public.
-- Sell page: keep the draft in sessionStorage (try/catch) so a language switch or reload does not wipe the form (public/app.js sellPage).
 - "Listed N days ago" on cards and item page using `Intl.RelativeTimeFormat` and existing `created` (public/app.js). Shows freshness, no new keys.
 - Item page: dismissible "Trade safety tips" note (public/app.js itemPage). Fewer scams.
 - Trader profile: "Replies within" hint from existing trade/message timestamps (lib/market.js, public/app.js). Tells a trader whether an offer is worth sending.
 - Search placeholder is cut at 375px in ar/de: shorten or shrink (public/app.js searchBar, i18n). 
+- Item page: a "Condition guide" tap-to-expand line explaining Good/Fair (public/app.js itemPage, 1-3 keys). Fewer "not as described" disputes.
+- Trade page: a "Confirm the item first" checklist before tapping "Met" (public/app.js tradesPage). Slows bad handoffs; both sides still confirm.
+- Home: "Recently viewed" strip of up to 6 listings kept only in localStorage (try/catch) (public/app.js home). Easy return to compared items.
+- Sell page: one-line "Photo tips" under the uploader (public/app.js sellPage, keys.json). Better photos, fewer questions.
+- Item page: "Offer sent" chip and disabled duplicate offer button when the viewer has an open offer (public/app.js itemPage). Stops double offers.
+- Wanted page: collapse the "Post a wanted ad" form so ads come first; make "Offer yours" full width on phones; Russian button is clipped at 375px (public/app.js wantedPage, public/style.css .want).
+- User-typed text (descriptions, wanted notes, chat) with dir="auto", unicode-bidi plaintext and overflow-wrap:anywhere (public/app.js typed(), public/style.css). Arabic punctuation, long words.
+- Trades page: filter row (Active, Waiting for me, Done) with counts (public/app.js tradesPage, 3-4 keys). Pending offers are not buried under old trades.
+- Arabic "More from {name}" heading shows a stray period; wrap name in bdi at public/app.js itemPage (More from row).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -36,6 +39,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Bidi/size fixes (Dec 11): card size line wraps and numbers/names are isolated with bdi (`who`, `ltr`, `fill` helpers in public/app.js, one rule in style.css). Checked at 375px en and ar on cards only; signed-in trader page and item trader line not viewed, German not checked.
+- Suggested meeting spots buttons on offer, wanted-offer and counter pages, plus 3 tap-to-fill quick messages in trade chat (5 phrases x 12 languages, machine-written). Not viewed in a browser at phone width or RTL. Quick messages are written in the sender's language.
+- Sell page keeps its text fields in sessionStorage (no photos, cleared after posting); stored "Open to offers" is translated. Not exercised end to end in a browser; sell page loads without errors.
 - Item page "More from {trader}" row (Dec 11): up to 6 other open listings, hidden if none or for guests. 1 phrase in 12 languages (machine-written). Seen at 375px in headless Chromium, English only; not checked: Arabic/German, the hidden state, desktop.
 - Sell page "Looks good?" checklist (Dec 11): 4 rows tick live (photo, size, condition, general area). 5 phrases in 12 languages (machine-written). Checked at 375px in headless Chromium, English only; not checked: Arabic/German, photo removal.
 - Accessibility (Dec 11): inward focus rings in clipped containers, inner ring on dark buttons, forced-colors focus. Audit found reduced motion and contrast already fine (contrast computed from tokens, not measured). Looked at one fixture screenshot only; real app not viewed.

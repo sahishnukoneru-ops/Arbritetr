@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 (full team run 2)
+- Researcher 1 and 2: 9 new ideas added; browser checks at 375px (en/ar/de, en/ru/ar) found no sideways scroll and no script errors; bugs noted in Ideas (Russian "Offer yours" button clipped, Arabic name punctuation). Researcher 1 viewed 3 screenshots, Researcher 2 viewed 3; the rest were checked by script only.
+- Dev A: bdi/size-line wrap fixes. Dev B: meeting-spot buttons and quick messages (5 phrases x 12 languages). Dev C: sell draft in sessionStorage and "Open to offers" translation. Devs B and C did not view their work in a browser.
+- Lead: merged three branches (resolved keys.json and lang file conflicts, three conflicts in app.js), `npm test` 49/49, i18n check 0 problems on Node 22.23.5, smoke run signed in as a demo account: no errors, no sideways scroll at 375px. Not checked: Arabic/German rendering of new parts, real phone, translations machine-written.
+
 ## 2026-12-11 (full team run)
 - Researcher 1 and 2: ideas only (9 added to Ideas); no web pages were fetched, ideas come from general knowledge. Browser check at 375px in ar and de found no sideways scroll but real bugs, now in Ideas: card size line is cut and scrambled in Arabic, names show ".Riley C" in Arabic, "Open to offers" stays English, search placeholder cut.
 - Dev A: sell page "Looks good?" checklist (5 phrases x 12 languages). Dev B: accessibility pass in style.css only (audit found motion and contrast already fine). Dev C: "More from {trader}" row on the item page (1 phrase x 12 languages).
