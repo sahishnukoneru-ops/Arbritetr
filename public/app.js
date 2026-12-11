@@ -749,9 +749,10 @@ async function wantedPage() {
   const list = await api('/needs');
   const post = form('sheet fields', (d) => run(() => api('/needs', d), 'Wanted ad posted.'),
     ...dimensionFields(), field('Note', 'note', { maxlength: 200 }), el('div', { class: 'wide' }, submit('Post wanted ad')));
+  const postBox = el('details', { class: 'want-post' }, el('summary', {}, 'Post a wanted ad'), post);
   return [
     heading('Wanted', 'Say what you need. We show which listings can be cut to fit.'),
-    post,
+    postBox,
     list.length ? el('div', { class: 'grid' }, list.map((n) => {
       const own = n.user_id === state.me.id;
       const picture = el('div', { class: 'art' }, art({ material: n.material }));
@@ -771,7 +772,7 @@ async function wantedPage() {
           textButton('Report', () => reportDialog('need', n.id)),
         ]);
     })) : empty('No wanted ads yet', 'Nobody has asked for a material so far.',
-      button('Post the first one', () => post.querySelector('[name=material]').focus(), 'line')),
+      button('Post the first one', () => { postBox.open = true; post.querySelector('[name=material]').focus(); }, 'line')),
   ];
 }
 

@@ -189,7 +189,16 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .listing.want > :not(.art, .card-body, .wants) { margin-inline: var(--s-12); }
 .listing.want > h3 { margin-top: var(--s-12); }
 .listing.want > :last-child:not(.card-body, .wants) { margin-bottom: var(--s-12); }
-.listing.want > .btn { margin-top: auto; }
+.listing.want > a.btn { flex-direction: row; border: 1px solid transparent; border-radius: var(--r-control); }
+.listing.want > a.btn-ink { background: var(--ink); color: #fff; }
+.listing.want > a.btn-ink:hover { background: #000; }
+.listing.want > .btn { margin-top: auto; align-self: stretch; width: auto; height: auto; padding-block: var(--s-8); text-align: center; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+.listing.want > .btn .btn-label { height: auto; min-height: 22px; overflow: visible; }
+.listing.want > .btn .roll { white-space: normal; overflow-wrap: anywhere; transform: none !important; }
+.listing.want > .btn .roll::after { display: none; }
+.want-post { margin: 0 0 var(--s-16); }
+.want-post[open] > summary { margin-bottom: var(--s-12); }
+.want-post > summary { min-height: 44px; display: flex; align-items: center; }
 .listing.want > .text-btn { align-self: flex-start; }
 
 /* empty and loading */
