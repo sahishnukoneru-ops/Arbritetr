@@ -850,5 +850,11 @@ export default {
 "Looks like a scam": "Mukhang scam",
 "Wrong photos": "Maling mga larawan",
 "Asks for money": "Humihingi ng pera",
-"Common reasons": "Karaniwang dahilan"
+"Common reasons": "Karaniwang dahilan",
+"Offer sent": "Naipadala ang alok",
+"See your offers": "Tingnan ang iyong mga alok",
+"New: unused, in original shape.": "Bago: hindi pa nagagamit, nasa orihinal na ayos.",
+"Good: used a little, no damage that matters.": "Maayos: kaunting gamit, walang malaking sira.",
+"Used: visible wear, still works for its job.": "Gamit na: kita ang pagkasira, pero magagamit pa rin.",
+"Recently viewed": "Kamakailang tiningnan"
 };

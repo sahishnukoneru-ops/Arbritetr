@@ -527,6 +527,9 @@ async function itemPage(id) {
       .map((l) => ({ ...l, match: l.material === item.wants_material }))
       .sort((a, b) => b.match - a.match);
     const first = own.find((l) => l.match);
+    // An offer of mine that is still waiting on this listing: show a chip and block a second one.
+    const sentAlready = (await api('/trades').catch(() => []))
+      .some((t) => t.status === 'pending' && t.proposer_id === state.me.id && t.want_listing === item.id);
     const send = (give, credits, spot) => run(
       () => api('/trades', { recipientId: item.owner_id, wantListing: item.id, giveListing: give, credits, spot }),
       'Offer sent. Nothing locks until they accept.', '#/trades');
@@ -536,7 +539,9 @@ async function itemPage(id) {
       el('details', {}, el('summary', {}, 'Add or ask for credits'), creditChoice()),
       spotPicker(),
       submit('Offer this trade', 'main'));
+    if (sentAlready) offer.querySelector('[type=submit]').disabled = true;
     options = [
+      sentAlready && el('p', { class: 'offer-chip' }, el('span', { class: 'chip', role: 'status' }, 'Offer sent'), ' ', el('a', { href: '#/trades' }, 'See your offers')),
       liveSummary(offer, (d) => ({ give: titleOf(own, d.give), get: item.title, credits: creditsFrom(d) })),
       el('div', { class: 'alt-way' },
         el('p', {}, 'No item to swap? ', `You have ${state.me.credits} credits.`),
@@ -544,7 +549,7 @@ async function itemPage(id) {
         button(`Use ${item.credit_price} credits instead`, (e) => {
           const spot = e.target.closest('.options').querySelector('[name=spot]').value;
           send('', item.credit_price, spot);
-        }, 'line')),
+        }, 'line', { disabled: sentAlready })),
     ];
   }
 

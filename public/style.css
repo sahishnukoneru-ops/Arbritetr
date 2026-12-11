@@ -453,3 +453,6 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .condition-guide ul { margin: var(--s-8) 0 0; padding-inline-start: var(--s-24, 24px); font-size: var(--t-13); color: var(--muted); }
 .condition-guide summary { cursor: pointer; }
 .safety-tip { font-size: var(--t-13); color: var(--muted); margin: var(--s-8) 0; }
+/* item page: offer-sent chip */
+.offer-chip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin: 0 0 var(--s-12); }
+.offer-chip .chip { cursor: default; }

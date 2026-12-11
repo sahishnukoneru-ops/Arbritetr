@@ -850,5 +850,10 @@ export default {
 "Looks like a scam": "Có vẻ là lừa đảo",
 "Wrong photos": "Ảnh không đúng",
 "Asks for money": "Đòi tiền",
-"Common reasons": "Lý do thường gặp"
+"Common reasons": "Lý do thường gặp",
+"Offer sent": "Đã gửi đề nghị",
+"New: unused, in original shape.": "Mới: chưa dùng, còn nguyên trạng.",
+"Good: used a little, no damage that matters.": "Tốt: dùng ít, không hư hỏng đáng kể.",
+"Used: visible wear, still works for its job.": "Đã dùng: có dấu hiệu hao mòn, vẫn dùng tốt.",
+"Recently viewed": "Đã xem gần đây"
 };

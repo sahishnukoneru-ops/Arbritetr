@@ -850,5 +850,10 @@ export default {
 "Looks like a scam": "사기로 보임",
 "Wrong photos": "사진이 다름",
 "Asks for money": "돈을 요구함",
-"Common reasons": "자주 쓰는 사유"
+"Common reasons": "자주 쓰는 사유",
+"Offer sent": "제안 보냄",
+"New: unused, in original shape.": "새것: 미사용, 원래 상태 그대로.",
+"Good: used a little, no damage that matters.": "양호: 조금 사용했고 큰 손상 없음.",
+"Used: visible wear, still works for its job.": "중고: 눈에 띄는 마모가 있지만 용도에는 문제없음.",
+"Recently viewed": "최근 본 항목"
 };
