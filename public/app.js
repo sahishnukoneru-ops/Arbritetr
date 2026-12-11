@@ -76,6 +76,11 @@ const empty = (title, why, action) => el('div', { class: 'empty' }, el('h3', {},
 const needSignIn = () => [heading('Your account'), empty('Sign in first', 'Browsing is open to everyone. Trading and listing need an account.', linkButton('Sign in or join', '#/signin', 'main'))];
 // Text typed by people is wrapped like this, so the translator never touches it.
 const typed = (text) => el('span', { 'data-user': true }, text);
+// Isolated pieces inside a sentence: a typed name keeps its own direction, numbers and sizes always read left to right.
+const who = (text) => el('bdi', { 'data-user': true }, text);
+const ltr = (text) => el('bdi', { dir: 'ltr' }, text);
+// Translates a phrase such as "Wants your {0}" and puts the nodes in where {0}, {1} are.
+const fill = (phrase, ...parts) => translate(phrase).split(/(\{\d\})/).map((p) => (/^\{\d\}$/.test(p) ? parts[Number(p[1])] : p));
 const lbl = (t) => (units() === 'metric' ? t.replace('(in', '(cm') : t);
 const creditsText = (n) => `${n} ${n === 1 ? 'credit' : 'credits'}`;
 const choices = (legend, name, options, value) => el('fieldset', { class: 'choices wide' }, el('legend', {}, legend),
@@ -173,8 +178,8 @@ function listingCard(l) {
       picture,
       el('div', { class: 'card-body' },
         el('h3', {}, typed(l.title)),
-        el('p', { class: 'meta' }, size(l), ' · ', cap(l.condition)),
-        el('p', { class: 'meta' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', distanceText(l.distance_km)])),
+        el('p', { class: 'meta size-line' }, ltr(size(l)), ' · ', cap(l.condition)),
+        el('p', { class: 'meta' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
       el('p', { class: 'wants' }, swapIcon(), typed(l.wants))));
 }
 const grid = (list, fallback) => (list.length ? el('div', { class: 'grid' }, list.map(listingCard)) : fallback);
@@ -247,7 +252,7 @@ async function homePage() {
     el('div', { class: 'strip', 'data-lenis-prevent-horizontal': true }, picks.map((l) => el('a', { href: `#/item/${l.id}`, class: 'match' },
       el('span', { class: 'art' }, art(l)),
       el('b', {}, typed(l.title)),
-      el('span', {}, l.yours ? `Wants your ${l.yours}` : 'Fits your wanted ad'),
+      el('span', {}, l.yours ? fill('Wants your {0}', who(l.yours)) : 'Fits your wanted ad'),
       l.yours && l.needed && el('em', {}, 'And fits your wanted ad')))));
 
   const industryList = await loadIndustries();
@@ -523,8 +528,8 @@ async function itemPage(id) {
         el('h1', { 'data-rise': true, 'data-user': true }, item.title),
         el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', { 'data-user': true }, item.wants)),
         el('p', { class: 'trader' }, item.owner
-          ? [el('a', { href: `#/trader/${item.owner_id}` }, typed(item.owner)), ' · ', `${ownerSwaps} completed ${ownerSwaps === 1 ? 'trade' : 'trades'}`,
-            ownerRating && [' · ', `${ownerRating.average} of 5 stars (${ownerRating.count})`], ' · ', typed(item.area)]
+          ? [el('a', { href: `#/trader/${item.owner_id}` }, who(item.owner)), ' · ', fill(ownerSwaps === 1 ? '{0} completed trade' : '{0} completed trades', ltr(ownerSwaps)),
+            ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
         optionsBox),
       el('div', { class: 'item-details' },
@@ -1187,9 +1192,9 @@ async function traderPage(id) {
   if (!state.me) return needSignIn();
   const { trader, completed, rating, listings } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
-    heading(trader.name),
-    el('p', { class: 'trader' }, `${completed} completed ${completed === 1 ? 'trade' : 'trades'}`,
-      rating && [' · ', `${rating.average} of 5 stars (${rating.count})`]),
+    heading(who(trader.name)),
+    el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
+      rating && [' · ', fill('{0} of 5 stars ({1})', ltr(rating.average), ltr(rating.count))]),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
 }
