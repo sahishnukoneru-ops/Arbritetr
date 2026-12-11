@@ -866,4 +866,9 @@ export default {
 "Bring a bag and check the item together before you swap.": "带上袋子，交换前一起检查物品。",
 "New member": "新成员",
 "Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "请留在 SwapYard 内沟通。应用外的聊天不受举报和屏蔽保护。请在指定地点见面，切勿汇款。",
+"Rope or twine": "绳子或细绳",
+"Fabric or rope": "布料或绳子",
+"Wire or craft supplies": "铁丝或手工用品",
+"A short wood board": "一块短木板",
+"Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "拍照提示：使用自然光，拍一张清晰的整体照片，并近拍任何损坏之处。",
 };

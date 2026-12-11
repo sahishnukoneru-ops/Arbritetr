@@ -176,7 +176,9 @@ function locationChoice() {
 /* ---------- listing cards ---------- */
 
 // The stored default phrase is ours, so it is translated. Anything a person typed is left alone.
-const wantsText = (w) => (w === 'Open to offers' ? translate(w) : typed(w));
+// Seeded sample listings ask for these exact phrases; show them translated. Anything a person typed is left alone.
+const SAMPLE_WANTS = new Set(['Open to offers', 'Rope or twine', 'Fabric or rope', 'Wire or craft supplies', 'A short wood board', 'Fabric scraps']);
+const wantsText = (w) => (SAMPLE_WANTS.has(w) ? translate(w) : typed(w));
 
 /* ---------- listing age ---------- */
 
@@ -674,7 +676,7 @@ function photoUploader() {
     ondrop: (e) => { e.preventDefault(); add([...e.dataTransfer.files]); },
   }, el('span', {}, `Add photos (up to ${MAX_PHOTOS})`), input);
   draw();
-  return { photos, node: el('div', { class: 'wide uploader' }, tile, count, thumbs) };
+  return { photos, node: el('div', { class: 'wide uploader' }, tile, count, thumbs, el('p', { class: 'count photo-tips' }, 'Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.')) };
 }
 
 const sizeInputs = () => [

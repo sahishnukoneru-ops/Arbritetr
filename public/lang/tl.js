@@ -866,4 +866,9 @@ export default {
 "Bring a bag and check the item together before you swap.": "Magdala ng bag at suriin nang magkasama ang gamit bago magpalitan.",
 "New member": "Bagong miyembro",
 "Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "Manatili sa SwapYard. Ang mga chat sa labas ng app ay hindi sakop ng mga ulat o pag-block. Magkita sa nakalistang lugar at huwag magpadala ng pera.",
+"Rope or twine": "Lubid o tali",
+"Fabric or rope": "Tela o lubid",
+"Wire or craft supplies": "Alambre o gamit sa crafts",
+"A short wood board": "Maikling tabla na kahoy",
+"Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Mga tip sa litrato: gumamit ng liwanag ng araw, isang malinaw na kuha ng buong gamit, at close-up ng anumang sira.",
 };

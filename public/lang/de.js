@@ -866,4 +866,9 @@ export default {
 "Bring a bag and check the item together before you swap.": "Bring eine Tasche mit und prüft den Gegenstand vor dem Tausch gemeinsam.",
 "New member": "Neues Mitglied",
 "Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "Bleib in SwapYard. Chats außerhalb der App sind durch Meldungen und Sperren nicht abgedeckt. Triff dich am genannten Ort und sende nie Geld.",
+"Rope or twine": "Seil oder Schnur",
+"Fabric or rope": "Stoff oder Seil",
+"Wire or craft supplies": "Draht oder Bastelbedarf",
+"A short wood board": "Ein kurzes Holzbrett",
+"Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Fototipps: Tageslicht, ein klares Foto des ganzen Artikels und eine Nahaufnahme von Schäden.",
 };

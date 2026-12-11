@@ -867,4 +867,9 @@ export default {
 "Bring a bag and check the item together before you swap.": "Возьмите сумку и вместе осмотрите вещь перед обменом.",
 "New member": "Новый участник",
 "Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "Общайтесь в SwapYard. Чаты вне приложения не защищены жалобами и блокировкой. Встречайтесь в указанном месте и никогда не отправляйте деньги.",
+"Rope or twine": "Верёвка или шпагат",
+"Fabric or rope": "Ткань или верёвка",
+"Wire or craft supplies": "Проволока или товары для рукоделия",
+"A short wood board": "Короткая деревянная доска",
+"Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Советы по фото: дневной свет, один чёткий снимок всей вещи и крупный план повреждений.",
 };

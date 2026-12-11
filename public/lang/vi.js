@@ -865,4 +865,9 @@ export default {
 "Bring a bag and check the item together before you swap.": "Mang theo túi và cùng kiểm tra món đồ trước khi trao đổi.",
 "New member": "Thành viên mới",
 "Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "Hãy giữ trao đổi trong SwapYard. Cuộc trò chuyện ngoài ứng dụng không được báo cáo hay chặn bảo vệ. Gặp ở địa điểm đã nêu và không bao giờ gửi tiền.",
+"Rope or twine": "Dây thừng hoặc dây xe",
+"Fabric or rope": "Vải hoặc dây thừng",
+"Wire or craft supplies": "Dây kim loại hoặc đồ thủ công",
+"A short wood board": "Một tấm gỗ ngắn",
+"Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Mẹo chụp ảnh: dùng ánh sáng ban ngày, một ảnh rõ toàn bộ món đồ và một ảnh cận cảnh chỗ hỏng.",
 };

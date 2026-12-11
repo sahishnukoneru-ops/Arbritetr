@@ -865,4 +865,9 @@ export default {
 "Bring a bag and check the item together before you swap.": "एक थैला लाएँ और अदला-बदली से पहले साथ मिलकर चीज़ जाँचें।",
 "New member": "नया सदस्य",
 "Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "बातचीत SwapYard के अंदर ही रखें। ऐप के बाहर की चैट पर रिपोर्ट या ब्लॉक लागू नहीं होते। बताई गई जगह पर मिलें और कभी पैसे न भेजें।",
+"Rope or twine": "रस्सी या सुतली",
+"Fabric or rope": "कपड़ा या रस्सी",
+"Wire or craft supplies": "तार या शिल्प सामग्री",
+"A short wood board": "लकड़ी का एक छोटा तख्ता",
+"Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "फोटो सुझाव: दिन की रोशनी में, पूरी वस्तु की एक साफ़ फोटो और किसी भी खराबी की क्लोज़-अप फोटो लें।",
 };

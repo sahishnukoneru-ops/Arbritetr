@@ -865,4 +865,9 @@ export default {
 "Bring a bag and check the item together before you swap.": "가방을 가져가고 교환하기 전에 함께 물건을 확인하세요.",
 "New member": "신규 회원",
 "Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "SwapYard 안에서 대화하세요. 앱 밖의 대화는 신고나 차단의 보호를 받지 못합니다. 지정된 장소에서 만나고 절대 돈을 보내지 마세요.",
+"Rope or twine": "밧줄 또는 끈",
+"Fabric or rope": "천 또는 밧줄",
+"Wire or craft supplies": "철사 또는 공예 재료",
+"A short wood board": "짧은 나무판",
+"Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "사진 팁: 자연광에서 물건 전체가 잘 보이는 사진 한 장과 손상 부위 확대 사진을 올리세요.",
 };

@@ -865,4 +865,9 @@ export default {
 "Bring a bag and check the item together before you swap.": "Lleva una bolsa y revisen juntos el artículo antes de intercambiar.",
 "New member": "Miembro nuevo",
 "Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.": "Mantén todo en SwapYard. Los chats fuera de la app no están cubiertos por denuncias ni bloqueos. Quedad en el lugar indicado y nunca envíes dinero.",
+"Rope or twine": "Cuerda o cordel",
+"Fabric or rope": "Tela o cuerda",
+"Wire or craft supplies": "Alambre o material de manualidades",
+"A short wood board": "Una tabla de madera corta",
+"Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Consejos para fotos: usa luz natural, una foto clara de todo el artículo y un primer plano de cualquier daño.",
 };
