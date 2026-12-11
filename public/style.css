@@ -456,3 +456,4 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 /* item page: offer-sent chip */
 .offer-chip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin: 0 0 var(--s-12); }
 .offer-chip .chip { cursor: default; }
+.recent .listing { flex: 0 0 190px; }
