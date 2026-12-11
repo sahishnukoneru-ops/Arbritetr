@@ -163,5 +163,5 @@ Newest first.
 
 ## 2026-12-11 (run 5)
 - Merged main into agent/next (pushed first). Shipped: share toast fix + Arabic wanted sizes (Dev A), report reason chips (Dev B), trader "Last active" line + test (Dev C). `npm test` 51/51 on Node 22.23.5; i18n check 0 problems.
-- Researcher 1: added 4 ideas from own knowledge (no web search ran). Researcher 2 (headless Chromium check): had not reported when this was written.
+- Researcher 1: added 4 ideas from own knowledge (no web search ran). Researcher 2 (headless Chromium, en/ar/de at 375px, home, item, viewer, trades): no console errors or sideways scroll; found German step label breaking mid-word and an untranslated skip link (both added to TASKS.md). Not checked: Free chip filtering, German share toast, viewer arrows, non-empty Active/Waiting lists, real phone.
 - Not verified: none of the new UI was viewed in a browser; translations are machine-written. Developers shared files with Python/sed edits and one stash; lead checked the combined diff and tests after.

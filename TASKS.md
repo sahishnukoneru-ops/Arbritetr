@@ -38,6 +38,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Price check" line comparing the credits ask with the median of open listings of the same category (public/app.js itemPage, lib/market.js, uses existing listings only). Vinted-style fairness cue; no outside data and no money.
 - Trade page: "Handoff receipt" summary after both sides confirm (items, date, public spot, both first names) with a Print/Save button via window.print (public/app.js tradesPage, public/style.css print rules). Gives both traders a record, like Buy Nothing gifting threads.
 - Home: "Wanted near you" teaser row of up to 3 wanted ads that match the viewer's open listings, shown above the listings (public/app.js home, uses existing `matches` data). Depop/OLX style "people want this" prompt; helps traders offer what is already requested.
+- BUG (run 5 check, de at 375px): trade step bar breaks "Angenommen" mid-word; fix with smaller font, hyphens or overflow-wrap in public/style.css step rules.
+- BUG: skip link "Skip to content" is hard-coded in public/index.html and has no translation key; add a key and translate it in public/i18n.js.
+- Minor: German search placeholder is clipped at 375px; bottom nav may cover the last content at the scroll end (unconfirmed).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
