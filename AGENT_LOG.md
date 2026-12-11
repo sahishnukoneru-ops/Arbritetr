@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-11 (search suggestions run)
+- Built search suggestions (public/app.js searchBar, fillSuggestions; native datalist, no new strings). `npm test` and i18n check run before push. Headless Chromium at 375px: 200 options, no errors. Not checked: other browsers, real phone. Lead only; no researchers this run (Ideas list still has 7 unbuilt items).
+
 ## 2026-12-11
 - Built the item page Share link button (public/app.js, 3 keys x 12 languages). `npm test` 46/46 and i18n check pass on Node 22.23.5. Not viewed in a browser; clipboard copy untested; the "Copy this link" fallback toast appends the URL so it may stay untranslated. Lead only, no subagents (Ideas list already had 6+ items).
 

@@ -1186,8 +1186,26 @@ function searchBar() {
     // On the home page only the results change; elsewhere, go home with the search applied.
     if (!state.search?.()) location.hash = '#/';
   },
-  el('input', { name: 'q', type: 'search', value: state.filter.q, placeholder: 'Search plywood, rope, canvas…', 'aria-label': 'Search listings' }),
+  el('input', { name: 'q', type: 'search', value: state.filter.q, placeholder: 'Search plywood, rope, canvas…', 'aria-label': 'Search listings',
+    list: 'search-suggestions', autocomplete: 'off', onfocus: fillSuggestions }),
+  el('datalist', { id: 'search-suggestions' }),
   submit('Search', 'main'));
+}
+
+// Suggestions under the search box (the browser's own list, so arrow keys and Enter work).
+// Built once from open listing titles and industry item names; they are only text options.
+let suggestionWords = null;
+async function fillSuggestions() {
+  const box = document.getElementById('search-suggestions');
+  if (!box || box.childElementCount) return;
+  try {
+    if (!suggestionWords) {
+      const [list, industries] = await Promise.all([api('/listings'), loadIndustries()]);
+      const words = new Set([...list.filter((l) => l.status === 'open').map((l) => l.title), ...industries.flatMap((i) => i.items.map((x) => x.name))]);
+      suggestionWords = [...words].filter(Boolean).sort((a, b) => a.localeCompare(b)).slice(0, 200);
+    }
+    box.replaceChildren(...suggestionWords.map((w) => el('option', { value: w })));
+  } catch { /* suggestions are optional */ }
 }
 
 function drawShell(route) {
