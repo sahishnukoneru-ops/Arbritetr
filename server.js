@@ -1,7 +1,7 @@
 import { mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { mailConfigured } from './lib/mail.js';
 import { fileURLToPath } from 'node:url';
-import { openDb, seedSamples } from './lib/db.js';
+import { openDb, seedSamples, seedDemoTrades } from './lib/db.js';
 import { createApp } from './lib/app.js';
 
 // Optional .env file next to server.js (never committed): lines like GMAIL_USER=name@gmail.com
@@ -23,6 +23,8 @@ mkdirSync(new URL('./data', import.meta.url), { recursive: true });
 const db = openDb(process.env.DB_PATH || fileURLToPath(new URL('./data/market.db', import.meta.url)));
 // SAMPLE_DATA=1 adds the sample listings on a public site too; their accounts cannot be signed in to there.
 if (demo || process.env.SAMPLE_DATA === '1') seedSamples(db, { lock: !demo });
+// Sample trades only in demo mode, never on a public site.
+if (demo) seedDemoTrades(db);
 
 // Optional HTTPS for testing on a phone (TLS_KEY and TLS_CERT are file paths).
 const tls = process.env.TLS_KEY && process.env.TLS_CERT

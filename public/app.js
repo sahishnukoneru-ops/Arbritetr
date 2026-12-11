@@ -264,11 +264,11 @@ async function homePage() {
         industryList.map((i) => chip(i.name, chosen?.id === i.id, () => {
           state.filter.industry = i.id; delete state.filter.item; drawIndustry(); drawChips(); load();
         }))),
-      chosen && el('div', { class: 'chips items', role: 'group', 'aria-label': 'Items' },
+      ...(chosen ? [el('div', { class: 'chips items', role: 'group', 'aria-label': 'Items' },
         chip(`All ${chosen.items.length} items`, !state.filter.item, () => { delete state.filter.item; drawIndustry(); drawChips(); load(); }),
         chosen.items.map((x) => chip(x.name, state.filter.item === x.id, () => {
           state.filter.item = state.filter.item === x.id ? undefined : x.id; drawIndustry(); drawChips(); load();
-        }))));
+        })))] : []));
   }
   drawIndustry();
 
@@ -356,7 +356,7 @@ async function homePage() {
         el('h1', { 'data-rise': true }, 'Swap it, don\u2019t shop it'),
         el('p', { class: 'lede', 'data-fade': true }, 'Trade leftover materials for the ones you need. No buying, no selling, no cash.'),
         el('div', { class: 'row', 'data-fade': true }, linkButton('List an item', '#/sell', 'hot'), linkButton('Build a project', '#/project', 'line')),
-        el('p', { class: 'meta', 'data-fade': true }, el('b', { 'data-count': stats.open }, String(stats.open)), ' items open to trade right now', stats.trades > 0 && [' \u00b7 ', el('b', { 'data-count': stats.trades }, String(stats.trades)), ' completed trades'])),
+        el('p', { class: 'meta', 'data-fade': true }, el('b', { 'data-count': stats.open }, String(stats.open)), ' items open to trade right now', stats.trades > 0 && [' \u00b7 ', el('b', { 'data-count': stats.trades }, String(stats.trades)), ' completed trades', stats.sample > 0 && ' (includes sample data)'])),
       second && el('div', { class: 'deal', 'data-fade': true }, side(first, 'You give'), el('span', { class: 'swap-mark', 'aria-hidden': true }, swapIcon()), side(second, 'You get'))),
     forYou,
     pickRow,
@@ -1042,6 +1042,7 @@ async function impactPage() {
   const s = await api('/impact');
   const stat = (value, text, prefix = '') => el('div', { class: 'stat', 'data-card': true }, el('b', {}, prefix, el('span', { 'data-count': value }, String(value))), el('span', {}, text));
   return [heading('Impact', 'Weight and value are estimates entered by traders.'),
+    s.sample > 0 && el('p', { class: 'note' }, `Includes ${s.sample} sample trades made between demo accounts.`),
     el('div', { class: 'stats' }, stat(s.trades, 'completed trades'), stat(s.items, 'items reused'), (units() === 'metric' ? stat(Math.round((s.pounds / 2.20462) * 100) / 100, 'kilograms kept in use') : stat(s.pounds, 'pounds kept in use')), stat(s.saved, 'in new purchases avoided', '$'))];
 }
 
@@ -1101,7 +1102,7 @@ function signInPage() {
     state.showCode = true;
   }, state.demo ? 'Account made. Demo mode filled in your code. Press Verify.' : 'Account made. Enter your verification code.'),
   field('Email', 'email', { type: 'email', required: true, autocomplete: 'email' }),
-  field('Password (10+ characters)', 'password', { type: 'password', required: true, minlength: 10, autocomplete: 'new-password' }),
+  field('Password (8+ characters, 1 special character)', 'password', { type: 'password', required: true, minlength: 8, autocomplete: 'new-password' }),
   field('First name', 'firstName', { required: true, maxlength: 30 }),
   field('Last initial', 'lastInitial', { required: true, maxlength: 1 }),
   field('Date of birth (16 or older)', 'dob', { type: 'date', required: true }),
@@ -1130,7 +1131,7 @@ function signInPage() {
   }, 'Password changed. Sign in with the new one.'),
     field('Email', 'email', { type: 'email', required: true, value: state.reset?.email }),
     field('6-digit code', 'code', { required: true, value: state.reset?.code, inputmode: 'numeric' }),
-    field('New password (10+ characters)', 'password', { type: 'password', required: true, minlength: 10, autocomplete: 'new-password' }),
+    field('New password (8+ characters, 1 special character)', 'password', { type: 'password', required: true, minlength: 8, autocomplete: 'new-password' }),
     el('div', { class: 'wide' }, submit('Change password')));
   const resetSection = el('section', { class: 'sheet' }, el('h2', {}, 'Forgot password'), resetAsk, state.reset ? resetDo : null);
   const forgot = textButton('Forgot password?', () => { state.reset = state.reset ?? {}; forgot.replaceWith(resetSection); resetSection.querySelector('input').focus(); });

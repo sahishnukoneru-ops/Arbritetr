@@ -86,7 +86,7 @@ test('item trade needs both sides, locks items, and completes on two confirmatio
   assert.equal((await riley(`/trades/${id}/cancel`, {})).status, 409);
   await riley(`/trades/${id}/received`, {});
   assert.equal((await sam('/trades')).data[0].status, 'completed');
-  assert.deepEqual((await sam('/impact')).data, { trades: 1, items: 2, pounds: 1.5, saved: 10, open: 6 });
+  assert.deepEqual((await sam('/impact')).data, { trades: 1, items: 2, pounds: 1.5, saved: 10, open: 6, sample: 0 });
 });
 
 test('counter flips the turn', async (t) => {
@@ -955,4 +955,29 @@ test('saved items are private, can be removed, and never leak coordinates', asyn
   assert.deepEqual((await sam('/saved')).data, []);
   const guest = await fetch(`${globalThis.__base}/api/saved`);
   assert.equal(guest.status, 401);
+});
+
+test('sample trades: demo only, labelled, counted as sample, added once', async () => {
+  const { seedSamples, seedDemoTrades } = await import('../lib/db.js');
+  const { impact } = await import('../lib/market.js');
+  const pub = openDb();
+  seedSamples(pub, { lock: true });
+  assert.equal(impact(pub).trades, 0, 'public sample data adds no trades');
+  const db = openDb();
+  seedSamples(db);
+  seedDemoTrades(db);
+  seedDemoTrades(db);
+  const s = impact(db);
+  assert.equal(s.trades, 12);
+  assert.equal(s.sample, 12);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM listings WHERE status = 'traded' AND description NOT LIKE 'Sample listing. Sample trade%'").get().n, 0);
+});
+
+test('password needs 8+ characters and a special character', async () => {
+  const { signup } = await import('../lib/accounts.js');
+  const db = openDb();
+  const base = { email: 'pw@example.com', firstName: 'Pat', lastInitial: 'Q', dob: '2000-01-01' };
+  assert.throws(() => signup(db, { ...base, password: 'abc!123' }, { demo: true }), /8 or more characters/);
+  assert.throws(() => signup(db, { ...base, password: 'abcdefgh123' }, { demo: true }), /special character/);
+  assert.doesNotThrow(() => signup(db, { ...base, password: 'abcdef1!' }, { demo: true }));
 });
