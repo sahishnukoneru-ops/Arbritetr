@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-11 (sixteenth run)
+- Nothing doable in To do (remaining items need a browser check or a real phone). Audited correctness of the credit rules by reading lib/payments.js against PAYMENTS.md (14-day hold, 18+, cash-out only from cash-backed lots): no real problem found, no app code changed. `npm test` 45/45 and i18n check 800 ok x 12 languages, on Node 22.23.5. Lead only.
+
 ## 2026-12-10 (fifteenth run)
 - Nothing doable in To do (remaining items need a browser check or a real phone, already covered by earlier runs). agent/next already contains main. `npm test` 45/45 on Node 22.23.5. No code changed. Lead only.
 
