@@ -246,6 +246,7 @@ async function homePage() {
   const results = el('div', { id: 'results' }, skeletons());
   const chips = el('div', { class: 'active-filters' });
   let latest = 0;
+  let freeOnly = false;
 
   const load = async (showWait = true) => {
     const ticket = ++latest;
@@ -259,7 +260,8 @@ async function homePage() {
       playMotion($('foot'));
     };
     try {
-      const list = await api(`/listings?${query}`);
+      const found = await api(`/listings?${query}`);
+      const list = freeOnly ? found.filter((l) => l.credit_price === 0) : found;
       clearTimeout(slow);
       if (ticket !== latest) return;
       await show(
@@ -319,6 +321,11 @@ async function homePage() {
       type: 'button', class: 'sort-btn', 'data-sort': value,
       onclick: () => { state.filter.sort = value; syncControls(); drawChips(); load(); },
     }, text)));
+  const freeChip = el('button', {
+    type: 'button', class: 'sort-btn free-chip', 'aria-pressed': 'false',
+    onclick: () => { freeOnly = !freeOnly; freeChip.setAttribute('aria-pressed', String(freeOnly)); load(); },
+  }, 'Free to take');
+  quickSort.append(freeChip);
   const sizeFields = [
     field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
@@ -327,7 +334,7 @@ async function homePage() {
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
   const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox,
-    textButton('Clear all', () => { state.filter = {}; syncControls(); drawIndustry(); load(); }));
+    textButton('Clear all', () => { state.filter = {}; freeOnly = false; syncControls(); drawIndustry(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
     clearTimeout(timer);
@@ -346,7 +353,8 @@ async function homePage() {
     for (const [i, k] of SIZE_KEYS.entries()) sizeFields[i].querySelector('input').value = state.filter[k] ?? '';
     condition.querySelector('select').value = state.filter.condition ?? '';
     sort.querySelector('select').value = state.filter.sort ?? '';
-    for (const b of quickSort.children) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
+    freeChip.setAttribute('aria-pressed', String(freeOnly));
+    for (const b of quickSort.children) if (b !== freeChip) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
     sizeBox.replaceChildren(...(state.filter.material ? sizeFields : [sizeHint]));
     for (const t of tiles.children) t.setAttribute('aria-pressed', String((state.filter.material ?? '') === t.dataset.material));
     const search = $('head').querySelector('.search input');

@@ -441,3 +441,6 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .ago { font-size: var(--t-13); color: var(--muted); margin: 0; }
 .listing .ago { margin-top: var(--s-4, 4px); }
 .item-main .ago { margin: var(--s-8) 0; }
+
+/* free chip */
+.free-chip { margin-inline-start: var(--s-4); }
