@@ -853,7 +853,7 @@ export default {
 "Common reasons": "Häufige Gründe",
 "Offer sent": "Angebot gesendet",
 "Condition guide": "Zustandsführer",
-"Recently viewed": "Zuletzt angesehen"
+"Recently viewed": "Zuletzt angesehen",
 "Skip to content": "Zum Inhalt springen",
 "Trader checklist": "Tauschpartner-Check",
 "Email verified": "E-Mail bestätigt",

@@ -853,7 +853,7 @@ export default {
 "Common reasons": "Karaniwang dahilan",
 "Offer sent": "Naipadala ang alok",
 "See your offers": "Tingnan ang iyong mga alok",
-"Recently viewed": "Kamakailang tiningnan"
+"Recently viewed": "Kamakailang tiningnan",
 "Skip to content": "Lumaktaw sa nilalaman",
 "Trader checklist": "Checklist ng trader",
 "Email verified": "Na-verify ang email",

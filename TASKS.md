@@ -10,6 +10,17 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Chat: "Keep it in SwapYard" banner when a message holds a phone number, link, WhatsApp or PayPal (public/app.js trades chat, 1 key; client regex, never blocks). Off-platform pushes are the top scam pattern.
+- "New member" label for accounts under 14 days or with 0 trades on item and trader pages (public/app.js). Shows the main red flag without invented stats.
+- "Listing changed since you offered" note on the trade card using an `updated` timestamp (lib/market.js, public/app.js tradesPage). Both sides still accept and confirm.
+- Trade page: "Tell someone / bring a friend" line with a copy-summary button, no phone or address (public/app.js tradesPage).
+- Bundle request: tick several of one trader's listings and send one offer (public/app.js, lib/market.js).
+- Home: "Open to offers" filter chip (public/app.js home).
+- Heart (save) on listing cards using the saved API (public/app.js listingCard).
+- Trader page: that trader's wanted ads (public/app.js trader page).
+- BUG: Arabic item page size row in wrong bidi order ("in × 4 in × 4 in 120") and weight row; wrap in ltr bdi (public/app.js itemPage specs). Arabic mine cards: condition and size line wraps oddly.
+- BUG: industry item names ("Rope or twine") and footer "Imperial (mi, in, lb)" stay English in de and ar (keys.json and lang files).
+- BUG: trades page opens on empty "Active (0)" while Done has trades; default to the first non-empty chip.
 - Item page: "More from this trader" row under the item (public/app.js itemPage, uses existing profile route). Lets buyers bundle one trade.
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
@@ -28,16 +39,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Still available?" quick-message button with a preset first message (public/app.js itemPage). Saves a trader writing the first message.
 - My listings: "Mark as pending" one tap with a Pending ribbon on cards (public/app.js, lib/market.js). Stops offers on items already promised.
 - My listings: "Bump" for open listings older than 14 days, once a week (public/app.js, lib/market.js). Keeps stale items findable.
-- Photo viewer: "2 of 5" counter and swipe (public/app.js viewer, public/style.css). Buyers see how many photos exist.
 - Quick sort: short skeleton shimmer while load() runs (public/motion.css, public/app.js). Shows the sort took effect.
 - Sell page: "Pick up only / Can meet halfway" toggle shown as a chip on cards and the item page (public/app.js sellPage and listingCard, lib/market.js). Freecycle and Craigslist posts state handoff terms up front; saves a trader a chat before offering.
 - Item page: "Price check" line comparing the credits ask with the median of open listings of the same category (public/app.js itemPage, lib/market.js, uses existing listings only). Vinted-style fairness cue; no outside data and no money.
 - Trade page: "Handoff receipt" summary after both sides confirm (items, date, public spot, both first names) with a Print/Save button via window.print (public/app.js tradesPage, public/style.css print rules). Gives both traders a record, like Buy Nothing gifting threads.
 - Home: "Wanted near you" teaser row of up to 3 wanted ads that match the viewer's open listings, shown above the listings (public/app.js home, uses existing `matches` data). Depop/OLX style "people want this" prompt; helps traders offer what is already requested.
-- BUG (run 5 check, de at 375px): trade step bar breaks "Angenommen" mid-word; fix with smaller font, hyphens or overflow-wrap in public/style.css step rules.
-- BUG: skip link "Skip to content" is hard-coded in public/index.html and has no translation key; add a key and translate it in public/i18n.js.
-- Minor: German search placeholder is clipped at 375px; bottom nav may cover the last content at the scroll end (unconfirmed).
-- Offer page: a "What to bring" line chosen from the item's material (public/app.js offerPage, 1 key per category). Fewer failed handoffs.
 - Home: "Clear all filters" chip when any filter or sort is active (public/app.js home, 1 key). Saves a trip into Filters.
 - Trade chat: "Running 10 minutes late" and "I'm here" quick messages added to QUICK_MESSAGES (public/app.js tradesPage, keys.json). Fewer no-shows, no location shared.
 - Item page: show a count of how many people saved the item, count only, never names (lib/market.js, public/app.js itemPage). Shows demand.
@@ -59,6 +65,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 11 run 4: German step bar wraps and search placeholder ellipsis (style.css), skip link translated (12 languages), Trader checklist row on item page (email verified, has completed trades; `ownerVerified` added to listing response), "Photo N of M" counter in photo viewer, "What to bring" line on offer page. Checked in headless Chromium at 375px (de, ar scroll width only for the merged build); not seen: Arabic RTL of counter/checklist, real phone, step bar on a real trade. Translations machine-written.
 - Dec 11 run 3: Home "Recently viewed" strip (ids in localStorage only, try/catch, up to 6, 1 phrase x 12 languages); item page "Offer sent" chip and disabled duplicate offer buttons (3 phrases x 12). Checked in headless Chromium at 375px, English only; Arabic, German and real phone not checked. Trades filter row and Condition guide were already on main, so those were not rebuilt.
 - Run 5 (Dec 11): share-link toast prefix now translated (key had a trailing space) and cleared on route change; Arabic wanted-ad sizes wrapped in bdi dir=ltr; report dialog has 4 reason chips; trader profile shows a coarse "Last active" bucket (today / week / month / older, no exact times; test added). 9 phrases in 12 languages. `npm test` 51/51, i18n check 0 problems. Not viewed in a browser: chips, toast clearing, Arabic sizes, Last active line.
 - Item page (Dec 11, run 4): tap-to-expand "Condition guide" and a one-line trade safety tip. 5 phrases in 12 languages. `npm test` 49/49. Not viewed in a browser; translations machine-written.

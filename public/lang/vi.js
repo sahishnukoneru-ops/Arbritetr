@@ -852,7 +852,7 @@ export default {
 "Asks for money": "Đòi tiền",
 "Common reasons": "Lý do thường gặp",
 "Offer sent": "Đã gửi đề nghị",
-"Recently viewed": "Đã xem gần đây"
+"Recently viewed": "Đã xem gần đây",
 "Skip to content": "Bỏ qua đến nội dung",
 "Trader checklist": "Danh sách kiểm tra người trao đổi",
 "Email verified": "Email đã xác minh",

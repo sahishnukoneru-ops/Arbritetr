@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 (full team run 4)
+- Researcher 1: 4 trust ideas plus bugs (Arabic size row bidi, untranslated industry names); one web search only, rest general knowledge. Researcher 2: 4 browsing ideas plus bugs (trades default chip, Arabic mine line); one web search, third-party blogs. Both checked pages at 375px in ar/de/ru: no sideways scroll, no console errors.
+- Dev A: step bar, search placeholder, skip link translation. Dev B: Trader checklist (skipped "Still available?": no pre-trade chat exists). Dev C: photo counter, What to bring.
+- Lead: merged three branches (conflicts in keys.json, lang files, app.js; fixed missing commas and a stray duplicate key), `npm test` 51/51, i18n check 0 problems on Node 22.23.5, smoke at 375px in de/ar: no errors. Not checked: RTL of new parts, real phone, step bar on a real trade.
+
 ## 2026-12-11 (full team run 3)
 - Researcher 1: 5 ideas added; browser check at 375px (en, ar, de) found no sideways scroll and no console errors; general knowledge only, no web fetch. Researcher 2: 4 more ideas and 3 bugs added to Ideas; checked ru, hi, ar at 375px: no sideways scroll, no console errors; general knowledge only.
 - Dev A: built trades filter chips, but main already had the same feature, so the branch was dropped (wasted work). Dev B: "Offer sent" chip on item page (its Condition guide duplicated main and was dropped). Dev C: Home "Recently viewed" strip.

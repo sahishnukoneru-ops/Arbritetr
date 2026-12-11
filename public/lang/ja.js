@@ -853,7 +853,7 @@ export default {
 "Common reasons": "よくある理由",
 "Offer sent": "オファーを送信済み",
 "See your offers": "自分のオファーを見る",
-"Recently viewed": "最近見た商品"
+"Recently viewed": "最近見た商品",
 "Skip to content": "コンテンツへスキップ",
 "Trader checklist": "トレーダーチェックリスト",
 "Email verified": "メール確認済み",

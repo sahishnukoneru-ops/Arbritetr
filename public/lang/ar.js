@@ -853,7 +853,7 @@ export default {
 "Common reasons": "أسباب شائعة",
 "Offer sent": "تم إرسال العرض",
 "See your offers": "اطّلع على عروضك",
-"Recently viewed": "تمت مشاهدتها مؤخرًا"
+"Recently viewed": "تمت مشاهدتها مؤخرًا",
 "Skip to content": "تخطَّ إلى المحتوى",
 "Trader checklist": "قائمة تحقق المتداول",
 "Email verified": "البريد الإلكتروني موثّق",

@@ -852,7 +852,7 @@ export default {
 "Asks for money": "Pede dinheiro",
 "Common reasons": "Motivos comuns",
 "Offer sent": "Oferta enviada",
-"Recently viewed": "Vistos recentemente"
+"Recently viewed": "Vistos recentemente",
 "Skip to content": "Ir para o conteúdo",
 "Trader checklist": "Lista do trocador",
 "Email verified": "E-mail verificado",

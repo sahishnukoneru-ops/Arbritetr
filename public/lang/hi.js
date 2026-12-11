@@ -852,7 +852,7 @@ export default {
 "Asks for money": "पैसे माँगता है",
 "Common reasons": "आम कारण",
 "Offer sent": "ऑफ़र भेज दिया गया",
-"Recently viewed": "हाल ही में देखे गए"
+"Recently viewed": "हाल ही में देखे गए",
 "Skip to content": "सामग्री पर जाएँ",
 "Trader checklist": "ट्रेडर चेकलिस्ट",
 "Email verified": "ईमेल सत्यापित",

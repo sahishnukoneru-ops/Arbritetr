@@ -853,7 +853,7 @@ export default {
 "Common reasons": "常见原因",
 "Offer sent": "已发送报价",
 "Condition guide": "成色说明",
-"Recently viewed": "最近浏览"
+"Recently viewed": "最近浏览",
 "Skip to content": "跳到内容",
 "Trader checklist": "交易者清单",
 "Email verified": "邮箱已验证",
