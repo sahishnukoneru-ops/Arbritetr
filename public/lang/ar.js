@@ -820,4 +820,9 @@ export default {
 "Just listed": "نُشر للتو",
 "(includes sample data)": "(تتضمن بيانات تجريبية)",
 "Includes {0} sample trades made between demo accounts.": "تتضمن {0} مبادلات تجريبية بين حسابات العرض.",
+"Looks good?": "هل يبدو كل شيء جيدًا؟",
+"Photo added": "تمت إضافة صورة",
+"Size filled in": "تمت كتابة المقاس",
+"Condition chosen": "تم اختيار الحالة",
+"Meeting area noted": "تمت كتابة منطقة اللقاء",
 };

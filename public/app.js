@@ -616,6 +616,22 @@ async function sellPage() {
       industryList.map((i) => el('optgroup', { label: translate(i.name) }, i.items.map((x) => el('option', { value: x.id }, translate(x.name)))))));
   // The item's place is only ever stored rounded to about 1 km, and only if the person shares it.
   const place = locationChoice();
+  // "Looks good?" checklist: ticks live as the fields fill in.
+  const checks = [['Photo added', (f) => uploader.photos.length > 0], ['Size filled in', (f) => Number(f.length?.value) > 0],
+    ['Condition chosen', (f) => !!f.querySelector('[name=condition]:checked')], ['Meeting area noted', (f) => f.area?.value.trim().length > 0]];
+  const checklist = el('ul', { class: 'looks-good' }, checks.map(([text]) => el('li', {}, el('span', { 'aria-hidden': 'true' }), text)));
+  const tick = () => {
+    const f = checklist.closest('form');
+    if (!f) return;
+    checks.forEach(([text, test], i) => {
+      const ok = test(f);
+      const li = checklist.children[i];
+      li.classList.toggle('done', ok);
+      li.firstChild.textContent = ok ? '✓ ' : '○ ';
+    });
+  };
+  new MutationObserver(tick).observe(uploader.node, { childList: true, subtree: true });
+  setTimeout(() => { const f = checklist.closest('form'); f?.addEventListener('input', tick); f?.addEventListener('change', tick); tick(); });
   return [
     heading('List an item', 'Photo, name, size, done. Not allowed: blades, power tools, chemicals, batteries or weapons. Keep faces and addresses out of photos.'),
     form('sell', async (d) => {
@@ -651,6 +667,7 @@ async function sellPage() {
         field(units() === 'metric' ? 'Estimated weight (kg)' : 'Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),
         field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }))),
+    el('section', { class: 'sheet', 'aria-live': 'polite' }, el('h3', {}, 'Looks good?'), checklist),
     el('div', {}, submit('Publish listing', 'main'))),
   ];
 }

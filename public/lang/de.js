@@ -820,4 +820,9 @@ export default {
 "Just listed": "Neu eingestellt",
 "(includes sample data)": "(enthält Beispieldaten)",
 "Includes {0} sample trades made between demo accounts.": "Enthält {0} Beispieltausche zwischen Demokonten.",
+"Looks good?": "Sieht gut aus?",
+"Photo added": "Foto hinzugefügt",
+"Size filled in": "Größe angegeben",
+"Condition chosen": "Zustand gewählt",
+"Meeting area noted": "Treffbereich angegeben",
 };

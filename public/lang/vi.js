@@ -820,4 +820,9 @@ export default {
 "Just listed": "Vừa đăng",
 "(includes sample data)": "(gồm dữ liệu mẫu)",
 "Includes {0} sample trades made between demo accounts.": "Gồm {0} giao dịch mẫu giữa các tài khoản demo.",
+"Looks good?": "Trông ổn chưa?",
+"Photo added": "Đã thêm ảnh",
+"Size filled in": "Đã điền kích thước",
+"Condition chosen": "Đã chọn tình trạng",
+"Meeting area noted": "Đã ghi khu vực gặp",
 };

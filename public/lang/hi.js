@@ -820,4 +820,9 @@ export default {
 "Just listed": "अभी जोड़ा गया",
 "(includes sample data)": "(नमूना डेटा सहित)",
 "Includes {0} sample trades made between demo accounts.": "डेमो खातों के बीच {0} नमूना अदला-बदली शामिल हैं।",
+"Looks good?": "सब ठीक लग रहा है?",
+"Photo added": "फ़ोटो जोड़ी गई",
+"Size filled in": "आकार भरा गया",
+"Condition chosen": "स्थिति चुनी गई",
+"Meeting area noted": "मिलने का इलाका लिखा गया",
 };

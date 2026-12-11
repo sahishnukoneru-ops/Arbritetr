@@ -820,4 +820,9 @@ export default {
 "Just listed": "Только что добавлено",
 "(includes sample data)": "(включая пример данных)",
 "Includes {0} sample trades made between demo accounts.": "Включает {0} примерных обменов между демо-аккаунтами.",
+"Looks good?": "Всё в порядке?",
+"Photo added": "Фото добавлено",
+"Size filled in": "Размер указан",
+"Condition chosen": "Состояние выбрано",
+"Meeting area noted": "Район встречи указан",
 };

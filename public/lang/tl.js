@@ -820,4 +820,9 @@ export default {
 "Just listed": "Kaka-post lang",
 "(includes sample data)": "(may kasamang sample na datos)",
 "Includes {0} sample trades made between demo accounts.": "Kasama ang {0} sample na palitan sa pagitan ng mga demo account.",
+"Looks good?": "Mukhang okay na ba?",
+"Photo added": "Naidagdag ang litrato",
+"Size filled in": "Nailagay ang sukat",
+"Condition chosen": "Napili ang kondisyon",
+"Meeting area noted": "Nailagay ang lugar ng tagpuan",
 };

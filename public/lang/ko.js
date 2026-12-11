@@ -820,4 +820,9 @@ export default {
 "Just listed": "방금 등록됨",
 "(includes sample data)": "(샘플 데이터 포함)",
 "Includes {0} sample trades made between demo accounts.": "데모 계정 간 샘플 교환 {0}건이 포함되어 있습니다.",
+"Looks good?": "괜찮아 보이나요?",
+"Photo added": "사진 추가됨",
+"Size filled in": "크기 입력됨",
+"Condition chosen": "상태 선택됨",
+"Meeting area noted": "만날 지역 입력됨",
 };
