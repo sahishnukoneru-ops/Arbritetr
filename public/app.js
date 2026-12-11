@@ -281,6 +281,11 @@ async function homePage() {
   const condition = select('Condition', 'condition', [['', 'Any'], ['new', 'New'], ['good', 'Good'], ['used', 'Used']], f.condition);
   const sort = select('Sort by', 'sort', [['', 'Newest'], ['credits', 'Fewest credits'], ...(state.where ? [['near', 'Nearest']] : [])], f.sort);
   const radius = state.where ? select('Distance', 'radius', radiusOptions(), state.radius) : null;
+  const quickSort = el('div', { class: 'quick-sort', role: 'group', 'aria-label': 'Sort by' },
+    [['', 'Newest'], ['credits', 'Fewest credits'], ...(state.where ? [['near', 'Nearest']] : [])].map(([value, text]) => el('button', {
+      type: 'button', class: 'sort-btn', 'data-sort': value,
+      onclick: () => { state.filter.sort = value; syncControls(); drawChips(); load(); },
+    }, text)));
   const sizeFields = [
     field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
@@ -308,6 +313,7 @@ async function homePage() {
     for (const [i, k] of SIZE_KEYS.entries()) sizeFields[i].querySelector('input').value = state.filter[k] ?? '';
     condition.querySelector('select').value = state.filter.condition ?? '';
     sort.querySelector('select').value = state.filter.sort ?? '';
+    for (const b of quickSort.children) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
     sizeBox.replaceChildren(...(state.filter.material ? sizeFields : [sizeHint]));
     for (const t of tiles.children) t.setAttribute('aria-pressed', String((state.filter.material ?? '') === t.dataset.material));
     const search = $('head').querySelector('.search input');
@@ -355,7 +361,7 @@ async function homePage() {
     pickRow,
     tiles,
     nearPrompt(),
-    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), chips, results)),
+    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), quickSort, chips, results)),
   ];
 }
 

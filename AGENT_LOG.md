@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-11 (sort buttons run)
+- Built quick sort buttons on the home page (no new phrases). Added 4 ideas. `npm test` and i18n check run before push. Checked in headless Chromium at 375px only. Lead only; no subagents (small task).
+
 ## 2026-12-11
 - Synced agent/next (already up to date with main). Home banner now shows the completed-trades count when above 0 (public/app.js, reuses existing translated phrase). `npm test` 47/47 and i18n check pass on Node 22.23.5. Checked in headless Chromium at 375px with demo data (0 trades, so the new text was not seen). Lead only; most ideas in TASKS.md turned out already built, so no researchers were run. Still unbuilt ideas: sell page reorder and live preview, Recently traded strip, accessibility pass, swipe on item photos.
 
