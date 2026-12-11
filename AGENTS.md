@@ -3,7 +3,7 @@
 SwapYard is a barter marketplace for spare materials. Plain Node 24, no packages to install. Run `npm test`.
 
 ## Team
-Each run has 1 lead, up to 2 researchers and up to 3 developers. Researchers only read. Developers work on
+Each run has 1 lead, 2 researchers and 3 developers, every run (see "Full team every run"). Researchers only read. Developers work on
 separate files. The lead reviews, merges their work, tests and writes the log.
 
 ## Branches
@@ -15,6 +15,13 @@ separate files. The lead reviews, merges their work, tests and writes the log.
 ## Run lock
 Branch `agent/lock`, file `.agent-lock`, holds a UTC time or `free`. If it is under 90 minutes old, stop.
 Set it at the start of a run and set it to `free` at the end.
+
+## Full team every run (owner rule, Dec 11; this overrides "up to" anywhere else)
+Every run starts exactly 2 researcher subagents and 3 developer subagents, at the same time. Never skip them
+because a task looks small or the Ideas list looks full: researchers always add fresh ideas and check the newest
+built features in headless Chromium for bugs (phone width, Arabic, German); each developer always builds a
+separate item from "To do" or "Ideas" in different files. The lead reviews all three diffs, runs `npm test`,
+then pushes. The log entry for each run names what each of the 5 subagents did.
 
 ## Each run (owner rule, Dec 11: every run must ship a real improvement; "nothing doable" is not allowed)
 1. If the date is after 2026-12-20, do nothing.
