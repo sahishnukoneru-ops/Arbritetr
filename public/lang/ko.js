@@ -817,4 +817,5 @@ export default {
 "Press Save on an item to keep it here.": "물품에서 저장을 누르면 여기에 보관됩니다.",
 "Your listings that fit:": "조건에 맞는 내 게시물:",
 "None of your listings fit this yet.": "아직 조건에 맞는 내 게시물이 없습니다.",
+"Just listed": "방금 등록됨",
 };

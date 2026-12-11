@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-11 (just listed run)
+- Built "Just listed" badge on cards under 24h old (1 phrase x 12 languages). `npm test` 47/47 and i18n check pass on Node 22.23.5. Headless Chromium at 375px only. Lead only; small task, no subagents. Ideas list has 6 unbuilt, researchers skipped.
+
 ## 2026-12-11 (sort buttons run)
 - Built quick sort buttons on the home page (no new phrases). Added 4 ideas. `npm test` and i18n check run before push. Checked in headless Chromium at 375px only. Lead only; no subagents (small task).
 

@@ -12,7 +12,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 ## Ideas (researchers add, developers build from the top)
 - Sell page: a "Looks good" checklist (photo, size, condition, meeting-spot note) that ticks as fields fill in (public/app.js sellPage). Complete listings get more offers.
 - Trade page: a "Suggested meeting spots" shortcut list (library, school office, police-station lobby) when proposing a meet (public/app.js tradesPage). Safer meetups.
-- Home: "Newly listed" dot on cards less than 24 hours old (public/app.js cards, public/style.css; uses existing created time). Helps traders spot fresh items.
 - Item page: "More from this trader" row under the item (public/app.js itemPage, uses existing profile route). Lets buyers bundle one trade.
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
@@ -29,6 +28,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- "Just listed" badge on cards less than 24 hours old (public/app.js listingCard, 1 phrase in 12 languages; uses existing `created`). Checked in headless Chromium at 375px: badge shows, no overflow, no errors. Not checked: Arabic placement, real phone; translations machine-written.
 - Quick sort buttons (Newest, Fewest credits, Nearest when location is known) above the listings, so phone users do not need to open Filters (public/app.js home, public/style.css; no new text). Checked in headless Chromium at 375px: toggling works, active button highlighted, chip appears, no sideways scroll, no console errors. Not checked on a real phone or in RTL.
 - Home banner shows the real completed-trades count next to open items (only when above 0). Layout checked at 375px with 0 trades; the with-trades state was not viewed. "Recently traded" strip not built.
 - Wanted ads from other people now show which of your own open listings fit (links) or "None of your listings fit this yet" (public/app.js wantedPage, 2 phrases in 12 languages, uses existing `matches` data). `node --check` and `npm test` pass; not viewed in a browser.

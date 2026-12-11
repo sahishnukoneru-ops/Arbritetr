@@ -817,4 +817,5 @@ export default {
 "Press Save on an item to keep it here.": "Nhấn Lưu trên một món để giữ nó ở đây.",
 "Your listings that fit:": "Tin của bạn phù hợp:",
 "None of your listings fit this yet.": "Chưa có tin nào của bạn phù hợp.",
+"Just listed": "Vừa đăng",
 };

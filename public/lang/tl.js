@@ -817,4 +817,5 @@ export default {
 "Press Save on an item to keep it here.": "Pindutin ang I-save sa isang item para manatili ito rito.",
 "Your listings that fit:": "Mga listing mo na pasok:",
 "None of your listings fit this yet.": "Wala pang listing mo na pasok dito.",
+"Just listed": "Kaka-post lang",
 };

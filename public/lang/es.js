@@ -817,4 +817,5 @@ export default {
 "Press Save on an item to keep it here.": "Pulsa Guardar en un artículo para tenerlo aquí.",
 "Your listings that fit:": "Tus anuncios que encajan:",
 "None of your listings fit this yet.": "Ninguno de tus anuncios encaja todavía.",
+"Just listed": "Recién publicado",
 };

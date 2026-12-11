@@ -817,4 +817,5 @@ export default {
 "Press Save on an item to keep it here.": "اضغط حفظ على عنصر ليبقى هنا.",
 "Your listings that fit:": "إعلاناتك المناسبة:",
 "None of your listings fit this yet.": "لا يوجد أي من إعلاناتك مناسب بعد.",
+"Just listed": "نُشر للتو",
 };

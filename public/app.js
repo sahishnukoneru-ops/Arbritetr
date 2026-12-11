@@ -164,7 +164,8 @@ function locationChoice() {
 
 function listingCard(l) {
   const mine = state.me && l.owner_id === state.me.id;
-  const flag = l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : null;
+  const fresh = l.created && Date.now() - l.created < 86_400_000;
+  const flag = l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : fresh ? 'Just listed' : null;
   const picture = el('div', { class: 'art' }, art(l), flag && el('span', { class: 'flag' }, flag),
     l.photo_count > 1 && el('span', { class: 'photo-count', title: translate('Photos') }, el('span', { class: 'sr' }, 'Photos'), ` ${l.photo_count}`));
   return el('article', { class: 'listing', 'data-card': true, 'data-id': `listing-${l.id}` },
