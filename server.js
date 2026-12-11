@@ -3,6 +3,7 @@ import { mailConfigured } from './lib/mail.js';
 import { fileURLToPath } from 'node:url';
 import { openDb, seedSamples, seedDemoTrades } from './lib/db.js';
 import { createApp } from './lib/app.js';
+import { backupConfig, restoreIfMissing, startBackups } from './lib/backup.js';
 
 // Optional .env file next to server.js (never committed): lines like GMAIL_USER=name@gmail.com
 if (existsSync(new URL('./.env', import.meta.url))) {
@@ -20,7 +21,11 @@ const host = demo ? '127.0.0.1' : process.env.HOST || '127.0.0.1';
 mkdirSync(new URL('./data', import.meta.url), { recursive: true });
 // One database for everything, in both modes. Demo mode only adds sample people and listings when
 // the database has no users at all, and remembers that it did, so sample data never mixes into real accounts.
-const db = openDb(process.env.DB_PATH || fileURLToPath(new URL('./data/market.db', import.meta.url)));
+const dbPath = process.env.DB_PATH || fileURLToPath(new URL('./data/market.db', import.meta.url));
+// Hosts with a wiped disk (Render free plan): bring back the last saved copy before opening the database.
+const backup = backupConfig();
+await restoreIfMissing(dbPath, backup);
+const db = openDb(dbPath);
 // SAMPLE_DATA=1 adds the sample listings on a public site too; their accounts cannot be signed in to there.
 if (demo || process.env.SAMPLE_DATA === '1') seedSamples(db, { lock: !demo });
 // Sample trades only in demo mode, never on a public site.
@@ -30,7 +35,22 @@ if (demo) seedDemoTrades(db);
 const tls = process.env.TLS_KEY && process.env.TLS_CERT
   ? { key: readFileSync(process.env.TLS_KEY), cert: readFileSync(process.env.TLS_CERT) } : null;
 
-createApp(db, { demo, secure: process.env.SECURE_COOKIES === '1' || Boolean(tls), tls })
+const backups = backup ? startBackups(db, backup) : null;
+if (backups) {
+  await backups.flush();
+  console.log('Backups: ON (encrypted copy saved to outside storage on every change and before shutdown).');
+}
+
+const server = createApp(db, { demo, secure: process.env.SECURE_COOKIES === '1' || Boolean(tls), tls });
+// Render sends SIGTERM before a restart or deploy: save one last copy first.
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.on(signal, async () => {
+    server.close();
+    if (backups) await backups.flush();
+    process.exit(0);
+  });
+}
+server
   .listen(port, host, () => {
     console.log(`SwapYard running at ${tls ? 'https' : 'http'}://localhost:${port}${demo ? ' (demo mode)' : ''}`);
     console.log(mailConfigured() ? 'Email codes: ON (sent by email).' : 'Email codes: OFF (codes are printed here instead).');

@@ -981,3 +981,80 @@ test('password needs 8+ characters and a special character', async () => {
   assert.throws(() => signup(db, { ...base, password: 'abcdefgh123' }, { demo: true }), /special character/);
   assert.doesNotThrow(() => signup(db, { ...base, password: 'abcdef1!' }, { demo: true }));
 });
+
+test('backup: encrypted copy to storage, restore when the disk is empty, newest good copy wins', async (t) => {
+  const { createServer: makeHttp } = await import('node:http');
+  const { mkdtempSync, rmSync, existsSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { seal, open, backupConfig, snapshot, restoreIfMissing, startBackups } = await import('../lib/backup.js');
+  const { DatabaseSync } = await import('node:sqlite');
+
+  // A tiny fake of Supabase Storage: POST stores, GET returns, 404 when missing, checks the key.
+  const objects = new Map();
+  const storage = makeHttp((req, res) => {
+    if (req.headers.authorization !== 'Bearer service-key') { res.writeHead(401).end(); return; }
+    const name = req.url.split('/').pop();
+    if (req.method === 'POST') {
+      const chunks = [];
+      req.on('data', (c) => chunks.push(c));
+      req.on('end', () => { objects.set(name, Buffer.concat(chunks)); res.writeHead(200).end('{}'); });
+    } else if (objects.has(name)) res.writeHead(200).end(objects.get(name));
+    else res.writeHead(404).end('{}');
+  });
+  await new Promise((r) => storage.listen(0, '127.0.0.1', r));
+  const dir = mkdtempSync(join(tmpdir(), 'swapyard-test-'));
+  t.after(() => { storage.close(); rmSync(dir, { recursive: true, force: true }); });
+  const cfg = backupConfig({ SUPABASE_URL: `http://127.0.0.1:${storage.address().port}`, SUPABASE_SERVICE_KEY: 'service-key', BACKUP_SECRET: 'a-test-secret' });
+  assert.equal(backupConfig({ SUPABASE_URL: 'x' }), null, 'off unless all three settings exist');
+
+  // Sealing hides the content and detects a wrong secret or damage.
+  const sealed = seal(Buffer.from('hello database'), 'a-test-secret', 1234);
+  assert.ok(!sealed.includes('hello database'));
+  assert.equal(open(sealed, 'a-test-secret').database.toString(), 'hello database');
+  assert.equal(open(sealed, 'wrong'), null);
+  const damaged = Buffer.from(sealed); damaged[damaged.length - 1] ^= 1;
+  assert.equal(open(damaged, 'a-test-secret'), null);
+
+  // Save, lose the disk, restore.
+  const file = join(dir, 'market.db');
+  const db = new DatabaseSync(file);
+  db.exec('CREATE TABLE t (n INTEGER); INSERT INTO t VALUES (41)');
+  const state = { slot: 0 };
+  await snapshot(db, cfg, state);
+  db.exec('INSERT INTO t VALUES (42)');
+  await snapshot(db, cfg, state);
+  assert.equal(objects.size, 2, 'two alternating slots');
+  db.close();
+  rmSync(file); rmSync(`${file}-wal`, { force: true }); rmSync(`${file}-shm`, { force: true });
+  const logs = [];
+  assert.equal(await restoreIfMissing(file, cfg, (m) => logs.push(m)), true);
+  assert.deepEqual(new DatabaseSync(file).prepare('SELECT n FROM t ORDER BY n').all().map((r) => r.n), [41, 42], 'newest copy has both rows');
+  assert.equal(await restoreIfMissing(file, cfg, () => {}), false, 'never overwrites an existing database');
+
+  // A broken newest copy falls back to the older good one.
+  objects.set('snapshot-b.bin', Buffer.from('garbage'));
+  rmSync(file); rmSync(`${file}-wal`, { force: true }); rmSync(`${file}-shm`, { force: true });
+  assert.equal(await restoreIfMissing(file, cfg, () => {}), true);
+  assert.deepEqual(new DatabaseSync(file).prepare('SELECT n FROM t').all().map((r) => r.n), [41]);
+
+  // Nothing saved at all: starts empty, no crash.
+  objects.clear();
+  rmSync(file); rmSync(`${file}-wal`, { force: true }); rmSync(`${file}-shm`, { force: true });
+  assert.equal(await restoreIfMissing(file, cfg, () => {}), false);
+  assert.ok(!existsSync(file));
+
+  // The timer saves only when data changed; flush always saves.
+  const live = new DatabaseSync(join(dir, 'live.db'));
+  live.exec('CREATE TABLE t (n INTEGER)');
+  const b = startBackups(live, cfg, { everyMs: 20, log: () => {} });
+  t.after(() => b.stop());
+  await b.flush();
+  const before = objects.size;
+  objects.clear();
+  await new Promise((r) => setTimeout(r, 120));
+  assert.equal(objects.size, 0, 'no change, no upload');
+  live.exec('INSERT INTO t VALUES (1)');
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal(before >= 1 && objects.size, 1, 'a change is uploaded');
+});
