@@ -177,6 +177,16 @@ function listingCard(l) {
         el('p', { class: 'meta' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', distanceText(l.distance_km)])),
       el('p', { class: 'wants' }, swapIcon(), typed(l.wants))));
 }
+const RECENT_KEY = 'swapyard.recent';
+function recentIds() {
+  try {
+    const v = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    return Array.isArray(v) ? v.filter((x) => typeof x === 'string' || Number.isInteger(x)).slice(0, 6) : [];
+  } catch { return []; }
+}
+function recordRecent(id) {
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recentIds().filter((x) => String(x) !== String(id))].slice(0, 6))); } catch { /* storage unavailable */ }
+}
 const grid = (list, fallback) => (list.length ? el('div', { class: 'grid' }, list.map(listingCard)) : fallback);
 const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-label': 'Loading listings' },
   Array.from({ length: 6 }, () => el('article', { class: 'listing skeleton', 'aria-hidden': true })));
@@ -249,6 +259,10 @@ async function homePage() {
       el('b', {}, typed(l.title)),
       el('span', {}, l.yours ? `Wants your ${l.yours}` : 'Fits your wanted ad'),
       l.yours && l.needed && el('em', {}, 'And fits your wanted ad')))));
+
+  const seen = recentIds().map((id) => open.find((l) => String(l.id) === String(id))).filter(Boolean);
+  const recent = seen.length > 0 && el('section', { class: 'for-you recent' }, el('h2', {}, 'Recently viewed'),
+    el('div', { class: 'strip', 'data-lenis-prevent-horizontal': true }, seen.map(listingCard)));
 
   const industryList = await loadIndustries();
   const byItem = new Map(industryList.flatMap((i) => i.items.map((x) => [x.id, x])));
@@ -359,6 +373,7 @@ async function homePage() {
         el('p', { class: 'meta', 'data-fade': true }, el('b', { 'data-count': stats.open }, String(stats.open)), ' items open to trade right now', stats.trades > 0 && [' \u00b7 ', el('b', { 'data-count': stats.trades }, String(stats.trades)), ' completed trades', stats.sample > 0 && ' (includes sample data)'])),
       second && el('div', { class: 'deal', 'data-fade': true }, side(first, 'You give'), el('span', { class: 'swap-mark', 'aria-hidden': true }, swapIcon()), side(second, 'You get'))),
     forYou,
+    recent,
     pickRow,
     tiles,
     nearPrompt(),
@@ -414,6 +429,7 @@ const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.tit
 
 async function itemPage(id) {
   const { item, similar, ownerSwaps, ownerRating } = await api(`/listings/${id}`);
+  recordRecent(item.id);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
   const saveBtn = textButton('', async () => {

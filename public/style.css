@@ -414,3 +414,5 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .viewer-nav.prev { inset-inline-start: 12px; }
 .viewer-nav.next { inset-inline-end: 12px; }
 [dir="rtl"] .viewer-nav { transform: translateY(-50%) scaleX(-1); }
+
+.recent .listing { flex: 0 0 190px; }

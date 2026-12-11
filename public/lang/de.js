@@ -820,4 +820,5 @@ export default {
 "Just listed": "Neu eingestellt",
 "(includes sample data)": "(enthält Beispieldaten)",
 "Includes {0} sample trades made between demo accounts.": "Enthält {0} Beispieltausche zwischen Demokonten.",
+"Recently viewed": "Zuletzt angesehen",
 };
