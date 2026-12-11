@@ -492,13 +492,18 @@ async function itemPage(id) {
   const viewer = () => {
     let at = shown;
     const img = el('img', { alt: item.title });
-    const draw = () => { img.src = all[at]; prev.hidden = next.hidden = all.length < 2; };
+    const count = el('p', { class: 'viewer-count', 'aria-live': 'polite' });
+    const draw = () => {
+      img.src = all[at]; prev.hidden = next.hidden = all.length < 2;
+      count.hidden = all.length < 2;
+      count.textContent = translate('Photo {0} of {1}').replace('{0}', at + 1).replace('{1}', all.length);
+    };
     const move = (d) => { at = (at + d + all.length) % all.length; draw(); };
     const prev = el('button', { type: 'button', class: 'viewer-nav prev', 'aria-label': translate('Previous photo'), onclick: () => move(-1) }, '\u2039');
     const next = el('button', { type: 'button', class: 'viewer-nav next', 'aria-label': translate('Next photo'), onclick: () => move(1) }, '\u203A');
     const dialog = el('dialog', { class: 'viewer', 'aria-label': translate('Photo viewer') },
       el('button', { type: 'button', class: 'viewer-close', 'aria-label': translate('Close'), onclick: () => dialog.close() }, '\u00D7'),
-      prev, img, next);
+      prev, img, next, count);
     dialog.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && all.length > 1) move(d); });
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => { dialog.remove(); picture.focus(); });
@@ -839,6 +844,15 @@ async function wantedPage() {
 }
 
 // Answering a wanted ad: give one of your items, ask for one of theirs or for credits.
+const BRING = {
+  wood: 'Bring a tape measure to check the size before you swap.', metal: 'Bring a tape measure to check the size before you swap.',
+  plastic: 'Bring a tape measure to check the size before you swap.', cardboard: 'Bring a tape measure to check the size before you swap.',
+  fabric: 'Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.', rope: 'Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.',
+  wire: 'Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.',
+  hardware: 'Bring a small box or bag so loose pieces do not get lost.',
+  other: 'Bring a bag and check the item together before you swap.',
+};
+
 async function offerPage(needId) {
   if (!state.me) return needSignIn();
   const need = (await api('/needs')).find((n) => n.id === needId);
@@ -855,7 +869,12 @@ async function offerPage(needId) {
     picker('You get', available, 'want', '', 'No item, credits instead')),
   !mine.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
   creditChoice(),
+<<<<<<< HEAD
   spotPicker(),
+=======
+  select('Meet at', 'spot', spotOptions()),
+  el('p', { class: 'note bring' }, el('b', {}, 'What to bring'), ' ', BRING[need.material] ?? BRING.other),
+>>>>>>> worktree-agent-a33ad6f08815fd7ef
   submit('Send offer', 'main'));
   return [
     heading(`Offer to ${need.owner}`, `They need ${materialWord(need.material)}, ${size(need)}.`),

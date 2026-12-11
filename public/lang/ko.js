@@ -857,4 +857,10 @@ export default {
 "Trader checklist": "트레이더 체크리스트",
 "Email verified": "이메일 인증됨",
 "Has completed trades": "완료된 교환 있음",
+"Photo {0} of {1}": "{1}장 중 {0}번째",
+"What to bring": "가져갈 것",
+"Bring a tape measure to check the size before you swap.": "교환하기 전에 크기를 확인할 수 있도록 줄자를 가져가세요.",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "장바구니를 가져가세요. 천, 로프, 전선은 말아서 옮기면 편합니다.",
+"Bring a small box or bag so loose pieces do not get lost.": "낱개 부품을 잃어버리지 않도록 작은 상자나 봉투를 가져가세요.",
+"Bring a bag and check the item together before you swap.": "가방을 가져가고 교환하기 전에 함께 물건을 확인하세요.",
 };

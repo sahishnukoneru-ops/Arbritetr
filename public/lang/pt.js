@@ -857,4 +857,10 @@ export default {
 "Trader checklist": "Lista do trocador",
 "Email verified": "E-mail verificado",
 "Has completed trades": "Tem trocas concluídas",
+"Photo {0} of {1}": "Foto {0} de {1}",
+"What to bring": "O que levar",
+"Bring a tape measure to check the size before you swap.": "Leve uma fita métrica para conferir o tamanho antes da troca.",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Leve uma sacola. Tecido, corda e arame são melhores de transportar enrolados.",
+"Bring a small box or bag so loose pieces do not get lost.": "Leve uma caixa ou saquinho para não perder as peças soltas.",
+"Bring a bag and check the item together before you swap.": "Leve uma sacola e confiram o item juntos antes da troca.",
 };

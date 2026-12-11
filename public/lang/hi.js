@@ -857,4 +857,10 @@ export default {
 "Trader checklist": "ट्रेडर चेकलिस्ट",
 "Email verified": "ईमेल सत्यापित",
 "Has completed trades": "पूरे हुए ट्रेड हैं",
+"Photo {0} of {1}": "फ़ोटो {0} / {1}",
+"What to bring": "क्या साथ लाएँ",
+"Bring a tape measure to check the size before you swap.": "अदला-बदली से पहले आकार जाँचने के लिए नापने का फ़ीता लाएँ।",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "एक थैला लाएँ। कपड़ा, रस्सी और तार लपेटकर ले जाना आसान होता है।",
+"Bring a small box or bag so loose pieces do not get lost.": "छोटे खुले हिस्से खो न जाएँ, इसलिए एक छोटा डिब्बा या थैली लाएँ।",
+"Bring a bag and check the item together before you swap.": "एक थैला लाएँ और अदला-बदली से पहले साथ मिलकर चीज़ जाँचें।",
 };

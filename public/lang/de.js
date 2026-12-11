@@ -858,4 +858,10 @@ export default {
 "Trader checklist": "Tauschpartner-Check",
 "Email verified": "E-Mail bestätigt",
 "Has completed trades": "Hat Tausche abgeschlossen",
+"Photo {0} of {1}": "Foto {0} von {1}",
+"What to bring": "Das mitbringen",
+"Bring a tape measure to check the size before you swap.": "Bring ein Maßband mit, um die Größe vor dem Tausch zu prüfen.",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Bring eine Tasche mit. Stoff, Seil und Draht lassen sich gerollt oder aufgewickelt am besten tragen.",
+"Bring a small box or bag so loose pieces do not get lost.": "Bring eine kleine Box oder Tüte mit, damit lose Teile nicht verloren gehen.",
+"Bring a bag and check the item together before you swap.": "Bring eine Tasche mit und prüft den Gegenstand vor dem Tausch gemeinsam.",
 };

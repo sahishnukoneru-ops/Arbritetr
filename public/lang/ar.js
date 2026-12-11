@@ -858,4 +858,10 @@ export default {
 "Trader checklist": "قائمة تحقق المتداول",
 "Email verified": "البريد الإلكتروني موثّق",
 "Has completed trades": "لديه صفقات مكتملة",
+"Photo {0} of {1}": "الصورة {0} من {1}",
+"What to bring": "ما الذي تحضره",
+"Bring a tape measure to check the size before you swap.": "أحضر شريط قياس لتتحقق من المقاس قبل التبادل.",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "أحضر حقيبة قماشية. القماش والحبل والسلك أسهل في النقل ملفوفة.",
+"Bring a small box or bag so loose pieces do not get lost.": "أحضر صندوقًا أو كيسًا صغيرًا حتى لا تضيع القطع الصغيرة.",
+"Bring a bag and check the item together before you swap.": "أحضر كيسًا وافحصا الغرض معًا قبل التبادل.",
 };
