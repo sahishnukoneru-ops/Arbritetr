@@ -16,7 +16,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Home: "Open to offers" filter chip (public/app.js home).
 - Heart (save) on listing cards using the saved API (public/app.js listingCard).
 - Trader page: that trader's wanted ads (public/app.js trader page).
-- Item page: "More from this trader" row under the item (public/app.js itemPage, uses existing profile route). Lets buyers bundle one trade.
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
 - Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
@@ -66,10 +65,16 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer page: "Items you could swap" row of your open listings in the same category and size range (public/app.js offerPage, existing matches data, 1 key).
 - Trade page: "Handoff photo check" prompt with 3 preset mismatch reasons feeding the report dialog (public/app.js tradesPage, 4 keys).
 - Item page: "Keep trades in SwapYard" safety line for first-time traders (public/app.js itemPage, 1 key).
-- BUG (Chromium QA, Dec 11): Arabic item page Size row is scrambled ("in × 4 in × 4 in 120"); wrap in `ltr()` at `spec('Size', size(item))` in public/app.js itemPage, as listingCard does.
 - BUG: trades "Next step for you: rate {name}." has a double period when the name ends in a period, and showed English in Arabic; check the `{0}` key matching in public/app.js nextStep.
 - BUG: Arabic "Clear all filters" chip showed English once right after a filter change (translation timing for chips built in drawChips, public/app.js home); Arabic photo viewer arrow glyphs look reversed (public/style.css ~436 scaleX(-1)).
 - Trades page shows an empty list for ~1 s on load; add a loading line or skeleton (public/app.js tradesPage).
+- Sell page: category hints under the size field (grain direction for wood, roll length for fabric) (public/app.js sellPage, keys). Fewer vague listings.
+- Home: remember the last quick sort between visits, localStorage in try/catch (public/app.js home). Saves a tap on a phone.
+- Offer page: "What they want in return" line from the owner's open wanted ads (public/app.js offerPage). Propose a fitting swap instead of guessing.
+- My listings: profile checklist (verified email, first listing, first photo) with one next step (public/app.js minePage). Helps new traders get offers.
+- Offer and counter pickers: show "Selected: {title}" text and a check mark, not only a border colour (public/app.js picker, public/style.css). Colour-blind friendly.
+- Wanted page: sort chips Newest / Closest / Matches my items (public/app.js wantedPage). Find wants you can fill first.
+- Trades page: last-message preview and relative time on each trade card (public/app.js tradesPage). See which trade needs a reply.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -82,6 +87,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Arabic size lines (Dec 11): size text in the counter/offer pickers, the item page Size row and wanted-ad titles now sit in a left-to-right run like cards do (public/app.js, 3 one-word edits, no new text). `npm test` passes. Not viewed in a browser after the change; found by a researcher run in Arabic at 375px.
+- "More from this trader" row, "Looks good" sell checklist and meeting-spot chips were already on agent/next; the three developers rebuilt them in parallel and the duplicates were discarded.
 - Home "Clear all filters" chip (shows when any filter, sort or Free to take is on; Free to take now refreshes chips). Checked in headless Chromium at 375px by the developer: shows, clears, no sideways scroll. Not checked: Arabic, German.
 - Sell page duplicate-title note (shows if the title matches your own open listing, never blocks). Not rendered in a browser.
 - Trades "Next step" line on each trade card (5 phrases in 12 languages). `npm test` passes; not rendered in a browser, wrapping on phone unseen.

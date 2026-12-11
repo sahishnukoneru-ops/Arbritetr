@@ -436,7 +436,7 @@ function picker(legend, items, name, chosen, noneLabel) {
   return el('fieldset', { class: 'picks' }, el('legend', {}, legend),
     option('', el('span', { class: 'pick-art none' }), el('span', {}, noneLabel)),
     items.map((l) => option(l.id, el('span', { class: 'pick-art' }, art(l)),
-      el('span', {}, el('b', {}, typed(l.title)), el('small', {}, size(l)), l.match && el('em', {}, 'Matches what they want')))));
+      el('span', {}, el('b', {}, typed(l.title)), el('small', {}, ltr(size(l))), l.match && el('em', {}, 'Matches what they want')))));
 }
 
 // Credits as a direction plus a positive number. The API takes one signed number: positive means "I add".
@@ -610,7 +610,7 @@ async function itemPage(id) {
           ownerSwaps > 0 && el('li', {}, '\u2713 ', translate('Has completed trades'))),
         optionsBox),
       el('div', { class: 'item-details' },
-        el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', size(item)), spec('Condition', cap(item.condition)),
+        el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', ltr(size(item))), spec('Condition', cap(item.condition)),
           spec('Weight', [weightText(item.pounds), ' ', '(estimate)'])),
         el('details', { class: 'condition-guide' }, el('summary', {}, 'Condition guide'),
           el('ul', {},
@@ -1150,7 +1150,7 @@ async function teachersPage() {
     const own = w.teacher_id === state.me.id;
     const spot = select('Meet at', 'spot', spotOptions(), 'school');
     return el('article', { class: 'trade', 'data-card': true },
-      el('h3', {}, cap(w.material), ', ', size(w)),
+      el('h3', {}, cap(w.material), ', ', ltr(size(w))),
       el('p', { class: 'meta' }, `${w.teacher} · ${w.school}`),
       el('p', { 'data-user': true, dir: 'auto' }, w.note),
       own ? textButton('Remove from wishlist', () => run(() => api(`/wishes/${w.id}/close`, {})))
