@@ -66,6 +66,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer page: "Items you could swap" row of your open listings in the same category and size range (public/app.js offerPage, existing matches data, 1 key).
 - Trade page: "Handoff photo check" prompt with 3 preset mismatch reasons feeding the report dialog (public/app.js tradesPage, 4 keys).
 - Item page: "Keep trades in SwapYard" safety line for first-time traders (public/app.js itemPage, 1 key).
+- BUG (Chromium QA, Dec 11): Arabic item page Size row is scrambled ("in × 4 in × 4 in 120"); wrap in `ltr()` at `spec('Size', size(item))` in public/app.js itemPage, as listingCard does.
+- BUG: trades "Next step for you: rate {name}." has a double period when the name ends in a period, and showed English in Arabic; check the `{0}` key matching in public/app.js nextStep.
+- BUG: Arabic "Clear all filters" chip showed English once right after a filter change (translation timing for chips built in drawChips, public/app.js home); Arabic photo viewer arrow glyphs look reversed (public/style.css ~436 scaleX(-1)).
+- Trades page shows an empty list for ~1 s on load; add a loading line or skeleton (public/app.js tradesPage).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
