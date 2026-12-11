@@ -398,3 +398,15 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .side .pick-art .nophoto { font-size: 0.75rem; }
 
 .credit-list { display: grid; gap: var(--s-8); padding-left: var(--s-16, 1rem); max-width: 60ch; }
+
+.art.big.zoomable { cursor: zoom-in; }
+.viewer { border: 0; padding: 0; background: #000; color: #fff; width: 100vw; height: 100dvh; max-width: none; max-height: none; }
+.viewer::backdrop { background: #000; }
+.viewer img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.viewer button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+.viewer button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.viewer-close { top: 12px; inset-inline-end: 12px; }
+.viewer-nav { top: 50%; transform: translateY(-50%); }
+.viewer-nav.prev { inset-inline-start: 12px; }
+.viewer-nav.next { inset-inline-end: 12px; }
+[dir="rtl"] .viewer-nav { transform: translateY(-50%) scaleX(-1); }

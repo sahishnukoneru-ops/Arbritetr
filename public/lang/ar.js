@@ -800,4 +800,8 @@ export default {
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "صور الإعلانات التجريبية من ويكيميديا كومنز. المشاهد الإضافية لقطات مقرّبة مقتطعة من الصورة نفسها.",
 "Photo by {0}. License: {1}.": "الصورة بواسطة {0}. الترخيص: {1}.",
 "Photos": "صور",
+"Open photo full screen": "افتح الصورة بملء الشاشة",
+"Previous photo": "الصورة السابقة",
+"Next photo": "الصورة التالية",
+"Photo viewer": "عارض الصور",
 };

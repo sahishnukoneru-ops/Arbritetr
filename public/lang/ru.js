@@ -800,4 +800,8 @@ export default {
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "Фото примеров объявлений взяты из Викисклада. Дополнительные виды — увеличенные фрагменты того же фото.",
 "Photo by {0}. License: {1}.": "Фото: {0}. Лицензия: {1}.",
 "Photos": "Фото",
+"Open photo full screen": "Открыть фото на весь экран",
+"Previous photo": "Предыдущее фото",
+"Next photo": "Следующее фото",
+"Photo viewer": "Просмотр фото",
 };

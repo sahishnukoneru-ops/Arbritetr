@@ -800,4 +800,8 @@ export default {
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "नमूना लिस्टिंग की फ़ोटो विकिमीडिया कॉमन्स से हैं। अतिरिक्त दृश्य उसी फ़ोटो से काटे गए क्लोज़-अप हैं।",
 "Photo by {0}. License: {1}.": "फ़ोटो: {0}। लाइसेंस: {1}।",
 "Photos": "फ़ोटो",
+"Open photo full screen": "फ़ोटो को पूरी स्क्रीन में खोलें",
+"Previous photo": "पिछली फ़ोटो",
+"Next photo": "अगली फ़ोटो",
+"Photo viewer": "फ़ोटो व्यूअर",
 };

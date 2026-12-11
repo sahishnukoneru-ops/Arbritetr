@@ -800,4 +800,8 @@ export default {
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "サンプル出品の写真はウィキメディア・コモンズのものです。追加の画像は同じ写真から切り出した拡大です。",
 "Photo by {0}. License: {1}.": "写真：{0}。ライセンス：{1}。",
 "Photos": "写真",
+"Open photo full screen": "写真を全画面で開く",
+"Previous photo": "前の写真",
+"Next photo": "次の写真",
+"Photo viewer": "写真ビューア",
 };

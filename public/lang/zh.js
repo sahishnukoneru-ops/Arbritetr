@@ -800,4 +800,8 @@ export default {
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "示例商品的照片来自维基共享资源。额外的视图是从同一张照片裁剪的特写。",
 "Photo by {0}. License: {1}.": "照片作者：{0}。许可：{1}。",
 "Photos": "照片",
+"Open photo full screen": "全屏查看照片",
+"Previous photo": "上一张照片",
+"Next photo": "下一张照片",
+"Photo viewer": "照片查看器",
 };

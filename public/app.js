@@ -409,9 +409,38 @@ async function itemPage(id) {
   const { item, similar, ownerSwaps, ownerRating } = await api(`/listings/${id}`);
   const mine = state.me && item.owner_id === state.me.id;
   const picture = el('div', { class: 'art big' }, art(item));
+  const all = item.photos.length ? item.photos : (item.photo ? [item.photo] : []);
+  let shown = 0;
+  // Tap or press Enter on the big photo to see it full screen. Arrows and Escape work too.
+  const viewer = () => {
+    let at = shown;
+    const img = el('img', { alt: item.title });
+    const draw = () => { img.src = all[at]; prev.hidden = next.hidden = all.length < 2; };
+    const move = (d) => { at = (at + d + all.length) % all.length; draw(); };
+    const prev = el('button', { type: 'button', class: 'viewer-nav prev', 'aria-label': translate('Previous photo'), onclick: () => move(-1) }, '\u2039');
+    const next = el('button', { type: 'button', class: 'viewer-nav next', 'aria-label': translate('Next photo'), onclick: () => move(1) }, '\u203A');
+    const dialog = el('dialog', { class: 'viewer', 'aria-label': translate('Photo viewer') },
+      el('button', { type: 'button', class: 'viewer-close', 'aria-label': translate('Close'), onclick: () => dialog.close() }, '\u00D7'),
+      prev, img, next);
+    dialog.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && all.length > 1) move(d); });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { dialog.remove(); picture.focus(); });
+    document.body.append(dialog);
+    draw();
+    dialog.showModal();
+  };
+  if (all.length) {
+    picture.tabIndex = 0;
+    picture.setAttribute('role', 'button');
+    picture.setAttribute('aria-label', translate('Open photo full screen'));
+    picture.classList.add('zoomable');
+    picture.addEventListener('click', viewer);
+    picture.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); viewer(); } });
+  }
   const gallery = item.photos.length > 1 && el('div', { class: 'gallery' }, item.photos.map((src, i) => el('button', {
     type: 'button', 'aria-label': translate(`Show photo ${i + 1}`), 'aria-pressed': String(i === 0),
     onclick: (e) => {
+      shown = i;
       picture.replaceChildren(art({ ...item, photo: src }));
       for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
     },

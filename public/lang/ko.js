@@ -800,4 +800,8 @@ export default {
 "Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.": "샘플 게시물 사진은 위키미디어 공용에서 가져왔습니다. 추가 보기는 같은 사진을 잘라 확대한 것입니다.",
 "Photo by {0}. License: {1}.": "사진: {0}. 라이선스: {1}.",
 "Photos": "사진",
+"Open photo full screen": "사진 전체 화면으로 보기",
+"Previous photo": "이전 사진",
+"Next photo": "다음 사진",
+"Photo viewer": "사진 보기",
 };
