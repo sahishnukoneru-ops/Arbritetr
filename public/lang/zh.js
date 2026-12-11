@@ -810,4 +810,9 @@ export default {
 "Share link": "分享链接",
 "Link copied.": "链接已复制。",
 "Copy this link: ": "请复制此链接：",
+"Save": "收藏",
+"Saved": "已收藏",
+"Saved items": "已收藏的物品",
+"Nothing saved yet": "还没有收藏",
+"Press Save on an item to keep it here.": "在物品上点“收藏”，它就会保存在这里。",
 };

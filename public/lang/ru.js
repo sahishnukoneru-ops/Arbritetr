@@ -810,4 +810,9 @@ export default {
 "Share link": "Поделиться ссылкой",
 "Link copied.": "Ссылка скопирована.",
 "Copy this link: ": "Скопируйте эту ссылку: ",
+"Save": "Сохранить",
+"Saved": "Сохранено",
+"Saved items": "Сохранённые вещи",
+"Nothing saved yet": "Пока ничего не сохранено",
+"Press Save on an item to keep it here.": "Нажмите «Сохранить» на вещи, и она появится здесь.",
 };

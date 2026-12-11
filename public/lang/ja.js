@@ -810,4 +810,9 @@ export default {
 "Share link": "リンクを共有",
 "Link copied.": "リンクをコピーしました。",
 "Copy this link: ": "このリンクをコピー：",
+"Save": "保存",
+"Saved": "保存済み",
+"Saved items": "保存したアイテム",
+"Nothing saved yet": "まだ保存したものはありません",
+"Press Save on an item to keep it here.": "アイテムの「保存」を押すと、ここに残ります。",
 };

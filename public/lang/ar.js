@@ -810,4 +810,9 @@ export default {
 "Share link": "مشاركة الرابط",
 "Link copied.": "تم نسخ الرابط.",
 "Copy this link: ": "انسخ هذا الرابط: ",
+"Save": "حفظ",
+"Saved": "تم الحفظ",
+"Saved items": "العناصر المحفوظة",
+"Nothing saved yet": "لا شيء محفوظ بعد",
+"Press Save on an item to keep it here.": "اضغط حفظ على عنصر ليبقى هنا.",
 };

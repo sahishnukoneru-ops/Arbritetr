@@ -810,4 +810,9 @@ export default {
 "Share link": "Chia sẻ liên kết",
 "Link copied.": "Đã sao chép liên kết.",
 "Copy this link: ": "Hãy sao chép liên kết này: ",
+"Save": "Lưu",
+"Saved": "Đã lưu",
+"Saved items": "Món đã lưu",
+"Nothing saved yet": "Chưa lưu gì",
+"Press Save on an item to keep it here.": "Nhấn Lưu trên một món để giữ nó ở đây.",
 };

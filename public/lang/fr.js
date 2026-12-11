@@ -810,4 +810,9 @@ export default {
 "Share link": "Partager le lien",
 "Link copied.": "Lien copié.",
 "Copy this link: ": "Copiez ce lien : ",
+"Save": "Enregistrer",
+"Saved": "Enregistré",
+"Saved items": "Articles enregistrés",
+"Nothing saved yet": "Rien d'enregistré pour l'instant",
+"Press Save on an item to keep it here.": "Appuyez sur Enregistrer sur un article pour le garder ici.",
 };

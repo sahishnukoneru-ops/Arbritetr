@@ -408,6 +408,16 @@ const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.tit
 async function itemPage(id) {
   const { item, similar, ownerSwaps, ownerRating } = await api(`/listings/${id}`);
   const mine = state.me && item.owner_id === state.me.id;
+  let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
+  const saveBtn = textButton('', async () => {
+    try {
+      await api(`/listings/${item.id}/save`, { saved: !isSaved });
+      isSaved = !isSaved;
+      paintSave();
+    } catch (e) { toast(e.message, true); }
+  });
+  const paintSave = () => { saveBtn.textContent = translate(isSaved ? 'Saved' : 'Save'); saveBtn.setAttribute('aria-pressed', String(isSaved)); };
+  paintSave();
   const picture = el('div', { class: 'art big' }, art(item));
   const all = item.photos.length ? item.photos : (item.photo ? [item.photo] : []);
   let shown = 0;
@@ -514,7 +524,7 @@ async function itemPage(id) {
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', size(item)), spec('Condition', cap(item.condition)),
           spec('Weight', [weightText(item.pounds), ' ', '(estimate)'])),
         el('p', { 'data-user': true }, item.description),
-        el('div', { class: 'row' }, textButton('Share link', shareListing)),
+        el('div', { class: 'row' }, textButton('Share link', shareListing), state.me && !mine && saveBtn),
         state.me && !mine && el('div', { class: 'row' },
           textButton('Report listing', () => reportDialog('listing', item.id)),
           textButton('Block trader', () => blockUser(item.owner_id, item.owner)))),
@@ -642,7 +652,10 @@ async function minePage() {
   if (!state.me) return needSignIn();
   const list = await api(`/users/${state.me.id}/listings`);
   const blocked = await api('/blocked');
+  const saved = await api('/saved');
   return [heading('Your listings'), grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
+    el('section', {}, el('h2', {}, 'Saved items'),
+      grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')))),
     blocked.length > 0 && el('section', {}, el('h2', {}, 'Blocked people'),
       blocked.map((b) => el('p', { class: 'row' }, typed(b.name), ' ', textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${b.name} is unblocked.`))))),
     el('section', {}, el('h2', {}, 'Delete my account'),

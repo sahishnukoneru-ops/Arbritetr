@@ -810,4 +810,9 @@ export default {
 "Share link": "लिंक साझा करें",
 "Link copied.": "लिंक कॉपी हो गया।",
 "Copy this link: ": "यह लिंक कॉपी करें: ",
+"Save": "सहेजें",
+"Saved": "सहेजा गया",
+"Saved items": "सहेजे गए आइटम",
+"Nothing saved yet": "अभी कुछ सहेजा नहीं गया",
+"Press Save on an item to keep it here.": "किसी आइटम पर सहेजें दबाएँ, वह यहाँ रहेगा।",
 };

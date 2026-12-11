@@ -810,4 +810,9 @@ export default {
 "Share link": "I-share ang link",
 "Link copied.": "Nakopya na ang link.",
 "Copy this link: ": "Kopyahin ang link na ito: ",
+"Save": "I-save",
+"Saved": "Naka-save",
+"Saved items": "Mga naka-save na item",
+"Nothing saved yet": "Wala pang naka-save",
+"Press Save on an item to keep it here.": "Pindutin ang I-save sa isang item para manatili ito rito.",
 };

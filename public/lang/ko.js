@@ -810,4 +810,9 @@ export default {
 "Share link": "링크 공유",
 "Link copied.": "링크를 복사했어요.",
 "Copy this link: ": "이 링크를 복사하세요: ",
+"Save": "저장",
+"Saved": "저장됨",
+"Saved items": "저장한 물품",
+"Nothing saved yet": "아직 저장한 것이 없습니다",
+"Press Save on an item to keep it here.": "물품에서 저장을 누르면 여기에 보관됩니다.",
 };

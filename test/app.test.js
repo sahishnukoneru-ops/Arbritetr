@@ -938,3 +938,21 @@ test('trader profile shows name, trades, rating and open listings, never private
   assert.ok(!/"lat"|"lng"|email|dob|password/.test(text), 'no private fields');
   assert.equal((await sam('/users/9999/profile')).status, 404);
 });
+
+test('saved items are private, can be removed, and never leak coordinates', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const all = (await sam('/listings')).data;
+  const target = all.find((l) => l.owner_id !== 2);
+  assert.equal((await sam(`/listings/${target.id}/save`, { saved: true })).status, 200);
+  await sam(`/listings/${target.id}/save`, { saved: true });
+  let list = (await sam('/saved')).data;
+  assert.deepEqual(list.map((l) => l.id), [target.id]);
+  assert.ok(!/"lat"|"lng"/.test(JSON.stringify(list)));
+  assert.deepEqual((await (await as('riley@demo.test'))('/saved')).data, []);
+  assert.equal((await sam('/listings/999999/save', { saved: true })).status, 404);
+  await sam(`/listings/${target.id}/save`, { saved: false });
+  assert.deepEqual((await sam('/saved')).data, []);
+  const guest = await fetch(`${globalThis.__base}/api/saved`);
+  assert.equal(guest.status, 401);
+});
