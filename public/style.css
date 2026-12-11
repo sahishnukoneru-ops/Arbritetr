@@ -444,3 +444,8 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 
 /* free chip */
 .free-chip { margin-inline-start: var(--s-4); }
+/* trades filter */
+.trades-filter { display: flex; flex-wrap: wrap; gap: var(--s-8); margin-bottom: var(--s-12); }
+.trades-filter .chip { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+.trades-filter .chip:hover { border-color: var(--indigo); }
+.trades-filter .chip[aria-pressed="true"] { background: var(--indigo-tint); border-color: var(--indigo); color: var(--indigo-dark); }

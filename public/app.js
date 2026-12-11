@@ -932,12 +932,25 @@ function groupOf(t) {
 async function tradesPage() {
   if (!state.me) return needSignIn();
   const list = await api('/trades');
-  const groups = await Promise.all(['Your move', 'Waiting', 'Done'].map(async (name) => {
-    const rows = await Promise.all(list.filter((t) => groupOf(t) === name).map((t) => tradeRow(t)));
-    return rows.length > 0 && el('section', { class: 'trade-group' }, el('h2', {}, name), el('div', { class: 'trades' }, rows));
-  }));
+  const sets = { Active: ['Your move', 'Waiting'], 'Waiting for me': ['Your move'], Done: ['Done'] };
+  const count = (key) => list.filter((t) => sets[key].includes(groupOf(t))).length;
+  let current = count('Waiting for me') ? 'Waiting for me' : 'Active';
+  const body = el('div', { 'aria-live': 'polite' });
+  const bar = el('div', { class: 'trades-filter', role: 'group', 'aria-label': 'Filter trades' });
+  const draw = async () => {
+    bar.replaceChildren(...Object.keys(sets).map((key) => el('button', {
+      type: 'button', class: 'chip', 'aria-pressed': String(key === current),
+      onclick: () => { current = key; draw(); },
+    }, `${translate(key)} (${count(key)})`)));
+    const groups = await Promise.all(sets[current].map(async (name) => {
+      const rows = await Promise.all(list.filter((t) => groupOf(t) === name).map((t) => tradeRow(t)));
+      return rows.length > 0 && el('section', { class: 'trade-group' }, el('h2', {}, name), el('div', { class: 'trades' }, rows));
+    }));
+    body.replaceChildren(...(groups.some(Boolean) ? groups.filter(Boolean) : [empty('Nothing here', 'Trades in this group show up here.')]));
+  };
+  await draw();
   return [heading('Your trades', 'Both sides accept. Both sides confirm the handoff.'),
-    list.length ? groups : empty('No trades yet', 'Offers you send or receive show up here.', linkButton('Browse listings', '#/', 'main'))];
+    list.length ? [bar, body] : empty('No trades yet', 'Offers you send or receive show up here.', linkButton('Browse listings', '#/', 'main'))];
 }
 
 /* ---------- project mode ---------- */
