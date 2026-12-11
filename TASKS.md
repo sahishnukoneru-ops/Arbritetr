@@ -15,7 +15,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Saved items: heart button on cards and item page, "Saved" list under My listings (new table in lib/db.js, routes in lib/app.js, test). Lets people come back to a piece.
 - Listing sort chips: "Newest" and "Nearest" quick toggles above results (public/app.js home). Faster scanning.
 - Wanted ads: show how many open listings already match each ad (public/app.js wantedPage, lib/market.js). Helps a trader see where to start.
-- Item page: "Share" button that copies the page link (public/app.js itemPage). Easy to send a listing to a friend.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
 - Home page: "Recently traded" strip and the impact numbers near the top, so first-time visitors see it works (impact data already exists).
 - Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
@@ -31,6 +30,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Item page "Share link" button (copies the page link, falls back to showing it; 3 new strings in 12 languages). `npm test` and i18n check pass; not viewed in a browser, clipboard not tested.
 - Trader profile page (#/trader/ID, GET /api/users/:id/profile): first name and initial, completed trades, rating (after 3), open listings; trader name on the item page links to it. No email, date of birth or location. Test added; viewed at 375px in headless Chromium (English only; Arabic and real phone not checked).
 - Trade step tracker (Offer, Accepted, Met, Done) was already on the trades page; moved from Ideas.
 - Full-screen photo viewer (Dec 11): tap or Enter on the big photo on the item page opens a modal with arrows, arrow keys, Escape and a close button. Phrases in 12 languages. Checked in headless Chromium at 375px (opens, closes with Escape, screenshot viewed). Touch swipe not built or checked; RTL not viewed.

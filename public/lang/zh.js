@@ -807,4 +807,7 @@ export default {
 "Open listings": "开放的商品",
 "Nothing listed right now": "目前没有发布内容",
 "This trader has no open listings.": "该用户目前没有开放的商品。",
+"Share link": "分享链接",
+"Link copied.": "链接已复制。",
+"Copy this link: ": "请复制此链接：",
 };

@@ -807,4 +807,7 @@ export default {
 "Open listings": "Mga bukas na listing",
 "Nothing listed right now": "Walang nakalista ngayon",
 "This trader has no open listings.": "Walang bukas na listing ang user na ito.",
+"Share link": "I-share ang link",
+"Link copied.": "Nakopya na ang link.",
+"Copy this link: ": "Kopyahin ang link na ito: ",
 };

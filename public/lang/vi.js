@@ -807,4 +807,7 @@ export default {
 "Open listings": "Tin đang mở",
 "Nothing listed right now": "Hiện chưa đăng gì",
 "This trader has no open listings.": "Người này chưa có tin nào đang mở.",
+"Share link": "Chia sẻ liên kết",
+"Link copied.": "Đã sao chép liên kết.",
+"Copy this link: ": "Hãy sao chép liên kết này: ",
 };

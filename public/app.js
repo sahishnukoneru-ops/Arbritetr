@@ -514,6 +514,7 @@ async function itemPage(id) {
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', size(item)), spec('Condition', cap(item.condition)),
           spec('Weight', [weightText(item.pounds), ' ', '(estimate)'])),
         el('p', { 'data-user': true }, item.description),
+        el('div', { class: 'row' }, textButton('Share link', shareListing)),
         state.me && !mine && el('div', { class: 'row' },
           textButton('Report listing', () => reportDialog('listing', item.id)),
           textButton('Block trader', () => blockUser(item.owner_id, item.owner)))),
@@ -1293,3 +1294,13 @@ fetch('/api/config').then((r) => r.json()).then((c) => { state.demo = c.demo; })
 render();
 // The browser's permission popup opens here the first time, unless the person turned location off before.
 if (read('whereAsk') !== 'no') startLocation().then(() => render(false));
+
+async function shareListing() {
+  const url = location.href;
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('Link copied.');
+  } catch {
+    toast('Copy this link: ' + url);
+  }
+}

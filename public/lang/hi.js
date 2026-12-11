@@ -807,4 +807,7 @@ export default {
 "Open listings": "खुली लिस्टिंग",
 "Nothing listed right now": "अभी कुछ सूचीबद्ध नहीं है",
 "This trader has no open listings.": "इस व्यक्ति की कोई खुली लिस्टिंग नहीं है।",
+"Share link": "लिंक साझा करें",
+"Link copied.": "लिंक कॉपी हो गया।",
+"Copy this link: ": "यह लिंक कॉपी करें: ",
 };

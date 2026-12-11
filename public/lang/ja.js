@@ -807,4 +807,7 @@ export default {
 "Open listings": "公開中の出品",
 "Nothing listed right now": "現在出品はありません",
 "This trader has no open listings.": "このユーザーに公開中の出品はありません。",
+"Share link": "リンクを共有",
+"Link copied.": "リンクをコピーしました。",
+"Copy this link: ": "このリンクをコピー：",
 };

@@ -807,4 +807,7 @@ export default {
 "Open listings": "진행 중인 등록",
 "Nothing listed right now": "현재 등록된 항목 없음",
 "This trader has no open listings.": "이 사용자는 진행 중인 등록이 없습니다.",
+"Share link": "링크 공유",
+"Link copied.": "링크를 복사했어요.",
+"Copy this link: ": "이 링크를 복사하세요: ",
 };

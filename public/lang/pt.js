@@ -807,4 +807,7 @@ export default {
 "Open listings": "Anúncios abertos",
 "Nothing listed right now": "Nada anunciado agora",
 "This trader has no open listings.": "Esta pessoa não tem anúncios abertos.",
+"Share link": "Compartilhar link",
+"Link copied.": "Link copiado.",
+"Copy this link: ": "Copie este link: ",
 };

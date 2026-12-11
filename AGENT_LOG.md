@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-11
+- Built the item page Share link button (public/app.js, 3 keys x 12 languages). `npm test` 46/46 and i18n check pass on Node 22.23.5. Not viewed in a browser; clipboard copy untested; the "Copy this link" fallback toast appends the URL so it may stay untranslated. Lead only, no subagents (Ideas list already had 6+ items).
+
 ## 2026-12-11 (trader profile run)
 - Built the trader profile page (route, page, name link on item page, 3 new phrases in 12 languages, test). `npm test` 46/46 on Node 22.23.5; viewed at 375px in headless Chromium, no sideways scroll. Not checked: Arabic layout, real phone. Step tracker was already built; moved to Done and added 3 new ideas. Lead only; researchers skipped, Ideas still has 6+ unbuilt.
 
