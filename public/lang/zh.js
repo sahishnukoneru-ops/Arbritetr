@@ -820,4 +820,6 @@ export default {
 "Just listed": "刚刚发布",
 "(includes sample data)": "（含示例数据）",
 "Includes {0} sample trades made between demo accounts.": "包含 {0} 笔演示账户之间的示例交换。",
+"That trader is not available.": "该交易者不可用。",
+"Skip to content": "跳到内容",
 };

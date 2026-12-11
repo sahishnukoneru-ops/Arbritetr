@@ -820,4 +820,6 @@ export default {
 "Just listed": "Acabou de ser publicado",
 "(includes sample data)": "(inclui dados de exemplo)",
 "Includes {0} sample trades made between demo accounts.": "Inclui {0} trocas de exemplo entre contas de demonstração.",
+"That trader is not available.": "Esse usuário não está disponível.",
+"Skip to content": "Ir para o conteúdo",
 };
