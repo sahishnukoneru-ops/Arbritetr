@@ -804,4 +804,7 @@ export default {
 "Previous photo": "पिछली फ़ोटो",
 "Next photo": "अगली फ़ोटो",
 "Photo viewer": "फ़ोटो व्यूअर",
+"Open listings": "खुली लिस्टिंग",
+"Nothing listed right now": "अभी कुछ सूचीबद्ध नहीं है",
+"This trader has no open listings.": "इस व्यक्ति की कोई खुली लिस्टिंग नहीं है।",
 };

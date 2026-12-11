@@ -925,3 +925,16 @@ test('metric users see size limits in cm and kg', async () => {
   } finally { i18n.useMetric(false); }
   assert.equal(i18n.translate('Length (in) must be from 0.1 to 1000.'), 'Length (in) must be from 0.1 to 1000.');
 });
+
+test('trader profile shows name, trades, rating and open listings, never private data', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const res = await sam('/users/3/profile');
+  assert.equal(res.status, 200);
+  const text = JSON.stringify(res.data);
+  assert.match(res.data.trader.name, /^\S+ \S\.$/);
+  assert.ok(Array.isArray(res.data.listings));
+  assert.ok(res.data.listings.every((l) => l.owner_id === 3 && l.status === 'open'));
+  assert.ok(!/"lat"|"lng"|email|dob|password/.test(text), 'no private fields');
+  assert.equal((await sam('/users/9999/profile')).status, 404);
+});

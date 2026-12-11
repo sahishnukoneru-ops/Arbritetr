@@ -804,4 +804,7 @@ export default {
 "Previous photo": "Ảnh trước",
 "Next photo": "Ảnh tiếp theo",
 "Photo viewer": "Trình xem ảnh",
+"Open listings": "Tin đang mở",
+"Nothing listed right now": "Hiện chưa đăng gì",
+"This trader has no open listings.": "Người này chưa có tin nào đang mở.",
 };

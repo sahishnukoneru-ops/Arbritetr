@@ -804,4 +804,7 @@ export default {
 "Previous photo": "Nakaraang larawan",
 "Next photo": "Susunod na larawan",
 "Photo viewer": "Tagatingin ng larawan",
+"Open listings": "Mga bukas na listing",
+"Nothing listed right now": "Walang nakalista ngayon",
+"This trader has no open listings.": "Walang bukas na listing ang user na ito.",
 };

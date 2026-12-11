@@ -804,4 +804,7 @@ export default {
 "Previous photo": "الصورة السابقة",
 "Next photo": "الصورة التالية",
 "Photo viewer": "عارض الصور",
+"Open listings": "الإعلانات المفتوحة",
+"Nothing listed right now": "لا شيء معروض الآن",
+"This trader has no open listings.": "ليس لدى هذا المستخدم إعلانات مفتوحة.",
 };

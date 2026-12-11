@@ -804,4 +804,7 @@ export default {
 "Previous photo": "前の写真",
 "Next photo": "次の写真",
 "Photo viewer": "写真ビューア",
+"Open listings": "公開中の出品",
+"Nothing listed right now": "現在出品はありません",
+"This trader has no open listings.": "このユーザーに公開中の出品はありません。",
 };

@@ -804,4 +804,7 @@ export default {
 "Previous photo": "Photo précédente",
 "Next photo": "Photo suivante",
 "Photo viewer": "Visionneuse de photos",
+"Open listings": "Annonces ouvertes",
+"Nothing listed right now": "Rien en ligne pour le moment",
+"This trader has no open listings.": "Ce membre n'a aucune annonce ouverte.",
 };

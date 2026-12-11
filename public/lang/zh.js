@@ -804,4 +804,7 @@ export default {
 "Previous photo": "上一张照片",
 "Next photo": "下一张照片",
 "Photo viewer": "照片查看器",
+"Open listings": "开放的商品",
+"Nothing listed right now": "目前没有发布内容",
+"This trader has no open listings.": "该用户目前没有开放的商品。",
 };

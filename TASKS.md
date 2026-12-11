@@ -13,8 +13,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Search: suggestions under the search box from listing titles and industry items, keyboard-selectable (public/app.js, public/ui.js). Faster finding.
 - Saved items: heart button on cards and item page, "Saved" list under My listings (new table in lib/db.js, routes in lib/app.js, test). Lets people come back to a piece.
-- Trade page: a clear step tracker (Offer, Accepted, Meet, Both confirmed) with the current step highlighted (public/app.js tradesPage). Trust and clarity.
-- Trader profile page: first name, member since, completed trades, rating, open listings (route + page; never email, date of birth or location). Trust.
+- Listing sort chips: "Newest" and "Nearest" quick toggles above results (public/app.js home). Faster scanning.
+- Wanted ads: show how many open listings already match each ad (public/app.js wantedPage, lib/market.js). Helps a trader see where to start.
+- Item page: "Share" button that copies the page link (public/app.js itemPage). Easy to send a listing to a friend.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
 - Home page: "Recently traded" strip and the impact numbers near the top, so first-time visitors see it works (impact data already exists).
 - Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
@@ -30,6 +31,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Trader profile page (#/trader/ID, GET /api/users/:id/profile): first name and initial, completed trades, rating (after 3), open listings; trader name on the item page links to it. No email, date of birth or location. Test added; viewed at 375px in headless Chromium (English only; Arabic and real phone not checked).
+- Trade step tracker (Offer, Accepted, Met, Done) was already on the trades page; moved from Ideas.
 - Full-screen photo viewer (Dec 11): tap or Enter on the big photo on the item page opens a modal with arrows, arrow keys, Escape and a close button. Phrases in 12 languages. Checked in headless Chromium at 375px (opens, closes with Escape, screenshot viewed). Touch swipe not built or checked; RTL not viewed.
 - Listing cards show a photo-count badge when a listing has 2 or more photos (`photo_count` from lib/market.js, `.photo-count` in style.css); item page thumbnails now move with the left and right arrow keys. Test added. Badge seen in a 375px headless Chromium run (count and text only; screenshot looked at the top of the page only, not the cards); arrow keys and RTL placement not exercised.
 - Location server checks: test added that matches and project mode ignore listings outside the distance (wanted ads and teacher wishes carry no location). `npm test` 45/45. Not viewed in a browser.

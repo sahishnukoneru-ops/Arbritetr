@@ -804,4 +804,7 @@ export default {
 "Previous photo": "Предыдущее фото",
 "Next photo": "Следующее фото",
 "Photo viewer": "Просмотр фото",
+"Open listings": "Открытые объявления",
+"Nothing listed right now": "Сейчас ничего не размещено",
+"This trader has no open listings.": "У этого пользователя нет открытых объявлений.",
 };

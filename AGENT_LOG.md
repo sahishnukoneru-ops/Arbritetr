@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-11 (trader profile run)
+- Built the trader profile page (route, page, name link on item page, 3 new phrases in 12 languages, test). `npm test` 46/46 on Node 22.23.5; viewed at 375px in headless Chromium, no sideways scroll. Not checked: Arabic layout, real phone. Step tracker was already built; moved to Done and added 3 new ideas. Lead only; researchers skipped, Ideas still has 6+ unbuilt.
+
 ## 2026-12-11 (run)
 - Built a full-screen photo viewer on the item page (public/app.js, style.css, 4 new phrases in 12 languages). `npm test` 45/45 on Node 22.23.5; opened and closed in headless Chromium at 375px. Not checked: touch swipe, Arabic layout, real phone. Merged main into agent/next. Lead only; researchers not run (Ideas list had 9 unbuilt entries, 3 already built, so list kept as is).
 

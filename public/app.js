@@ -506,7 +506,7 @@ async function itemPage(id) {
         el('h1', { 'data-rise': true, 'data-user': true }, item.title),
         el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', { 'data-user': true }, item.wants)),
         el('p', { class: 'trader' }, item.owner
-          ? [typed(item.owner), ' · ', `${ownerSwaps} completed ${ownerSwaps === 1 ? 'trade' : 'trades'}`,
+          ? [el('a', { href: `#/trader/${item.owner_id}` }, typed(item.owner)), ' · ', `${ownerSwaps} completed ${ownerSwaps === 1 ? 'trade' : 'trades'}`,
             ownerRating && [' · ', `${ownerRating.average} of 5 stars (${ownerRating.count})`], ' · ', typed(item.area)]
           : 'Sign in to see who and where'),
         optionsBox),
@@ -1158,6 +1158,16 @@ function legalPage(which) {
     section('Trading', ['Trades need both sides to accept and confirm. Meet at public meeting spots.', 'Credits can be bought and cashed out at the same rate, 50 US cents each. Only credits that came from real purchases can be cashed out, after a 14-day wait, and only by people 18 or older. Credits cannot be sent without an item. Weekly limits apply.', 'No money offers and no banned items.']),
     section('Safety', ['Reported or unsafe accounts can be suspended by an admin.', 'Trade at your own risk. Check items before you accept them.'])];
 }
+async function traderPage(id) {
+  if (!state.me) return needSignIn();
+  const { trader, completed, rating, listings } = await api(`/users/${id}/profile`);
+  return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
+    heading(trader.name),
+    el('p', { class: 'trader' }, `${completed} completed ${completed === 1 ? 'trade' : 'trades'}`,
+      rating && [' · ', `${rating.average} of 5 stars (${rating.count})`]),
+    el('h2', {}, 'Open listings'),
+    grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
+}
 async function creditsPage() {
   const rows = await api('/photo-credits');
   return [heading('Photo credits', 'Sample listing photos come from Wikimedia Commons. The extra views are close-ups cropped from the same photo.'),
@@ -1167,7 +1177,7 @@ async function creditsPage() {
 
 const legalRoute = (which) => () => legalPage(which);
 
-const PAGES = { credits: creditsPage, privacy: legalRoute('privacy'), terms: legalRoute('terms'),  '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, wallet: walletPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
+const PAGES = { credits: creditsPage, privacy: legalRoute('privacy'), terms: legalRoute('terms'),  '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, trader: traderPage, wallet: walletPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
 
 function searchBar() {
   return form('search', (d) => {
@@ -1202,7 +1212,7 @@ function drawShell(route) {
   }
 }
 
-const depthOf = (route) => (route === '' ? 0 : ['item', 'offer', 'counter'].includes(route) ? 2 : 1);
+const depthOf = (route) => (route === '' ? 0 : ['item', 'offer', 'counter', 'trader'].includes(route) ? 2 : 1);
 const nav = { index: -1, depth: 0 };
 
 // Each history entry gets a number, so browser Back and Forward can be told apart.
