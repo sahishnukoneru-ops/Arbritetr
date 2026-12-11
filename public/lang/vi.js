@@ -870,4 +870,11 @@ export default {
 "Wire or craft supplies": "Dây kim loại hoặc đồ thủ công",
 "A short wood board": "Một tấm gỗ ngắn",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Mẹo chụp ảnh: dùng ánh sáng ban ngày, một ảnh rõ toàn bộ món đồ và một ảnh cận cảnh chỗ hỏng.",
+"Clear all filters": "Xóa tất cả bộ lọc",
+"You already have an open listing with this name.": "Bạn đã có một tin đăng đang mở với tên này.",
+"Next step for you: accept, counter or decline this offer.": "Bước tiếp theo của bạn: chấp nhận, đề nghị lại hoặc từ chối lời đề nghị này.",
+"Next step: wait for {0} to accept, counter or decline.": "Bước tiếp theo: chờ {0} chấp nhận, đề nghị lại hoặc từ chối.",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "Bước tiếp theo của bạn: gặp {0} tại nơi công cộng, kiểm tra món đồ rồi xác nhận.",
+"Next step: wait for {0} to confirm too.": "Bước tiếp theo: chờ {0} cũng xác nhận.",
+"Next step for you: rate {0}.": "Bước tiếp theo của bạn: đánh giá {0}.",
 };

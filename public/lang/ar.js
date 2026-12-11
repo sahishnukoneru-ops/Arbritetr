@@ -871,4 +871,11 @@ export default {
 "Wire or craft supplies": "سلك أو مستلزمات حرفية",
 "A short wood board": "لوح خشب قصير",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "نصائح للتصوير: استخدم ضوء النهار، ولقطة واضحة للقطعة كاملة، ولقطة قريبة لأي تلف.",
+"Clear all filters": "مسح كل عوامل التصفية",
+"You already have an open listing with this name.": "لديك بالفعل إعلان مفتوح بهذا الاسم.",
+"Next step for you: accept, counter or decline this offer.": "خطوتك التالية: اقبل هذا العرض أو قدّم عرضًا مضادًا أو ارفضه.",
+"Next step: wait for {0} to accept, counter or decline.": "الخطوة التالية: انتظر حتى يقبل {0} أو يقدّم عرضًا مضادًا أو يرفض.",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "خطوتك التالية: قابل {0} في المكان العام، وافحص الغرض، ثم أكّد.",
+"Next step: wait for {0} to confirm too.": "الخطوة التالية: انتظر حتى يؤكد {0} أيضًا.",
+"Next step for you: rate {0}.": "خطوتك التالية: قيّم {0}.",
 };

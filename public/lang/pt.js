@@ -870,4 +870,11 @@ export default {
 "Wire or craft supplies": "Arame ou material de artesanato",
 "A short wood board": "Uma tábua de madeira curta",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Dicas de foto: use luz natural, uma foto nítida do item inteiro e um close de qualquer dano.",
+"Clear all filters": "Limpar todos os filtros",
+"You already have an open listing with this name.": "Você já tem um anúncio aberto com este nome.",
+"Next step for you: accept, counter or decline this offer.": "Seu próximo passo: aceite, faça uma contraproposta ou recuse esta oferta.",
+"Next step: wait for {0} to accept, counter or decline.": "Próximo passo: espere {0} aceitar, fazer uma contraproposta ou recusar.",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "Seu próximo passo: encontre {0} no local público, confira o item e depois confirme.",
+"Next step: wait for {0} to confirm too.": "Próximo passo: espere {0} confirmar também.",
+"Next step for you: rate {0}.": "Seu próximo passo: avalie {0}.",
 };

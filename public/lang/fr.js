@@ -871,4 +871,11 @@ export default {
 "Wire or craft supplies": "Fil de fer ou fournitures de bricolage",
 "A short wood board": "Une courte planche de bois",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Conseils photo : lumière du jour, une vue nette de l’objet entier et un gros plan de tout défaut.",
+"Clear all filters": "Effacer tous les filtres",
+"You already have an open listing with this name.": "Vous avez déjà une annonce ouverte avec ce nom.",
+"Next step for you: accept, counter or decline this offer.": "Votre prochaine étape : acceptez, faites une contre-offre ou refusez cette offre.",
+"Next step: wait for {0} to accept, counter or decline.": "Prochaine étape : attendez que {0} accepte, fasse une contre-offre ou refuse.",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "Votre prochaine étape : retrouvez {0} au lieu public, vérifiez l'objet, puis confirmez.",
+"Next step: wait for {0} to confirm too.": "Prochaine étape : attendez que {0} confirme aussi.",
+"Next step for you: rate {0}.": "Votre prochaine étape : notez {0}.",
 };

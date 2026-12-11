@@ -872,4 +872,11 @@ export default {
 "Wire or craft supplies": "Проволока или товары для рукоделия",
 "A short wood board": "Короткая деревянная доска",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Советы по фото: дневной свет, один чёткий снимок всей вещи и крупный план повреждений.",
+"Clear all filters": "Сбросить все фильтры",
+"You already have an open listing with this name.": "У вас уже есть открытое объявление с таким названием.",
+"Next step for you: accept, counter or decline this offer.": "Ваш следующий шаг: примите предложение, сделайте встречное или откажитесь.",
+"Next step: wait for {0} to accept, counter or decline.": "Следующий шаг: подождите, пока {0} примет предложение, сделает встречное или откажется.",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "Ваш следующий шаг: встретьтесь с {0} в публичном месте, проверьте вещь, затем подтвердите.",
+"Next step: wait for {0} to confirm too.": "Следующий шаг: подождите, пока {0} тоже подтвердит.",
+"Next step for you: rate {0}.": "Ваш следующий шаг: оцените {0}.",
 };

@@ -38,11 +38,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Price check" line comparing the credits ask with the median of open listings of the same category (public/app.js itemPage, lib/market.js, uses existing listings only). Vinted-style fairness cue; no outside data and no money.
 - Trade page: "Handoff receipt" summary after both sides confirm (items, date, public spot, both first names) with a Print/Save button via window.print (public/app.js tradesPage, public/style.css print rules). Gives both traders a record, like Buy Nothing gifting threads.
 - Home: "Wanted near you" teaser row of up to 3 wanted ads that match the viewer's open listings, shown above the listings (public/app.js home, uses existing `matches` data). Depop/OLX style "people want this" prompt; helps traders offer what is already requested.
-- Home: "Clear all filters" chip when any filter or sort is active (public/app.js home, 1 key). Saves a trip into Filters.
 - Trade chat: "Running 10 minutes late" and "I'm here" quick messages added to QUICK_MESSAGES (public/app.js tradesPage, keys.json). Fewer no-shows, no location shared.
 - Item page: show a count of how many people saved the item, count only, never names (lib/market.js, public/app.js itemPage). Shows demand.
 - My listings: "Relist like this" button that pre-fills the sell form without photos (public/app.js minePage, sellPage). Faster for similar items.
-- Trades page: a "Next step for you" line on each trade card from existing status (public/app.js tradesPage, 4-5 keys). Removes guessing whose move it is.
 - Nav: small unread dot on the Trades tab when something new arrived since the last visit, last-seen kept in localStorage in try/catch (public/app.js, public/style.css). No email or push needed.
 - Guests: replace the "Sign in first" dead end on wanted, trades and teachers with a one-line preview of the page plus the sign-in button (public/app.js needSignIn, 3 keys).
 - Sell page: "Listing live" card after posting with Share link and "Post another like this" (public/app.js sellPage, 3 keys).
@@ -51,7 +49,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Home cards: "Price dropped" chip on saved listings whose credit ask fell since saving (public/app.js listingCard, lib/market.js).
 - Trades: offers show "Expires in 7 days" and unanswered ones are withdrawn (lib/market.js, public/app.js tradesPage). Both sides still accept and confirm.
 - Item page: "Report" shortcut under the photos reusing the report dialog (public/app.js itemPage).
-- Sell page: gentle warning when the title matches your own open listing (public/app.js sellPage, 1 key).
 - Skeleton cards on first home load with a reduced-motion static fallback (public/app.js home, public/motion.css).
 - BUG: Arabic cards: the condition wraps alone after the size line (public/app.js listingCard); Arabic photo viewer arrow keys use LTR directions.
 - Offer page: one-time "Stay in SwapYard" line explaining that trading outside the app loses report and block help (public/app.js offerPage, 1 key). Off-platform contact is the top scam route.
@@ -63,6 +60,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Document title translated per language (public/app.js, public/i18n.js). Title stays English in ru and ar.
 - Wanted page: "Fulfilled" mark and a "Mine" chip (public/app.js wantedPage, lib/market.js). Stops offers on stale wants.
 - Offer page: "Message first" link with a preset question next to Send offer (public/app.js offerPage). Lowers the cost of first contact.
+- Item page: public "Ask a question" box; answered questions show on the listing (public/app.js itemPage, lib/market.js, 3 keys). Cuts repeat chats.
+- Trader profile: "Reviews from trades" with preset reason chips (on time, as described, friendly), no free text (public/app.js trader page, lib/market.js, ~5 keys).
+- Cards and item page: "Verified account" badge from the existing email-verified flag (public/app.js listingCard, itemPage, 2 keys).
+- Offer page: "Items you could swap" row of your open listings in the same category and size range (public/app.js offerPage, existing matches data, 1 key).
+- Trade page: "Handoff photo check" prompt with 3 preset mismatch reasons feeding the report dialog (public/app.js tradesPage, 4 keys).
+- Item page: "Keep trades in SwapYard" safety line for first-time traders (public/app.js itemPage, 1 key).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -75,6 +78,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Home "Clear all filters" chip (shows when any filter, sort or Free to take is on; Free to take now refreshes chips). Checked in headless Chromium at 375px by the developer: shows, clears, no sideways scroll. Not checked: Arabic, German.
+- Sell page duplicate-title note (shows if the title matches your own open listing, never blocks). Not rendered in a browser.
+- Trades "Next step" line on each trade card (5 phrases in 12 languages). `npm test` passes; not rendered in a browser, wrapping on phone unseen.
 - Dec 11 run 6: trades chat "Keep it in SwapYard" note when a typed or received message holds a phone number, link, WhatsApp, Telegram, PayPal, Venmo or Cash App (client regex, never blocks; false positive on long digit runs); sell page "Photo tips" line; sample "wants" phrases translated in all 12 languages. 3 phrases in 12 languages. `npm test` 52/52, i18n check 0 problems. Not viewed in a browser: chat note, Photo tips, New member label (no demo account is new), Arabic RTL of any of these.
 - Dec 11 run: trades page opens on the first non-empty chip (Done when nothing is active); guest line on cards wraps instead of ending in an ellipsis; phrase patterns in public/i18n.js sort longest first, so "Photo {0} of {1}" is no longer swallowed by "Photo {0}" (ar, de showed "of" in English); reduced-motion preference turned on live stops smooth scroll (public/motion.js). `npm test` 51/51, i18n check passes. Not viewed in a browser after the change; the i18n sort was not run against ar/de in a browser.
 - Dec 11 run 4: German step bar wraps and search placeholder ellipsis (style.css), skip link translated (12 languages), Trader checklist row on item page (email verified, has completed trades; `ownerVerified` added to listing response), "Photo N of M" counter in photo viewer, "What to bring" line on offer page. Checked in headless Chromium at 375px (de, ar scroll width only for the merged build); not seen: Arabic RTL of counter/checklist, real phone, step bar on a real trade. Translations machine-written.

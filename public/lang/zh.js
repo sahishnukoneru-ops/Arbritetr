@@ -871,4 +871,11 @@ export default {
 "Wire or craft supplies": "铁丝或手工用品",
 "A short wood board": "一块短木板",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "拍照提示：使用自然光，拍一张清晰的整体照片，并近拍任何损坏之处。",
+"Clear all filters": "清除所有筛选",
+"You already have an open listing with this name.": "你已经有一个同名的在售物品。",
+"Next step for you: accept, counter or decline this offer.": "你的下一步：接受、还价或拒绝这个报价。",
+"Next step: wait for {0} to accept, counter or decline.": "下一步：等待 {0} 接受、还价或拒绝。",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "你的下一步：在公共地点与 {0} 见面，检查物品，然后确认。",
+"Next step: wait for {0} to confirm too.": "下一步：等待 {0} 也确认。",
+"Next step for you: rate {0}.": "你的下一步：为 {0} 评分。",
 };

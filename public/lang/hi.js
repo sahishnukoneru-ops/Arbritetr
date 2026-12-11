@@ -870,4 +870,11 @@ export default {
 "Wire or craft supplies": "तार या शिल्प सामग्री",
 "A short wood board": "लकड़ी का एक छोटा तख्ता",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "फोटो सुझाव: दिन की रोशनी में, पूरी वस्तु की एक साफ़ फोटो और किसी भी खराबी की क्लोज़-अप फोटो लें।",
+"Clear all filters": "सभी फ़िल्टर हटाएँ",
+"You already have an open listing with this name.": "इस नाम की एक खुली लिस्टिंग आपके पास पहले से है।",
+"Next step for you: accept, counter or decline this offer.": "आपका अगला कदम: इस ऑफ़र को स्वीकार करें, जवाबी ऑफ़र दें या अस्वीकार करें।",
+"Next step: wait for {0} to accept, counter or decline.": "अगला कदम: {0} के स्वीकार करने, जवाबी ऑफ़र देने या अस्वीकार करने का इंतज़ार करें।",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "आपका अगला कदम: सार्वजनिक जगह पर {0} से मिलें, सामान जाँचें, फिर पुष्टि करें।",
+"Next step: wait for {0} to confirm too.": "अगला कदम: {0} के भी पुष्टि करने का इंतज़ार करें।",
+"Next step for you: rate {0}.": "आपका अगला कदम: {0} को रेटिंग दें।",
 };

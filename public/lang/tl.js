@@ -871,4 +871,11 @@ export default {
 "Wire or craft supplies": "Alambre o gamit sa crafts",
 "A short wood board": "Maikling tabla na kahoy",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "Mga tip sa litrato: gumamit ng liwanag ng araw, isang malinaw na kuha ng buong gamit, at close-up ng anumang sira.",
+"Clear all filters": "I-clear ang lahat ng filter",
+"You already have an open listing with this name.": "May bukas ka nang listing na may ganitong pangalan.",
+"Next step for you: accept, counter or decline this offer.": "Susunod mong hakbang: tanggapin, mag-counter o tanggihan ang alok na ito.",
+"Next step: wait for {0} to accept, counter or decline.": "Susunod na hakbang: hintayin si {0} na tumanggap, mag-counter o tumanggi.",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "Susunod mong hakbang: makipagkita kay {0} sa pampublikong lugar, suriin ang item, saka kumpirmahin.",
+"Next step: wait for {0} to confirm too.": "Susunod na hakbang: hintayin ding kumpirmahin ni {0}.",
+"Next step for you: rate {0}.": "Susunod mong hakbang: i-rate si {0}.",
 };

@@ -870,4 +870,11 @@ export default {
 "Wire or craft supplies": "철사 또는 공예 재료",
 "A short wood board": "짧은 나무판",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "사진 팁: 자연광에서 물건 전체가 잘 보이는 사진 한 장과 손상 부위 확대 사진을 올리세요.",
+"Clear all filters": "모든 필터 지우기",
+"You already have an open listing with this name.": "같은 이름의 진행 중인 게시물이 이미 있습니다.",
+"Next step for you: accept, counter or decline this offer.": "다음 단계: 이 제안을 수락하거나 역제안하거나 거절하세요.",
+"Next step: wait for {0} to accept, counter or decline.": "다음 단계: {0}님이 수락하거나 역제안하거나 거절하기를 기다리세요.",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "다음 단계: 공공장소에서 {0}님을 만나 물건을 확인한 뒤 확인을 누르세요.",
+"Next step: wait for {0} to confirm too.": "다음 단계: {0}님도 확인하기를 기다리세요.",
+"Next step for you: rate {0}.": "다음 단계: {0}님을 평가하세요.",
 };

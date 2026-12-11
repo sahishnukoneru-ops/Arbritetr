@@ -871,4 +871,11 @@ export default {
 "Wire or craft supplies": "ワイヤーまたは工作用品",
 "A short wood board": "短い木の板",
 "Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.": "写真のコツ：自然光で、全体がはっきり写る1枚と、傷のアップを撮りましょう。",
+"Clear all filters": "すべてのフィルターを解除",
+"You already have an open listing with this name.": "同じ名前の公開中の出品がすでにあります。",
+"Next step for you: accept, counter or decline this offer.": "次のステップ：このオファーを承諾、カウンター、または辞退してください。",
+"Next step: wait for {0} to accept, counter or decline.": "次のステップ：{0}さんが承諾、カウンター、または辞退するのを待ちます。",
+"Next step for you: meet {0} at the public spot, check the item, then confirm.": "次のステップ：公共の場所で{0}さんと会い、品物を確認してから確定してください。",
+"Next step: wait for {0} to confirm too.": "次のステップ：{0}さんの確定を待ちます。",
+"Next step for you: rate {0}.": "次のステップ：{0}さんを評価してください。",
 };

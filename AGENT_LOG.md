@@ -186,3 +186,7 @@ Newest first.
 - Researcher 1 (marketplace patterns + 375px ar/de check): found the i18n bug above and an Arabic condition-wrap bug; 4 ideas added. Researcher 2 (UI motion refs + checks): 4 ideas added (inline validation, skeletons, undo toast, busy buttons); its browser pass was guest-only.
 - Developer 1 (More from this trader), Developer 2 (sell checklist) and Developer 3 (accessibility): their worktrees started from an old commit, so the first two items already exist on agent/next and were discarded. Only Developer 3's motion.js change was kept. Lesson: start worktrees from agent/next.
 - Lead: fixed the three bugs above; pull request: https://github.com/sahishnukoneru-ops/Arbritetr/pull/4
+
+## 2026-12-11 (full team run 6)
+- Shipped: Clear all filters chip (Dev A, checked in Chromium at 375px), sell page duplicate-title note (Dev C, not rendered), trades "Next step" line (Dev B, not rendered). 5 phrases + 2 added to keys.json and 12 languages by the lead; `npm test` 52/52, i18n check 0 problems on Node 22.23.5.
+- Researcher 1: 6 ideas from web search (Vinted, Which?, Norton, a USENIX paper); no pages opened. Researcher 2 (Chromium check) had not reported when this was written; nothing recorded from it.

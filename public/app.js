@@ -339,7 +339,7 @@ async function homePage() {
     }, text)));
   const freeChip = el('button', {
     type: 'button', class: 'sort-btn free-chip', 'aria-pressed': 'false',
-    onclick: () => { freeOnly = !freeOnly; freeChip.setAttribute('aria-pressed', String(freeOnly)); load(); },
+    onclick: () => { freeOnly = !freeOnly; freeChip.setAttribute('aria-pressed', String(freeOnly)); drawChips(); load(); },
   }, 'Free to take');
   quickSort.append(freeChip);
   const sizeFields = [
@@ -385,10 +385,15 @@ async function homePage() {
       sort: x.sort && ['Fewest credits first'], length: dim('Length', x.length), width: dim('Width', x.width), thickness: dim('Thickness', x.thickness),
     };
     const plain = (parts) => parts.map((p) => (typeof p === 'string' ? translate(p) : p.textContent)).join('');
-    chips.replaceChildren(...Object.entries(names).filter(([, parts]) => parts).map(([key, parts]) => el('button', {
+    const active = Object.entries(names).filter(([, parts]) => parts);
+    const clearAll = (active.length > 0 || freeOnly) && el('button', {
+      type: 'button', class: 'chip clear-all',
+      onclick: () => { state.filter = {}; freeOnly = false; syncControls(); drawIndustry(); load(); },
+    }, 'Clear all filters');
+    chips.replaceChildren(...active.map(([key, parts]) => el('button', {
       type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
       onclick: () => { delete state.filter[key]; if (key === 'industry') delete state.filter.item; syncControls(); drawIndustry(); load(); },
-    }, parts, el('span', { 'aria-hidden': true }, ' \u00d7'))));
+    }, parts, el('span', { 'aria-hidden': true }, ' \u00d7'))), ...(clearAll ? [clearAll] : []));
   }
 
   const panel = el('details', { class: 'filter-panel', open: state.filtersOpen ?? matchMedia('(min-width: 801px)').matches },
@@ -716,7 +721,14 @@ async function sellPage() {
   if (!state.me) return needSignIn();
   const uploader = photoUploader();
   // Reuse the area from your last listing so you type it once.
-  const lastArea = (await api(`/users/${state.me.id}/listings`))[0]?.area;
+  const myListings = await api(`/users/${state.me.id}/listings`);
+  const lastArea = myListings[0]?.area;
+  // Gentle warning only: never blocks posting.
+  const dupNote = el('p', { class: 'note', role: 'status', hidden: true }, 'You already have an open listing with this name.');
+  const checkDup = (v) => {
+    const s = v.trim().toLowerCase();
+    dupNote.hidden = !s || !myListings.some((l) => l.status === 'open' && String(l.title).trim().toLowerCase() === s);
+  };
   const sheet = (legend, ...kids) => el('fieldset', { class: 'sheet' }, el('legend', {}, legend), el('div', { class: 'fields' }, kids));
   let sending = false;
   const [length, width, thickness] = sizeInputs();
@@ -762,6 +774,7 @@ async function sellPage() {
     },
     sheet('Quick listing', uploader.node,
       field('Title', 'title', { required: true, maxlength: 60 }),
+      dupNote,
       choices('Material', 'material', materialOptions(), state.materials[0]),
       kindPick,
       length,
@@ -780,6 +793,8 @@ async function sellPage() {
     el('section', { class: 'sheet', 'aria-live': 'polite' }, el('h3', {}, 'Looks good?'), checklist),
     el('div', {}, submit('Publish listing', 'main')));
   restoreDraft(sheetForm);
+  checkDup(sheetForm.querySelector('[name=title]')?.value || '');
+  sheetForm.addEventListener('input', (e) => { if (e.target.name === 'title') checkDup(e.target.value); });
   const keep = () => saveDraft(sheetForm);
   sheetForm.addEventListener('input', keep);
   sheetForm.addEventListener('change', keep);
@@ -953,6 +968,7 @@ async function tradeRow(t) {
   return el('article', { class: 'trade', 'data-card': true, 'data-id': `trade-${t.id}` },
     el('header', {}, el('h3', {}, `Trade with ${them}`), el('span', { class: `status ${t.status}` }, label)),
     steps,
+    nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
     el('div', { class: 'swap' },
       el('div', {}, el('p', { class: 'meta' }, 'You give'), side(proposer ? t.giveTitle : t.wantTitle, proposer ? t.giveLook : t.wantLook, net)),
       el('div', {}, el('p', { class: 'meta' }, 'You get'), side(proposer ? t.wantTitle : t.giveTitle, proposer ? t.wantLook : t.giveLook, -net))),
@@ -975,6 +991,14 @@ async function tradeRow(t) {
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
     el('details', { class: 'more' }, el('summary', {}, 'More'),
       el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id)), textButton('Block trader', () => blockUser(themId, them)))));
+}
+
+// One plain line saying whose move it is, from the existing status. It changes no rules.
+function nextStep(t, mineTurn, confirmed, them) {
+  if (t.status === 'pending') return mineTurn ? 'Next step for you: accept, counter or decline this offer.' : `Next step: wait for ${them} to accept, counter or decline.`;
+  if (t.status === 'accepted') return confirmed ? `Next step: wait for ${them} to confirm too.` : `Next step for you: meet ${them} at the public spot, check the item, then confirm.`;
+  if (t.status === 'completed' && !t.myRating) return `Next step for you: rate ${them}.`;
+  return null;
 }
 
 // "Your move" means the trade is waiting for something only you can do.
