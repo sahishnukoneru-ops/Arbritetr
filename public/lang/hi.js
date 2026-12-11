@@ -820,4 +820,10 @@ export default {
 "Just listed": "अभी जोड़ा गया",
 "(includes sample data)": "(नमूना डेटा सहित)",
 "Includes {0} sample trades made between demo accounts.": "डेमो खातों के बीच {0} नमूना अदला-बदली शामिल हैं।",
+"Offer sent": "ऑफ़र भेज दिया गया",
+"See your offers": "अपने ऑफ़र देखें",
+"Condition guide": "स्थिति गाइड",
+"New: unused, in original shape.": "नया: इस्तेमाल नहीं हुआ, मूल हालत में।",
+"Good: used a little, no damage that matters.": "अच्छा: थोड़ा इस्तेमाल हुआ, कोई ज़रूरी नुकसान नहीं।",
+"Used: visible wear, still works for its job.": "पुराना: घिसावट दिखती है, फिर भी काम का है।",
 };

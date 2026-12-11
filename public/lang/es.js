@@ -820,4 +820,10 @@ export default {
 "Just listed": "Recién publicado",
 "(includes sample data)": "(incluye datos de muestra)",
 "Includes {0} sample trades made between demo accounts.": "Incluye {0} intercambios de muestra entre cuentas de demostración.",
+"Offer sent": "Oferta enviada",
+"See your offers": "Ver tus ofertas",
+"Condition guide": "Guía de estado",
+"New: unused, in original shape.": "Nuevo: sin usar, en su forma original.",
+"Good: used a little, no damage that matters.": "Bueno: poco uso, sin daños importantes.",
+"Used: visible wear, still works for its job.": "Usado: desgaste visible, aún sirve para su función.",
 };

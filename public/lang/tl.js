@@ -820,4 +820,10 @@ export default {
 "Just listed": "Kaka-post lang",
 "(includes sample data)": "(may kasamang sample na datos)",
 "Includes {0} sample trades made between demo accounts.": "Kasama ang {0} sample na palitan sa pagitan ng mga demo account.",
+"Offer sent": "Naipadala ang alok",
+"See your offers": "Tingnan ang iyong mga alok",
+"Condition guide": "Gabay sa kondisyon",
+"New: unused, in original shape.": "Bago: hindi pa nagagamit, nasa orihinal na ayos.",
+"Good: used a little, no damage that matters.": "Maayos: kaunting gamit, walang malaking sira.",
+"Used: visible wear, still works for its job.": "Gamit na: kita ang pagkasira, pero magagamit pa rin.",
 };

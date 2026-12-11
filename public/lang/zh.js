@@ -820,4 +820,10 @@ export default {
 "Just listed": "刚刚发布",
 "(includes sample data)": "（含示例数据）",
 "Includes {0} sample trades made between demo accounts.": "包含 {0} 笔演示账户之间的示例交换。",
+"Offer sent": "已发送报价",
+"See your offers": "查看你的报价",
+"Condition guide": "成色说明",
+"New: unused, in original shape.": "全新：未使用，保持原样。",
+"Good: used a little, no damage that matters.": "良好：轻微使用，没有明显损坏。",
+"Used: visible wear, still works for its job.": "二手：有明显磨损，但仍可正常使用。",
 };

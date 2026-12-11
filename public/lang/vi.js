@@ -820,4 +820,10 @@ export default {
 "Just listed": "Vừa đăng",
 "(includes sample data)": "(gồm dữ liệu mẫu)",
 "Includes {0} sample trades made between demo accounts.": "Gồm {0} giao dịch mẫu giữa các tài khoản demo.",
+"Offer sent": "Đã gửi đề nghị",
+"See your offers": "Xem đề nghị của bạn",
+"Condition guide": "Hướng dẫn tình trạng",
+"New: unused, in original shape.": "Mới: chưa dùng, còn nguyên trạng.",
+"Good: used a little, no damage that matters.": "Tốt: dùng ít, không hư hỏng đáng kể.",
+"Used: visible wear, still works for its job.": "Đã dùng: có dấu hiệu hao mòn, vẫn dùng tốt.",
 };

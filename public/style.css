@@ -414,3 +414,9 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .viewer-nav.prev { inset-inline-start: 12px; }
 .viewer-nav.next { inset-inline-end: 12px; }
 [dir="rtl"] .viewer-nav { transform: translateY(-50%) scaleX(-1); }
+
+/* item page: offer-sent chip and condition guide */
+.offer-chip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin: 0 0 var(--s-12); }
+.offer-chip .chip { cursor: default; }
+.cond-guide { margin: var(--s-8) 0; }
+.cond-guide ul { margin: var(--s-8) 0 0; padding-inline-start: var(--s-24); color: var(--muted); font-size: var(--t-13); }

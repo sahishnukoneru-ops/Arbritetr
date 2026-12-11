@@ -820,4 +820,10 @@ export default {
 "Just listed": "نُشر للتو",
 "(includes sample data)": "(تتضمن بيانات تجريبية)",
 "Includes {0} sample trades made between demo accounts.": "تتضمن {0} مبادلات تجريبية بين حسابات العرض.",
+"Offer sent": "تم إرسال العرض",
+"See your offers": "اطّلع على عروضك",
+"Condition guide": "دليل الحالة",
+"New: unused, in original shape.": "جديد: غير مستخدم وبحالته الأصلية.",
+"Good: used a little, no damage that matters.": "جيد: استُخدم قليلاً دون ضرر يُذكر.",
+"Used: visible wear, still works for its job.": "مستعمل: يظهر عليه البلى لكنه ما زال يؤدي غرضه.",
 };

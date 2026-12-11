@@ -820,4 +820,10 @@ export default {
 "Just listed": "방금 등록됨",
 "(includes sample data)": "(샘플 데이터 포함)",
 "Includes {0} sample trades made between demo accounts.": "데모 계정 간 샘플 교환 {0}건이 포함되어 있습니다.",
+"Offer sent": "제안 보냄",
+"See your offers": "내 제안 보기",
+"Condition guide": "상태 안내",
+"New: unused, in original shape.": "새것: 미사용, 원래 상태 그대로.",
+"Good: used a little, no damage that matters.": "양호: 조금 사용했고 큰 손상 없음.",
+"Used: visible wear, still works for its job.": "중고: 눈에 띄는 마모가 있지만 용도에는 문제없음.",
 };
