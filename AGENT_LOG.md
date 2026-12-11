@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 (full team run 5)
+- Researcher 1: 5 ideas (one web search; guest pages at 375px in ar and de, no overflow or errors). Researcher 2: 5 ideas plus a bug (document title stays English in ru and ar); one web search, signed-in demo pages in ar and ru at 375px, ru run crashed so its console errors are unknown.
+- Dev A: New member label (`users.created`, migration) on item and trader pages; its Arabic bidi fix duplicated work already on the branch, so only the label was kept. Dev B: chat "Keep it in SwapYard" note. Dev C: Photo tips line and sample wants translations (the "industry names" bug was really seeded wants text; footer Imperial already translated).
+- Lead: worktrees had branched from main, so I cherry-picked the three commits onto agent/next and resolved conflicts in app.js, market.js, keys.json and lang files (removed a stale "Copy this link: " key the merge brought back). `npm test` 52/52, i18n check 0 problems on Node 22.23.5. Not checked: any new part in a browser, Arabic RTL, real phone.
+
 ## 2026-12-11 (full team run 4)
 - Researcher 1: 4 trust ideas plus bugs (Arabic size row bidi, untranslated industry names); one web search only, rest general knowledge. Researcher 2: 4 browsing ideas plus bugs (trades default chip, Arabic mine line); one web search, third-party blogs. Both checked pages at 375px in ar/de/ru: no sideways scroll, no console errors.
 - Dev A: step bar, search placeholder, skip link translation. Dev B: Trader checklist (skipped "Still available?": no pre-trade chat exists). Dev C: photo counter, What to bring.
