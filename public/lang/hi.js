@@ -820,4 +820,5 @@ export default {
 "Just listed": "अभी जोड़ा गया",
 "(includes sample data)": "(नमूना डेटा सहित)",
 "Includes {0} sample trades made between demo accounts.": "डेमो खातों के बीच {0} नमूना अदला-बदली शामिल हैं।",
+"Skip to content": "सामग्री पर जाएँ",
 };

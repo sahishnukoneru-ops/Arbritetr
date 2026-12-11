@@ -820,4 +820,5 @@ export default {
 "Just listed": "방금 등록됨",
 "(includes sample data)": "(샘플 데이터 포함)",
 "Includes {0} sample trades made between demo accounts.": "데모 계정 간 샘플 교환 {0}건이 포함되어 있습니다.",
+"Skip to content": "본문으로 건너뛰기",
 };

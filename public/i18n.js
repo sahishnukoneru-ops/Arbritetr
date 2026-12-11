@@ -29,6 +29,8 @@ export async function setLanguage(next) {
       patterns.push([new RegExp(`^${source}$`), text]);
     } else exact.set(phrase, text);
   }
+  // Static page text is not re-rendered, so redo it from its English source.
+  document.querySelectorAll('[data-en]').forEach((n) => { n.textContent = translate(n.dataset.en); });
   document.documentElement.lang = known;
   document.documentElement.dir = RTL.has(known) ? 'rtl' : 'ltr';
   try { localStorage.setItem('lang', known); } catch { /* private mode: the choice just is not remembered */ }

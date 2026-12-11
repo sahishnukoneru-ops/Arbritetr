@@ -820,4 +820,5 @@ export default {
 "Just listed": "Vừa đăng",
 "(includes sample data)": "(gồm dữ liệu mẫu)",
 "Includes {0} sample trades made between demo accounts.": "Gồm {0} giao dịch mẫu giữa các tài khoản demo.",
+"Skip to content": "Bỏ qua đến nội dung",
 };

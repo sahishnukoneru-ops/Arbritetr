@@ -820,4 +820,5 @@ export default {
 "Just listed": "新着",
 "(includes sample data)": "（サンプルデータを含む）",
 "Includes {0} sample trades made between demo accounts.": "デモアカウント同士のサンプル交換 {0} 件を含みます。",
+"Skip to content": "コンテンツへスキップ",
 };
