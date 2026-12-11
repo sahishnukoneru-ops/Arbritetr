@@ -175,6 +175,9 @@ function locationChoice() {
 
 /* ---------- listing cards ---------- */
 
+// The stored default phrase is ours, so it is translated. Anything a person typed is left alone.
+const wantsText = (w) => (w === 'Open to offers' ? translate(w) : typed(w));
+
 function listingCard(l) {
   const mine = state.me && l.owner_id === state.me.id;
   const fresh = l.created && Date.now() - l.created < 86_400_000;
@@ -188,7 +191,7 @@ function listingCard(l) {
         el('h3', {}, typed(l.title)),
         el('p', { class: 'meta size-line' }, ltr(size(l)), ' · ', cap(l.condition)),
         el('p', { class: 'meta' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
-      el('p', { class: 'wants' }, swapIcon(), typed(l.wants))));
+      el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))));
 }
 const grid = (list, fallback) => (list.length ? el('div', { class: 'grid' }, list.map(listingCard)) : fallback);
 const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-label': 'Loading listings' },
@@ -538,7 +541,7 @@ async function itemPage(id) {
       el('div', { class: 'item-photo' }, picture, gallery),
       el('div', { class: 'item-main' },
         el('h1', { 'data-rise': true, 'data-user': true }, item.title),
-        el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', { 'data-user': true }, item.wants)),
+        el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', {}, wantsText(item.wants))),
         el('p', { class: 'trader' }, item.owner
           ? [el('a', { href: `#/trader/${item.owner_id}` }, who(item.owner)), ' · ', fill(ownerSwaps === 1 ? '{0} completed trade' : '{0} completed trades', ltr(ownerSwaps)),
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
@@ -620,6 +623,32 @@ const sizeInputs = () => [
 ];
 const dimensionFields = () => [select('Material', 'material', materialOptions()), ...sizeInputs()];
 
+// The sell form keeps its text in this tab, so a refresh or a slip does not lose it. Photos are not kept.
+const DRAFT_KEY = 'swapyard-sell-draft';
+function clearDraft() { try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* storage may be blocked */ } }
+function saveDraft(f) {
+  try {
+    const draft = {};
+    for (const [k, v] of new FormData(f)) if (typeof v === 'string' && v !== '' && v.length <= 500) draft[k] = v;
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch { /* storage may be blocked or full */ }
+}
+function restoreDraft(f) {
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+    if (!draft || typeof draft !== 'object') return;
+    for (const [k, v] of Object.entries(draft)) {
+      if (typeof v !== 'string') continue;
+      const named = [...f.elements].filter((x) => x.name === k && x.type !== 'file');
+      for (const x of named) {
+        if (x.type === 'radio') x.checked = x.value === v;
+        else if (!x.matches('select') || [...x.options].some((o) => o.value === v)) x.value = v;
+        if (x.closest('details')) x.closest('details').open = true;
+      }
+    }
+  } catch { /* ignore a bad draft */ }
+}
+
 async function sellPage() {
   if (!state.me) return needSignIn();
   const uploader = photoUploader();
@@ -651,15 +680,14 @@ async function sellPage() {
   };
   new MutationObserver(tick).observe(uploader.node, { childList: true, subtree: true });
   setTimeout(() => { const f = checklist.closest('form'); f?.addEventListener('input', tick); f?.addEventListener('change', tick); tick(); });
-  return [
-    heading('List an item', 'Photo, name, size, done. Not allowed: blades, power tools, chemicals, batteries or weapons. Keep faces and addresses out of photos.'),
-    form('sell', async (d) => {
+  const sheetForm = form('sell', async (d) => {
       if (sending) return;
       sending = true;
       progress.start();
       try {
         toast('');
         const { id } = await api('/listings', { ...d, photos: uploader.photos });
+        clearDraft();
         location.hash = `#/item/${id}`;
         toast('Your listing is live.');
       } catch (e) {
@@ -687,7 +715,14 @@ async function sellPage() {
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),
         field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }))),
     el('section', { class: 'sheet', 'aria-live': 'polite' }, el('h3', {}, 'Looks good?'), checklist),
-    el('div', {}, submit('Publish listing', 'main'))),
+    el('div', {}, submit('Publish listing', 'main')));
+  restoreDraft(sheetForm);
+  const keep = () => saveDraft(sheetForm);
+  sheetForm.addEventListener('input', keep);
+  sheetForm.addEventListener('change', keep);
+  return [
+    heading('List an item', 'Photo, name, size, done. Not allowed: blades, power tools, chemicals, batteries or weapons. Keep faces and addresses out of photos.'),
+    sheetForm,
   ];
 }
 
