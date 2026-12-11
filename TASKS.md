@@ -20,7 +20,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader page: that trader's wanted ads (public/app.js trader page).
 - BUG: Arabic item page size row in wrong bidi order ("in × 4 in × 4 in 120") and weight row; wrap in ltr bdi (public/app.js itemPage specs). Arabic mine cards: condition and size line wraps oddly.
 - BUG: industry item names ("Rope or twine") and footer "Imperial (mi, in, lb)" stay English in de and ar (keys.json and lang files).
-- BUG: trades page opens on empty "Active (0)" while Done has trades; default to the first non-empty chip.
 - Item page: "More from this trader" row under the item (public/app.js itemPage, uses existing profile route). Lets buyers bundle one trade.
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
@@ -52,7 +51,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Nav: small unread dot on the Trades tab when something new arrived since the last visit, last-seen kept in localStorage in try/catch (public/app.js, public/style.css). No email or push needed.
 - Guests: replace the "Sign in first" dead end on wanted, trades and teachers with a one-line preview of the page plus the sign-in button (public/app.js needSignIn, 3 keys).
 - Sell page: "Listing live" card after posting with Share link and "Post another like this" (public/app.js sellPage, 3 keys).
-- BUG (ru, hi): guest line "Sign in to see who and where" is cut with an ellipsis on cards (public/style.css line ~181 nowrap rule); search placeholder cut at 375px in ru, ar; "Skip to content" in public/index.html is not translated; trades page defaults to empty "Active" when only Done has trades.
+- BUG (ru, hi, de; guest line fixed Dec 11, see Done): guest line "Sign in to see who and where" is cut with an ellipsis on cards (public/style.css line ~181 nowrap rule); search placeholder cut at 375px in ru, ar; "Skip to content" in public/index.html is not translated; trades page defaults to empty "Active" when only Done has trades.
+
+- Home cards: "Price dropped" chip on saved listings whose credit ask fell since saving (public/app.js listingCard, lib/market.js).
+- Trades: offers show "Expires in 7 days" and unanswered ones are withdrawn (lib/market.js, public/app.js tradesPage). Both sides still accept and confirm.
+- Item page: "Report" shortcut under the photos reusing the report dialog (public/app.js itemPage).
+- Sell page: gentle warning when the title matches your own open listing (public/app.js sellPage, 1 key).
+- Skeleton cards on first home load with a reduced-motion static fallback (public/app.js home, public/motion.css).
+- BUG: Arabic cards: the condition wraps alone after the size line (public/app.js listingCard); Arabic photo viewer arrow keys use LTR directions.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -65,6 +71,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 11 run: trades page opens on the first non-empty chip (Done when nothing is active); guest line on cards wraps instead of ending in an ellipsis; phrase patterns in public/i18n.js sort longest first, so "Photo {0} of {1}" is no longer swallowed by "Photo {0}" (ar, de showed "of" in English); reduced-motion preference turned on live stops smooth scroll (public/motion.js). `npm test` 51/51, i18n check passes. Not viewed in a browser after the change; the i18n sort was not run against ar/de in a browser.
 - Dec 11 run 4: German step bar wraps and search placeholder ellipsis (style.css), skip link translated (12 languages), Trader checklist row on item page (email verified, has completed trades; `ownerVerified` added to listing response), "Photo N of M" counter in photo viewer, "What to bring" line on offer page. Checked in headless Chromium at 375px (de, ar scroll width only for the merged build); not seen: Arabic RTL of counter/checklist, real phone, step bar on a real trade. Translations machine-written.
 - Dec 11 run 3: Home "Recently viewed" strip (ids in localStorage only, try/catch, up to 6, 1 phrase x 12 languages); item page "Offer sent" chip and disabled duplicate offer buttons (3 phrases x 12). Checked in headless Chromium at 375px, English only; Arabic, German and real phone not checked. Trades filter row and Condition guide were already on main, so those were not rebuilt.
 - Run 5 (Dec 11): share-link toast prefix now translated (key had a trailing space) and cleared on route change; Arabic wanted-ad sizes wrapped in bdi dir=ltr; report dialog has 4 reason chips; trader profile shows a coarse "Last active" bucket (today / week / month / older, no exact times; test added). 9 phrases in 12 languages. `npm test` 51/51, i18n check 0 problems. Not viewed in a browser: chips, toast clearing, Arabic sizes, Last active line.

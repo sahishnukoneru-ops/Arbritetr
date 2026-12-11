@@ -175,3 +175,9 @@ Newest first.
 - Merged main into agent/next (pushed first). Shipped: share toast fix + Arabic wanted sizes (Dev A), report reason chips (Dev B), trader "Last active" line + test (Dev C). `npm test` 51/51 on Node 22.23.5; i18n check 0 problems.
 - Researcher 1: added 4 ideas from own knowledge (no web search ran). Researcher 2 (headless Chromium, en/ar/de at 375px, home, item, viewer, trades): no console errors or sideways scroll; found German step label breaking mid-word and an untranslated skip link (both added to TASKS.md). Not checked: Free chip filtering, German share toast, viewer arrows, non-empty Active/Waiting lists, real phone.
 - Not verified: none of the new UI was viewed in a browser; translations are machine-written. Developers shared files with Python/sed edits and one stash; lead checked the combined diff and tests after.
+
+## 2026-12-11 (run 5)
+- Shipped: trades page default chip, guest-line wrap on cards, i18n pattern ordering fix (Photo n of total in ar/de), live reduced-motion listener. `npm test` 51/51 on Node 22.23.5, i18n check 0 problems. Not viewed in a browser after the change.
+- Researcher 1 (marketplace patterns + 375px ar/de check): found the i18n bug above and an Arabic condition-wrap bug; 4 ideas added. Researcher 2 (UI motion refs + checks): 4 ideas added (inline validation, skeletons, undo toast, busy buttons); its browser pass was guest-only.
+- Developer 1 (More from this trader), Developer 2 (sell checklist) and Developer 3 (accessibility): their worktrees started from an old commit, so the first two items already exist on agent/next and were discarded. Only Developer 3's motion.js change was kept. Lesson: start worktrees from agent/next.
+- Lead: fixed the three bugs above; pull request: https://github.com/sahishnukoneru-ops/Arbritetr/pull/4

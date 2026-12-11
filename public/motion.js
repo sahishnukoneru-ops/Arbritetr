@@ -13,13 +13,30 @@ const canTransition = () => !reduced() && !!document.startViewTransition && !doc
 const root_ = document.documentElement;
 
 let lenis = null;
+let tick = null;
 export function startSmoothScroll() {
-  if (reduced() || !fine()) return;
+  if (reduced() || !fine() || lenis) return;
   lenis = new Lenis({ lerp: 0.1, allowNestedScroll: true });
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  tick = (time) => lenis.raf(time * 1000);
+  gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 }
+function stopSmoothScroll() {
+  if (tick) gsap.ticker.remove(tick);
+  lenis?.destroy();
+  lenis = null;
+  tick = null;
+}
+// If the person turns reduced motion on while the page is open, stop everything that is running.
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
+  if (!e.matches) return;
+  stopSmoothScroll();
+  clearMotion();
+  document.querySelector('.site-head')?.classList.remove('away');
+  document.querySelector('.progress-bar')?.remove();
+  bar = null;
+});
 export function jumpToTop() {
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
   else scrollTo(0, 0);

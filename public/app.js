@@ -205,7 +205,7 @@ function listingCard(l) {
       el('div', { class: 'card-body' },
         el('h3', {}, typed(l.title)),
         el('p', { class: 'meta size-line' }, ltr(size(l)), ' · ', cap(l.condition)),
-        el('p', { class: 'meta' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
+        el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
         agoLine(l),
       el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))));
 }
@@ -979,7 +979,7 @@ async function tradesPage() {
   const list = await api('/trades');
   const sets = { Active: ['Your move', 'Waiting'], 'Waiting for me': ['Your move'], Done: ['Done'] };
   const count = (key) => list.filter((t) => sets[key].includes(groupOf(t))).length;
-  let current = count('Waiting for me') ? 'Waiting for me' : 'Active';
+  let current = count('Waiting for me') ? 'Waiting for me' : count('Active') ? 'Active' : count('Done') ? 'Done' : 'Active';
   const body = el('div', { 'aria-live': 'polite' });
   const bar = el('div', { class: 'trades-filter', role: 'group', 'aria-label': 'Filter trades' });
   const draw = async () => {

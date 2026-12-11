@@ -26,9 +26,11 @@ export async function setLanguage(next) {
     if (/\{\d\}/.test(phrase)) {
       // "Trade with {0}" becomes a pattern that captures the name.
       const source = escape(phrase).replace(/\\?\{(\d)\}/g, '(.+?)');
-      patterns.push([new RegExp(`^${source}$`), text]);
+      patterns.push([new RegExp(`^${source}$`), text, phrase.replace(/\{\d\}/g, '').length]);
     } else exact.set(phrase, text);
   }
+  // Longer literal text first, so "Photo {0} of {1}" is not swallowed by "Photo {0}".
+  patterns.sort((a, b) => b[2] - a[2]);
   // Static page text is not re-rendered, so redo it from its English source.
   document.querySelectorAll('[data-en]').forEach((n) => { n.textContent = translate(n.dataset.en); });
   document.documentElement.lang = known;
