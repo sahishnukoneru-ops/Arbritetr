@@ -820,4 +820,10 @@ export default {
 "Just listed": "Vừa đăng",
 "(includes sample data)": "(gồm dữ liệu mẫu)",
 "Includes {0} sample trades made between demo accounts.": "Gồm {0} giao dịch mẫu giữa các tài khoản demo.",
+"Photo {0} of {1}": "Ảnh {0} trên {1}",
+"What to bring": "Cần mang theo gì",
+"Bring a tape measure to check the size before you swap.": "Mang theo thước dây để kiểm tra kích thước trước khi trao đổi.",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Mang theo túi vải. Vải, dây thừng và dây điện dễ mang nhất khi cuộn lại.",
+"Bring a small box or bag so loose pieces do not get lost.": "Mang theo hộp hoặc túi nhỏ để không làm mất các chi tiết rời.",
+"Bring a bag and check the item together before you swap.": "Mang theo túi và cùng kiểm tra món đồ trước khi trao đổi.",
 };

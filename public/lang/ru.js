@@ -820,4 +820,10 @@ export default {
 "Just listed": "Только что добавлено",
 "(includes sample data)": "(включая пример данных)",
 "Includes {0} sample trades made between demo accounts.": "Включает {0} примерных обменов между демо-аккаунтами.",
+"Photo {0} of {1}": "Фото {0} из {1}",
+"What to bring": "Что взять с собой",
+"Bring a tape measure to check the size before you swap.": "Возьмите рулетку, чтобы проверить размер перед обменом.",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Возьмите сумку. Ткань, верёвку и провод удобнее носить свёрнутыми.",
+"Bring a small box or bag so loose pieces do not get lost.": "Возьмите небольшую коробку или пакет, чтобы не потерять мелкие детали.",
+"Bring a bag and check the item together before you swap.": "Возьмите сумку и вместе осмотрите вещь перед обменом.",
 };

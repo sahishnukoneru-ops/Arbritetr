@@ -820,4 +820,10 @@ export default {
 "Just listed": "방금 등록됨",
 "(includes sample data)": "(샘플 데이터 포함)",
 "Includes {0} sample trades made between demo accounts.": "데모 계정 간 샘플 교환 {0}건이 포함되어 있습니다.",
+"Photo {0} of {1}": "{1}장 중 {0}번째",
+"What to bring": "가져갈 것",
+"Bring a tape measure to check the size before you swap.": "교환하기 전에 크기를 확인할 수 있도록 줄자를 가져가세요.",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "장바구니를 가져가세요. 천, 로프, 전선은 말아서 옮기면 편합니다.",
+"Bring a small box or bag so loose pieces do not get lost.": "낱개 부품을 잃어버리지 않도록 작은 상자나 봉투를 가져가세요.",
+"Bring a bag and check the item together before you swap.": "가방을 가져가고 교환하기 전에 함께 물건을 확인하세요.",
 };

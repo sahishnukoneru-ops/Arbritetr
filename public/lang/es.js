@@ -820,4 +820,10 @@ export default {
 "Just listed": "Recién publicado",
 "(includes sample data)": "(incluye datos de muestra)",
 "Includes {0} sample trades made between demo accounts.": "Incluye {0} intercambios de muestra entre cuentas de demostración.",
+"Photo {0} of {1}": "Foto {0} de {1}",
+"What to bring": "Qué llevar",
+"Bring a tape measure to check the size before you swap.": "Lleva una cinta métrica para comprobar el tamaño antes de intercambiar.",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Lleva una bolsa de tela. La tela, la cuerda y el alambre se transportan mejor enrollados.",
+"Bring a small box or bag so loose pieces do not get lost.": "Lleva una caja o bolsa pequeña para que no se pierdan las piezas sueltas.",
+"Bring a bag and check the item together before you swap.": "Lleva una bolsa y revisen juntos el artículo antes de intercambiar.",
 };

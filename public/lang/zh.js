@@ -820,4 +820,10 @@ export default {
 "Just listed": "刚刚发布",
 "(includes sample data)": "（含示例数据）",
 "Includes {0} sample trades made between demo accounts.": "包含 {0} 笔演示账户之间的示例交换。",
+"Photo {0} of {1}": "第 {0} 张，共 {1} 张",
+"What to bring": "要带什么",
+"Bring a tape measure to check the size before you swap.": "带上卷尺，在交换前核对尺寸。",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "带一个布袋。布料、绳子和电线卷起来最方便携带。",
+"Bring a small box or bag so loose pieces do not get lost.": "带一个小盒子或袋子，避免零散的小件丢失。",
+"Bring a bag and check the item together before you swap.": "带上袋子，交换前一起检查物品。",
 };

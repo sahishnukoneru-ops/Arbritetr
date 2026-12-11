@@ -820,4 +820,10 @@ export default {
 "Just listed": "Kaka-post lang",
 "(includes sample data)": "(may kasamang sample na datos)",
 "Includes {0} sample trades made between demo accounts.": "Kasama ang {0} sample na palitan sa pagitan ng mga demo account.",
+"Photo {0} of {1}": "Larawan {0} sa {1}",
+"What to bring": "Ano ang dadalhin",
+"Bring a tape measure to check the size before you swap.": "Magdala ng panukat para masuri ang laki bago magpalitan.",
+"Bring a tote bag. Fabric, rope and wire travel best rolled or coiled.": "Magdala ng bag. Mas madaling dalhin ang tela, lubid at alambre kung nakarolyo.",
+"Bring a small box or bag so loose pieces do not get lost.": "Magdala ng maliit na kahon o supot para hindi mawala ang maliliit na piraso.",
+"Bring a bag and check the item together before you swap.": "Magdala ng bag at suriin nang magkasama ang gamit bago magpalitan.",
 };
