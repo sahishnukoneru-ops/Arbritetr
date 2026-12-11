@@ -854,4 +854,7 @@ export default {
 "Offer sent": "Oferta enviada",
 "Recently viewed": "Vistos recientemente"
 "Skip to content": "Saltar al contenido",
+"Trader checklist": "Lista del vendedor",
+"Email verified": "Correo verificado",
+"Has completed trades": "Tiene intercambios completados",
 };

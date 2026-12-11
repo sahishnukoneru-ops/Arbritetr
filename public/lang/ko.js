@@ -854,4 +854,7 @@ export default {
 "Offer sent": "제안 보냄",
 "Recently viewed": "최근 본 항목"
 "Skip to content": "본문으로 건너뛰기",
+"Trader checklist": "트레이더 체크리스트",
+"Email verified": "이메일 인증됨",
+"Has completed trades": "완료된 교환 있음",
 };

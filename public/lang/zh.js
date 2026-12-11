@@ -855,4 +855,7 @@ export default {
 "Condition guide": "成色说明",
 "Recently viewed": "最近浏览"
 "Skip to content": "跳到内容",
+"Trader checklist": "交易者清单",
+"Email verified": "邮箱已验证",
+"Has completed trades": "已有完成的交易",
 };

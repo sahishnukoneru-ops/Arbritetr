@@ -855,4 +855,7 @@ export default {
 "Condition guide": "Guide de l’état",
 "Recently viewed": "Vus récemment"
 "Skip to content": "Aller au contenu",
+"Trader checklist": "Fiche du troqueur",
+"Email verified": "E-mail vérifié",
+"Has completed trades": "A des échanges terminés",
 };

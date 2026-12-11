@@ -856,4 +856,7 @@ export default {
 "Condition guide": "Описание состояния",
 "Recently viewed": "Недавно просмотренные"
 "Skip to content": "Перейти к содержимому",
+"Trader checklist": "Проверка участника",
+"Email verified": "Почта подтверждена",
+"Has completed trades": "Есть завершённые обмены",
 };

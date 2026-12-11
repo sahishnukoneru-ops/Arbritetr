@@ -855,4 +855,7 @@ export default {
 "Condition guide": "Zustandsführer",
 "Recently viewed": "Zuletzt angesehen"
 "Skip to content": "Zum Inhalt springen",
+"Trader checklist": "Tauschpartner-Check",
+"Email verified": "E-Mail bestätigt",
+"Has completed trades": "Hat Tausche abgeschlossen",
 };
