@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-11 (full team run)
+- Researcher 1 and 2: ideas only (9 added to Ideas); no web pages were fetched, ideas come from general knowledge. Browser check at 375px in ar and de found no sideways scroll but real bugs, now in Ideas: card size line is cut and scrambled in Arabic, names show ".Riley C" in Arabic, "Open to offers" stays English, search placeholder cut.
+- Dev A: sell page "Looks good?" checklist (5 phrases x 12 languages). Dev B: accessibility pass in style.css only (audit found motion and contrast already fine). Dev C: "More from {trader}" row on the item page (1 phrase x 12 languages).
+- Lead: merged the three commits, resolved conflicts in style.css, keys.json and lang files. `npm test` and i18n check run before push. Not checked: Arabic/German rendering of the new parts, real phone; translations machine-written.
+
 ## 2026-12-11 (just listed run)
 - Built "Just listed" badge on cards under 24h old (1 phrase x 12 languages). `npm test` 47/47 and i18n check pass on Node 22.23.5. Headless Chromium at 375px only. Lead only; small task, no subagents. Ideas list has 6 unbuilt, researchers skipped.
 

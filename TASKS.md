@@ -10,12 +10,20 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Sell page: a "Looks good" checklist (photo, size, condition, meeting-spot note) that ticks as fields fill in (public/app.js sellPage). Complete listings get more offers.
 - Trade page: a "Suggested meeting spots" shortcut list (library, school office, police-station lobby) when proposing a meet (public/app.js tradesPage). Safer meetups.
 - Item page: "More from this trader" row under the item (public/app.js itemPage, uses existing profile route). Lets buyers bundle one trade.
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
 - Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
+- Cards: let the size line wrap and isolate numbers with `<bdi>`/dir=ltr so thickness is not cut and Arabic order is not scrambled (public/style.css `.meta`, public/app.js listingCard). Traders need the full size before offering. (Bug seen in ar and de at 375px.)
+- Trader and item pages: wrap names ("Riley C.") and user titles inside translated sentences in `<bdi>` so Arabic does not show ".Riley C" (public/app.js trader page, itemPage, matches strip). Bug seen in ar.
+- Translate stored "Open to offers" (listing `wants`) when it equals the known phrase (public/app.js listingCard `typed(l.wants)`). Shows English in ar/de today.
+- Trade chat and offer form: 3 tap-to-fill quick messages about meeting at a public spot, no prices (public/app.js tradesPage, itemPage offer form, keys.json). Faster on a phone, keeps meetups public.
+- Sell page: keep the draft in sessionStorage (try/catch) so a language switch or reload does not wipe the form (public/app.js sellPage).
+- "Listed N days ago" on cards and item page using `Intl.RelativeTimeFormat` and existing `created` (public/app.js). Shows freshness, no new keys.
+- Item page: dismissible "Trade safety tips" note (public/app.js itemPage). Fewer scams.
+- Trader profile: "Replies within" hint from existing trade/message timestamps (lib/market.js, public/app.js). Tells a trader whether an offer is worth sending.
+- Search placeholder is cut at 375px in ar/de: shorten or shrink (public/app.js searchBar, i18n). 
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -28,6 +36,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Item page "More from {trader}" row (Dec 11): up to 6 other open listings, hidden if none or for guests. 1 phrase in 12 languages (machine-written). Seen at 375px in headless Chromium, English only; not checked: Arabic/German, the hidden state, desktop.
+- Sell page "Looks good?" checklist (Dec 11): 4 rows tick live (photo, size, condition, general area). 5 phrases in 12 languages (machine-written). Checked at 375px in headless Chromium, English only; not checked: Arabic/German, photo removal.
+- Accessibility (Dec 11): inward focus rings in clipped containers, inner ring on dark buttons, forced-colors focus. Audit found reduced motion and contrast already fine (contrast computed from tokens, not measured). Looked at one fixture screenshot only; real app not viewed.
 - "Just listed" badge on cards less than 24 hours old (public/app.js listingCard, 1 phrase in 12 languages; uses existing `created`). Checked in headless Chromium at 375px: badge shows, no overflow, no errors. Not checked: Arabic placement, real phone; translations machine-written.
 - Quick sort buttons (Newest, Fewest credits, Nearest when location is known) above the listings, so phone users do not need to open Filters (public/app.js home, public/style.css; no new text). Checked in headless Chromium at 375px: toggling works, active button highlighted, chip appears, no sideways scroll, no console errors. Not checked on a real phone or in RTL.
 - Home banner shows the real completed-trades count next to open items (only when above 0). Layout checked at 375px with 0 trades; the with-trades state was not viewed. "Recently traded" strip not built.
