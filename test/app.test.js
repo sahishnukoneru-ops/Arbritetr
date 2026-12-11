@@ -1007,6 +1007,9 @@ test('backup: encrypted copy to storage, restore when the disk is empty, newest 
   t.after(() => { storage.close(); rmSync(dir, { recursive: true, force: true }); });
   const cfg = backupConfig({ SUPABASE_URL: `http://127.0.0.1:${storage.address().port}`, SUPABASE_SERVICE_KEY: 'service-key', BACKUP_SECRET: 'a-test-secret' });
   assert.equal(backupConfig({ SUPABASE_URL: 'x' }), null, 'off unless all three settings exist');
+  const messy = backupConfig({ SUPABASE_URL: ' https://x.supabase.co/\n', SUPABASE_SERVICE_KEY: 'sb_secret_abc\n', BACKUP_SECRET: 's\n' });
+  assert.equal(messy.url, 'https://x.supabase.co');
+  assert.equal(messy.key, 'sb_secret_abc', 'trailing newline and spaces are stripped');
 
   // Sealing hides the content and detects a wrong secret or damage.
   const sealed = seal(Buffer.from('hello database'), 'a-test-secret', 1234);
