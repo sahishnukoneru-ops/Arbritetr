@@ -831,4 +831,10 @@ export default {
 "Can we meet at the library entrance?": "Pwede ba tayong magkita sa pasukan ng aklatan?",
 "Is the school front office okay for the handoff?": "Okay ba ang front office ng paaralan para sa palitan?",
 "I can meet in daylight at a public spot. What time works for you?": "Pwede akong makipagkita sa araw sa pampublikong lugar. Anong oras ang bagay sa iyo?",
+"Active": "Aktibo",
+"Waiting for me": "Naghihintay sa akin",
+"Filter trades": "I-filter ang mga trade",
+"Nothing here": "Walang laman dito",
+"Trades in this group show up here.": "Lalabas dito ang mga trade sa grupong ito.",
+"Free to take": "Libre kunin",
 };

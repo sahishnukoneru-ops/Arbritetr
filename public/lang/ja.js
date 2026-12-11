@@ -831,4 +831,10 @@ export default {
 "Can we meet at the library entrance?": "図書館の入口で会えますか？",
 "Is the school front office okay for the handoff?": "受け渡しは学校の事務室で大丈夫ですか？",
 "I can meet in daylight at a public spot. What time works for you?": "昼間なら公共の場所で会えます。何時が都合いいですか？",
+"Active": "進行中",
+"Waiting for me": "自分の対応待ち",
+"Filter trades": "取引を絞り込む",
+"Nothing here": "ここには何もありません",
+"Trades in this group show up here.": "このグループの取引がここに表示されます。",
+"Free to take": "無料で譲ります",
 };

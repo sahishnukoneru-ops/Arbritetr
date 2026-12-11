@@ -831,4 +831,10 @@ export default {
 "Can we meet at the library entrance?": "도서관 입구에서 만날 수 있을까요?",
 "Is the school front office okay for the handoff?": "학교 행정실에서 전달해도 괜찮을까요?",
 "I can meet in daylight at a public spot. What time works for you?": "낮에 공공장소에서 만날 수 있어요. 몇 시가 편하세요?",
+"Active": "진행 중",
+"Waiting for me": "내 차례",
+"Filter trades": "거래 필터",
+"Nothing here": "여기에는 아무것도 없습니다",
+"Trades in this group show up here.": "이 그룹의 거래가 여기에 표시됩니다.",
+"Free to take": "무료 나눔",
 };

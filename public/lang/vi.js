@@ -831,4 +831,10 @@ export default {
 "Can we meet at the library entrance?": "Mình gặp ở cửa thư viện được không?",
 "Is the school front office okay for the handoff?": "Văn phòng trường có tiện để trao đồ không?",
 "I can meet in daylight at a public spot. What time works for you?": "Mình có thể gặp ban ngày ở nơi công cộng. Bạn rảnh lúc nào?",
+"Active": "Đang diễn ra",
+"Waiting for me": "Chờ tôi xử lý",
+"Filter trades": "Lọc giao dịch",
+"Nothing here": "Chưa có gì ở đây",
+"Trades in this group show up here.": "Các giao dịch trong nhóm này sẽ hiện ở đây.",
+"Free to take": "Miễn phí mang đi",
 };

@@ -831,4 +831,10 @@ export default {
 "Can we meet at the library entrance?": "क्या हम पुस्तकालय के प्रवेश द्वार पर मिल सकते हैं?",
 "Is the school front office okay for the handoff?": "क्या लेन-देन के लिए स्कूल का फ्रंट ऑफिस ठीक रहेगा?",
 "I can meet in daylight at a public spot. What time works for you?": "मैं दिन में किसी सार्वजनिक जगह पर मिल सकता हूँ। आपके लिए कौन सा समय ठीक है?",
+"Active": "सक्रिय",
+"Waiting for me": "मेरे जवाब की प्रतीक्षा में",
+"Filter trades": "ट्रेड फ़िल्टर करें",
+"Nothing here": "यहाँ कुछ नहीं है",
+"Trades in this group show up here.": "इस समूह के ट्रेड यहाँ दिखेंगे।",
+"Free to take": "मुफ़्त में लें",
 };

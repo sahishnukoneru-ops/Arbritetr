@@ -831,4 +831,10 @@ export default {
 "Can we meet at the library entrance?": "Podemos nos encontrar na entrada da biblioteca?",
 "Is the school front office okay for the handoff?": "A secretaria da escola serve para a entrega?",
 "I can meet in daylight at a public spot. What time works for you?": "Posso encontrar de dia num local público. Que horas ficam bem para você?",
+"Active": "Ativas",
+"Waiting for me": "Aguardam por mim",
+"Filter trades": "Filtrar trocas",
+"Nothing here": "Nada aqui",
+"Trades in this group show up here.": "As trocas deste grupo aparecem aqui.",
+"Free to take": "Grátis para levar",
 };

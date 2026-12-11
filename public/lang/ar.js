@@ -831,4 +831,10 @@ export default {
 "Can we meet at the library entrance?": "هل يمكننا اللقاء عند مدخل المكتبة؟",
 "Is the school front office okay for the handoff?": "هل يناسبك مكتب المدرسة الأمامي للتسليم؟",
 "I can meet in daylight at a public spot. What time works for you?": "يمكنني اللقاء نهارًا في مكان عام. ما الوقت المناسب لك؟",
+"Active": "نشطة",
+"Waiting for me": "بانتظاري",
+"Filter trades": "تصفية المقايضات",
+"Nothing here": "لا شيء هنا",
+"Trades in this group show up here.": "ستظهر هنا المقايضات الخاصة بهذه المجموعة.",
+"Free to take": "مجاني للأخذ",
 };

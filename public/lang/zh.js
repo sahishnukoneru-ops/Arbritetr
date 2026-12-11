@@ -831,4 +831,10 @@ export default {
 "Can we meet at the library entrance?": "我们可以在图书馆入口见面吗？",
 "Is the school front office okay for the handoff?": "在学校前台交接可以吗？",
 "I can meet in daylight at a public spot. What time works for you?": "我可以白天在公共场所见面。你什么时间方便？",
+"Active": "进行中",
+"Waiting for me": "等我处理",
+"Filter trades": "筛选交易",
+"Nothing here": "这里没有内容",
+"Trades in this group show up here.": "此分组的交易会显示在这里。",
+"Free to take": "免费领取",
 };
