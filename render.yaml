@@ -1,5 +1,6 @@
 # Render blueprint for the SwapYard server. Secrets are typed into Render, never stored here.
-# Free plan: no disk, so the database resets on restart or deploy (sample listings reload by themselves).
+# Free plan: no disk. lib/backup.js saves an encrypted copy of the database to Supabase Storage and
+# restores it on start, so restarts and deploys keep accounts and listings.
 # For permanent accounts later: plan starter, add a disk at /var/data and set DB_PATH=/var/data/market.db.
 services:
   - type: web
@@ -18,6 +19,14 @@ services:
         value: "1"
       - key: SAMPLE_DATA
         value: "1"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: swapyard-backup
+      - key: BACKUP_SECRET
+        generateValue: true
       - key: GMAIL_USER
         sync: false
       - key: GMAIL_APP_PASSWORD
