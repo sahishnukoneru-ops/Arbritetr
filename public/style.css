@@ -414,3 +414,9 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .viewer-nav.prev { inset-inline-start: 12px; }
 .viewer-nav.next { inset-inline-end: 12px; }
 [dir="rtl"] .viewer-nav { transform: translateY(-50%) scaleX(-1); }
+
+/* keyboard focus: rings inside scroll or clipped containers would be cut off, so draw them inward there */
+.cats :focus-visible, .strip :focus-visible, .gallery :focus-visible, .industry-pick .chips :focus-visible,
+.industry-pick .items :focus-visible, .chat :focus-visible, .site-foot :focus-visible, .site-head nav :focus-visible { outline-offset: -3px; }
+.btn-main:focus-visible, .btn-ink:focus-visible, a.offer-bar:focus-visible { box-shadow: 0 0 0 2px var(--surface); }
+@media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
