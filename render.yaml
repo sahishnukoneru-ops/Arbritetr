@@ -1,16 +1,14 @@
 # Render blueprint for the SwapYard server. Secrets are typed into Render, never stored here.
+# Free plan: no disk, so the database resets on restart or deploy (sample listings reload by themselves).
+# For permanent accounts later: plan starter, add a disk at /var/data and set DB_PATH=/var/data/market.db.
 services:
   - type: web
     name: swapyard-api
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: echo ok
     startCommand: node server.js
     healthCheckPath: /api/health
-    disk:
-      name: swapyard-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: "24"
@@ -18,8 +16,6 @@ services:
         value: 0.0.0.0
       - key: SECURE_COOKIES
         value: "1"
-      - key: DB_PATH
-        value: /var/data/market.db
       - key: SAMPLE_DATA
         value: "1"
       - key: GMAIL_USER
