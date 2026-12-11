@@ -820,4 +820,7 @@ export default {
 "Just listed": "Vient d’être publié",
 "(includes sample data)": "(inclut des données d’exemple)",
 "Includes {0} sample trades made between demo accounts.": "Inclut {0} échanges d’exemple entre des comptes de démonstration.",
+"Trader checklist": "Fiche du troqueur",
+"Email verified": "E-mail vérifié",
+"Has completed trades": "A des échanges terminés",
 };

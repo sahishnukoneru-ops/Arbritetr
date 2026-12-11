@@ -820,4 +820,7 @@ export default {
 "Just listed": "Kaka-post lang",
 "(includes sample data)": "(may kasamang sample na datos)",
 "Includes {0} sample trades made between demo accounts.": "Kasama ang {0} sample na palitan sa pagitan ng mga demo account.",
+"Trader checklist": "Checklist ng trader",
+"Email verified": "Na-verify ang email",
+"Has completed trades": "May mga natapos na trade",
 };

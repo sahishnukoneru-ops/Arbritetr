@@ -820,4 +820,7 @@ export default {
 "Just listed": "Vừa đăng",
 "(includes sample data)": "(gồm dữ liệu mẫu)",
 "Includes {0} sample trades made between demo accounts.": "Gồm {0} giao dịch mẫu giữa các tài khoản demo.",
+"Trader checklist": "Danh sách kiểm tra người trao đổi",
+"Email verified": "Email đã xác minh",
+"Has completed trades": "Đã có giao dịch hoàn tất",
 };

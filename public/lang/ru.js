@@ -820,4 +820,7 @@ export default {
 "Just listed": "Только что добавлено",
 "(includes sample data)": "(включая пример данных)",
 "Includes {0} sample trades made between demo accounts.": "Включает {0} примерных обменов между демо-аккаунтами.",
+"Trader checklist": "Проверка участника",
+"Email verified": "Почта подтверждена",
+"Has completed trades": "Есть завершённые обмены",
 };

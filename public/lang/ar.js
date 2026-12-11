@@ -820,4 +820,7 @@ export default {
 "Just listed": "نُشر للتو",
 "(includes sample data)": "(تتضمن بيانات تجريبية)",
 "Includes {0} sample trades made between demo accounts.": "تتضمن {0} مبادلات تجريبية بين حسابات العرض.",
+"Trader checklist": "قائمة تحقق المتداول",
+"Email verified": "البريد الإلكتروني موثّق",
+"Has completed trades": "لديه صفقات مكتملة",
 };

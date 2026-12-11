@@ -413,7 +413,7 @@ const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.tit
 /* ---------- item page ---------- */
 
 async function itemPage(id) {
-  const { item, similar, ownerSwaps, ownerRating } = await api(`/listings/${id}`);
+  const { item, similar, ownerSwaps, ownerRating, ownerVerified } = await api(`/listings/${id}`);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
   const saveBtn = textButton('', async () => {
@@ -526,6 +526,9 @@ async function itemPage(id) {
           ? [el('a', { href: `#/trader/${item.owner_id}` }, typed(item.owner)), ' · ', `${ownerSwaps} completed ${ownerSwaps === 1 ? 'trade' : 'trades'}`,
             ownerRating && [' · ', `${ownerRating.average} of 5 stars (${ownerRating.count})`], ' · ', typed(item.area)]
           : 'Sign in to see who and where'),
+        (ownerVerified || ownerSwaps > 0) && el('ul', { class: 'trader-checks', 'aria-label': translate('Trader checklist') },
+          ownerVerified && el('li', {}, '\u2713 ', translate('Email verified')),
+          ownerSwaps > 0 && el('li', {}, '\u2713 ', translate('Has completed trades'))),
         optionsBox),
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', size(item)), spec('Condition', cap(item.condition)),

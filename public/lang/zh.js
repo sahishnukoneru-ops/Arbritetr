@@ -820,4 +820,7 @@ export default {
 "Just listed": "刚刚发布",
 "(includes sample data)": "（含示例数据）",
 "Includes {0} sample trades made between demo accounts.": "包含 {0} 笔演示账户之间的示例交换。",
+"Trader checklist": "交易者清单",
+"Email verified": "邮箱已验证",
+"Has completed trades": "已有完成的交易",
 };

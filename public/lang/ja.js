@@ -820,4 +820,7 @@ export default {
 "Just listed": "新着",
 "(includes sample data)": "（サンプルデータを含む）",
 "Includes {0} sample trades made between demo accounts.": "デモアカウント同士のサンプル交換 {0} 件を含みます。",
+"Trader checklist": "トレーダーチェックリスト",
+"Email verified": "メール確認済み",
+"Has completed trades": "完了した交換あり",
 };

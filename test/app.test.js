@@ -335,6 +335,7 @@ test('ratings: only after completion, once each, 1 to 5, average shown from 3 ra
   assert.equal((await sam(`/trades/${id}/rate`, { stars: 5 })).status, 409);
   assert.equal((await sam('/trades')).data[0].myRating, 4);
   assert.equal((await riley('/listings/6')).data.ownerRating, null);
+  assert.equal((await riley('/listings/6')).data.ownerVerified, true);
   const jordan = await as('jordan@demo.test');
   assert.equal((await jordan(`/trades/${id}/rate`, { stars: 5 })).status, 404);
   const add = db.prepare("INSERT INTO ratings (trade_id, rater_id, ratee_id, stars, created) VALUES (?, 3, 2, 5, 0)");

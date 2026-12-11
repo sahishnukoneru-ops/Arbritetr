@@ -820,4 +820,7 @@ export default {
 "Just listed": "방금 등록됨",
 "(includes sample data)": "(샘플 데이터 포함)",
 "Includes {0} sample trades made between demo accounts.": "데모 계정 간 샘플 교환 {0}건이 포함되어 있습니다.",
+"Trader checklist": "트레이더 체크리스트",
+"Email verified": "이메일 인증됨",
+"Has completed trades": "완료된 교환 있음",
 };
