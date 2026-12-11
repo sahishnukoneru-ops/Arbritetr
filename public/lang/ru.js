@@ -826,4 +826,9 @@ export default {
 "Condition chosen": "Состояние выбрано",
 "Meeting area noted": "Район встречи указан",
 "More from {0}": "Ещё от {0}",
+"Suggested meeting spots:": "Предлагаемые места встречи:",
+"Quick messages:": "Быстрые сообщения:",
+"Can we meet at the library entrance?": "Можем встретиться у входа в библиотеку?",
+"Is the school front office okay for the handoff?": "Подойдёт школьная приёмная для передачи?",
+"I can meet in daylight at a public spot. What time works for you?": "Я могу встретиться днём в общественном месте. Какое время вам удобно?",
 };

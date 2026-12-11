@@ -826,4 +826,9 @@ export default {
 "Condition chosen": "Napili ang kondisyon",
 "Meeting area noted": "Nailagay ang lugar ng tagpuan",
 "More from {0}": "Higit pa mula kay {0}",
+"Suggested meeting spots:": "Mga iminumungkahing lugar ng tagpuan:",
+"Quick messages:": "Mabilis na mensahe:",
+"Can we meet at the library entrance?": "Pwede ba tayong magkita sa pasukan ng aklatan?",
+"Is the school front office okay for the handoff?": "Okay ba ang front office ng paaralan para sa palitan?",
+"I can meet in daylight at a public spot. What time works for you?": "Pwede akong makipagkita sa araw sa pampublikong lugar. Anong oras ang bagay sa iyo?",
 };

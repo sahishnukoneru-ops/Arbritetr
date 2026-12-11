@@ -826,4 +826,9 @@ export default {
 "Condition chosen": "상태 선택됨",
 "Meeting area noted": "만날 지역 입력됨",
 "More from {0}": "{0}님의 다른 물품",
+"Suggested meeting spots:": "추천 만남 장소:",
+"Quick messages:": "빠른 메시지:",
+"Can we meet at the library entrance?": "도서관 입구에서 만날 수 있을까요?",
+"Is the school front office okay for the handoff?": "학교 행정실에서 전달해도 괜찮을까요?",
+"I can meet in daylight at a public spot. What time works for you?": "낮에 공공장소에서 만날 수 있어요. 몇 시가 편하세요?",
 };

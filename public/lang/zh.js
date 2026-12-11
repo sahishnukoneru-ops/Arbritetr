@@ -826,4 +826,9 @@ export default {
 "Condition chosen": "已选择成色",
 "Meeting area noted": "已注明见面区域",
 "More from {0}": "{0} 的更多物品",
+"Suggested meeting spots:": "推荐的见面地点：",
+"Quick messages:": "快捷消息：",
+"Can we meet at the library entrance?": "我们可以在图书馆入口见面吗？",
+"Is the school front office okay for the handoff?": "在学校前台交接可以吗？",
+"I can meet in daylight at a public spot. What time works for you?": "我可以白天在公共场所见面。你什么时间方便？",
 };

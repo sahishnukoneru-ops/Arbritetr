@@ -826,4 +826,9 @@ export default {
 "Condition chosen": "État choisi",
 "Meeting area noted": "Zone de rencontre indiquée",
 "More from {0}": "Plus de {0}",
+"Suggested meeting spots:": "Lieux de rencontre suggérés :",
+"Quick messages:": "Messages rapides :",
+"Can we meet at the library entrance?": "On peut se retrouver à l’entrée de la bibliothèque ?",
+"Is the school front office okay for the handoff?": "Le secrétariat de l’école te convient pour l’échange ?",
+"I can meet in daylight at a public spot. What time works for you?": "Je peux te retrouver de jour dans un lieu public. Quelle heure te convient ?",
 };

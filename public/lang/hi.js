@@ -826,4 +826,9 @@ export default {
 "Condition chosen": "स्थिति चुनी गई",
 "Meeting area noted": "मिलने का इलाका लिखा गया",
 "More from {0}": "{0} की और चीज़ें",
+"Suggested meeting spots:": "सुझाए गए मिलने के स्थान:",
+"Quick messages:": "त्वरित संदेश:",
+"Can we meet at the library entrance?": "क्या हम पुस्तकालय के प्रवेश द्वार पर मिल सकते हैं?",
+"Is the school front office okay for the handoff?": "क्या लेन-देन के लिए स्कूल का फ्रंट ऑफिस ठीक रहेगा?",
+"I can meet in daylight at a public spot. What time works for you?": "मैं दिन में किसी सार्वजनिक जगह पर मिल सकता हूँ। आपके लिए कौन सा समय ठीक है?",
 };

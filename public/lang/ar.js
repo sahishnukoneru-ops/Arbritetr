@@ -826,4 +826,9 @@ export default {
 "Condition chosen": "تم اختيار الحالة",
 "Meeting area noted": "تمت كتابة منطقة اللقاء",
 "More from {0}": "المزيد من {0}",
+"Suggested meeting spots:": "أماكن اللقاء المقترحة:",
+"Quick messages:": "رسائل سريعة:",
+"Can we meet at the library entrance?": "هل يمكننا اللقاء عند مدخل المكتبة؟",
+"Is the school front office okay for the handoff?": "هل يناسبك مكتب المدرسة الأمامي للتسليم؟",
+"I can meet in daylight at a public spot. What time works for you?": "يمكنني اللقاء نهارًا في مكان عام. ما الوقت المناسب لك؟",
 };

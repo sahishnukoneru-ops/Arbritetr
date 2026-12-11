@@ -826,4 +826,9 @@ export default {
 "Condition chosen": "Đã chọn tình trạng",
 "Meeting area noted": "Đã ghi khu vực gặp",
 "More from {0}": "Thêm từ {0}",
+"Suggested meeting spots:": "Địa điểm gặp gợi ý:",
+"Quick messages:": "Tin nhắn nhanh:",
+"Can we meet at the library entrance?": "Mình gặp ở cửa thư viện được không?",
+"Is the school front office okay for the handoff?": "Văn phòng trường có tiện để trao đồ không?",
+"I can meet in daylight at a public spot. What time works for you?": "Mình có thể gặp ban ngày ở nơi công cộng. Bạn rảnh lúc nào?",
 };
