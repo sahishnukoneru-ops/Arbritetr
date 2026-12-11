@@ -425,3 +425,6 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 /* sell page: "Looks good?" checklist */
 .looks-good { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8); color: var(--muted); font-size: var(--t-13); }
 .looks-good .done { color: var(--ink); font-weight: 600; }
+
+/* typed text: people write in any script, so each piece picks its own direction and long words wrap */
+[data-user] { unicode-bidi: plaintext; overflow-wrap: anywhere; }

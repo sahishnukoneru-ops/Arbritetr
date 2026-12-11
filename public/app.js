@@ -83,9 +83,9 @@ const heading = (text, lede) => el('div', { class: 'page-head' }, el('h1', { 'da
 const empty = (title, why, action) => el('div', { class: 'empty' }, el('h3', {}, title), el('p', {}, why), action);
 const needSignIn = () => [heading('Your account'), empty('Sign in first', 'Browsing is open to everyone. Trading and listing need an account.', linkButton('Sign in or join', '#/signin', 'main'))];
 // Text typed by people is wrapped like this, so the translator never touches it.
-const typed = (text) => el('span', { 'data-user': true }, text);
+const typed = (text) => el('span', { 'data-user': true, dir: 'auto' }, text);
 // Isolated pieces inside a sentence: a typed name keeps its own direction, numbers and sizes always read left to right.
-const who = (text) => el('bdi', { 'data-user': true }, text);
+const who = (text) => el('bdi', { 'data-user': true, dir: 'auto' }, text);
 const ltr = (text) => el('bdi', { dir: 'ltr' }, text);
 // Translates a phrase such as "Wants your {0}" and puts the nodes in where {0}, {1} are.
 const fill = (phrase, ...parts) => translate(phrase).split(/(\{\d\})/).map((p) => (/^\{\d\}$/.test(p) ? parts[Number(p[1])] : p));
@@ -540,7 +540,7 @@ async function itemPage(id) {
     el('div', { class: 'item' },
       el('div', { class: 'item-photo' }, picture, gallery),
       el('div', { class: 'item-main' },
-        el('h1', { 'data-rise': true, 'data-user': true }, item.title),
+        el('h1', { 'data-rise': true, 'data-user': true, dir: 'auto' }, item.title),
         el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', {}, wantsText(item.wants))),
         el('p', { class: 'trader' }, item.owner
           ? [el('a', { href: `#/trader/${item.owner_id}` }, who(item.owner)), ' · ', fill(ownerSwaps === 1 ? '{0} completed trade' : '{0} completed trades', ltr(ownerSwaps)),
@@ -550,14 +550,14 @@ async function itemPage(id) {
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', size(item)), spec('Condition', cap(item.condition)),
           spec('Weight', [weightText(item.pounds), ' ', '(estimate)'])),
-        el('p', { 'data-user': true }, item.description),
+        el('p', { 'data-user': true, dir: 'auto' }, item.description),
         el('div', { class: 'row' }, textButton('Share link', shareListing), state.me && !mine && saveBtn),
         state.me && !mine && el('div', { class: 'row' },
           textButton('Report listing', () => reportDialog('listing', item.id)),
           textButton('Block trader', () => blockUser(item.owner_id, item.owner)))),
       offerBar),
     fromTrader.length > 0 && el('section', { class: 'more-from-trader' },
-      el('h2', { 'data-rise': true }, translate('More from {0}').replace('{0}', item.owner)), grid(fromTrader)),
+      el('h2', { 'data-rise': true }, fill('More from {0}', who(item.owner))), grid(fromTrader)),
     similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, `More ${materialWord(item.material)}`), grid(similar)),
   ];
 }
@@ -758,14 +758,14 @@ async function wantedPage() {
       return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` }, picture,
         el('h3', {}, own ? `You need ${materialWord(n.material)}` : `${n.owner} needs ${materialWord(n.material)}`),
         el('p', { class: 'meta' }, size(n)),
-        el('p', { 'data-user': true }, n.note),
+        el('p', { 'data-user': true, dir: 'auto' }, n.note),
         own ? [
           el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
-          n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true }, m.title))),
+          n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title))),
           textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
         ] : [
           (() => { const fits = n.matches.filter((m) => m.owner_id === state.me.id); return fits.length
-            ? [el('p', { class: 'meta' }, 'Your listings that fit:'), fits.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true }, m.title)))]
+            ? [el('p', { class: 'meta' }, 'Your listings that fit:'), fits.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title)))]
             : el('p', { class: 'meta' }, 'None of your listings fit this yet.'); })(),
           linkButton('Offer mine', `#/offer/${n.id}`, 'ink'),
           textButton('Report', () => reportDialog('need', n.id)),
@@ -836,7 +836,7 @@ async function chatBox(t) {
   const list = await api(`/trades/${t.id}/messages`);
   return el('div', { class: 'chat-wrap' },
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
-      ? list.map((m) => el('p', { class: m.sender_id === state.me.id ? 'mine' : 'theirs', 'data-user': true }, m.body))
+      ? list.map((m) => el('p', { class: m.sender_id === state.me.id ? 'mine' : 'theirs', 'data-user': true, dir: 'auto' }, m.body))
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
     t.status === 'accepted' && el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),
       QUICK_MESSAGES.map((m) => button(m, (e) => {
@@ -1033,7 +1033,7 @@ async function teachersPage() {
     return el('article', { class: 'trade', 'data-card': true },
       el('h3', {}, cap(w.material), ', ', size(w)),
       el('p', { class: 'meta' }, `${w.teacher} · ${w.school}`),
-      el('p', { 'data-user': true }, w.note),
+      el('p', { 'data-user': true, dir: 'auto' }, w.note),
       own ? textButton('Remove from wishlist', () => run(() => api(`/wishes/${w.id}/close`, {})))
         : w.yours.length ? [spot, w.yours.map((l) => button(`Give my ${l.title}`, () => run(
           () => api(`/wishes/${w.id}/give`, { listingId: l.id, spot: spot.querySelector('select').value }),
@@ -1140,11 +1140,11 @@ async function adminPage() {
     data.reports.length ? el('div', { class: 'trades' }, data.reports.map((r) => el('article', { class: 'trade', 'data-card': true },
       el('h3', {}, KIND[r.kind] ?? cap(r.kind), ` #${r.target_id}`),
       el('p', { class: 'meta' }, `Reported by ${r.reporter}`),
-      el('p', { 'data-user': true }, r.reason),
+      el('p', { 'data-user': true, dir: 'auto' }, r.reason),
       r.listing && el('p', {}, typed(`${r.listing.title}. ${r.listing.description}`), ' ', 'Wants:', ' ', typed(r.listing.wants)),
       r.photos?.length > 0 && el('div', { class: 'gallery' }, r.photos.map((src) => el('img', { src, alt: 'Reported listing photo' }))),
       r.need && el('p', {}, 'Wanted', ' ', materialWord(r.need.material), '. ', typed(r.need.note)),
-      r.chat && el('div', { class: 'chat', 'data-lenis-prevent': true }, r.chat.map((m) => el('p', { 'data-user': true }, `${m.sender}: ${m.body}`))),
+      r.chat && el('div', { class: 'chat', 'data-lenis-prevent': true }, r.chat.map((m) => el('p', { 'data-user': true, dir: 'auto' }, `${m.sender}: ${m.body}`))),
       el('div', { class: 'row' },
         r.kind === 'listing' && button('Remove listing', () => resolve(r, 'remove-listing')),
         r.kind === 'need' && button('Remove ad', () => resolve(r, 'remove-need')),
@@ -1154,7 +1154,7 @@ async function adminPage() {
         button('Dismiss', () => resolve(r, 'dismiss'), 'line'))))) : empty('No open reports', 'New reports from traders show up here.', linkButton('Back to listings', '#/', 'line')),
     schools.length > 0 && el('section', {}, el('h2', {}, 'School requests'),
       el('div', { class: 'trades' }, schools.map((x) => el('article', { class: 'trade' },
-        el('h3', { 'data-user': true }, x.school),
+        el('h3', { 'data-user': true, dir: 'auto' }, x.school),
         el('p', { class: 'meta' }, `@${x.domain} · `, STATUS[x.status] ?? x.status),
         el('p', {}, 'Search for the school yourself and confirm this is its real website and email domain:'),
         el('p', {}, el('a', { href: x.website, target: '_blank', rel: 'noopener noreferrer' }, x.website)),
