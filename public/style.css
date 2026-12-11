@@ -449,3 +449,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .trades-filter .chip { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
 .trades-filter .chip:hover { border-color: var(--indigo); }
 .trades-filter .chip[aria-pressed="true"] { background: var(--indigo-tint); border-color: var(--indigo); color: var(--indigo-dark); }
+/* condition guide */
+.condition-guide ul { margin: var(--s-8) 0 0; padding-inline-start: var(--s-24, 24px); font-size: var(--t-13); color: var(--muted); }
+.condition-guide summary { cursor: pointer; }
+.safety-tip { font-size: var(--t-13); color: var(--muted); margin: var(--s-8) 0; }
