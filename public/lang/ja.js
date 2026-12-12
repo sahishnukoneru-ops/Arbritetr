@@ -879,4 +879,6 @@ export default {
 "Next step: wait for {0} to confirm too.": "次のステップ：{0}さんの確定を待ちます。",
 "Next step for you: rate {0}.": "次のステップ：{0}さんを評価してください。",
 "Similar open listings": "似ている公開中の出品",
+"Sorted by {0}": "{0}で並べ替えました",
+"Removed from saved": "保存から削除しました",
 };

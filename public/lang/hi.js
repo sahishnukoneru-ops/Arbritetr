@@ -878,4 +878,6 @@ export default {
 "Next step: wait for {0} to confirm too.": "अगला कदम: {0} के भी पुष्टि करने का इंतज़ार करें।",
 "Next step for you: rate {0}.": "आपका अगला कदम: {0} को रेटिंग दें।",
 "Similar open listings": "मिलते-जुलते खुले लिस्टिंग",
+"Sorted by {0}": "{0} के अनुसार क्रमबद्ध",
+"Removed from saved": "सहेजे गए से हटाया गया",
 };

@@ -98,3 +98,15 @@ export function toast(message, isError = false) {
   clearTimeout(toastTimer);
   if (message) toastTimer = setTimeout(() => { t.className = ''; }, isError ? 7000 : 4500);
 }
+
+// One polite live region for short spoken updates (saved, copied, sort changed). Made on first use.
+// The text is cleared first so the same message is read again when it repeats.
+let liveRegion;
+export function announce(text) {
+  if (!liveRegion) {
+    liveRegion = el('p', { id: 'announcer', style: 'position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
+    document.body.append(liveRegion);
+  }
+  liveRegion.textContent = '';
+  setTimeout(() => { liveRegion.textContent = text; }, 50);
+}

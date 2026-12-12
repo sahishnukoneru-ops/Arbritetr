@@ -878,4 +878,6 @@ export default {
 "Next step: wait for {0} to confirm too.": "Bước tiếp theo: chờ {0} cũng xác nhận.",
 "Next step for you: rate {0}.": "Bước tiếp theo của bạn: đánh giá {0}.",
 "Similar open listings": "Tin đang mở tương tự",
+"Sorted by {0}": "Đã sắp xếp theo {0}",
+"Removed from saved": "Đã bỏ khỏi mục đã lưu",
 };

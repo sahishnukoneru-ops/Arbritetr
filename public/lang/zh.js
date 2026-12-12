@@ -879,4 +879,6 @@ export default {
 "Next step: wait for {0} to confirm too.": "下一步：等待 {0} 也确认。",
 "Next step for you: rate {0}.": "你的下一步：为 {0} 评分。",
 "Similar open listings": "类似的开放信息",
+"Sorted by {0}": "按{0}排序",
+"Removed from saved": "已从收藏中移除",
 };

@@ -878,4 +878,6 @@ export default {
 "Next step: wait for {0} to confirm too.": "다음 단계: {0}님도 확인하기를 기다리세요.",
 "Next step for you: rate {0}.": "다음 단계: {0}님을 평가하세요.",
 "Similar open listings": "비슷한 열린 게시물",
+"Sorted by {0}": "{0} 기준으로 정렬됨",
+"Removed from saved": "저장 목록에서 삭제됨",
 };

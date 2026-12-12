@@ -879,4 +879,6 @@ export default {
 "Next step: wait for {0} to confirm too.": "Prochaine étape : attendez que {0} confirme aussi.",
 "Next step for you: rate {0}.": "Votre prochaine étape : notez {0}.",
 "Similar open listings": "Annonces ouvertes similaires",
+"Sorted by {0}": "Trié par {0}",
+"Removed from saved": "Retiré des enregistrés",
 };

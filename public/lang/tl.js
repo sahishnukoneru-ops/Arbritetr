@@ -879,4 +879,6 @@ export default {
 "Next step: wait for {0} to confirm too.": "Susunod na hakbang: hintayin ding kumpirmahin ni {0}.",
 "Next step for you: rate {0}.": "Susunod mong hakbang: i-rate si {0}.",
 "Similar open listings": "Mga katulad na bukas na listing",
+"Sorted by {0}": "Nakaayos ayon sa {0}",
+"Removed from saved": "Inalis sa mga naka-save",
 };

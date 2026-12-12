@@ -1,4 +1,4 @@
-import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon, coinIcon, signpost, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
+import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, announce, swapIcon, coinIcon, signpost, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 
@@ -335,7 +335,7 @@ async function homePage() {
   const quickSort = el('div', { class: 'quick-sort', role: 'group', 'aria-label': 'Sort by' },
     [['', 'Newest'], ['credits', 'Fewest credits'], ...(state.where ? [['near', 'Nearest']] : [])].map(([value, text]) => el('button', {
       type: 'button', class: 'sort-btn', 'data-sort': value,
-      onclick: () => { state.filter.sort = value; syncControls(); drawChips(); load(); },
+      onclick: () => { state.filter.sort = value; syncControls(); drawChips(); load(); announce(translate('Sorted by {0}').replace('{0}', translate(text))); },
     }, text)));
   const freeChip = el('button', {
     type: 'button', class: 'sort-btn free-chip', 'aria-pressed': 'false',
@@ -484,6 +484,7 @@ async function itemPage(id) {
       await api(`/listings/${item.id}/save`, { saved: !isSaved });
       isSaved = !isSaved;
       paintSave();
+      announce(translate(isSaved ? 'Saved' : 'Removed from saved'));
     } catch (e) { toast(e.message, true); }
   });
   const paintSave = () => { saveBtn.textContent = translate(isSaved ? 'Saved' : 'Save'); saveBtn.setAttribute('aria-pressed', String(isSaved)); };
@@ -1554,6 +1555,7 @@ async function shareListing() {
   try {
     await navigator.clipboard.writeText(url);
     toast('Link copied.');
+    announce(translate('Link copied.'));
   } catch {
     // The words are translated on their own; the address is added after, so it is never altered.
     linkToast = `${translate('Copy this link:').trim()} ${url}`;

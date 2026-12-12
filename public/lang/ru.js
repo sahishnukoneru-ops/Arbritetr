@@ -880,4 +880,6 @@ export default {
 "Next step: wait for {0} to confirm too.": "Следующий шаг: подождите, пока {0} тоже подтвердит.",
 "Next step for you: rate {0}.": "Ваш следующий шаг: оцените {0}.",
 "Similar open listings": "Похожие открытые объявления",
+"Sorted by {0}": "Сортировка: {0}",
+"Removed from saved": "Удалено из сохранённого",
 };
