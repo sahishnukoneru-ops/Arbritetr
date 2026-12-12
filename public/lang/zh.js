@@ -925,4 +925,8 @@ export default {
 "Show again": "重新显示",
 "Never share a verification code or PIN with anyone, even a trade partner.": "切勿与任何人分享验证码或 PIN，包括交换对象。",
 "This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "这条消息要求离开 SwapYard。应用外的聊天不受举报或屏蔽保护。",
+"Credits timeline": "积分时间线",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "赚取的积分会保留 14 天。每一批都会显示可提现的日期。",
+"{0} credits ready on {1}": "{0} 积分将于 {1} 可用",
+"Nothing is waiting. Credits you earn will show up here.": "没有等待中的积分。你赚到的积分会显示在这里。",
 };

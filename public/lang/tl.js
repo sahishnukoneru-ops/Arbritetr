@@ -925,4 +925,8 @@ export default {
 "Show again": "Ipakita ulit",
 "Never share a verification code or PIN with anyone, even a trade partner.": "Huwag kailanman ibahagi ang verification code o PIN kaninuman, kahit sa kapalitan mo.",
 "This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "Hinihiling ng mensaheng ito na umalis sa SwapYard. Hindi saklaw ng mga report o block ang mga chat sa labas ng app.",
+"Credits timeline": "Timeline ng credits",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Ang mga nakuhang credits ay hawak ng 14 na araw. Ipinapakita ng bawat batch ang araw na maaari itong i-cash out.",
+"{0} credits ready on {1}": "{0} credits ang handa sa {1}",
+"Nothing is waiting. Credits you earn will show up here.": "Walang naghihintay. Lalabas dito ang mga credits na kikitain mo.",
 };

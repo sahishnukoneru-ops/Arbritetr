@@ -925,4 +925,8 @@ export default {
 "Show again": "Wieder anzeigen",
 "Never share a verification code or PIN with anyone, even a trade partner.": "Gib niemals einen Bestätigungscode oder eine PIN weiter, auch nicht an deinen Tauschpartner.",
 "This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "Diese Nachricht bittet darum, SwapYard zu verlassen. Chats außerhalb der App sind durch Meldungen und Sperren nicht abgedeckt.",
+"Credits timeline": "Zeitplan der Credits",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Verdiente Credits werden 14 Tage gehalten. Jede Gruppe zeigt den Tag, an dem sie ausgezahlt werden kann.",
+"{0} credits ready on {1}": "{0} Credits bereit am {1}",
+"Nothing is waiting. Credits you earn will show up here.": "Nichts wartet. Credits, die du verdienst, erscheinen hier.",
 };

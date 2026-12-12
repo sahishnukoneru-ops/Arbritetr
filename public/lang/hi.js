@@ -924,4 +924,8 @@ export default {
 "Show again": "फिर से दिखाएँ",
 "Never share a verification code or PIN with anyone, even a trade partner.": "सत्यापन कोड या PIN किसी के साथ साझा न करें, अपने अदला-बदली साथी के साथ भी नहीं।",
 "This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "यह संदेश SwapYard से बाहर जाने को कहता है। ऐप के बाहर की चैट रिपोर्ट या ब्लॉक के दायरे में नहीं आती।",
+"Credits timeline": "क्रेडिट की समयरेखा",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "कमाए गए क्रेडिट 14 दिन रोके जाते हैं। हर बैच में वह दिन दिखता है जब उसे निकाला जा सकता है।",
+"{0} credits ready on {1}": "{0} क्रेडिट {1} को तैयार",
+"Nothing is waiting. Credits you earn will show up here.": "कुछ भी प्रतीक्षा में नहीं है। आप जो क्रेडिट कमाएँगे वे यहाँ दिखेंगे।",
 };

@@ -924,4 +924,8 @@ export default {
 "Show again": "Hiện lại",
 "Never share a verification code or PIN with anyone, even a trade partner.": "Không bao giờ chia sẻ mã xác minh hoặc mã PIN với bất kỳ ai, kể cả người trao đổi.",
 "This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "Tin nhắn này yêu cầu rời khỏi SwapYard. Trò chuyện ngoài ứng dụng không được báo cáo hay chặn bảo vệ.",
+"Credits timeline": "Dòng thời gian tín dụng",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Tín dụng kiếm được bị giữ 14 ngày. Mỗi lô cho biết ngày có thể rút.",
+"{0} credits ready on {1}": "{0} tín dụng sẵn sàng vào {1}",
+"Nothing is waiting. Credits you earn will show up here.": "Chưa có gì đang chờ. Tín dụng bạn kiếm được sẽ hiện ở đây.",
 };

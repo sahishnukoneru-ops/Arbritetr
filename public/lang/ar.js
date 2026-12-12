@@ -925,4 +925,8 @@ export default {
 "Show again": "إظهار مرة أخرى",
 "Never share a verification code or PIN with anyone, even a trade partner.": "لا تشارك رمز التحقق أو رقم PIN مع أي شخص، حتى شريك المقايضة.",
 "This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "تطلب هذه الرسالة الانتقال خارج SwapYard. المحادثات خارج التطبيق لا تشملها البلاغات أو الحظر.",
+"Credits timeline": "الجدول الزمني للرصيد",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "يُحتفظ بالرصيد المكتسب 14 يومًا. تعرض كل دفعة اليوم الذي يمكن سحبها فيه.",
+"{0} credits ready on {1}": "{0} رصيد جاهز في {1}",
+"Nothing is waiting. Credits you earn will show up here.": "لا شيء قيد الانتظار. الرصيد الذي تكسبه سيظهر هنا.",
 };

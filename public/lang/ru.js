@@ -926,4 +926,8 @@ export default {
 "Show again": "Показать снова",
 "Never share a verification code or PIN with anyone, even a trade partner.": "Никогда не сообщай код подтверждения или PIN никому, даже партнёру по обмену.",
 "This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "Это сообщение предлагает уйти из SwapYard. Чаты вне приложения не защищены жалобами и блокировкой.",
+"Credits timeline": "График кредитов",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Заработанные кредиты удерживаются 14 дней. Для каждой партии указан день, когда их можно вывести.",
+"{0} credits ready on {1}": "{0} кредитов будут доступны {1}",
+"Nothing is waiting. Credits you earn will show up here.": "Ничего не ожидает. Заработанные кредиты появятся здесь.",
 };

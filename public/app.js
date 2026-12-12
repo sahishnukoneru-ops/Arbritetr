@@ -1366,6 +1366,11 @@ async function walletPage() {
     el('section', {}, el('h2', {}, 'Cash out'),
       el('p', { class: 'meta' }, 'Only credits earned from sales that came from real purchases can be cashed out, after 14 days. Free credits and gift credits cannot. There is no fee to cash out.'),
       cashOutPart),
+    el('section', { class: 'timeline' }, el('h2', {}, 'Credits timeline'),
+      el('p', { class: 'meta' }, 'Earned credits are held for 14 days. Each batch shows the day it can be cashed out.'),
+      w.pending.length
+        ? el('ul', { class: 'history' }, w.pending.map((p) => el('li', {}, translate(`${p.credits} credits ready on ${day(p.releaseAt)}`))))
+        : el('p', { class: 'meta' }, 'Nothing is waiting. Credits you earn will show up here.')),
     w.history.length > 0 && el('section', {}, el('h2', {}, 'History'),
       el('ul', { class: 'history' }, w.history.map((h) => el('li', {}, `${day(h.created)} `, h.kind, ` ${h.credits > 0 ? '+' : ''}${h.credits} credits`, h.cents ? ` (${money(h.cents, (h.currency ?? 'usd').toUpperCase())})` : '')))),
   ];
