@@ -944,4 +944,7 @@ export default {
 "Usually meets at: {0}": "आमतौर पर यहाँ मिलते हैं: {0}",
 "Their recent swaps: {0}": "हाल की अदला-बदली: {0}",
 "Their recent swaps: {0}, last on {1}": "हाल की अदला-बदली: {0}, आखिरी {1} को",
+"Your offer": "आपका प्रस्ताव",
+"Their item": "उनकी वस्तु",
+"Listed at {0}": "सूचीबद्ध मूल्य {0}",
 };

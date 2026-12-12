@@ -945,4 +945,7 @@ export default {
 "Usually meets at: {0}": "Trifft sich meist bei: {0}",
 "Their recent swaps: {0}": "Letzte Tausche: {0}",
 "Their recent swaps: {0}, last on {1}": "Letzte Tausche: {0}, zuletzt am {1}",
+"Your offer": "Dein Angebot",
+"Their item": "Ihr Artikel",
+"Listed at {0}": "Angesetzt mit {0}",
 };

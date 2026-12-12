@@ -945,4 +945,7 @@ export default {
 "Usually meets at: {0}": "يلتقي عادة في: {0}",
 "Their recent swaps: {0}": "مبادلاته الأخيرة: {0}",
 "Their recent swaps: {0}, last on {1}": "مبادلاته الأخيرة: {0}، آخرها في {1}",
+"Your offer": "عرضك",
+"Their item": "غرضهم",
+"Listed at {0}": "السعر المعروض {0}",
 };

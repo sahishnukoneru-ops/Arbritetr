@@ -945,4 +945,7 @@ export default {
 "Usually meets at: {0}": "Karaniwang nakikipagkita sa: {0}",
 "Their recent swaps: {0}": "Mga kamakailang palit: {0}",
 "Their recent swaps: {0}, last on {1}": "Mga kamakailang palit: {0}, huli noong {1}",
+"Your offer": "Iyong alok",
+"Their item": "Kanilang item",
+"Listed at {0}": "Nakalista sa {0}",
 };

@@ -944,4 +944,7 @@ export default {
 "Usually meets at: {0}": "Costuma encontrar em: {0}",
 "Their recent swaps: {0}": "Trocas recentes: {0}",
 "Their recent swaps: {0}, last on {1}": "Trocas recentes: {0}, a última em {1}",
+"Your offer": "Sua oferta",
+"Their item": "O item deles",
+"Listed at {0}": "Anunciado por {0}",
 };

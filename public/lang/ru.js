@@ -946,4 +946,7 @@ export default {
 "Usually meets at: {0}": "Обычно встречается: {0}",
 "Their recent swaps: {0}": "Недавние обмены: {0}",
 "Their recent swaps: {0}, last on {1}": "Недавние обмены: {0}, последний {1}",
+"Your offer": "Ваше предложение",
+"Their item": "Их вещь",
+"Listed at {0}": "Указано {0}",
 };

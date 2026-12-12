@@ -945,4 +945,7 @@ export default {
 "Usually meets at: {0}": "よく会う場所：{0}",
 "Their recent swaps: {0}": "最近の交換：{0}",
 "Their recent swaps: {0}, last on {1}": "最近の交換：{0}、直近は{1}",
+"Your offer": "あなたのオファー",
+"Their item": "相手のアイテム",
+"Listed at {0}": "掲載価格 {0}",
 };

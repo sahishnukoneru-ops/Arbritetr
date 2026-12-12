@@ -944,4 +944,7 @@ export default {
 "Usually meets at: {0}": "Thường gặp tại: {0}",
 "Their recent swaps: {0}": "Các lần trao đổi gần đây: {0}",
 "Their recent swaps: {0}, last on {1}": "Các lần trao đổi gần đây: {0}, lần cuối vào {1}",
+"Your offer": "Đề nghị của bạn",
+"Their item": "Món đồ của họ",
+"Listed at {0}": "Niêm yết {0}",
 };

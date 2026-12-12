@@ -945,4 +945,7 @@ export default {
 "Usually meets at: {0}": "常见见面地点：{0}",
 "Their recent swaps: {0}": "近期交换：{0}",
 "Their recent swaps: {0}, last on {1}": "近期交换：{0}，最近一次在 {1}",
+"Your offer": "你的报价",
+"Their item": "对方的物品",
+"Listed at {0}": "标价 {0}",
 };
