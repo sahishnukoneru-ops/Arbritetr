@@ -945,4 +945,5 @@ export default {
 "Usually meets at: {0}": "Karaniwang nakikipagkita sa: {0}",
 "Their recent swaps: {0}": "Mga kamakailang palit: {0}",
 "Their recent swaps: {0}, last on {1}": "Mga kamakailang palit: {0}, huli noong {1}",
+"That time is early or late. Daytime meetups at a public spot are safer.": "Masyadong maaga o gabi na ang oras na iyon. Mas ligtas ang pagkikita sa araw sa pampublikong lugar.",
 };

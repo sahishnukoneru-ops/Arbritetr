@@ -945,4 +945,5 @@ export default {
 "Usually meets at: {0}": "يلتقي عادة في: {0}",
 "Their recent swaps: {0}": "مبادلاته الأخيرة: {0}",
 "Their recent swaps: {0}, last on {1}": "مبادلاته الأخيرة: {0}، آخرها في {1}",
+"That time is early or late. Daytime meetups at a public spot are safer.": "هذا الوقت مبكر أو متأخر. اللقاء نهارًا في مكان عام أكثر أمانًا.",
 };

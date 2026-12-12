@@ -945,4 +945,5 @@ export default {
 "Usually meets at: {0}": "Trifft sich meist bei: {0}",
 "Their recent swaps: {0}": "Letzte Tausche: {0}",
 "Their recent swaps: {0}, last on {1}": "Letzte Tausche: {0}, zuletzt am {1}",
+"That time is early or late. Daytime meetups at a public spot are safer.": "Diese Uhrzeit ist sehr früh oder spät. Treffen tagsüber an einem öffentlichen Ort sind sicherer.",
 };

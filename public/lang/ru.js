@@ -946,4 +946,5 @@ export default {
 "Usually meets at: {0}": "Обычно встречается: {0}",
 "Their recent swaps: {0}": "Недавние обмены: {0}",
 "Their recent swaps: {0}, last on {1}": "Недавние обмены: {0}, последний {1}",
+"That time is early or late. Daytime meetups at a public spot are safer.": "Это слишком раннее или позднее время. Безопаснее встречаться днём в общественном месте.",
 };

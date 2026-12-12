@@ -944,4 +944,5 @@ export default {
 "Usually meets at: {0}": "Thường gặp tại: {0}",
 "Their recent swaps: {0}": "Các lần trao đổi gần đây: {0}",
 "Their recent swaps: {0}, last on {1}": "Các lần trao đổi gần đây: {0}, lần cuối vào {1}",
+"That time is early or late. Daytime meetups at a public spot are safer.": "Giờ này quá sớm hoặc quá muộn. Gặp vào ban ngày ở nơi công cộng sẽ an toàn hơn.",
 };

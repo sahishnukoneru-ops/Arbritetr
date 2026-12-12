@@ -944,4 +944,5 @@ export default {
 "Usually meets at: {0}": "आमतौर पर यहाँ मिलते हैं: {0}",
 "Their recent swaps: {0}": "हाल की अदला-बदली: {0}",
 "Their recent swaps: {0}, last on {1}": "हाल की अदला-बदली: {0}, आखिरी {1} को",
+"That time is early or late. Daytime meetups at a public spot are safer.": "यह समय बहुत जल्दी या बहुत देर का है। दिन में किसी सार्वजनिक जगह पर मिलना ज़्यादा सुरक्षित है।",
 };

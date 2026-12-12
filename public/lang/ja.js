@@ -945,4 +945,5 @@ export default {
 "Usually meets at: {0}": "よく会う場所：{0}",
 "Their recent swaps: {0}": "最近の交換：{0}",
 "Their recent swaps: {0}, last on {1}": "最近の交換：{0}、直近は{1}",
+"That time is early or late. Daytime meetups at a public spot are safer.": "その時間は早すぎるか遅すぎます。昼間に公共の場所で会うほうが安全です。",
 };

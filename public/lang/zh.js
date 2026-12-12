@@ -945,4 +945,5 @@ export default {
 "Usually meets at: {0}": "常见见面地点：{0}",
 "Their recent swaps: {0}": "近期交换：{0}",
 "Their recent swaps: {0}, last on {1}": "近期交换：{0}，最近一次在 {1}",
+"That time is early or late. Daytime meetups at a public spot are safer.": "这个时间太早或太晚。白天在公共场所见面更安全。",
 };
