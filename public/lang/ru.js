@@ -946,4 +946,11 @@ export default {
 "Usually meets at: {0}": "Обычно встречается: {0}",
 "Their recent swaps: {0}": "Недавние обмены: {0}",
 "Their recent swaps: {0}, last on {1}": "Недавние обмены: {0}, последний {1}",
+"A hardwood board": "Доска из твёрдой древесины",
+"A small piece of wood, 6 in or longer": "Небольшой кусок дерева, 6 in или длиннее",
+"Acrylic sheet or plastic": "Акриловый лист или пластик",
+"Wire or small hardware": "Проволока или мелкая фурнитура",
+"Still available?": "Ещё доступно?",
+"Yes, still available. You can offer a trade below.": "Да, ещё доступно. Ниже можно предложить обмен.",
+"Not available any more.": "Больше недоступно.",
 };

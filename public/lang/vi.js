@@ -944,4 +944,11 @@ export default {
 "Usually meets at: {0}": "Thường gặp tại: {0}",
 "Their recent swaps: {0}": "Các lần trao đổi gần đây: {0}",
 "Their recent swaps: {0}, last on {1}": "Các lần trao đổi gần đây: {0}, lần cuối vào {1}",
+"A hardwood board": "Một tấm gỗ cứng",
+"A small piece of wood, 6 in or longer": "Một mẩu gỗ nhỏ, dài từ 6 in trở lên",
+"Acrylic sheet or plastic": "Tấm acrylic hoặc nhựa",
+"Wire or small hardware": "Dây kim loại hoặc đồ ngũ kim nhỏ",
+"Still available?": "Còn không?",
+"Yes, still available. You can offer a trade below.": "Còn nhé. Bạn có thể đề nghị trao đổi bên dưới.",
+"Not available any more.": "Không còn nữa.",
 };

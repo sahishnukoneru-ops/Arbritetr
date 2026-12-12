@@ -944,4 +944,11 @@ export default {
 "Usually meets at: {0}": "आमतौर पर यहाँ मिलते हैं: {0}",
 "Their recent swaps: {0}": "हाल की अदला-बदली: {0}",
 "Their recent swaps: {0}, last on {1}": "हाल की अदला-बदली: {0}, आखिरी {1} को",
+"A hardwood board": "एक सख्त लकड़ी का तख़्ता",
+"A small piece of wood, 6 in or longer": "लकड़ी का छोटा टुकड़ा, 6 in या उससे लंबा",
+"Acrylic sheet or plastic": "ऐक्रिलिक शीट या प्लास्टिक",
+"Wire or small hardware": "तार या छोटा हार्डवेयर",
+"Still available?": "क्या अभी उपलब्ध है?",
+"Yes, still available. You can offer a trade below.": "हाँ, अभी उपलब्ध है। आप नीचे अदला-बदली का प्रस्ताव दे सकते हैं।",
+"Not available any more.": "अब उपलब्ध नहीं है।",
 };

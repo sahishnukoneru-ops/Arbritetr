@@ -945,4 +945,11 @@ export default {
 "Usually meets at: {0}": "Trifft sich meist bei: {0}",
 "Their recent swaps: {0}": "Letzte Tausche: {0}",
 "Their recent swaps: {0}, last on {1}": "Letzte Tausche: {0}, zuletzt am {1}",
+"A hardwood board": "Ein Hartholzbrett",
+"A small piece of wood, 6 in or longer": "Ein kleines Stück Holz, 6 in oder länger",
+"Acrylic sheet or plastic": "Acrylglas oder Kunststoff",
+"Wire or small hardware": "Draht oder kleine Beschläge",
+"Still available?": "Noch verfügbar?",
+"Yes, still available. You can offer a trade below.": "Ja, noch verfügbar. Unten kannst du einen Tausch anbieten.",
+"Not available any more.": "Nicht mehr verfügbar.",
 };

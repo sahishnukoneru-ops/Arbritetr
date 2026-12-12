@@ -180,7 +180,8 @@ function locationChoice() {
 
 // The stored default phrase is ours, so it is translated. Anything a person typed is left alone.
 // Seeded sample listings ask for these exact phrases; show them translated. Anything a person typed is left alone.
-const SAMPLE_WANTS = new Set(['Open to offers', 'Rope or twine', 'Fabric or rope', 'Wire or craft supplies', 'A short wood board', 'Fabric scraps']);
+const SAMPLE_WANTS = new Set(['Open to offers', 'Rope or twine', 'Fabric or rope', 'Wire or craft supplies', 'A short wood board', 'Fabric scraps',
+  'About 7 ft of rope', 'A hardwood board', 'A small piece of wood, 6 in or longer', 'Acrylic sheet or plastic', 'Wire or small hardware']);
 const wantsText = (w) => (SAMPLE_WANTS.has(w) ? translate(w) : typed(w));
 
 /* ---------- listing age ---------- */
@@ -712,7 +713,15 @@ async function itemPage(id) {
     ];
   }
 
-  const optionsBox = el('div', { class: 'options', tabindex: '-1', 'data-fade': true }, el('h2', {}, 'Trade options'), options);
+  // "Still available?" re-reads the listing, so no message is sent and chat stays closed until a trade is accepted.
+  const stillNote = el('p', { class: 'meta', role: 'status' });
+  const stillBtn = state.me && !mine && item.status === 'open' && button('Still available?', async () => {
+    try {
+      const fresh = (await api(`/listings/${item.id}`)).item;
+      stillNote.textContent = translate(fresh.status === 'open' ? 'Yes, still available. You can offer a trade below.' : 'Not available any more.');
+    } catch (e) { toast(e.message, true); }
+  }, 'line');
+  const optionsBox = el('div', { class: 'options', tabindex: '-1', 'data-fade': true }, el('h2', {}, 'Trade options'), stillBtn, stillNote, options);
   // The router owns the hash, so this link scrolls by hand.
   const offerBar = el('a', {
     class: 'offer-bar', href: '#main',

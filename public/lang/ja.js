@@ -945,4 +945,11 @@ export default {
 "Usually meets at: {0}": "よく会う場所：{0}",
 "Their recent swaps: {0}": "最近の交換：{0}",
 "Their recent swaps: {0}, last on {1}": "最近の交換：{0}、直近は{1}",
+"A hardwood board": "広葉樹の板",
+"A small piece of wood, 6 in or longer": "6インチ以上の小さな木片",
+"Acrylic sheet or plastic": "アクリル板またはプラスチック",
+"Wire or small hardware": "針金または小さな金具",
+"Still available?": "まだありますか？",
+"Yes, still available. You can offer a trade below.": "はい、まだあります。下から交換を申し込めます。",
+"Not available any more.": "もう利用できません。",
 };

@@ -944,4 +944,11 @@ export default {
 "Usually meets at: {0}": "주로 만나는 곳: {0}",
 "Their recent swaps: {0}": "최근 교환: {0}",
 "Their recent swaps: {0}, last on {1}": "최근 교환: {0}, 마지막은 {1}",
+"A hardwood board": "단단한 나무 판자",
+"A small piece of wood, 6 in or longer": "6인치 이상의 작은 나무 조각",
+"Acrylic sheet or plastic": "아크릴판 또는 플라스틱",
+"Wire or small hardware": "철사 또는 작은 철물",
+"Still available?": "아직 있나요?",
+"Yes, still available. You can offer a trade below.": "네, 아직 있습니다. 아래에서 교환을 제안할 수 있어요.",
+"Not available any more.": "더 이상 이용할 수 없습니다.",
 };

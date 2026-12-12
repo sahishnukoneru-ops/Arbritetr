@@ -945,4 +945,11 @@ export default {
 "Usually meets at: {0}": "常见见面地点：{0}",
 "Their recent swaps: {0}": "近期交换：{0}",
 "Their recent swaps: {0}, last on {1}": "近期交换：{0}，最近一次在 {1}",
+"A hardwood board": "一块硬木板",
+"A small piece of wood, 6 in or longer": "一小块木头，6 英寸或更长",
+"Acrylic sheet or plastic": "亚克力板或塑料",
+"Wire or small hardware": "金属丝或小五金",
+"Still available?": "还在吗？",
+"Yes, still available. You can offer a trade below.": "是的，还在。你可以在下方提出交换。",
+"Not available any more.": "已不再可用。",
 };

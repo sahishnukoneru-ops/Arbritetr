@@ -945,4 +945,11 @@ export default {
 "Usually meets at: {0}": "يلتقي عادة في: {0}",
 "Their recent swaps: {0}": "مبادلاته الأخيرة: {0}",
 "Their recent swaps: {0}, last on {1}": "مبادلاته الأخيرة: {0}، آخرها في {1}",
+"A hardwood board": "لوح من الخشب الصلب",
+"A small piece of wood, 6 in or longer": "قطعة خشب صغيرة بطول 6 بوصات أو أكثر",
+"Acrylic sheet or plastic": "لوح أكريليك أو بلاستيك",
+"Wire or small hardware": "سلك أو أدوات معدنية صغيرة",
+"Still available?": "هل ما زال متاحًا؟",
+"Yes, still available. You can offer a trade below.": "نعم، ما زال متاحًا. يمكنك تقديم عرض تبادل أدناه.",
+"Not available any more.": "لم يعد متاحًا.",
 };

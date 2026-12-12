@@ -945,4 +945,11 @@ export default {
 "Usually meets at: {0}": "Karaniwang nakikipagkita sa: {0}",
 "Their recent swaps: {0}": "Mga kamakailang palit: {0}",
 "Their recent swaps: {0}, last on {1}": "Mga kamakailang palit: {0}, huli noong {1}",
+"A hardwood board": "Isang tabla ng matigas na kahoy",
+"A small piece of wood, 6 in or longer": "Maliit na piraso ng kahoy, 6 in o mas mahaba",
+"Acrylic sheet or plastic": "Acrylic sheet o plastik",
+"Wire or small hardware": "Alambre o maliliit na hardware",
+"Still available?": "Available pa ba?",
+"Yes, still available. You can offer a trade below.": "Oo, available pa. Maaari kang mag-alok ng palitan sa ibaba.",
+"Not available any more.": "Hindi na available.",
 };
