@@ -877,4 +877,5 @@ export default {
 "Next step for you: meet {0} at the public spot, check the item, then confirm.": "Tu siguiente paso: reúnete con {0} en el lugar público, revisa el artículo y luego confirma.",
 "Next step: wait for {0} to confirm too.": "Siguiente paso: espera a que {0} también confirme.",
 "Next step for you: rate {0}.": "Tu siguiente paso: valora a {0}.",
+"Similar open listings": "Anuncios abiertos similares",
 };

@@ -878,4 +878,5 @@ export default {
 "Next step for you: meet {0} at the public spot, check the item, then confirm.": "次のステップ：公共の場所で{0}さんと会い、品物を確認してから確定してください。",
 "Next step: wait for {0} to confirm too.": "次のステップ：{0}さんの確定を待ちます。",
 "Next step for you: rate {0}.": "次のステップ：{0}さんを評価してください。",
+"Similar open listings": "似ている公開中の出品",
 };

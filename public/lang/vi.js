@@ -877,4 +877,5 @@ export default {
 "Next step for you: meet {0} at the public spot, check the item, then confirm.": "Bước tiếp theo của bạn: gặp {0} tại nơi công cộng, kiểm tra món đồ rồi xác nhận.",
 "Next step: wait for {0} to confirm too.": "Bước tiếp theo: chờ {0} cũng xác nhận.",
 "Next step for you: rate {0}.": "Bước tiếp theo của bạn: đánh giá {0}.",
+"Similar open listings": "Tin đang mở tương tự",
 };

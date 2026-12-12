@@ -397,6 +397,11 @@ test('near me: only listings inside the radius show, coordinates stay private, f
   assert.ok(!/"lat"|"lng"/.test(everything), 'coordinates must not be sent to other people');
   assert.ok(!/"lat"|"lng"/.test(JSON.stringify(await get(`/users/3/listings`))));
   assert.equal((await get(`/listings/${far}`, here)).item.title, 'Far board');
+  // Similar row: open, same category, never the viewer's own, nearby only, no coordinates.
+  const sim = await get(`/listings/${near}`, here);
+  assert.ok(sim.similar.length <= 4 && sim.similar.every((l) => l.status === 'open' && l.material === 'wood' && l.id !== near && l.title !== 'Far board'));
+  assert.ok(!/"lat"|"lng"/.test(JSON.stringify(sim.similar)));
+  assert.ok(!(await riley(`/listings/${near}`)).data.similar.some((l) => ['Far board', 'No place board'].includes(l.title)), 'own listings are left out');
   assert.equal((await sam('/listings', undefined, { 'x-where': 'garbage' })).status, 200);
   assert.ok(near);
 });

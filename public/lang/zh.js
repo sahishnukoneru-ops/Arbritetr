@@ -878,4 +878,5 @@ export default {
 "Next step for you: meet {0} at the public spot, check the item, then confirm.": "你的下一步：在公共地点与 {0} 见面，检查物品，然后确认。",
 "Next step: wait for {0} to confirm too.": "下一步：等待 {0} 也确认。",
 "Next step for you: rate {0}.": "你的下一步：为 {0} 评分。",
+"Similar open listings": "类似的开放信息",
 };

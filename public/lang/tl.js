@@ -878,4 +878,5 @@ export default {
 "Next step for you: meet {0} at the public spot, check the item, then confirm.": "Susunod mong hakbang: makipagkita kay {0} sa pampublikong lugar, suriin ang item, saka kumpirmahin.",
 "Next step: wait for {0} to confirm too.": "Susunod na hakbang: hintayin ding kumpirmahin ni {0}.",
 "Next step for you: rate {0}.": "Susunod mong hakbang: i-rate si {0}.",
+"Similar open listings": "Mga katulad na bukas na listing",
 };

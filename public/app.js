@@ -627,7 +627,7 @@ async function itemPage(id) {
       offerBar),
     fromTrader.length > 0 && el('section', { class: 'more-from-trader' },
       el('h2', { 'data-rise': true }, fill('More from {0}', who(item.owner))), grid(fromTrader)),
-    similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, `More ${materialWord(item.material)}`), grid(similar)),
+    similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, 'Similar open listings'), grid(similar)),
   ];
 }
 

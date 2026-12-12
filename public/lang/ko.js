@@ -877,4 +877,5 @@ export default {
 "Next step for you: meet {0} at the public spot, check the item, then confirm.": "다음 단계: 공공장소에서 {0}님을 만나 물건을 확인한 뒤 확인을 누르세요.",
 "Next step: wait for {0} to confirm too.": "다음 단계: {0}님도 확인하기를 기다리세요.",
 "Next step for you: rate {0}.": "다음 단계: {0}님을 평가하세요.",
+"Similar open listings": "비슷한 열린 게시물",
 };
