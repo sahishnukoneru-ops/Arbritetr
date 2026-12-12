@@ -10,19 +10,28 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Item page: "Listing edited {ago}" line shown only if the listing changed after the first offer (public/app.js itemPage, lib/market.js `updated`). Protects a trader from bait-and-switch.
+- Offer page: two-tick "I read the size / I read the condition" check before Send (public/app.js offerPage). Fewer "not as described" disputes; both sides still accept and confirm.
+- Wanted ads: "Flexible on size" tolerance chip of 10, 25 or 50 percent (public/app.js wantedPage, lib/market.js matches). More matches than exact sizes.
+- Photo viewer: double-tap/pinch zoom (public/app.js viewer, public/style.css). Lets a trader judge detail before meeting.
+- Trade page: "Save a record of the listing" snapshot of title, photos, size and condition at acceptance (lib/market.js, public/app.js tradesPage). Proof of what was agreed.
+- Item page: dismissible "How trading works in 3 steps" strip, dismissal in localStorage with try/catch (public/app.js itemPage). Fewer abandoned first trades.
+- New-account empty Trades and Wanted pages: 3-card "Start here" with one action each (public/app.js tradesPage, wantedPage).
+- Report dialog: one-tap reason "Asks to chat or pay outside the app" (public/app.js, 1 key in 12 languages). Off-platform contact is the main scam route.
+- Wallet: "Credits timeline" of purchases and 14-day pending earnings with release dates, per PAYMENTS.md (public/app.js walletPage).
+- Bug: Arabic item page weight row shows "lb 1.2"; wrap in an ltr bdi like the Size row (public/app.js itemPage).
+- Bug: Trades "Next step ... Riley C.." double period in ar and ru; strip trailing period from the name (public/app.js tradesPage).
+- Hardening: public/i18n.js lang import falls back silently to English on failure; retry once and re-translate.
 - Offer page: "Swap value balance" bar comparing credits on both sides with a gentle "This looks uneven" nudge, never blocking (public/app.js offerPage, public/style.css). Credits only.
 - Trade page: "Propose a different public spot" with 3 presets from the existing meeting-spot list; other side must accept (public/app.js tradesPage, lib/market.js).
 - Home cards: "Wanted by others" chip when a wanted ad matches the item, from existing `matches` data (public/app.js listingCard).
 - Sell page: pickup-note preset chips (bring a bag, heavy item, fits in a car) shown on card and item page (public/app.js, lib/market.js).
 - Trades: "Offer history" collapsible timeline per trade from existing rows (public/app.js tradesPage).
-- Item page: "Similar open listings" row of up to 4 same-category items (public/app.js itemPage, lib/market.js).
 - Photo viewer: RTL-aware touch swipe direction and a reduced-motion-safe slide transition (public/app.js viewer, public/style.css).
-- Accessibility: one polite aria-live region announcing Saved/Unsaved, Link copied and sort changes (public/app.js, public/index.html).
 - "Listing changed since you offered" note on the trade card using an `updated` timestamp (lib/market.js, public/app.js tradesPage). Both sides still accept and confirm.
 - Trade page: "Tell someone / bring a friend" line with a copy-summary button, no phone or address (public/app.js tradesPage).
 - Bundle request: tick several of one trader's listings and send one offer (public/app.js, lib/market.js).
 - Home: "Open to offers" filter chip (public/app.js home).
-- Heart (save) on listing cards using the saved API (public/app.js listingCard).
 - Trader page: that trader's wanted ads (public/app.js trader page).
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
@@ -95,6 +104,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 12: heart (save) on listing cards (signed in, not own listings; aria-pressed; one /api/saved fetch cached); polite aria-live `announce()` for Saved/Removed, Link copied, sort changes (2 new phrases in 12 languages); item page similar row now shows only open, nearby, not-own listings under "Similar open listings" (test extended). `npm test` 52/52, i18n 0 problems. Not viewed in a browser by the developers; heart placement in RTL was fixed by CSS reading only, screen reader untested, translations machine-written.
 - Arabic photo viewer: arrow keys and thumbnail arrows now follow reading direction (public/app.js, no new text). `npm test` 52/52. Found by Chromium QA (ArrowRight went to the next photo while Next sits on the left in RTL); the fix itself was not re-run in a browser.
 - Arabic size lines (Dec 11): size text in the counter/offer pickers, the item page Size row and wanted-ad titles now sit in a left-to-right run like cards do (public/app.js, 3 one-word edits, no new text). `npm test` passes. Not viewed in a browser after the change; found by a researcher run in Arabic at 375px.
 - "More from this trader" row, "Looks good" sell checklist and meeting-spot chips were already on agent/next; the three developers rebuilt them in parallel and the duplicates were discarded.

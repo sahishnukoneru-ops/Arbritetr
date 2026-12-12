@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-12 (full team run 6)
+- Researcher 1: 5 ideas plus bugs (Arabic weight row order, Arabic similar-card wrap, heart crowding the badge); one web search; ar/de at 375px, no overflow or console errors. Researcher 2: 5 ideas plus bugs (double period in Next step, possible silent lang-file import failure); one web search; ar/ru at 375px, no overflow or errors.
+- Dev A: similar row fixed to open, nearby, not-own listings with new heading. Dev B: announce() live region and 2 phrases (motion.js already honoured reduced motion). Dev C: heart on cards.
+- Lead: cherry-picked the three commits, merged keys and lang conflicts, moved the heart to `right` so it does not collide with the left-side flag in RTL (not viewed). `npm test` 52/52, i18n 0 problems on Node 22.23.5. Not checked: any new part in a browser by developers, real phone, screen reader.
+
 ## 2026-12-11 (full team run 5)
 - Researcher 1: 5 ideas (one web search; guest pages at 375px in ar and de, no overflow or errors). Researcher 2: 5 ideas plus a bug (document title stays English in ru and ar); one web search, signed-in demo pages in ar and ru at 375px, ru run crashed so its console errors are unknown.
 - Dev A: New member label (`users.created`, migration) on item and trader pages; its Arabic bidi fix duplicated work already on the branch, so only the label was kept. Dev B: chat "Keep it in SwapYard" note. Dev C: Photo tips line and sample wants translations (the "industry names" bug was really seeded wants text; footer Imperial already translated).
