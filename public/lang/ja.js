@@ -952,4 +952,5 @@ export default {
 "Still available?": "まだありますか？",
 "Yes, still available. You can offer a trade below.": "はい、まだあります。下から交換を申し込めます。",
 "Not available any more.": "もう利用できません。",
+"That time is early or late. Daytime meetups at a public spot are safer.": "その時間は早すぎるか遅すぎます。昼間に公共の場所で会うほうが安全です。",
 };

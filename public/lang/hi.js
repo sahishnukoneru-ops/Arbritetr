@@ -951,4 +951,5 @@ export default {
 "Still available?": "क्या अभी उपलब्ध है?",
 "Yes, still available. You can offer a trade below.": "हाँ, अभी उपलब्ध है। आप नीचे अदला-बदली का प्रस्ताव दे सकते हैं।",
 "Not available any more.": "अब उपलब्ध नहीं है।",
+"That time is early or late. Daytime meetups at a public spot are safer.": "यह समय बहुत जल्दी या बहुत देर का है। दिन में किसी सार्वजनिक जगह पर मिलना ज़्यादा सुरक्षित है।",
 };

@@ -951,4 +951,5 @@ export default {
 "Still available?": "Còn không?",
 "Yes, still available. You can offer a trade below.": "Còn nhé. Bạn có thể đề nghị trao đổi bên dưới.",
 "Not available any more.": "Không còn nữa.",
+"That time is early or late. Daytime meetups at a public spot are safer.": "Giờ này quá sớm hoặc quá muộn. Gặp vào ban ngày ở nơi công cộng sẽ an toàn hơn.",
 };

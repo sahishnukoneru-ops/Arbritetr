@@ -1084,10 +1084,25 @@ const offSite = (text) => flagOffApp(text) !== null;
 const FLAG_NOTE = { code: 'Never share a verification code or PIN with anyone, even a trade partner.', move: 'This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.' };
 const OFFSITE_NOTE = 'Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.';
 
+// Gentle hint only: never blocks sending. Finds a clock time such as "6am", "9:30 pm" or "21:15" before 7am or after 8pm.
+const ODD_HOUR_NOTE = 'That time is early or late. Daytime meetups at a public spot are safer.';
+function oddHour(text) {
+  const s = String(text);
+  const hit = (h, m) => h < 7 || h > 20 || (h === 20 && m > 0);
+  for (const x of s.matchAll(/\b(1[0-2]|[1-9])(?::([0-5]\d))?\s*([ap])\.?m\b/gi)) {
+    const h = (Number(x[1]) % 12) + (x[3].toLowerCase() === 'p' ? 12 : 0);
+    if (hit(h, Number(x[2] ?? 0))) return true;
+  }
+  for (const x of s.matchAll(/\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s*[ap]\.?m)/gi)) if (hit(Number(x[1]), Number(x[2]))) return true;
+  return /\bmidnight\b/i.test(s);
+}
+
 async function chatBox(t) {
   const list = await api(`/trades/${t.id}/messages`);
   const warn = el('p', { class: 'note', role: 'status', hidden: !list.some((m) => m.sender_id !== state.me.id && offSite(m.body)) }, OFFSITE_NOTE);
   const input = el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' });
+  const late = el('p', { class: 'note', role: 'status', hidden: !list.some((m) => oddHour(m.body)) }, ODD_HOUR_NOTE);
+  input.addEventListener('input', () => { late.hidden = !(oddHour(input.value) || list.some((m) => oddHour(m.body))); });
   input.addEventListener('input', () => { warn.hidden = !(offSite(input.value) || list.some((m) => m.sender_id !== state.me.id && offSite(m.body))); });
   return el('div', { class: 'chat-wrap' },
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
@@ -1104,7 +1119,7 @@ async function chatBox(t) {
         box.dispatchEvent(new Event('input'));
         box.focus();
       }, 'line'))),
-    warn,
+    warn, late,
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }
 
@@ -1202,12 +1217,14 @@ async function tradesPage() {
   const sets = { Active: ['Your move', 'Waiting'], 'Waiting for me': ['Your move'], Done: ['Done'] };
   const count = (key) => list.filter((t) => sets[key].includes(groupOf(t))).length;
   let current = count('Waiting for me') ? 'Waiting for me' : count('Active') ? 'Active' : count('Done') ? 'Done' : 'Active';
+  // Remember the chip for this browser session only.
+  try { const saved = sessionStorage.getItem('swapyard-trades-chip'); if (saved && sets[saved]) current = saved; } catch { /* storage blocked */ }
   const body = el('div', { 'aria-live': 'polite' });
   const bar = el('div', { class: 'trades-filter', role: 'group', 'aria-label': 'Filter trades' });
   const draw = async () => {
     bar.replaceChildren(...Object.keys(sets).map((key) => el('button', {
       type: 'button', class: 'chip', 'aria-pressed': String(key === current),
-      onclick: () => { current = key; draw(); },
+      onclick: () => { current = key; try { sessionStorage.setItem('swapyard-trades-chip', key); } catch { /* storage blocked */ } draw(); },
     }, `${translate(key)} (${count(key)})`)));
     const groups = await Promise.all(sets[current].map(async (name) => {
       const rows = await Promise.all(list.filter((t) => groupOf(t) === name).map((t) => tradeRow(t)));

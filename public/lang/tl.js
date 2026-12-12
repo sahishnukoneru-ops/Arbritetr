@@ -952,4 +952,5 @@ export default {
 "Still available?": "Available pa ba?",
 "Yes, still available. You can offer a trade below.": "Oo, available pa. Maaari kang mag-alok ng palitan sa ibaba.",
 "Not available any more.": "Hindi na available.",
+"That time is early or late. Daytime meetups at a public spot are safer.": "Masyadong maaga o gabi na ang oras na iyon. Mas ligtas ang pagkikita sa araw sa pampublikong lugar.",
 };
