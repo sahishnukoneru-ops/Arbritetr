@@ -953,4 +953,7 @@ export default {
 "Yes, still available. You can offer a trade below.": "نعم، ما زال متاحًا. يمكنك تقديم عرض تبادل أدناه.",
 "Not available any more.": "لم يعد متاحًا.",
 "That time is early or late. Daytime meetups at a public spot are safer.": "هذا الوقت مبكر أو متأخر. اللقاء نهارًا في مكان عام أكثر أمانًا.",
+"Your offer": "عرضك",
+"Their item": "غرضهم",
+"Listed at {0}": "السعر المعروض {0}",
 };

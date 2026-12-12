@@ -953,4 +953,7 @@ export default {
 "Yes, still available. You can offer a trade below.": "是的，还在。你可以在下方提出交换。",
 "Not available any more.": "已不再可用。",
 "That time is early or late. Daytime meetups at a public spot are safer.": "这个时间太早或太晚。白天在公共场所见面更安全。",
+"Your offer": "你的报价",
+"Their item": "对方的物品",
+"Listed at {0}": "标价 {0}",
 };

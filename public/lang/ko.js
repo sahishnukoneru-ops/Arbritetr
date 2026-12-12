@@ -952,4 +952,7 @@ export default {
 "Yes, still available. You can offer a trade below.": "네, 아직 있습니다. 아래에서 교환을 제안할 수 있어요.",
 "Not available any more.": "더 이상 이용할 수 없습니다.",
 "That time is early or late. Daytime meetups at a public spot are safer.": "너무 이르거나 늦은 시간이에요. 낮에 공공장소에서 만나는 것이 더 안전해요.",
+"Your offer": "내 제안",
+"Their item": "상대방 물건",
+"Listed at {0}": "등록가 {0}",
 };

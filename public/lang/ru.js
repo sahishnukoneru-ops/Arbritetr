@@ -954,4 +954,7 @@ export default {
 "Yes, still available. You can offer a trade below.": "Да, ещё доступно. Ниже можно предложить обмен.",
 "Not available any more.": "Больше недоступно.",
 "That time is early or late. Daytime meetups at a public spot are safer.": "Это слишком раннее или позднее время. Безопаснее встречаться днём в общественном месте.",
+"Your offer": "Ваше предложение",
+"Their item": "Их вещь",
+"Listed at {0}": "Указано {0}",
 };

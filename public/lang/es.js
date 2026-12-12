@@ -952,4 +952,7 @@ export default {
 "Yes, still available. You can offer a trade below.": "Sí, sigue disponible. Puedes ofrecer un trueque abajo.",
 "Not available any more.": "Ya no está disponible.",
 "That time is early or late. Daytime meetups at a public spot are safer.": "Esa hora es muy temprana o tardía. Es más seguro quedar de día en un lugar público.",
+"Your offer": "Tu oferta",
+"Their item": "Su artículo",
+"Listed at {0}": "Publicado en {0}",
 };

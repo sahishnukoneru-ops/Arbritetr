@@ -598,6 +598,34 @@ function liveSummary(node, read) {
   draw();
   return node;
 }
+// Side-by-side card: what you give and what you get, with photo, size, condition and credits. Credits only, never money.
+function offerCompare(node, mine, available) {
+  const side = (label) => {
+    const frame = el('span', { class: 'pick-art' });
+    const body = el('div', { class: 'compare-text' });
+    return { box: el('section', { class: 'compare-side', 'aria-label': label }, el('h3', {}, label), frame, body), frame, body };
+  };
+  const give = side('Your offer'), get = side('Their item');
+  const fill = (s, l, extra) => {
+    s.frame.replaceChildren(...(l ? [art(l)] : []));
+    s.frame.classList.toggle('none', !l);
+    s.body.replaceChildren(...(l
+      ? [el('b', {}, typed(l.title)), el('small', {}, ltr(size(l)), ' \u00b7 ', cap(l.condition)), Number(l.credit_price) > 0 && el('small', {}, `Listed at ${creditsText(Number(l.credit_price))}`)]
+      : [el('b', {}, 'No item')]).concat(extra ? [el('em', {}, extra)] : []).filter(Boolean));
+  };
+  const card = el('div', { class: 'offer-compare', role: 'group', 'aria-live': 'polite' }, give.box, get.box);
+  const draw = () => {
+    const d = Object.fromEntries(new FormData(node));
+    const c = creditsFrom(d);
+    const plus = (n) => `${translate('plus')} ${translate(creditsText(n))}`;
+    fill(give, mine.find((l) => String(l.id) === String(d.give)), c > 0 && plus(c));
+    fill(get, available.find((l) => String(l.id) === String(d.want)), c < 0 && plus(-c));
+  };
+  node.addEventListener('input', draw);
+  node.addEventListener('change', draw);
+  draw();
+  return card;
+}
 const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.title;
 
 /* ---------- item page ---------- */
@@ -1042,6 +1070,7 @@ async function offerPage(needId) {
   el('p', { class: 'note bring' }, el('b', {}, 'What to bring'), ' ', BRING[need.material] ?? BRING.other),
   readChecks(),
   sendOffer);
+  offer.querySelector('.read-checks').before(offerCompare(offer, mine, available));
   return [
     heading(`Offer to ${need.owner}`, `They need ${materialWord(need.material)}, ${size(need)}.`),
     liveSummary(offer, (d) => ({ give: titleOf(mine, d.give), get: titleOf(available, d.want), credits: creditsFrom(d) })),
