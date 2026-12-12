@@ -129,6 +129,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: "Measurements given" warning (not blocking) when size is empty for wood, fabric, metal, with an "Add size" scroll (public/app.js sellPage). Size is the top doubt on spare materials.
 - Trade page: "Item as described?" Yes / Not quite after both confirm Met; Not quite opens the report dialog with a preset reason (public/app.js tradesPage, lib/trades.js). Positive count on trader page.
 - Home: muted "In a trade" tag and hidden Offer button on listings with an accepted trade (lib/market.js, public/app.js listingCard, itemPage). Check the existing "In a trade" string first.
+- Trade stepper: `hyphens: none; overflow-wrap: normal` and a smaller font on step labels so German "Angenommen" never breaks mid-word (public/style.css).
+- Header credits pill links to `#/wallet` with an aria-label like "5 credits, open wallet" (public/app.js drawShell, public/style.css).
+- "Report no-show" opens an in-page confirm sheet stating the consequences (trade cancelled, holds returned) instead of window.confirm (public/app.js tradesPage).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
