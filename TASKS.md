@@ -134,6 +134,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Seller "N people saved this" line on My listings with a one-tap "Still open" message to savers who have not muted it (lib/market.js, public/app.js minePage). No names shown.
 - Thanks note on Done trades: one tap sends a preset gratitude line in chat plus a "Pass it on" nudge to list leftovers (public/app.js tradesPage, QUICK_MESSAGES). Brings traders back.
 - Pre-trade "Still available?" chat message: needs an owner decision (chat only opens after both sides accept today).
+- BUG (QA, run 7): Arabic phone bottom nav, the "Saved" item sits tight against the left edge under the edge fade (public/style.css, rtl nav padding).
+- BUG (QA, run 7): German wallet heading "Wallet" stays English; check the key in public/lang/de.js (may be a loanword) and the third wallet card looked offset (maybe mid-animation, recheck).
+- Trades page: rename the "Waiting for me" tab to "My move" and add a "Waiting on them" tab with offers I sent and their Withdraw buttons (public/app.js tradesPage, 2 keys). Today the tab name confuses.
+- Trades page: one-line summary of each card above the safety tips (e.g. "Meet at the library, waiting for both to confirm"); accepted cards are about 1000px tall on a phone (public/app.js, public/style.css).
+- Chat: group the 5 quick-message presets behind a "Quick messages" toggle; they take about 250px per accepted trade (public/app.js chat render).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
