@@ -10,6 +10,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Arabic My listings: wanted-match line "About {0} of ..." shows in English (find the source in public/app.js minePage and wrap in translate or add the key). Seen in a screenshot by QA; source not found.
+- Wallet empty state: "How credits are held and released" 3-step line next to "Nothing waits" (public/app.js walletPage). Explains the empty timeline.
+- Trades page: remember the Active, Waiting and Done chip choice per session (public/app.js tradesPage). Saves a tap.
 - Trade page: "On my way / I've arrived" one-tap status line on accepted trades, no location sent (public/app.js tradesPage, lib/trades.js). Both sides see the other is coming.
 - Offer/trade page: gentle note when the proposed time is before 7am or after 8pm, pointing to daytime public spots (public/app.js tradesPage). Safer meetups.
 - Chat: gentle "unusual request" note when a message suggests meeting at a home or private place, with public spots and Report (public/offsite.js, chat render, test).
