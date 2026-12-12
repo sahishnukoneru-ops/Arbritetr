@@ -104,7 +104,7 @@ export function toast(message, isError = false) {
 let liveRegion;
 export function announce(text) {
   if (!liveRegion) {
-    liveRegion = el('p', { id: 'announcer', style: 'position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
+    liveRegion = el('p', { id: 'announcer', class: 'sr', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
     document.body.append(liveRegion);
   }
   liveRegion.textContent = '';

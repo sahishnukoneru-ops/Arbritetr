@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-12 (full team run 7)
+- Researcher 1: 5 ideas plus 3 bugs (German flag overlaps heart, heart does not announce, announcer blocked by CSP); one web search; de and ar at 375px. Researcher 2: 5 ideas plus a cramped Arabic Photo tips bug; one web search; ar, de, ru at 375px, no console errors.
+- Dev A: Arabic weight row fix; its "Listing edited" line was dormant (no `updated` column or edit endpoint exists), so the lead removed it and logged the idea. Dev B: offer page read-ticks (checked at 375px) and double period fix. Dev C: wanted-ad size tolerance with migration and test.
+- Lead: merged 4 new phrases in 12 languages, fixed the announcer CSP block (uses `.sr`). `npm test` 53/53, i18n 0 problems on Node 22.23.5. Not checked: Arabic and German of new parts, real phone, screen reader, the announcer fix in a browser.
+
 ## 2026-12-12 (full team run 6)
 - Researcher 1: 5 ideas plus bugs (Arabic weight row order, Arabic similar-card wrap, heart crowding the badge); one web search; ar/de at 375px, no overflow or console errors. Researcher 2: 5 ideas plus bugs (double period in Next step, possible silent lang-file import failure); one web search; ar/ru at 375px, no overflow or errors.
 - Dev A: similar row fixed to open, nearby, not-own listings with new heading. Dev B: announce() live region and 2 phrases (motion.js already honoured reduced motion). Dev C: heart on cards.
