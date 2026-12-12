@@ -1137,3 +1137,17 @@ test('language file loading retries once and then gives up quietly', async () =>
   assert.equal(await loadDict('de', async () => { calls++; throw new Error('down'); }), null);
   assert.equal(calls, 2);
 });
+
+test('wallet lists earned credits still on hold with their release dates, soonest first', async (t) => {
+  const { db, call } = await startReal(t);
+  const now = Date.now();
+  const ins = db.prepare("INSERT INTO credit_lots (user_id, kind, amount_left, release_at, created) VALUES (2, ?, ?, ?, ?)");
+  ins.run('earned', 4, now + 10 * 864e5, now);
+  ins.run('earned', 3, now + 2 * 864e5, now);
+  ins.run('earned', 5, now - 864e5, now); // already released: not pending
+  ins.run('earned', 0, now + 5 * 864e5, now); // spent: not pending
+  ins.run('bought', 9, now + 5 * 864e5, now); // bought lots are never held
+  const { data } = await call('/wallet');
+  assert.deepEqual(data.pending.map((p) => p.credits), [3, 4]);
+  assert.ok(data.pending[0].releaseAt < data.pending[1].releaseAt);
+});

@@ -922,4 +922,8 @@ export default {
 "Hidden items": "Itens ocultos",
 "Listings you marked Not interested. Only on this device.": "Anúncios que você marcou como Sem interesse. Somente neste dispositivo.",
 "Show again": "Mostrar novamente",
+"Credits timeline": "Cronologia de créditos",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Os créditos ganhos ficam retidos por 14 dias. Cada lote mostra o dia em que pode ser sacado.",
+"{0} credits ready on {1}": "{0} créditos disponíveis em {1}",
+"Nothing is waiting. Credits you earn will show up here.": "Nada em espera. Os créditos que você ganhar aparecerão aqui.",
 };

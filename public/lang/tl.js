@@ -923,4 +923,8 @@ export default {
 "Hidden items": "Mga nakatagong item",
 "Listings you marked Not interested. Only on this device.": "Mga listing na minarkahan mong Hindi interesado. Sa device na ito lang.",
 "Show again": "Ipakita ulit",
+"Credits timeline": "Timeline ng credits",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Ang mga nakuhang credits ay hawak ng 14 na araw. Ipinapakita ng bawat batch ang araw na maaari itong i-cash out.",
+"{0} credits ready on {1}": "{0} credits ang handa sa {1}",
+"Nothing is waiting. Credits you earn will show up here.": "Walang naghihintay. Lalabas dito ang mga credits na kikitain mo.",
 };

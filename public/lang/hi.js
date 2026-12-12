@@ -922,4 +922,8 @@ export default {
 "Hidden items": "छिपाई गई वस्तुएँ",
 "Listings you marked Not interested. Only on this device.": "वे लिस्टिंग जिन्हें आपने रुचि नहीं है के रूप में चिह्नित किया। केवल इसी डिवाइस पर।",
 "Show again": "फिर से दिखाएँ",
+"Credits timeline": "क्रेडिट की समयरेखा",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "कमाए गए क्रेडिट 14 दिन रोके जाते हैं। हर बैच में वह दिन दिखता है जब उसे निकाला जा सकता है।",
+"{0} credits ready on {1}": "{0} क्रेडिट {1} को तैयार",
+"Nothing is waiting. Credits you earn will show up here.": "कुछ भी प्रतीक्षा में नहीं है। आप जो क्रेडिट कमाएँगे वे यहाँ दिखेंगे।",
 };

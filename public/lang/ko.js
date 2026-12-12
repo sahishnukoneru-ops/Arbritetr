@@ -922,4 +922,8 @@ export default {
 "Hidden items": "숨긴 항목",
 "Listings you marked Not interested. Only on this device.": "'관심 없음'으로 표시한 게시물입니다. 이 기기에서만 적용됩니다.",
 "Show again": "다시 표시",
+"Credits timeline": "크레딧 타임라인",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "얻은 크레딧은 14일간 보류됩니다. 각 묶음에 현금화할 수 있는 날짜가 표시됩니다.",
+"{0} credits ready on {1}": "{0} 크레딧은 {1}에 사용 가능",
+"Nothing is waiting. Credits you earn will show up here.": "대기 중인 항목이 없습니다. 얻은 크레딧이 여기에 표시됩니다.",
 };

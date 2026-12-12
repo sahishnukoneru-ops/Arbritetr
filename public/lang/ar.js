@@ -923,4 +923,8 @@ export default {
 "Hidden items": "العناصر المخفية",
 "Listings you marked Not interested. Only on this device.": "الإعلانات التي حددتها بعدم الاهتمام. على هذا الجهاز فقط.",
 "Show again": "إظهار مرة أخرى",
+"Credits timeline": "الجدول الزمني للرصيد",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "يُحتفظ بالرصيد المكتسب 14 يومًا. تعرض كل دفعة اليوم الذي يمكن سحبها فيه.",
+"{0} credits ready on {1}": "{0} رصيد جاهز في {1}",
+"Nothing is waiting. Credits you earn will show up here.": "لا شيء قيد الانتظار. الرصيد الذي تكسبه سيظهر هنا.",
 };

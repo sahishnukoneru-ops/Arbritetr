@@ -922,4 +922,8 @@ export default {
 "Hidden items": "Mục đã ẩn",
 "Listings you marked Not interested. Only on this device.": "Các tin bạn đã đánh dấu Không quan tâm. Chỉ trên thiết bị này.",
 "Show again": "Hiện lại",
+"Credits timeline": "Dòng thời gian tín dụng",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Tín dụng kiếm được bị giữ 14 ngày. Mỗi lô cho biết ngày có thể rút.",
+"{0} credits ready on {1}": "{0} tín dụng sẵn sàng vào {1}",
+"Nothing is waiting. Credits you earn will show up here.": "Chưa có gì đang chờ. Tín dụng bạn kiếm được sẽ hiện ở đây.",
 };

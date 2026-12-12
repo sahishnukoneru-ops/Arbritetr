@@ -923,4 +923,8 @@ export default {
 "Hidden items": "已隐藏的物品",
 "Listings you marked Not interested. Only on this device.": "你标记为“不感兴趣”的商品。仅限此设备。",
 "Show again": "重新显示",
+"Credits timeline": "积分时间线",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "赚取的积分会保留 14 天。每一批都会显示可提现的日期。",
+"{0} credits ready on {1}": "{0} 积分将于 {1} 可用",
+"Nothing is waiting. Credits you earn will show up here.": "没有等待中的积分。你赚到的积分会显示在这里。",
 };

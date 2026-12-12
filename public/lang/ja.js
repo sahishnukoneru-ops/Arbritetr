@@ -923,4 +923,8 @@ export default {
 "Hidden items": "非表示にしたアイテム",
 "Listings you marked Not interested. Only on this device.": "「興味なし」にした出品です。この端末のみ。",
 "Show again": "再表示",
+"Credits timeline": "クレジットのタイムライン",
+"Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "獲得したクレジットは14日間保留されます。各分に、現金化できる日が表示されます。",
+"{0} credits ready on {1}": "{0} クレジットは {1} に利用可能",
+"Nothing is waiting. Credits you earn will show up here.": "保留中のものはありません。獲得したクレジットはここに表示されます。",
 };
