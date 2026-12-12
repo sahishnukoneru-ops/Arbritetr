@@ -969,4 +969,9 @@ export default {
 "You said: On my way.": "Sinabi mo: Papunta na ako.",
 "This only lets {0} know. It does not replace confirming the handoff.": "Ipinapaalam lang nito kay {0}. Hindi nito pinapalitan ang pagkumpirma ng palitan.",
 "Pick On my way or I have arrived.": "Piliin ang Papunta na ako o Nandito na ako.",
+"1 photo": "1 larawan",
+"Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.": "Isang larawan pa lang. Kapag tinanggap na ang palitan, puwede kang humingi ng isa pa sa chat.",
+"Could you send another photo of the item?": "Puwede ka bang magpadala ng isa pang larawan ng item?",
+"What time suits you?": "Anong oras ang bagay sa iyo?",
+"Quick messages": "Mabilis na mensahe",
 };

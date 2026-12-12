@@ -968,4 +968,9 @@ export default {
 "You said: On my way.": "Bạn đã báo: Tôi đang đến.",
 "This only lets {0} know. It does not replace confirming the handoff.": "Việc này chỉ báo cho {0}. Nó không thay thế việc xác nhận bàn giao.",
 "Pick On my way or I have arrived.": "Chọn Tôi đang đến hoặc Tôi đã đến.",
+"1 photo": "1 ảnh",
+"Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.": "Hiện chỉ có một ảnh. Khi trao đổi được chấp nhận, bạn có thể xin thêm ảnh trong cuộc trò chuyện.",
+"Could you send another photo of the item?": "Bạn có thể gửi thêm một ảnh của món đồ không?",
+"What time suits you?": "Bạn tiện giờ nào?",
+"Quick messages": "Tin nhắn nhanh",
 };

@@ -969,4 +969,9 @@ export default {
 "You said: On my way.": "Vous avez dit : Je suis en route.",
 "This only lets {0} know. It does not replace confirming the handoff.": "Cela prévient seulement {0}. Cela ne remplace pas la confirmation de la remise.",
 "Pick On my way or I have arrived.": "Choisissez Je suis en route ou Je suis arrivé.",
+"1 photo": "1 photo",
+"Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.": "Une seule photo pour l’instant. Une fois l’échange accepté, tu peux en demander une autre dans le chat.",
+"Could you send another photo of the item?": "Peux-tu envoyer une autre photo de l’objet ?",
+"What time suits you?": "Quelle heure te convient ?",
+"Quick messages": "Messages rapides",
 };

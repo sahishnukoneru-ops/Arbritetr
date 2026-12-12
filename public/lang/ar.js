@@ -969,4 +969,9 @@ export default {
 "You said: On my way.": "قلت: أنا في الطريق.",
 "This only lets {0} know. It does not replace confirming the handoff.": "هذا يُعلم {0} فقط ولا يغني عن تأكيد التسليم.",
 "Pick On my way or I have arrived.": "اختر أنا في الطريق أو وصلت.",
+"1 photo": "صورة واحدة",
+"Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.": "توجد صورة واحدة فقط حتى الآن. بعد قبول المبادلة يمكنك طلب صورة أخرى في المحادثة.",
+"Could you send another photo of the item?": "هل يمكنك إرسال صورة أخرى للغرض؟",
+"What time suits you?": "ما الوقت المناسب لك؟",
+"Quick messages": "رسائل سريعة",
 };

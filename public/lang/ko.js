@@ -968,4 +968,9 @@ export default {
 "You said: On my way.": "내가 알린 상태: 가는 중이에요.",
 "This only lets {0} know. It does not replace confirming the handoff.": "{0}님에게 알리기만 해요. 인수 확인을 대신하지 않아요.",
 "Pick On my way or I have arrived.": "가는 중이에요 또는 도착했어요를 선택하세요.",
+"1 photo": "사진 1장",
+"Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.": "지금은 사진이 한 장뿐입니다. 교환이 수락되면 채팅에서 다른 사진을 요청할 수 있습니다.",
+"Could you send another photo of the item?": "물건 사진을 한 장 더 보내 주실 수 있나요?",
+"What time suits you?": "몇 시가 편하세요?",
+"Quick messages": "빠른 메시지",
 };

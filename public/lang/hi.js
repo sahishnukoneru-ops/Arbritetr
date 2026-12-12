@@ -968,4 +968,9 @@ export default {
 "You said: On my way.": "आपने कहा: मैं रास्ते में हूँ।",
 "This only lets {0} know. It does not replace confirming the handoff.": "यह सिर्फ़ {0} को बताता है। यह हैंडऑफ़ की पुष्टि की जगह नहीं लेता।",
 "Pick On my way or I have arrived.": "मैं रास्ते में हूँ या मैं पहुँच गया चुनें।",
+"1 photo": "1 फ़ोटो",
+"Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.": "अभी सिर्फ़ एक फ़ोटो है। ट्रेड स्वीकार होने के बाद आप चैट में दूसरी फ़ोटो माँग सकते हैं।",
+"Could you send another photo of the item?": "क्या आप सामान की एक और फ़ोटो भेज सकते हैं?",
+"What time suits you?": "आपके लिए कौन सा समय ठीक रहेगा?",
+"Quick messages": "त्वरित संदेश",
 };

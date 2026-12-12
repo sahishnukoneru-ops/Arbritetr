@@ -969,4 +969,9 @@ export default {
 "You said: On my way.": "你说：我在路上。",
 "This only lets {0} know. It does not replace confirming the handoff.": "这只是通知 {0}，不能代替确认交接。",
 "Pick On my way or I have arrived.": "请选择“我在路上”或“我到了”。",
+"1 photo": "1 张照片",
+"Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.": "目前只有一张照片。交换被接受后，你可以在聊天中请对方再发一张。",
+"Could you send another photo of the item?": "可以再发一张物品的照片吗？",
+"What time suits you?": "你什么时间方便？",
+"Quick messages": "快捷消息",
 };

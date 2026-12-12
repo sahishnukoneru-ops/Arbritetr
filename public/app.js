@@ -267,7 +267,8 @@ function listingCard(l, opts) {
   const fresh = l.created && Date.now() - l.created < 86_400_000;
   const flag = l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : fresh ? 'Just listed' : null;
   const picture = el('div', { class: 'art' }, art(l), flag && el('span', { class: 'flag' }, flag),
-    l.photo_count > 1 && el('span', { class: 'photo-count', title: translate('Photos') }, el('span', { class: 'sr' }, 'Photos'), ` ${l.photo_count}`));
+    l.photo_count > 1 && el('span', { class: 'photo-count', title: translate('Photos') }, el('span', { class: 'sr' }, 'Photos'), ` ${l.photo_count}`),
+    (l.photo_count === 1 || (!l.photo_count && l.photo)) && el('span', { class: 'photo-one' }, '1 photo'));
   const card = el('article', { class: 'listing', 'data-card': true, 'data-id': `listing-${l.id}` },
     el('a', { href: `#/item/${l.id}`, onclick: () => { state.clicked = picture; } },
       picture,
@@ -788,6 +789,7 @@ async function itemPage(id) {
             el('li', {}, 'Used: clear wear or marks, still usable. Check the photos.'))),
         el('p', { class: 'safety-tip' }, 'Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.'),
         el('p', { 'data-user': true, dir: 'auto' }, item.description),
+        !mine && all.length === 1 && el('p', { class: 'meta photo-hint' }, 'Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.'),
         el('div', { class: 'row' }, textButton('Share link', shareListing), state.me && !mine && saveBtn),
         state.me && !mine && el('div', { class: 'row' },
           textButton('Report listing', () => reportDialog('listing', item.id, item.owner_id, item.owner)),
@@ -1107,7 +1109,7 @@ async function counterPage(tradeId) {
 /* ---------- trades ---------- */
 
 // Tap-to-fill openers about a public meetup. They never mention prices or money.
-const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here"];
+const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here", 'Could you send another photo of the item?'];
 // Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
 const offSite = (text) => flagOffApp(text) !== null;
 const FLAG_NOTE = { code: 'Never share a verification code or PIN with anyone, even a trade partner.', move: 'This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.' };

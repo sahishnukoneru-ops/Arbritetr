@@ -969,4 +969,9 @@ export default {
 "You said: On my way.": "あなたは「向かっています」と伝えました。",
 "This only lets {0} know. It does not replace confirming the handoff.": "{0} に知らせるだけです。受け渡しの確認の代わりにはなりません。",
 "Pick On my way or I have arrived.": "「向かっています」か「到着しました」を選んでください。",
+"1 photo": "写真1枚",
+"Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.": "今のところ写真は1枚だけです。交換が承認されたら、チャットで別の写真をお願いできます。",
+"Could you send another photo of the item?": "別の写真を送ってもらえますか？",
+"What time suits you?": "何時なら都合がいいですか？",
+"Quick messages": "クイックメッセージ",
 };

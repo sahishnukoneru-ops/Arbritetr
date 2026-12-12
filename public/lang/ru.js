@@ -970,4 +970,9 @@ export default {
 "You said: On my way.": "Вы сообщили: Я в пути.",
 "This only lets {0} know. It does not replace confirming the handoff.": "Это только уведомляет {0}. Это не заменяет подтверждение передачи.",
 "Pick On my way or I have arrived.": "Выберите «Я в пути» или «Я на месте».",
+"1 photo": "1 фото",
+"Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.": "Пока только одно фото. После принятия обмена можно попросить ещё одно в чате.",
+"Could you send another photo of the item?": "Можете прислать ещё одно фото вещи?",
+"What time suits you?": "Какое время вам подходит?",
+"Quick messages": "Быстрые сообщения",
 };
