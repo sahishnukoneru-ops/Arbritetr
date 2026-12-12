@@ -195,6 +195,37 @@ function agoLine(l) {
   } catch { return null; }
 }
 
+const savedCache = { uid: null, ids: null };
+async function savedIds() {
+  if (!state.me) return null;
+  if (savedCache.uid !== state.me.id || !savedCache.ids) {
+    savedCache.uid = state.me.id;
+    savedCache.ids = api('/saved').then((r) => new Set(r.map((x) => x.id))).catch(() => new Set());
+  }
+  return savedCache.ids;
+}
+function heartButton(l) {
+  let on = false;
+  const btn = el('button', { type: 'button', class: 'heart', 'aria-pressed': 'false', 'aria-label': translate('Save'), title: translate('Save') }, '\u2661');
+  const paint = () => {
+    btn.textContent = on ? '\u2665' : '\u2661';
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', translate(on ? 'Saved' : 'Save'));
+    btn.title = translate(on ? 'Saved' : 'Save');
+  };
+  savedIds().then((ids) => { on = ids.has(l.id); paint(); });
+  btn.addEventListener('click', async (e) => {
+    e.preventDefault(); e.stopPropagation();
+    try {
+      await api(`/listings/${l.id}/save`, { saved: !on });
+      on = !on;
+      (await savedIds())[on ? 'add' : 'delete'](l.id);
+      paint();
+    } catch (err) { toast(err.message, true); }
+  });
+  return btn;
+}
+
 function listingCard(l) {
   const mine = state.me && l.owner_id === state.me.id;
   const fresh = l.created && Date.now() - l.created < 86_400_000;
@@ -209,7 +240,8 @@ function listingCard(l) {
         el('p', { class: 'meta size-line' }, ltr(size(l)), ' · ', cap(l.condition)),
         el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
         agoLine(l),
-      el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))));
+      el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
+    state.me && !mine && l.status !== 'removed' ? heartButton(l) : null);
 }
 const RECENT_KEY = 'swapyard.recent';
 function recentIds() {

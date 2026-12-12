@@ -173,7 +173,9 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 
 /* listing cards */
 .grid { display: grid; gap: var(--s-16); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
-.listing { min-width: 0; }
+.listing { min-width: 0; position: relative; }
+.heart { position: absolute; inset-inline-end: var(--s-8); top: var(--s-8); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 22px; line-height: 1; box-shadow: var(--shadow); cursor: pointer; }
+.heart[aria-pressed="true"] { color: var(--coral); }
 .listing > a, .listing.want { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); text-decoration: none; }
 .listing > a:focus-visible { outline-offset: -3px; }
 .art { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--bg); flex: none; }
