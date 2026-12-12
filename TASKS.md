@@ -10,6 +10,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Accepted-trade screen: "Safe meeting tips" card (bring a friend for heavy items, daylight, never pay or send codes up front) near the Meet at line (public/app.js tradesPage). Public-meetup advice at the moment it matters.
+- Accepted trade: "Report no-show" button that cancels the trade and releases held credits, both sides informed (lib/trades.js, public/app.js). Clean exit when someone does not show.
+- Chat: banner above a message that asks to move off-app or send codes (public/app.js chat render, keyword list in lib). Main scam signs.
+- Hardening: possible first-load race in public/i18n.js (lines ~20-38): de home and item rendered in English at 1.2 s, German at 2.2 s. Reproduce, then render after the language file loads.
 - Home search: "Recent searches" list of the last 5 queries in localStorage with try/catch and a Clear link (public/app.js home). One-tap repeat searches on a phone.
 - Follow a trader: "Follow" on trader/item page and a "New from people you follow" row on Home, private list, open listings only (lib/market.js, public/app.js). Brings traders back for new spare materials.
 - Away mode: toggle on My listings that hides your open listings and shows "Away" on your profile; open trades unaffected (lib/market.js, public/app.js minePage). Stops offers you cannot answer.
