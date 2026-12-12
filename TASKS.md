@@ -10,6 +10,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Trade page: "Share trade status" button copies a neutral line (spot, date, items, accepted), no phone or address (public/app.js tradesPage, 1-2 keys). Lets a trader tell a friend where they will be.
+- Item page: "Ask for another photo" preset chat message on single-photo listings plus a muted "1 photo" tag on the card (public/app.js listingCard, itemPage; QUICK_MESSAGES in lib/market.js). Buyers ask without typing.
+- Offer page: "Their recent swaps" line on the owner mini-profile, e.g. count and last date, hidden under 1 trade (lib/market.js profile, public/app.js offerPage). Shows whether the other side is active.
+- Home: "Within walking distance" quick chip (2 km / 1 mile) using existing device location, hidden when location is unknown (public/app.js home). Short handoffs to a public spot.
 - Accepted-trade screen: "Safe meeting tips" card (bring a friend for heavy items, daylight, never pay or send codes up front) near the Meet at line (public/app.js tradesPage). Public-meetup advice at the moment it matters.
 - Accepted trade: "Report no-show" button that cancels the trade and releases held credits, both sides informed (lib/trades.js, public/app.js). Clean exit when someone does not show.
 - Chat: banner above a message that asks to move off-app or send codes (public/app.js chat render, keyword list in lib). Main scam signs.
