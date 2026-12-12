@@ -957,4 +957,8 @@ export default {
 "Your offer": "Ваше предложение",
 "Their item": "Их вещь",
 "Listed at {0}": "Указано {0}",
+"How credits are held and released": "Как кредиты удерживаются и освобождаются",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Бесплатные кредиты (стартовые и подарочные) можно тратить, но нельзя выводить.",
+"Credits earned from purchased credits wait 14 days, then they are released.": "Кредиты, заработанные с купленных кредитов, ждут 14 дней, затем освобождаются.",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Освобождённые кредиты можно вывести по тому же курсу без комиссии. Только для тех, кому 18 и больше.",
 };

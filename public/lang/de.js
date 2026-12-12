@@ -763,7 +763,7 @@ export default {
 "Cash out now? The money is sent to your bank through Stripe and this cannot be undone.": "Jetzt auszahlen? Das Geld wird über Stripe an deine Bank geschickt und das lässt sich nicht rückgängig machen.",
 "Cash-out sent.": "Auszahlung gesendet.",
 "Cash out": "Auszahlen",
-"Wallet": "Wallet",
+"Wallet": "Guthaben",
 "You pay through Stripe. It shows the price in your own currency when it can. SwapYard never sees your card.": "Du bezahlst über Stripe. Dort siehst du den Preis in deiner eigenen Währung, wenn das möglich ist. SwapYard sieht deine Karte nie.",
 "Demo mode: these buttons add test credits and take no money.": "Demo-Modus: Diese Buttons fügen Test-Credits hinzu und buchen kein Geld ab.",
 "Card payments are not switched on yet.": "Kartenzahlungen sind noch nicht aktiviert.",
@@ -956,4 +956,8 @@ export default {
 "Your offer": "Dein Angebot",
 "Their item": "Ihr Artikel",
 "Listed at {0}": "Angesetzt mit {0}",
+"How credits are held and released": "Wie Credits gehalten und freigegeben werden",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Gratis-Credits (die Start-Credits und Geschenke) kannst du ausgeben, aber nie auszahlen.",
+"Credits earned from purchased credits wait 14 days, then they are released.": "Credits, die du mit gekauften Credits verdienst, warten 14 Tage und werden dann freigegeben.",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Freigegebene Credits können zum gleichen Kurs ohne Gebühr ausgezahlt werden. Nur ab 18 Jahren.",
 };

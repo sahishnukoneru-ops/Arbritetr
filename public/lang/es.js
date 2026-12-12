@@ -955,4 +955,8 @@ export default {
 "Your offer": "Tu oferta",
 "Their item": "Su artículo",
 "Listed at {0}": "Publicado en {0}",
+"How credits are held and released": "Cómo se retienen y liberan los créditos",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Los créditos gratis (los iniciales y los regalos) se pueden gastar, pero nunca retirar.",
+"Credits earned from purchased credits wait 14 days, then they are released.": "Los créditos ganados con créditos comprados esperan 14 días y luego se liberan.",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Los créditos liberados se pueden retirar a la misma tarifa y sin comisión. Solo para mayores de 18.",
 };

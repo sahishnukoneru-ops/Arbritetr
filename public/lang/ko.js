@@ -955,4 +955,8 @@ export default {
 "Your offer": "내 제안",
 "Their item": "상대방 물건",
 "Listed at {0}": "등록가 {0}",
+"How credits are held and released": "크레딧이 보류되고 해제되는 방식",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "무료 크레딧(처음 받은 크레딧과 선물)은 쓸 수 있지만 현금으로 바꿀 수 없습니다.",
+"Credits earned from purchased credits wait 14 days, then they are released.": "구매한 크레딧으로 번 크레딧은 14일을 기다린 뒤 해제됩니다.",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "해제된 크레딧은 같은 비율로 수수료 없이 현금화할 수 있습니다. 18세 이상만 가능합니다.",
 };

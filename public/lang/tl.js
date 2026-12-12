@@ -956,4 +956,8 @@ export default {
 "Your offer": "Iyong alok",
 "Their item": "Kanilang item",
 "Listed at {0}": "Nakalista sa {0}",
+"How credits are held and released": "Paano hinahawakan at inilalabas ang mga credit",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Ang mga libreng credit (panimula at regalo) ay magagamit pero hindi kailanman maca-cash out.",
+"Credits earned from purchased credits wait 14 days, then they are released.": "Ang mga credit na kinita mula sa nabiling credit ay naghihintay ng 14 na araw bago ilabas.",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Ang mga nailabas na credit ay maaaring i-cash out sa parehong rate nang walang bayad. 18 pataas lamang.",
 };

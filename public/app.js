@@ -1450,6 +1450,7 @@ async function walletPage() {
     ];
   }
 
+  const isNew = w.history.length === 0 && !w.bought && !w.earnedWaiting && !w.cashable;
   return [
     heading('Wallet', translate(`1 credit is worth ${money(w.rate.creditCents)}, whether you buy or cash out.`)),
     el('div', { class: 'stats' },

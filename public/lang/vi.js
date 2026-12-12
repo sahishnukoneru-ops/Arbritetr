@@ -955,4 +955,8 @@ export default {
 "Your offer": "Đề nghị của bạn",
 "Their item": "Món đồ của họ",
 "Listed at {0}": "Niêm yết {0}",
+"How credits are held and released": "Cách tín dụng được giữ và giải phóng",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Tín dụng miễn phí (tín dụng ban đầu và quà tặng) có thể dùng nhưng không bao giờ rút được.",
+"Credits earned from purchased credits wait 14 days, then they are released.": "Tín dụng kiếm được từ tín dụng đã mua phải chờ 14 ngày rồi mới được giải phóng.",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Tín dụng đã giải phóng có thể rút với cùng tỷ giá, không mất phí. Chỉ dành cho người từ 18 tuổi.",
 };

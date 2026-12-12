@@ -956,4 +956,8 @@ export default {
 "Your offer": "あなたのオファー",
 "Their item": "相手のアイテム",
 "Listed at {0}": "掲載価格 {0}",
+"How credits are held and released": "クレジットの保留と解放のしくみ",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "無料クレジット（最初にもらった分とギフト）は使えますが、現金化はできません。",
+"Credits earned from purchased credits wait 14 days, then they are released.": "購入したクレジットで得たクレジットは14日間待ってから解放されます。",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "解放されたクレジットは同じレートで手数料なしに現金化できます。18歳以上のみ。",
 };

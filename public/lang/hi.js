@@ -955,4 +955,8 @@ export default {
 "Your offer": "आपका प्रस्ताव",
 "Their item": "उनकी वस्तु",
 "Listed at {0}": "सूचीबद्ध मूल्य {0}",
+"How credits are held and released": "क्रेडिट कैसे रोके और जारी किए जाते हैं",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "मुफ़्त क्रेडिट (शुरुआती और उपहार) खर्च किए जा सकते हैं, पर कभी निकाले नहीं जा सकते।",
+"Credits earned from purchased credits wait 14 days, then they are released.": "खरीदे गए क्रेडिट से कमाए क्रेडिट 14 दिन रुकते हैं, फिर जारी हो जाते हैं।",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "जारी किए गए क्रेडिट उसी दर पर बिना शुल्क निकाले जा सकते हैं। केवल 18 वर्ष या अधिक उम्र वालों के लिए।",
 };

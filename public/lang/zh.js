@@ -956,4 +956,8 @@ export default {
 "Your offer": "你的报价",
 "Their item": "对方的物品",
 "Listed at {0}": "标价 {0}",
+"How credits are held and released": "积分如何被冻结和释放",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "免费积分（初始积分和赠送积分）可以花掉，但永远不能提现。",
+"Credits earned from purchased credits wait 14 days, then they are released.": "用购买的积分赚到的积分要等 14 天才会释放。",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "已释放的积分可按相同汇率提现，不收手续费。仅限 18 岁及以上。",
 };

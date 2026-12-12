@@ -956,4 +956,8 @@ export default {
 "Your offer": "عرضك",
 "Their item": "غرضهم",
 "Listed at {0}": "السعر المعروض {0}",
+"How credits are held and released": "كيف تُحجز الأرصدة وتُحرَّر",
+"Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "يمكن إنفاق الأرصدة المجانية (الأرصدة الأولى والهدايا) لكن لا يمكن سحبها أبدًا.",
+"Credits earned from purchased credits wait 14 days, then they are released.": "الأرصدة المكتسبة من أرصدة مشتراة تنتظر 14 يومًا ثم تُحرَّر.",
+"Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "يمكن سحب الأرصدة المحرَّرة بالسعر نفسه وبلا رسوم. لمن بلغ 18 عامًا فأكثر فقط.",
 };
