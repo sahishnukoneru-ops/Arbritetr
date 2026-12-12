@@ -113,6 +113,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page and trader page: optional "I can chat in" language chips from the 12 supported languages (lib/market.js, public/app.js, 1-2 keys). Helps pick partners you can talk to.
 - My listings: private "Seen by N people" count per open listing, count only, one per signed-in user (lib/market.js, public/app.js minePage).
 
+- BUG (found Dec 12 at 375px, signed in): quick-message preset chips on an accepted trade are one nowrap pill wider than the card, page scrolls sideways (scrollWidth 524 en, 573 de); give `.presets .btn` `white-space: normal; max-width: 100%` (public/app.js ~1011, public/style.css).
+- BUG (Dec 12, signed in, 375px): header credits pill wraps letter by letter ("Sa / m · 5 credits") and "List an item" is clipped in en, de, ar (drawShell in public/app.js, `.credits` public/style.css:58). Dev A's header fix was checked signed out only.
+- Check in Arabic: trade step bar order on an accepted trade (public/app.js tradesPage); not confirmed as a bug.
+- Header on phone: collapse to wordmark plus a menu button with the credits pill inside (public/app.js drawShell, public/style.css).
+- Test: scan key pages at 375px for scrollWidth > clientWidth (test/ with Playwright if available, else a manual script).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
