@@ -334,7 +334,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   .site-head nav a[aria-current] { background: var(--indigo-tint); }
   .site-head nav .nav-line { top: -3px; bottom: auto; } /* motion.css underline sits on the tab's top edge */
   /* language, sign in and list-an-item share one compact row under the logo */
-  .site-head .account { grid-column: 1 / -1; order: 1; flex-wrap: nowrap; justify-content: flex-start; gap: var(--s-8); min-width: 0; }
+  .site-head .account { grid-column: 1 / -1; order: 1; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-8); min-width: 0; }
   .site-head .account .lang-picker { flex: 0 1 auto; min-width: 0; max-width: 30%; min-height: 40px; text-overflow: ellipsis; }
   .site-head .account .btn { flex: 0 1 auto; min-width: 0; min-height: 40px; padding: 0 var(--s-8); font-size: var(--t-13); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .site-head .account .btn.hot { flex: 1 0 auto; } /* the main action is never clipped */
@@ -347,6 +347,9 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
     linear-gradient(to left, rgba(26, 24, 48, .16), transparent) right / 20px 100% no-repeat scroll,
     var(--surface); }
   .site-head .account .text-btn { margin: 0; }
+  /* signed in: the pill keeps one line, and the row wraps instead of squeezing it */
+  .site-head .account .credits { flex: 0 1 auto; min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
+  .site-head .account .credits .coin { vertical-align: middle; margin-inline-end: var(--s-4); }
   .credits { display: none; }
   #toast { bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + var(--s-12)); }
 
@@ -385,6 +388,9 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .match .art > * { width: 100%; height: 100%; object-fit: cover; display: block; }
 .match em { color: var(--muted); font-style: normal; }
 .presets { margin-bottom: var(--s-16); }
+.presets .btn { white-space: normal; max-width: 100%; height: auto; padding-block: var(--s-8); text-align: center; }
+.presets .btn-label { height: auto; min-height: 22px; }
+.presets .roll { white-space: normal; }
 .pieces { display: grid; gap: var(--s-16); }
 .piece { border-bottom: 1px solid var(--line); padding-bottom: var(--s-12); }
 .teacher-join { margin-bottom: var(--s-24); }
