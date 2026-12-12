@@ -182,6 +182,26 @@ test('admin sees chat only for reported trades and a ban refunds', async (t) => 
   assert.equal((await riley('/trades')).status, 401);
 });
 
+test('wanted ad size tolerance widens the match only by the chosen percent', async (t) => {
+  const item = { material: 'wood', length: 12, width: 8 };
+  const need = { material: 'wood', length: 12, width: 8 };
+  assert.ok(fits(item, need));
+  assert.ok(fits(item, { ...need, tolerance: 0 }));
+  assert.ok(!fits(item, { ...need, length: 13 }));
+  assert.ok(fits(item, { ...need, length: 13, tolerance: 10 }));
+  assert.ok(!fits(item, { ...need, length: 17, width: 11, tolerance: 25 }));
+  assert.ok(fits(item, { ...need, length: 17, width: 11, tolerance: 50 }));
+  assert.ok(!fits(item, { ...need, length: 13, tolerance: 7 }));
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  assert.equal((await sam('/needs', { material: 'wood', length: 5, tolerance: 33 })).status, 400);
+  assert.equal((await sam('/needs', { material: 'wood', length: 5, tolerance: 25 })).status, 200);
+  assert.equal((await sam('/needs', { material: 'wood', length: 6 })).status, 200);
+  const mine = (await sam('/needs')).data.filter((n) => n.note === '' || n.length === 5 || n.length === 6);
+  assert.ok(mine.some((n) => n.length === 5 && n.tolerance === 25));
+  assert.ok(mine.some((n) => n.length === 6 && n.tolerance === 0));
+});
+
 test('fit matching allows rotation and checks thickness', () => {
   const item = { material: 'wood', length: 12, width: 8, thickness: 0.5 };
   assert.ok(fits(item, { material: 'wood', length: 7, width: 11 }));

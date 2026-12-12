@@ -469,3 +469,10 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .offer-chip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin: 0 0 var(--s-12); }
 .offer-chip .chip { cursor: default; }
 .recent .listing { flex: 0 0 190px; }
+
+/* Offer page: read-the-size-and-condition tick boxes */
+.read-checks { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.read-checks legend { padding: 0; font-weight: 600; margin-bottom: 4px; }
+.read-checks .check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.read-checks input[type=checkbox] { width: 22px; height: 22px; flex: none; accent-color: currentColor; }
+.read-checks input[type=checkbox]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

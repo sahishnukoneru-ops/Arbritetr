@@ -645,7 +645,7 @@ async function itemPage(id) {
         optionsBox),
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', ltr(size(item))), spec('Condition', cap(item.condition)),
-          spec('Weight', [weightText(item.pounds), ' ', '(estimate)'])),
+          spec('Weight', [el('bdi', { dir: 'ltr' }, weightText(item.pounds)), ' ', '(estimate)'])),
         el('details', { class: 'condition-guide' }, el('summary', {}, 'Condition guide'),
           el('ul', {},
             el('li', {}, 'New: unused, still in its original state.'),
@@ -860,7 +860,7 @@ async function wantedPage() {
   if (!state.me) return needSignIn();
   const list = await api('/needs');
   const post = form('sheet fields', (d) => run(() => api('/needs', d), 'Wanted ad posted.'),
-    ...dimensionFields(), field('Note', 'note', { maxlength: 200 }), el('div', { class: 'wide' }, submit('Post wanted ad')));
+    ...dimensionFields(), select('Flexible on size', 'tolerance', [['0', 'Exact size'], ['10', 'Up to 10% smaller'], ['25', 'Up to 25% smaller'], ['50', 'Up to 50% smaller']]), field('Note', 'note', { maxlength: 200 }), el('div', { class: 'wide' }, submit('Post wanted ad')));
   const postBox = el('details', { class: 'want-post' }, el('summary', {}, 'Post a wanted ad'), post);
   return [
     heading('Wanted', 'Say what you need. We show which listings can be cut to fit.'),
@@ -871,6 +871,7 @@ async function wantedPage() {
       return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` }, picture,
         el('h3', {}, own ? `You need ${materialWord(n.material)}` : `${n.owner} needs ${materialWord(n.material)}`),
         el('p', { class: 'meta' }, el('bdi', { dir: 'ltr' }, size(n))),
+        n.tolerance > 0 && el('p', { class: 'meta' }, fill('Flexible on size: up to {0}% smaller', n.tolerance)),
         el('p', { 'data-user': true, dir: 'auto' }, n.note),
         own ? [
           el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
@@ -906,6 +907,16 @@ async function offerPage(needId) {
   const fitting = new Set(need.matches.map((m) => m.id));
   const mine = own.filter((l) => l.status === 'open');
   const available = theirs.filter((l) => l.status === 'open');
+  const sendOffer = submit('Send offer', 'main');
+  // Both boxes must be ticked before Send works. This only asks for a quick read; both sides still accept and confirm later.
+  const readChecks = () => el('fieldset', { class: 'read-checks' },
+    el('legend', {}, 'Before you send'),
+    ['I have read the size', 'I have read the condition'].map((text) => el('label', { class: 'check' },
+      el('input', { type: 'checkbox', onchange: (e) => {
+        const boxes = [...e.target.closest('fieldset').querySelectorAll('input[type=checkbox]')];
+        sendOffer.disabled = !boxes.every((b) => b.checked);
+      } }), el('span', {}, text))));
+  sendOffer.disabled = true;
   const offer = form('offer sheet', (d) => run(
     () => api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: creditsFrom(d), spot: d.spot }),
     'Offer sent.', '#/trades'),
@@ -916,7 +927,8 @@ async function offerPage(needId) {
   creditChoice(),
   spotPicker(),
   el('p', { class: 'note bring' }, el('b', {}, 'What to bring'), ' ', BRING[need.material] ?? BRING.other),
-  submit('Send offer', 'main'));
+  readChecks(),
+  sendOffer);
   return [
     heading(`Offer to ${need.owner}`, `They need ${materialWord(need.material)}, ${size(need)}.`),
     liveSummary(offer, (d) => ({ give: titleOf(mine, d.give), get: titleOf(available, d.want), credits: creditsFrom(d) })),
@@ -1028,7 +1040,8 @@ async function tradeRow(t) {
 }
 
 // One plain line saying whose move it is, from the existing status. It changes no rules.
-function nextStep(t, mineTurn, confirmed, them) {
+function nextStep(t, mineTurn, confirmed, name) {
+  const them = String(name).replace(/\.+$/, ''); // "Riley C." would otherwise end the sentence with two periods
   if (t.status === 'pending') return mineTurn ? 'Next step for you: accept, counter or decline this offer.' : `Next step: wait for ${them} to accept, counter or decline.`;
   if (t.status === 'accepted') return confirmed ? `Next step: wait for ${them} to confirm too.` : `Next step for you: meet ${them} at the public spot, check the item, then confirm.`;
   if (t.status === 'completed' && !t.myRating) return `Next step for you: rate ${them}.`;
