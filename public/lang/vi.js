@@ -922,4 +922,11 @@ export default {
 "Hidden items": "Mục đã ẩn",
 "Listings you marked Not interested. Only on this device.": "Các tin bạn đã đánh dấu Không quan tâm. Chỉ trên thiết bị này.",
 "Show again": "Hiện lại",
+"Away mode": "Chế độ vắng mặt",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "Ẩn các tin đang mở của bạn khỏi Trang chủ khi bạn vắng mặt. Các giao dịch đã bắt đầu vẫn tiếp tục.",
+"Away mode is on": "Chế độ vắng mặt đang bật",
+"Away mode is off": "Chế độ vắng mặt đã tắt",
+"Turn on away mode": "Bật chế độ vắng mặt",
+"Turn off away mode": "Tắt chế độ vắng mặt",
+"Away": "Vắng mặt",
 };

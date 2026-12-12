@@ -923,4 +923,11 @@ export default {
 "Hidden items": "العناصر المخفية",
 "Listings you marked Not interested. Only on this device.": "الإعلانات التي حددتها بعدم الاهتمام. على هذا الجهاز فقط.",
 "Show again": "إظهار مرة أخرى",
+"Away mode": "وضع الغياب",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "أخفِ إعلاناتك المفتوحة من الصفحة الرئيسية أثناء غيابك. تستمر عمليات التبادل التي بدأت بالفعل.",
+"Away mode is on": "وضع الغياب قيد التشغيل",
+"Away mode is off": "وضع الغياب متوقف",
+"Turn on away mode": "تشغيل وضع الغياب",
+"Turn off away mode": "إيقاف وضع الغياب",
+"Away": "غائب",
 };

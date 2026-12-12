@@ -923,4 +923,11 @@ export default {
 "Hidden items": "Ausgeblendete Artikel",
 "Listings you marked Not interested. Only on this device.": "Anzeigen, die du als Nicht interessiert markiert hast. Nur auf diesem Gerät.",
 "Show again": "Wieder anzeigen",
+"Away mode": "Abwesenheitsmodus",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "Blende deine offenen Anzeigen auf der Startseite aus, solange du weg bist. Bereits begonnene Tausche laufen weiter.",
+"Away mode is on": "Abwesenheitsmodus ist an",
+"Away mode is off": "Abwesenheitsmodus ist aus",
+"Turn on away mode": "Abwesenheitsmodus einschalten",
+"Turn off away mode": "Abwesenheitsmodus ausschalten",
+"Away": "Abwesend",
 };

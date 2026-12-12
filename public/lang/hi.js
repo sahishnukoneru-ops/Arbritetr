@@ -922,4 +922,11 @@ export default {
 "Hidden items": "छिपाई गई वस्तुएँ",
 "Listings you marked Not interested. Only on this device.": "वे लिस्टिंग जिन्हें आपने रुचि नहीं है के रूप में चिह्नित किया। केवल इसी डिवाइस पर।",
 "Show again": "फिर से दिखाएँ",
+"Away mode": "अनुपस्थिति मोड",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "आपके बाहर रहने के दौरान होम से आपकी खुली लिस्टिंग छिपाएँ। शुरू हो चुके अदला-बदली जारी रहते हैं।",
+"Away mode is on": "अनुपस्थिति मोड चालू है",
+"Away mode is off": "अनुपस्थिति मोड बंद है",
+"Turn on away mode": "अनुपस्थिति मोड चालू करें",
+"Turn off away mode": "अनुपस्थिति मोड बंद करें",
+"Away": "अनुपस्थित",
 };

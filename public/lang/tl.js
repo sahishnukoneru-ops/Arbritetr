@@ -923,4 +923,11 @@ export default {
 "Hidden items": "Mga nakatagong item",
 "Listings you marked Not interested. Only on this device.": "Mga listing na minarkahan mong Hindi interesado. Sa device na ito lang.",
 "Show again": "Ipakita ulit",
+"Away mode": "Away mode",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "Itago ang iyong mga bukas na listing sa Home habang wala ka. Magpapatuloy ang mga trade na nasimulan na.",
+"Away mode is on": "Naka-on ang away mode",
+"Away mode is off": "Naka-off ang away mode",
+"Turn on away mode": "I-on ang away mode",
+"Turn off away mode": "I-off ang away mode",
+"Away": "Wala",
 };

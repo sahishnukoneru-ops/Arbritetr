@@ -923,4 +923,11 @@ export default {
 "Hidden items": "已隐藏的物品",
 "Listings you marked Not interested. Only on this device.": "你标记为“不感兴趣”的商品。仅限此设备。",
 "Show again": "重新显示",
+"Away mode": "离开模式",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "你不在时，在首页隐藏你正在发布的物品。已开始的交换不受影响。",
+"Away mode is on": "离开模式已开启",
+"Away mode is off": "离开模式已关闭",
+"Turn on away mode": "开启离开模式",
+"Turn off away mode": "关闭离开模式",
+"Away": "离开中",
 };

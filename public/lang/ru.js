@@ -924,4 +924,11 @@ export default {
 "Hidden items": "Скрытые объявления",
 "Listings you marked Not interested. Only on this device.": "Объявления, которые вы отметили как «Не интересно». Только на этом устройстве.",
 "Show again": "Показать снова",
+"Away mode": "Режим «Не в сети»",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "Скрывает ваши открытые объявления на главной, пока вас нет. Уже начатые обмены продолжаются.",
+"Away mode is on": "Режим «Не в сети» включён",
+"Away mode is off": "Режим «Не в сети» выключен",
+"Turn on away mode": "Включить режим «Не в сети»",
+"Turn off away mode": "Выключить режим «Не в сети»",
+"Away": "Не в сети",
 };

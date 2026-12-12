@@ -923,4 +923,11 @@ export default {
 "Hidden items": "非表示にしたアイテム",
 "Listings you marked Not interested. Only on this device.": "「興味なし」にした出品です。この端末のみ。",
 "Show again": "再表示",
+"Away mode": "不在モード",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "不在の間、公開中の出品をホームで非表示にします。すでに始まった交換はそのまま続きます。",
+"Away mode is on": "不在モードはオンです",
+"Away mode is off": "不在モードはオフです",
+"Turn on away mode": "不在モードをオンにする",
+"Turn off away mode": "不在モードをオフにする",
+"Away": "不在",
 };

@@ -922,4 +922,11 @@ export default {
 "Hidden items": "숨긴 항목",
 "Listings you marked Not interested. Only on this device.": "'관심 없음'으로 표시한 게시물입니다. 이 기기에서만 적용됩니다.",
 "Show again": "다시 표시",
+"Away mode": "부재 모드",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "자리를 비운 동안 공개 중인 등록 물품을 홈에서 숨깁니다. 이미 시작한 교환은 그대로 진행됩니다.",
+"Away mode is on": "부재 모드가 켜졌습니다",
+"Away mode is off": "부재 모드가 꺼졌습니다",
+"Turn on away mode": "부재 모드 켜기",
+"Turn off away mode": "부재 모드 끄기",
+"Away": "부재 중",
 };
