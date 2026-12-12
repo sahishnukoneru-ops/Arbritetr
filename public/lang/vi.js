@@ -897,4 +897,7 @@ export default {
 "Block this trader": "Chặn người này",
 "this trader": "người này",
 "Only the person who made the offer can withdraw it.": "Chỉ người đã gửi đề nghị mới có thể rút lại.",
+"Not interested": "Không quan tâm",
+"Hidden. Only on this device.": "Đã ẩn. Chỉ trên thiết bị này.",
+"Undo": "Hoàn tác",
 };

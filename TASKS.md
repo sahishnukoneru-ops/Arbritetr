@@ -10,16 +10,17 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Trade page: "Withdraw offer" button on an unanswered offer, only before anyone accepts (public/app.js tradesPage, lib/market.js). Undo a mistaken offer without a dispute.
-- Home cards: "Not interested" x hiding a listing in this browser, ids in localStorage with try/catch, plus Undo (public/app.js listingCard). Fresher feed.
-- Report dialog: after sending, offer "Block this trader" as one tap (public/app.js report dialog, 2 keys). Next safety step at the right moment.
+- Home search: "Recent searches" list of the last 5 queries in localStorage with try/catch and a Clear link (public/app.js home). One-tap repeat searches on a phone.
+- Follow a trader: "Follow" on trader/item page and a "New from people you follow" row on Home, private list, open listings only (lib/market.js, public/app.js). Brings traders back for new spare materials.
+- Away mode: toggle on My listings that hides your open listings and shows "Away" on your profile; open trades unaffected (lib/market.js, public/app.js minePage). Stops offers you cannot answer.
+- After a completed trade, 3 preset thanks chips (Easy handoff, Item as described, Great swapping) shown as counts on the trader page, no free text (lib/market.js, public/app.js). Positive cue beside star ratings.
+- Offline banner: online/offline events show a thin bar "You are offline, changes are not saved" plus announce() (public/app.js, public/style.css, 2 keys). Avoids lost offers on weak signal.
+- Own listings: "Still available?" renew-or-close prompt after 30 days idle, hide from Home until renewed (lib/market.js, public/app.js minePage). Fewer dead listings.
 - Trader page: "Usually meets at" line from the most-used public spots in completed trades, spot names only, hidden under 2 trades (lib/market.js, public/app.js).
-- Arabic cards: dimensions line can lose its leading dot (bidi); wrap in ltr()/bdi (public/app.js listingCard ~232).
 - Photo viewer: double-tap/pinch zoom (public/app.js viewer, public/style.css). Lets a trader judge detail before meeting.
 - Trade page: "Save a record of the listing" snapshot of title, photos, size and condition at acceptance (lib/market.js, public/app.js tradesPage). Proof of what was agreed.
 - Item page: dismissible "How trading works in 3 steps" strip, dismissal in localStorage with try/catch (public/app.js itemPage). Fewer abandoned first trades.
 - New-account empty Trades and Wanted pages: 3-card "Start here" with one action each (public/app.js tradesPage, wantedPage).
-- Report dialog: one-tap reason "Asks to chat or pay outside the app" (public/app.js, 1 key in 12 languages). Off-platform contact is the main scam route.
 - Wallet: "Credits timeline" of purchases and 14-day pending earnings with release dates, per PAYMENTS.md (public/app.js walletPage).
 - Hardening: public/i18n.js lang import falls back silently to English on failure; retry once and re-translate.
 - Offer page: "Swap value balance" bar comparing credits on both sides with a gentle "This looks uneven" nudge, never blocking (public/app.js offerPage, public/style.css). Credits only.
@@ -118,6 +119,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 12: Withdraw offer is now proposer-only and only while pending (POST /api/trades/:id/withdraw, lib/trades.js; test added; the old button used the generic decline route). Not rendered in a browser.
+- Dec 12: Report dialog gets the reason "Asks to chat or pay outside the app" and, after sending, a one-tap "Block this trader" (5 keys in 12 languages, machine translated). Not rendered in a browser; wanted-ad and listing report paths not exercised.
+- Dec 12: Home cards "Not interested" x with Undo toast, hidden ids in localStorage (try/catch, memory fallback; 3 keys in 12 languages). Checked in headless Chromium at 375px with mocked listings: hide and undo work, no overflow or console errors. Not checked: reload persistence, RTL, real data. The Arabic card dimensions bidi item was already handled by ltr().
 - Item page "More from this trader" row (other open listings of the same trader, signed in only; 1 phrase in 12 languages, machine-written). Checked in headless Chromium at 375px in English: row shows 7 cards, hidden on own listing, no overflow or errors. Not checked: Arabic, German, trader with no other listings.
 - Accessibility CSS: scroll-padding so focused items clear the sticky header and bottom bar, focus halo on dark buttons, forced-colors ring. Not viewed in a browser; contrast not measured.
 - Wanted ads "Flexible on size" (exact, 10, 25, 50 percent smaller): `needs.tolerance`, `fits()` in lib/market.js, form select and ad line in wantedPage; test added. Not viewed in a browser; translations machine-written.

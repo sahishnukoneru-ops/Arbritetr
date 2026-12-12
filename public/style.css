@@ -482,3 +482,8 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 
 /* More from this trader (item page) */
 .more-trader { margin-top: 2rem; }
+
+.listing { position: relative; }
+.dismiss { position: absolute; right: var(--s-8); bottom: var(--s-8); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, var(--ink)); font-size: 20px; line-height: 1; cursor: pointer; }
+.dismiss:hover { background: var(--surface); color: var(--ink); }
+#toast .undo { margin-inline-start: var(--s-8); padding: var(--s-4) var(--s-8); border: 1px solid currentColor; border-radius: var(--r-card); background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }

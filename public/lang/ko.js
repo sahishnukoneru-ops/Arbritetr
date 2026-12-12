@@ -897,4 +897,7 @@ export default {
 "Block this trader": "이 사용자 차단",
 "this trader": "이 사용자",
 "Only the person who made the offer can withdraw it.": "제안한 사람만 철회할 수 있습니다.",
+"Not interested": "관심 없음",
+"Hidden. Only on this device.": "숨겼습니다. 이 기기에서만 적용됩니다.",
+"Undo": "실행 취소",
 };

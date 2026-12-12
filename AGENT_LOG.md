@@ -217,3 +217,8 @@ Newest first.
 - Researcher 1: 6 new marketplace ideas added to Ideas. Researcher 2: Chromium QA at 375px in de and ar (home, item, trader, mine, viewer): no overflow or console errors; found Arabic photo viewer arrow keys reversed. Did not view the home card grid, sort buttons or saved items in de/ar.
 - Developers 1-3 (Sell checklist, Meeting spots, More from trader) worked from a copy of main, not agent/next, and all three items were already built on agent/next, so their diffs were discarded. Lesson: Ideas list still showed built items.
 - Lead fixed the Arabic viewer arrow keys (see Done). Not re-run in a browser.
+
+## 2026-12-12 (run 2, full team)
+- Researcher 1: 6 ideas added from knowledge of marketplaces; it did no web search and no Chromium check. Researcher 2 (Chromium QA, 3 ideas): had not reported when this was written.
+- Dev 1: report reason + block after report. Dev 2: proposer-only withdraw route with test. Dev 3: Not interested x with Undo (checked at 375px with mocked data); Arabic bidi item was already fixed. Lead merged the three diffs (i18n key files conflicted by appending, resolved by keeping both), `npm test` 54/54, i18n check 901 keys, 0 problems on Node 22.23.5.
+- Not viewed: new report dialog and withdraw button in a browser; Arabic/German for any of these.

@@ -898,4 +898,7 @@ export default {
 "Block this trader": "I-block ang trader na ito",
 "this trader": "ang trader na ito",
 "Only the person who made the offer can withdraw it.": "Ang gumawa lang ng alok ang puwedeng umatras nito.",
+"Not interested": "Hindi interesado",
+"Hidden. Only on this device.": "Nakatago. Sa device na ito lang.",
+"Undo": "I-undo",
 };

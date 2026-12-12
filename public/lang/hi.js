@@ -897,4 +897,7 @@ export default {
 "Block this trader": "इस ट्रेडर को ब्लॉक करें",
 "this trader": "यह ट्रेडर",
 "Only the person who made the offer can withdraw it.": "केवल प्रस्ताव भेजने वाला ही उसे वापस ले सकता है।",
+"Not interested": "रुचि नहीं है",
+"Hidden. Only on this device.": "छिपाया गया। केवल इस डिवाइस पर।",
+"Undo": "पूर्ववत करें",
 };

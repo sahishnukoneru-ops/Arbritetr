@@ -226,13 +226,37 @@ function heartButton(l) {
   return btn;
 }
 
-function listingCard(l) {
+const HIDDEN_KEY = 'swapyard.hidden';
+const hiddenNow = new Set();
+function hiddenIds() {
+  try {
+    const v = JSON.parse(localStorage.getItem(HIDDEN_KEY) || '[]');
+    if (Array.isArray(v)) v.forEach((x) => hiddenNow.add(String(x)));
+  } catch { /* storage unavailable */ }
+  return hiddenNow;
+}
+function setHidden(id, hide) {
+  hiddenNow[hide ? 'add' : 'delete'](String(id));
+  try { localStorage.setItem(HIDDEN_KEY, JSON.stringify([...hiddenNow].slice(-200))); } catch { /* storage unavailable */ }
+}
+function notInterested(l, card, onUndo) {
+  return el('button', { type: 'button', class: 'dismiss', 'aria-label': translate('Not interested'), title: translate('Not interested'), onclick: (e) => {
+    e.preventDefault(); e.stopPropagation();
+    setHidden(l.id, true);
+    card.remove();
+    toast(translate('Hidden. Only on this device.'));
+    const t = $('toast');
+    t.append(' ', el('button', { type: 'button', class: 'undo', onclick: () => { setHidden(l.id, false); toast(''); onUndo(); } }, translate('Undo')));
+  } }, '×');
+}
+
+function listingCard(l, opts) {
   const mine = state.me && l.owner_id === state.me.id;
   const fresh = l.created && Date.now() - l.created < 86_400_000;
   const flag = l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : fresh ? 'Just listed' : null;
   const picture = el('div', { class: 'art' }, art(l), flag && el('span', { class: 'flag' }, flag),
     l.photo_count > 1 && el('span', { class: 'photo-count', title: translate('Photos') }, el('span', { class: 'sr' }, 'Photos'), ` ${l.photo_count}`));
-  return el('article', { class: 'listing', 'data-card': true, 'data-id': `listing-${l.id}` },
+  const card = el('article', { class: 'listing', 'data-card': true, 'data-id': `listing-${l.id}` },
     el('a', { href: `#/item/${l.id}`, onclick: () => { state.clicked = picture; } },
       picture,
       el('div', { class: 'card-body' },
@@ -242,6 +266,8 @@ function listingCard(l) {
         agoLine(l),
       el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
     state.me && !mine && l.status !== 'removed' ? heartButton(l) : null);
+  if (opts && opts.onUndo && !mine) card.append(notInterested(l, card, opts.onUndo));
+  return card;
 }
 const RECENT_KEY = 'swapyard.recent';
 function recentIds() {
@@ -253,7 +279,7 @@ function recentIds() {
 function recordRecent(id) {
   try { localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recentIds().filter((x) => String(x) !== String(id))].slice(0, 6))); } catch { /* storage unavailable */ }
 }
-const grid = (list, fallback) => (list.length ? el('div', { class: 'grid' }, list.map(listingCard)) : fallback);
+const grid = (list, fallback, opts) => (list.length ? el('div', { class: 'grid' }, list.map((l) => listingCard(l, opts))) : fallback);
 const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-label': 'Loading listings' },
   Array.from({ length: 6 }, () => el('article', { class: 'listing skeleton', 'aria-hidden': true })));
 
@@ -305,13 +331,14 @@ async function homePage() {
     };
     try {
       const found = await api(`/listings?${query}`);
-      const list = freeOnly ? found.filter((l) => l.credit_price === 0) : found;
+      const gone = hiddenIds();
+      const list = (freeOnly ? found.filter((l) => l.credit_price === 0) : found).filter((l) => !gone.has(String(l.id)));
       clearTimeout(slow);
       if (ticket !== latest) return;
       await show(
         el('p', { class: 'meta count', role: 'status' }, `${list.length} ${list.length === 1 ? 'result' : 'results'}`, state.filter.q && [' ', el('span', {}, 'for'), ' ', typed(`"${state.filter.q}"`)]),
         grid(list, empty('Nothing matches that yet', 'No listing fits your search and filters right now.',
-          linkButton('Post a wanted ad', '#/wanted', 'line'))));
+          linkButton('Post a wanted ad', '#/wanted', 'line')), { onUndo: () => load(false) }));
     } catch (e) {
       clearTimeout(slow);
       if (ticket !== latest) return;

@@ -898,4 +898,7 @@ export default {
 "Block this trader": "屏蔽此用户",
 "this trader": "此用户",
 "Only the person who made the offer can withdraw it.": "只有发出报价的人才能撤回。",
+"Not interested": "不感兴趣",
+"Hidden. Only on this device.": "已隐藏。仅在此设备上。",
+"Undo": "撤销",
 };

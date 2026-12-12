@@ -898,4 +898,7 @@ export default {
 "Block this trader": "このユーザーをブロック",
 "this trader": "このユーザー",
 "Only the person who made the offer can withdraw it.": "オファーを取り下げられるのは、出した本人だけです。",
+"Not interested": "興味なし",
+"Hidden. Only on this device.": "非表示にしました。この端末のみ。",
+"Undo": "元に戻す",
 };

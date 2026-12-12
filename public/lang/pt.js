@@ -897,4 +897,7 @@ export default {
 "Block this trader": "Bloquear este usuário",
 "this trader": "este usuário",
 "Only the person who made the offer can withdraw it.": "Só quem fez a oferta pode retirá-la.",
+"Not interested": "Sem interesse",
+"Hidden. Only on this device.": "Oculto. Só neste dispositivo.",
+"Undo": "Desfazer",
 };

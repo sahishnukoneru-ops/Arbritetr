@@ -899,4 +899,7 @@ export default {
 "Block this trader": "Заблокировать этого участника",
 "this trader": "этот участник",
 "Only the person who made the offer can withdraw it.": "Отозвать предложение может только тот, кто его сделал.",
+"Not interested": "Не интересует",
+"Hidden. Only on this device.": "Скрыто. Только на этом устройстве.",
+"Undo": "Отменить",
 };
