@@ -917,4 +917,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "Informado como ausencia. Intercambio cancelado y créditos retenidos liberados.",
 "Only accepted trades can be reported as a no-show.": "Solo se puede informar de una ausencia en intercambios aceptados.",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "Ausencia informada. Este intercambio se canceló y los créditos retenidos volvieron a sus dueños.",
+"Recent searches": "Búsquedas recientes",
+"Clear recent searches": "Borrar búsquedas recientes",
+"Hidden items": "Artículos ocultos",
+"Listings you marked Not interested. Only on this device.": "Anuncios que marcaste como No me interesa. Solo en este dispositivo.",
+"Show again": "Mostrar de nuevo",
 };

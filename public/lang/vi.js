@@ -917,4 +917,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "Đã báo vắng mặt. Giao dịch đã hủy, tín dụng đang giữ đã được trả lại.",
 "Only accepted trades can be reported as a no-show.": "Chỉ giao dịch đã chấp nhận mới có thể báo vắng mặt.",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "Đã báo vắng mặt. Giao dịch này đã bị hủy và tín dụng đang giữ đã trả về chủ của chúng.",
+"Recent searches": "Tìm kiếm gần đây",
+"Clear recent searches": "Xóa tìm kiếm gần đây",
+"Hidden items": "Mục đã ẩn",
+"Listings you marked Not interested. Only on this device.": "Các tin bạn đã đánh dấu Không quan tâm. Chỉ trên thiết bị này.",
+"Show again": "Hiện lại",
 };

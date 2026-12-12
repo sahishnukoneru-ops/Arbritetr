@@ -311,6 +311,22 @@ function nearPrompt() {
   return el('p', { class: 'near-on' }, 'Waiting for your location permission.');
 }
 
+const RECENT_Q_KEY = 'swapyard.recentSearches';
+function recentQueries() {
+  try {
+    const v = JSON.parse(localStorage.getItem(RECENT_Q_KEY) || '[]');
+    return Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x).slice(0, 5) : [];
+  } catch { return []; }
+}
+function saveRecentQuery(q) {
+  if (!q) return;
+  const next = [q, ...recentQueries().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 5);
+  try { localStorage.setItem(RECENT_Q_KEY, JSON.stringify(next)); } catch { /* storage unavailable */ }
+}
+function clearRecentQueries() {
+  try { localStorage.removeItem(RECENT_Q_KEY); } catch { /* storage unavailable */ }
+}
+
 async function homePage() {
   const [stats, everything] = await Promise.all([api('/impact'), api('/listings')]);
   const open = everything.filter((l) => l.status === 'open');
@@ -319,7 +335,7 @@ async function homePage() {
   let latest = 0;
   let freeOnly = false;
 
-  const load = async (showWait = true) => {
+  let load = async (showWait = true) => {
     const ticket = ++latest;
     drawChips();
     const query = searchQuery({ ...state.filter, radius: state.where ? state.radius : '' });
@@ -456,12 +472,41 @@ async function homePage() {
     }, parts, el('span', { 'aria-hidden': true }, ' \u00d7'))), ...(clearAll ? [clearAll] : []));
   }
 
+  // Last 5 searches on this device, one tap to repeat.
+  const recentBox = el('div', { class: 'recent-searches' });
+  function drawRecentSearches() {
+    const qs = recentQueries();
+    recentBox.hidden = qs.length === 0;
+    recentBox.replaceChildren(...(qs.length === 0 ? [] : [
+      el('h3', {}, 'Recent searches'),
+      el('div', { class: 'chips' }, qs.map((q) => el('button', { type: 'button', class: 'chip', onclick: () => {
+        state.filter.q = q; saveRecentQuery(q); syncControls(); drawChips(); drawRecentSearches(); load().then(() => $('browse')?.scrollIntoView());
+      } }, typed(q)))),
+      textButton('Clear recent searches', () => { clearRecentQueries(); drawRecentSearches(); })]));
+  }
+  drawRecentSearches();
+
+  // Listings hidden with "Not interested", with a way to bring each back.
+  const hiddenBox = el('details', { class: 'hidden-items' });
+  function drawHiddenItems() {
+    const ids = [...hiddenIds()];
+    const rows = ids.map((id) => everything.find((l) => String(l.id) === id)).filter(Boolean);
+    hiddenBox.hidden = rows.length === 0;
+    hiddenBox.replaceChildren(el('summary', {}, `${translate('Hidden items')} (${rows.length})`),
+      el('p', { class: 'meta' }, 'Listings you marked Not interested. Only on this device.'),
+      el('ul', {}, rows.map((l) => el('li', {}, el('a', { href: `#/item/${l.id}` }, typed(l.title)),
+        textButton('Show again', () => { setHidden(l.id, false); drawHiddenItems(); load(false); })))));
+  }
+  drawHiddenItems();
+  const baseLoad = load;
+  load = async (...a) => { const r = await baseLoad(...a); drawHiddenItems(); return r; };
+
   const panel = el('details', { class: 'filter-panel', open: state.filtersOpen ?? matchMedia('(min-width: 801px)').matches },
     el('summary', {}, 'Filters'), filters);
   panel.addEventListener('toggle', () => { state.filtersOpen = panel.open; });
 
   syncControls();
-  state.search = () => { if (!results.isConnected) return false; drawChips(); load().then(() => $('browse')?.scrollIntoView()); return true; };
+  state.search = () => { if (!results.isConnected) return false; drawChips(); drawRecentSearches(); load().then(() => $('browse')?.scrollIntoView()); return true; };
   // Wait briefly so a fast connection swaps in real cards; a slow one shows placeholders.
   await Promise.race([load(false), new Promise((r) => setTimeout(r, 400))]);
 
@@ -484,7 +529,7 @@ async function homePage() {
     pickRow,
     tiles,
     nearPrompt(),
-    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), quickSort, chips, results)),
+    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), recentBox, quickSort, chips, results, hiddenBox)),
   ];
 }
 
@@ -1510,6 +1555,7 @@ const PAGES = { credits: creditsPage, privacy: legalRoute('privacy'), terms: leg
 function searchBar() {
   return form('search', (d) => {
     state.filter.q = d.q.trim();
+    saveRecentQuery(state.filter.q);
     // On the home page only the results change; elsewhere, go home with the search applied.
     if (!state.search?.()) location.hash = '#/';
   },

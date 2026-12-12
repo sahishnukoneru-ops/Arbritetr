@@ -918,4 +918,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "Nichterscheinen gemeldet. Tausch abgebrochen, reservierte Credits freigegeben.",
 "Only accepted trades can be reported as a no-show.": "Nur angenommene Tausche können als Nichterscheinen gemeldet werden.",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "Nichterscheinen gemeldet. Dieser Tausch wurde abgebrochen und reservierte Credits gingen an ihre Besitzer zurück.",
+"Recent searches": "Letzte Suchen",
+"Clear recent searches": "Letzte Suchen löschen",
+"Hidden items": "Ausgeblendete Artikel",
+"Listings you marked Not interested. Only on this device.": "Anzeigen, die du als Nicht interessiert markiert hast. Nur auf diesem Gerät.",
+"Show again": "Wieder anzeigen",
 };

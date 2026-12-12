@@ -917,4 +917,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "불참으로 신고했습니다. 거래가 취소되고 보류된 크레딧이 해제되었습니다.",
 "Only accepted trades can be reported as a no-show.": "수락된 거래만 불참으로 신고할 수 있습니다.",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "불참이 신고되었습니다. 이 거래는 취소되었고 보류된 크레딧은 각 주인에게 돌아갔습니다.",
+"Recent searches": "최근 검색",
+"Clear recent searches": "최근 검색 지우기",
+"Hidden items": "숨긴 항목",
+"Listings you marked Not interested. Only on this device.": "'관심 없음'으로 표시한 게시물입니다. 이 기기에서만 적용됩니다.",
+"Show again": "다시 표시",
 };

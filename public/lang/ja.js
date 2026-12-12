@@ -918,4 +918,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "不参加を報告しました。取引はキャンセルされ、保留中のクレジットは解放されました。",
 "Only accepted trades can be reported as a no-show.": "承認済みの取引のみ不参加を報告できます。",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "不参加が報告されました。この取引はキャンセルされ、保留中のクレジットは元の持ち主に戻りました。",
+"Recent searches": "最近の検索",
+"Clear recent searches": "最近の検索を消去",
+"Hidden items": "非表示にしたアイテム",
+"Listings you marked Not interested. Only on this device.": "「興味なし」にした出品です。この端末のみ。",
+"Show again": "再表示",
 };

@@ -918,4 +918,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "Naiulat na hindi sumipot. Nakansela ang trade at nailabas ang naka-hold na credits.",
 "Only accepted trades can be reported as a no-show.": "Mga tinanggap na trade lang ang puwedeng i-report na hindi sumipot.",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "Naiulat na hindi sumipot. Nakansela ang trade na ito at bumalik sa mga may-ari ang naka-hold na credits.",
+"Recent searches": "Mga kamakailang paghahanap",
+"Clear recent searches": "I-clear ang mga kamakailang paghahanap",
+"Hidden items": "Mga nakatagong item",
+"Listings you marked Not interested. Only on this device.": "Mga listing na minarkahan mong Hindi interesado. Sa device na ito lang.",
+"Show again": "Ipakita ulit",
 };

@@ -918,4 +918,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "已报告未到。交易已取消，冻结的积分已释放。",
 "Only accepted trades can be reported as a no-show.": "只有已接受的交易才能报告未到。",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "已报告未到。此交易已取消，冻结的积分已退回各自的主人。",
+"Recent searches": "最近搜索",
+"Clear recent searches": "清除最近搜索",
+"Hidden items": "已隐藏的物品",
+"Listings you marked Not interested. Only on this device.": "你标记为“不感兴趣”的商品。仅限此设备。",
+"Show again": "重新显示",
 };

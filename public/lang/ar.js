@@ -918,4 +918,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "تم الإبلاغ عن عدم الحضور. أُلغي التبادل وأُفرج عن الأرصدة المحجوزة.",
 "Only accepted trades can be reported as a no-show.": "لا يمكن الإبلاغ عن عدم الحضور إلا في التبادلات المقبولة.",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "تم الإبلاغ عن عدم الحضور. أُلغي هذا التبادل وعادت الأرصدة المحجوزة إلى أصحابها.",
+"Recent searches": "عمليات البحث الأخيرة",
+"Clear recent searches": "مسح عمليات البحث الأخيرة",
+"Hidden items": "العناصر المخفية",
+"Listings you marked Not interested. Only on this device.": "الإعلانات التي حددتها بعدم الاهتمام. على هذا الجهاز فقط.",
+"Show again": "إظهار مرة أخرى",
 };

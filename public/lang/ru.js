@@ -919,4 +919,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "О неявке сообщено. Обмен отменён, замороженные кредиты освобождены.",
 "Only accepted trades can be reported as a no-show.": "О неявке можно сообщить только по принятым обменам.",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "Сообщено о неявке. Этот обмен отменён, замороженные кредиты вернулись владельцам.",
+"Recent searches": "Недавние поиски",
+"Clear recent searches": "Очистить недавние поиски",
+"Hidden items": "Скрытые объявления",
+"Listings you marked Not interested. Only on this device.": "Объявления, которые вы отметили как «Не интересно». Только на этом устройстве.",
+"Show again": "Показать снова",
 };

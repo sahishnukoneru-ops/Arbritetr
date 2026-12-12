@@ -514,3 +514,11 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 #offline-bar[hidden] { display: none; }
 @keyframes offline-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #offline-bar { animation: none; } }
+
+/* Recent searches and hidden items manager (home) */
+.recent-searches { margin: 0 0 .75rem; }
+.recent-searches h3 { margin: 0 0 .4rem; font-size: .95rem; }
+.hidden-items { margin-top: 1.25rem; }
+.hidden-items summary { cursor: pointer; }
+.hidden-items ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+.hidden-items li { display: flex; gap: .75rem; align-items: center; justify-content: space-between; padding: .4rem 0; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 15%, transparent); }

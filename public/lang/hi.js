@@ -917,4 +917,9 @@ export default {
 "Reported as a no-show. Trade cancelled, held credits released.": "न आने की रिपोर्ट हुई। ट्रेड रद्द हुआ और रोके गए क्रेडिट छोड़ दिए गए।",
 "Only accepted trades can be reported as a no-show.": "केवल स्वीकार किए गए ट्रेड में न आने की रिपोर्ट की जा सकती है।",
 "No-show reported. This trade was cancelled and held credits went back to their owners.": "न आने की रिपोर्ट हुई। यह ट्रेड रद्द हुआ और रोके गए क्रेडिट उनके मालिकों को लौट गए।",
+"Recent searches": "हाल की खोजें",
+"Clear recent searches": "हाल की खोजें हटाएँ",
+"Hidden items": "छिपाई गई वस्तुएँ",
+"Listings you marked Not interested. Only on this device.": "वे लिस्टिंग जिन्हें आपने रुचि नहीं है के रूप में चिह्नित किया। केवल इसी डिवाइस पर।",
+"Show again": "फिर से दिखाएँ",
 };
