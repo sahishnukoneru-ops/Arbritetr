@@ -905,4 +905,6 @@ export default {
 "Bring a friend if the item is heavy.": "物品较重时，请带上朋友同行。",
 "Meet in daylight at a public spot.": "请在白天于公共场所见面。",
 "Never pay or send codes up front.": "切勿提前付款或发送验证码。",
+"You are offline, changes are not saved": "你已离线，更改不会保存",
+"Back online.": "已重新联网。",
 };

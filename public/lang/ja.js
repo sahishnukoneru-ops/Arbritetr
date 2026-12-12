@@ -905,4 +905,6 @@ export default {
 "Bring a friend if the item is heavy.": "重い物の場合は友だちと一緒に行きましょう。",
 "Meet in daylight at a public spot.": "昼間に公共の場所で会いましょう。",
 "Never pay or send codes up front.": "事前に支払ったりコードを送ったりしないでください。",
+"You are offline, changes are not saved": "オフラインです。変更は保存されません",
+"Back online.": "オンラインに戻りました。",
 };

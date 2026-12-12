@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-12 (full team run 9)
+- Researcher 1: 4 new ideas, no live web search (from memory of known patterns). Researcher 2: Chromium QA at 375px in en, ar, de; found a duplicated More-from-trader row (fixed by lead), no overflow or console errors; 3 ideas.
+- Developer 1: Safe meeting tips card. Developer 2: offline banner (checked in headless Chrome at 375px). Developer 3: language load retry and re-translate in public/i18n.js (not run in a browser). Developers worked from stale main, so the lead merged their patches 3-way by hand.
+- Lead: `npm test` 55/55, i18n check 907 keys 0 problems on Node 22.23.5. Not verified: tips card in any browser, Arabic and German of new parts, real phone, machine translations.
+
 ## 2026-12-12 (full team run 8)
 - Lead: agent/next already had main; `npm test` 53/53 on Node 22.23.5, i18n check 0 problems. Developers worked from stale main, so I ported only the new parts by hand and dropped the duplicate sell checklist.
 - Researcher 1: 4 new ideas from memory of marketplace patterns (no live web search; ideas added to Ideas). Researcher 2: Chromium QA at 375px in en, ar, de (home, saved, trader, item, viewer): no overflow or console errors; Arabic card dot placement noted as an idea.

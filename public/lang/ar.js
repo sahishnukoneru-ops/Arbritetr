@@ -905,4 +905,6 @@ export default {
 "Bring a friend if the item is heavy.": "اصطحب صديقًا إذا كان الغرض ثقيلًا.",
 "Meet in daylight at a public spot.": "التقيا في النهار في مكان عام.",
 "Never pay or send codes up front.": "لا تدفع ولا ترسل أي رموز مسبقًا.",
+"You are offline, changes are not saved": "أنت غير متصل بالإنترنت، ولن يتم حفظ التغييرات",
+"Back online.": "عدت إلى الاتصال.",
 };

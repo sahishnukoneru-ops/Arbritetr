@@ -904,4 +904,6 @@ export default {
 "Bring a friend if the item is heavy.": "Lleva a un amigo si el objeto es pesado.",
 "Meet in daylight at a public spot.": "Queden de día en un lugar público.",
 "Never pay or send codes up front.": "Nunca pagues ni envíes códigos por adelantado.",
+"You are offline, changes are not saved": "Sin conexión, los cambios no se guardan",
+"Back online.": "De nuevo en línea.",
 };

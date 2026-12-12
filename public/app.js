@@ -653,10 +653,6 @@ async function itemPage(id) {
     },
   }, mine ? 'Manage your listing' : 'Offer a trade');
 
-  // Other open listings from the same trader (needs sign-in; hidden when there are none).
-  const more = state.me && !mine && item.owner_id
-    ? (await api(`/users/${item.owner_id}/profile`).catch(() => null))?.listings?.filter((l) => l.id !== item.id && l.status === 'open') ?? []
-    : [];
   return [
     el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     el('div', { class: 'item' },
@@ -692,7 +688,6 @@ async function itemPage(id) {
     fromTrader.length > 0 && el('section', { class: 'more-from-trader' },
       el('h2', { 'data-rise': true }, fill('More from {0}', who(item.owner))), grid(fromTrader)),
     similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, 'Similar open listings'), grid(similar)),
-    more.length > 0 && el('section', { class: 'more-trader' }, el('h2', { 'data-rise': true }, 'More from this trader'), grid(more)),
   ];
 }
 
@@ -1627,6 +1622,22 @@ async function render(fresh = true) {
 }
 
 addEventListener('hashchange', () => { if (location.hash !== '#main') render(); });
+
+// Offline bar: a thin strip at the top while the browser reports no connection.
+// toast() is the page's polite live region, so screen readers hear the change too.
+function watchConnection() {
+  const bar = el('p', { id: 'offline-bar', hidden: true });
+  document.body.prepend(bar);
+  const show = (offline, announceIt) => {
+    bar.textContent = offline ? translate('You are offline, changes are not saved') : '';
+    bar.hidden = !offline;
+    if (announceIt) toast(translate(offline ? 'You are offline, changes are not saved' : 'Back online.'), offline);
+  };
+  addEventListener('offline', () => show(true, true));
+  addEventListener('online', () => show(false, true));
+  if (!navigator.onLine) show(true, false);
+}
+watchConnection();
 startSmoothScroll();
 hideHeaderOnScroll($('head'));
 state.where = read('where');

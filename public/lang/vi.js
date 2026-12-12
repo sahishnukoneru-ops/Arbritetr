@@ -904,4 +904,6 @@ export default {
 "Bring a friend if the item is heavy.": "Hãy đi cùng bạn bè nếu món đồ nặng.",
 "Meet in daylight at a public spot.": "Gặp vào ban ngày tại nơi công cộng.",
 "Never pay or send codes up front.": "Không bao giờ trả tiền hay gửi mã trước.",
+"You are offline, changes are not saved": "Bạn đang ngoại tuyến, thay đổi sẽ không được lưu",
+"Back online.": "Đã trực tuyến trở lại.",
 };

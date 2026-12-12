@@ -906,4 +906,6 @@ export default {
 "Bring a friend if the item is heavy.": "Если вещь тяжёлая, возьмите с собой друга.",
 "Meet in daylight at a public spot.": "Встречайтесь днём в общественном месте.",
 "Never pay or send codes up front.": "Никогда не платите и не отправляйте коды заранее.",
+"You are offline, changes are not saved": "Вы не в сети, изменения не сохраняются",
+"Back online.": "Снова в сети.",
 };

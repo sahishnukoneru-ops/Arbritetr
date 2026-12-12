@@ -904,4 +904,6 @@ export default {
 "Bring a friend if the item is heavy.": "물건이 무거우면 친구와 함께 가세요.",
 "Meet in daylight at a public spot.": "낮에 공공장소에서 만나세요.",
 "Never pay or send codes up front.": "미리 결제하거나 코드를 보내지 마세요.",
+"You are offline, changes are not saved": "오프라인 상태입니다. 변경 사항이 저장되지 않습니다",
+"Back online.": "다시 온라인 상태입니다.",
 };

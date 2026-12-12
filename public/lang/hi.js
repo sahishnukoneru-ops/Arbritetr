@@ -904,4 +904,6 @@ export default {
 "Bring a friend if the item is heavy.": "सामान भारी हो तो दोस्त को साथ ले जाएँ।",
 "Meet in daylight at a public spot.": "दिन की रोशनी में किसी सार्वजनिक जगह पर मिलें।",
 "Never pay or send codes up front.": "पहले से कभी भुगतान न करें और न कोड भेजें।",
+"You are offline, changes are not saved": "आप ऑफ़लाइन हैं, बदलाव सहेजे नहीं जाएंगे",
+"Back online.": "फिर से ऑनलाइन।",
 };
