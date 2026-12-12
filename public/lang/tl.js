@@ -936,4 +936,7 @@ export default {
 "Turn on away mode": "I-on ang away mode",
 "Turn off away mode": "I-off ang away mode",
 "Away": "Wala",
+"Usually meets at: {0}": "Karaniwang nakikipagkita sa: {0}",
+"Their recent swaps: {0}": "Mga kamakailang palit: {0}",
+"Their recent swaps: {0}, last on {1}": "Mga kamakailang palit: {0}, huli noong {1}",
 };

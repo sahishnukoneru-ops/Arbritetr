@@ -936,4 +936,7 @@ export default {
 "Turn on away mode": "不在モードをオンにする",
 "Turn off away mode": "不在モードをオフにする",
 "Away": "不在",
+"Usually meets at: {0}": "よく会う場所：{0}",
+"Their recent swaps: {0}": "最近の交換：{0}",
+"Their recent swaps: {0}, last on {1}": "最近の交換：{0}、直近は{1}",
 };

@@ -936,4 +936,7 @@ export default {
 "Turn on away mode": "开启离开模式",
 "Turn off away mode": "关闭离开模式",
 "Away": "离开中",
+"Usually meets at: {0}": "常见见面地点：{0}",
+"Their recent swaps: {0}": "近期交换：{0}",
+"Their recent swaps: {0}, last on {1}": "近期交换：{0}，最近一次在 {1}",
 };

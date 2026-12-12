@@ -937,4 +937,7 @@ export default {
 "Turn on away mode": "Включить режим «Не в сети»",
 "Turn off away mode": "Выключить режим «Не в сети»",
 "Away": "Не в сети",
+"Usually meets at: {0}": "Обычно встречается: {0}",
+"Their recent swaps: {0}": "Недавние обмены: {0}",
+"Their recent swaps: {0}, last on {1}": "Недавние обмены: {0}, последний {1}",
 };

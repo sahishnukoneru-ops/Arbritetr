@@ -935,4 +935,7 @@ export default {
 "Turn on away mode": "Bật chế độ vắng mặt",
 "Turn off away mode": "Tắt chế độ vắng mặt",
 "Away": "Vắng mặt",
+"Usually meets at: {0}": "Thường gặp tại: {0}",
+"Their recent swaps: {0}": "Các lần trao đổi gần đây: {0}",
+"Their recent swaps: {0}, last on {1}": "Các lần trao đổi gần đây: {0}, lần cuối vào {1}",
 };

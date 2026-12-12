@@ -935,4 +935,7 @@ export default {
 "Turn on away mode": "부재 모드 켜기",
 "Turn off away mode": "부재 모드 끄기",
 "Away": "부재 중",
+"Usually meets at: {0}": "주로 만나는 곳: {0}",
+"Their recent swaps: {0}": "최근 교환: {0}",
+"Their recent swaps: {0}, last on {1}": "최근 교환: {0}, 마지막은 {1}",
 };

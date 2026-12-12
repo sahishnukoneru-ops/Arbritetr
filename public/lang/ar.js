@@ -936,4 +936,7 @@ export default {
 "Turn on away mode": "تشغيل وضع الغياب",
 "Turn off away mode": "إيقاف وضع الغياب",
 "Away": "غائب",
+"Usually meets at: {0}": "يلتقي عادة في: {0}",
+"Their recent swaps: {0}": "مبادلاته الأخيرة: {0}",
+"Their recent swaps: {0}, last on {1}": "مبادلاته الأخيرة: {0}، آخرها في {1}",
 };

@@ -935,4 +935,7 @@ export default {
 "Turn on away mode": "अनुपस्थिति मोड चालू करें",
 "Turn off away mode": "अनुपस्थिति मोड बंद करें",
 "Away": "अनुपस्थित",
+"Usually meets at: {0}": "आमतौर पर यहाँ मिलते हैं: {0}",
+"Their recent swaps: {0}": "हाल की अदला-बदली: {0}",
+"Their recent swaps: {0}, last on {1}": "हाल की अदला-बदली: {0}, आखिरी {1} को",
 };

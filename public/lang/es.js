@@ -935,4 +935,7 @@ export default {
 "Turn on away mode": "Activar modo ausente",
 "Turn off away mode": "Desactivar modo ausente",
 "Away": "Ausente",
+"Usually meets at: {0}": "Suele quedar en: {0}",
+"Their recent swaps: {0}": "Sus intercambios recientes: {0}",
+"Their recent swaps: {0}, last on {1}": "Sus intercambios recientes: {0}, el último el {1}",
 };

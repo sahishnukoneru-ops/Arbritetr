@@ -581,7 +581,7 @@ const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.tit
 /* ---------- item page ---------- */
 
 async function itemPage(id) {
-  const { item, similar, ownerSwaps, ownerNew, ownerRating, ownerVerified } = await api(`/listings/${id}`);
+  const { item, similar, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts } = await api(`/listings/${id}`);
   recordRecent(item.id);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
@@ -713,6 +713,7 @@ async function itemPage(id) {
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
         agoLine(item),
+        ownerFacts?.recent && el('p', { class: 'trader' }, recentSwapsText(ownerFacts.recent)),
         (ownerVerified || ownerSwaps > 0) && el('ul', { class: 'trader-checks', 'aria-label': translate('Trader checklist') },
           ownerVerified && el('li', {}, '\u2713 ', translate('Email verified')),
           ownerSwaps > 0 && el('li', {}, '\u2713 ', translate('Has completed trades'))),
@@ -1544,9 +1545,12 @@ function legalPage(which) {
     section('Trading', ['Trades need both sides to accept and confirm. Meet at public meeting spots.', 'Credits can be bought and cashed out at the same rate, 50 US cents each. Only credits that came from real purchases can be cashed out, after a 14-day wait, and only by people 18 or older. Credits cannot be sent without an item. Weekly limits apply.', 'No money offers and no banned items.']),
     section('Safety', ['Reported or unsafe accounts can be suspended by an admin.', 'Trade at your own risk. Check items before you accept them.'])];
 }
+const recentSwapsText = (r) => r.last
+  ? fill('Their recent swaps: {0}, last on {1}', ltr(r.count), new Date(r.last).toLocaleDateString(language(), { month: 'short', day: 'numeric' }))
+  : fill('Their recent swaps: {0}', ltr(r.count));
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, newMember, rating, listings, active, away } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, listings, active, away, meetsAt, recent } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
@@ -1554,6 +1558,8 @@ async function traderPage(id) {
       away && [' · ', el('span', { class: 'new-member' }, 'Away')],
       rating && [' · ', fill('{0} of 5 stars ({1})', ltr(rating.average), ltr(rating.count))]),
     active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
+    recent && el('p', { class: 'trader' }, recentSwapsText(recent)),
+    meetsAt?.length > 0 && el('p', { class: 'trader' }, fill('Usually meets at: {0}', meetsAt.map((k) => translate(state.spots[k] ?? '')).filter(Boolean).join(', '))),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
 }
