@@ -912,4 +912,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "현금화는 18세 이상만 가능합니다. 현재는 Stripe 테스트 모드로 운영되어 실제 돈은 움직이지 않습니다.",
 "Running 10 minutes late": "10분 늦을 것 같아요",
 "I'm here": "도착했어요",
+"Report no-show": "불참 신고",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "불참을 신고할까요? 거래가 취소되고, 보류된 크레딧은 각 주인에게 돌아가며, 상대방에게 알려집니다.",
+"Reported as a no-show. Trade cancelled, held credits released.": "불참으로 신고했습니다. 거래가 취소되고 보류된 크레딧이 해제되었습니다.",
+"Only accepted trades can be reported as a no-show.": "수락된 거래만 불참으로 신고할 수 있습니다.",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "불참이 신고되었습니다. 이 거래는 취소되었고 보류된 크레딧은 각 주인에게 돌아갔습니다.",
 };

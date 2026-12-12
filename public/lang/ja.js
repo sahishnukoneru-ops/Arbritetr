@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "現金化は18歳以上の方のみです。現在は Stripe のテストモードで動いているため、実際のお金は動きません。",
 "Running 10 minutes late": "10分遅れます",
 "I'm here": "着きました",
+"Report no-show": "来なかったことを報告",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "来なかったことを報告しますか？取引はキャンセルされ、保留中のクレジットは元の持ち主に戻り、相手にも知らされます。",
+"Reported as a no-show. Trade cancelled, held credits released.": "不参加を報告しました。取引はキャンセルされ、保留中のクレジットは解放されました。",
+"Only accepted trades can be reported as a no-show.": "承認済みの取引のみ不参加を報告できます。",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "不参加が報告されました。この取引はキャンセルされ、保留中のクレジットは元の持ち主に戻りました。",
 };

@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Ang cash-out ay para sa 18 taong gulang pataas. Sa ngayon, nasa test mode ng Stripe ito, kaya walang totoong pera na gumagalaw.",
 "Running 10 minutes late": "Male-late ako ng 10 minuto",
 "I'm here": "Nandito na ako",
+"Report no-show": "I-report na hindi sumipot",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "I-report na hindi sumipot? Makakansela ang trade, babalik sa mga may-ari ang naka-hold na credits, at aabisuhan ang kabilang tao.",
+"Reported as a no-show. Trade cancelled, held credits released.": "Naiulat na hindi sumipot. Nakansela ang trade at nailabas ang naka-hold na credits.",
+"Only accepted trades can be reported as a no-show.": "Mga tinanggap na trade lang ang puwedeng i-report na hindi sumipot.",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "Naiulat na hindi sumipot. Nakansela ang trade na ito at bumalik sa mga may-ari ang naka-hold na credits.",
 };

@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "L’encaissement est réservé aux personnes de 18 ans ou plus. Pour l’instant, il fonctionne en mode test de Stripe, donc aucun argent réel n’est déplacé.",
 "Running 10 minutes late": "J'ai 10 minutes de retard",
 "I'm here": "Je suis arrivé",
+"Report no-show": "Signaler une absence",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "Signaler une absence ? L'échange est annulé, les crédits bloqués retournent à leurs propriétaires et l'autre personne est prévenue.",
+"Reported as a no-show. Trade cancelled, held credits released.": "Absence signalée. Échange annulé et crédits bloqués libérés.",
+"Only accepted trades can be reported as a no-show.": "Seuls les échanges acceptés peuvent faire l'objet d'un signalement d'absence.",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "Absence signalée. Cet échange a été annulé et les crédits bloqués sont retournés à leurs propriétaires.",
 };

@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "提现仅限 18 岁及以上的用户。目前使用 Stripe 测试模式，不会转移真实资金。",
 "Running 10 minutes late": "我会晚到10分钟",
 "I'm here": "我到了",
+"Report no-show": "报告对方未到",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "报告对方未到？交易将被取消，冻结的积分会退回各自的主人，并会通知对方。",
+"Reported as a no-show. Trade cancelled, held credits released.": "已报告未到。交易已取消，冻结的积分已释放。",
+"Only accepted trades can be reported as a no-show.": "只有已接受的交易才能报告未到。",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "已报告未到。此交易已取消，冻结的积分已退回各自的主人。",
 };
