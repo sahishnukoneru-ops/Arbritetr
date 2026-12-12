@@ -10,11 +10,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Arabic My listings: wanted-match line "About {0} of ..." shows in English (find the source in public/app.js minePage and wrap in translate or add the key). Seen in a screenshot by QA; source not found.
 - Wallet empty state: "How credits are held and released" 3-step line next to "Nothing waits" (public/app.js walletPage). Explains the empty timeline.
-- Trades page: remember the Active, Waiting and Done chip choice per session (public/app.js tradesPage). Saves a tap.
 - Trade page: "On my way / I've arrived" one-tap status line on accepted trades, no location sent (public/app.js tradesPage, lib/trades.js). Both sides see the other is coming.
-- Offer/trade page: gentle note when the proposed time is before 7am or after 8pm, pointing to daytime public spots (public/app.js tradesPage). Safer meetups.
 - Chat: gentle "unusual request" note when a message suggests meeting at a home or private place, with public spots and Report (public/offsite.js, chat render, test).
 - Item page: "Ask for another photo" preset chat message on single-photo listings plus a muted "1 photo" tag on the card (public/app.js listingCard, itemPage; QUICK_MESSAGES in lib/market.js). Buyers ask without typing.
 - Follow a trader: "Follow" on trader/item page and a "New from people you follow" row on Home, private list, open listings only (lib/market.js, public/app.js). Brings traders back for new spare materials.
@@ -44,10 +41,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trade page: "No-show" button next to "Met" so a trader waiting at a public spot can cancel without losing credits (public/app.js tradesPage, lib/market.js). Both sides still accept and confirm any completed trade.
 - Item page: "Trader checklist" row of verified facts from existing data (email verified, completed trades, joined month) next to the trader name (public/app.js itemPage). Trust at a glance, hidden when data is missing.
 - Home: "Save this search" keeps current filters and shows a "new since your last visit" count, localStorage only with try/catch (public/app.js home).
-- Offer page: side-by-side "Your offer / Their item" summary card (photo, size, condition, credits) above Send (public/app.js, public/style.css). Fewer mistaken offers.
 - Pickup window chips (weekday evenings, weekends) on the sell page, shown on the item page (public/app.js, lib/market.js). Shows if schedules can work before offering.
 - Item page: "Measure check" line comparing size to a familiar object (public/app.js itemPage). Helps judge fit without a tape measure.
-- Item page: "Still available?" quick-message button with a preset first message (public/app.js itemPage). Saves a trader writing the first message.
 - My listings: "Mark as pending" one tap with a Pending ribbon on cards (public/app.js, lib/market.js). Stops offers on items already promised.
 - My listings: "Bump" for open listings older than 14 days, once a week (public/app.js, lib/market.js). Keeps stale items findable.
 - Quick sort: short skeleton shimmer while load() runs (public/motion.css, public/app.js). Shows the sort took effect.
@@ -132,6 +127,13 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trade stepper: `hyphens: none; overflow-wrap: normal` and a smaller font on step labels so German "Angenommen" never breaks mid-word (public/style.css).
 - Header credits pill links to `#/wallet` with an aria-label like "5 credits, open wallet" (public/app.js drawShell, public/style.css).
 - "Report no-show" opens an in-page confirm sheet stating the consequences (trade cancelled, holds returned) instead of window.confirm (public/app.js tradesPage).
+- Collection-time slots: the proposer picks 1 to 3 time slots, the other side taps one to accept (public/app.js offerPage, tradesPage, lib/trades.js). Replaces "when?" chat back-and-forth; both sides still accept and confirm.
+- "What to expect at pickup" preset chips (steps or stairs, parking nearby, bring help lifting) shown beside the pickup note (public/app.js sellPage, itemPage, lib/market.js). Prevents wasted trips with heavy materials.
+- "Show on map" link for the chosen public meeting spot as a plain maps link, no SDK or tracking, no user address (public/app.js tradesPage, itemPage, test). Helps both find the spot.
+- Bundle suggestion inside an open trade: either side proposes adding one more open listing, the other must re-accept (public/app.js tradesPage, lib/trades.js). Fewer trips.
+- Seller "N people saved this" line on My listings with a one-tap "Still open" message to savers who have not muted it (lib/market.js, public/app.js minePage). No names shown.
+- Thanks note on Done trades: one tap sends a preset gratitude line in chat plus a "Pass it on" nudge to list leftovers (public/app.js tradesPage, QUICK_MESSAGES). Brings traders back.
+- Pre-trade "Still available?" chat message: needs an owner decision (chat only opens after both sides accept today).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -144,6 +146,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 12 run 7: Trades page remembers the Active/Waiting for me/Done chip (sessionStorage); chat shows a gentle note when a typed time is before 7am or after 8pm (text match only, never blocks); Arabic My listings now translates seeded wanted phrases (4 keys); item page "Still available?" button re-checks the listing and shows a status line (no pre-trade chat, which the rules do not allow); Offer page "Your offer / Their item" compare card (viewed at 375px in en and ar, live update not exercised). Machine translations; German not viewed.
 - Dec 12 run 6: header "Saved (n)" link; Home "Has photo" and "Within walking distance" chips (2 km / 1 mi, only with device location); "Share trade status" button on trade cards (neutral line, no names/phone/address); "Their recent swaps" on trader page and item owner line, "Usually meets at" on trader page (hidden under 2 trades). Fixed: `offsite.js` was not served, so the browser app was blank (test added). Checked at 375px in headless Chromium en only for chips, Saved link, trader page; not checked: share button in a browser, Arabic/German, walking chip with nearby results; translations machine-written.
 - Chat off-app banner (Dec 12): received messages that ask for a code/PIN or to move off-app get a gentle note (public/offsite.js, shared check, never blocks; 2 phrases in 12 languages, test added). Not viewed in a browser; keyword lists are simple and give false positives.
 - Away mode (Dec 12): toggle on My listings hides your open listings from Home and similar items and shows "Away" on your profile; open trades unaffected (users.away column, POST /api/away, 7 phrases, 2 tests). Viewed My listings and profile at 375px in English; Arabic, German, Home feed not viewed.

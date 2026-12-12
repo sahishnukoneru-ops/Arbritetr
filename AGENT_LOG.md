@@ -253,3 +253,8 @@ Newest first.
 - Dev 1: Saved header link, Has photo and walking chips (checked 375px en). Dev 2: Share trade status button (not viewed in a browser). Dev 3: swap facts on trader/item pages (viewed 375px en). Dev 1 and 3 both found `offsite.js` not served (blank app on agent/next); fixed once in lib/app.js with a test.
 - Lead: merged three branches (i18n files conflicted by appending, kept both). `npm test` 70/70, i18n check 945 keys 0 problems on Node 22.23.5. Not viewed: Arabic/German for any of these.
 - Researcher 2 report (arrived after the push, run 6): Chromium 375px, en/ar/de, guest and signed in, on agent/next before this run's merge: no sideways scroll, 0 console errors. One English string found in Arabic My listings ("About 7 ft of rope"), logged in TASKS.md; 3 ideas added. Did not exercise away mode, report/withdraw, chat banner; viewed 5 screenshots, rest by script.
+
+## 2026-12-12 (run 7, full team)
+- Researcher 1: 6 ideas from 2 web searches (Freecycle/Buy Nothing, Vinted/Depop), added to TASKS.md. Researcher 2 (Chromium QA): had not reported when this was written.
+- Dev 1: Arabic seeded wanted phrases translated; "Still available?" status button (no pre-trade message: rules allow chat only after acceptance; logged as an owner decision). Checked at 375px en only. Dev 2: trades chip memory and early/late time note (matcher tested in Node; not viewed in a browser). Dev 3: offer compare card (viewed at 375px en and ar; live updates not exercised).
+- Lead: merged the three branches from agent/next copies (i18n files conflicted by appending, kept both). `npm test` 70/70, i18n check 956 keys 0 problems on Node 22.23.5. Machine translations not reviewed; German not viewed.
