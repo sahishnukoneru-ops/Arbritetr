@@ -123,6 +123,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Fewer photos than usual" / "No measurements given" notes with one-tap preset questions (public/app.js itemPage, QUICK_MESSAGES in lib/market.js). Buyers see what is missing and ask quickly.
 - Trader page: "Member since" and "Verified email" tick, also on offer and chat headers (public/app.js, lib/market.js profile). Account age builds trust.
 - Chat: dismissible reminder "SwapYard never asks for codes, deposits or payment outside the app" (public/app.js chat render, localStorage with try/catch). Static scam warning.
+- Trade page: collapse quick-message chips behind a "Quick messages" disclosure showing 2 chips and a More toggle (public/app.js ~1011, public/style.css). Keeps the accepted-trade card short on phones.
+- Offer page: confirm-or-undo toast on "Withdraw offer" (public/app.js ~1053). Guards against accidental taps.
+- BUG (cosmetic): German trade step label hyphenates as "Angenom-men" at 375px (public/style.css, add hyphens: manual or smaller label). Reported by QA.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
