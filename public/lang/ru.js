@@ -893,4 +893,10 @@ export default {
 "Flexible on size: up to {0}% smaller": "Гибкий размер: до {0}% меньше",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "Выберите гибкость по размеру: нет, 10%, 25% или 50%.",
 "More from this trader": "Ещё от этого участника",
+"Asks to chat or pay outside the app": "Просит общаться или платить вне приложения",
+"Report sent": "Жалоба отправлена",
+"Thank you. Do you also want to stop seeing this trader?": "Спасибо. Хотите также больше не видеть этого участника?",
+"Block this trader": "Заблокировать этого участника",
+"this trader": "этот участник",
+"Only the person who made the offer can withdraw it.": "Отозвать предложение может только тот, кто его сделал.",
 };

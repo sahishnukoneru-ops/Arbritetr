@@ -1112,3 +1112,17 @@ test('backup: encrypted copy to storage, restore when the disk is empty, newest 
   await new Promise((r) => setTimeout(r, 200));
   assert.equal(before >= 1 && objects.size, 1, 'a change is uploaded');
 });
+
+test('only the proposer can withdraw a pending offer', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await riley(`/trades/${id}/withdraw`, {})).status, 403);
+  assert.equal((await sam(`/trades/${id}/withdraw`, {})).status, 200);
+  assert.equal((await sam(`/trades/${id}/withdraw`, {})).status, 409);
+  assert.equal((await riley(`/trades/${id}/accept`, {})).status, 409);
+  const { data: { id: id2 } } = await sam('/trades', swap);
+  assert.equal((await riley(`/trades/${id2}/accept`, {})).status, 200);
+  assert.equal((await sam(`/trades/${id2}/withdraw`, {})).status, 409);
+});

@@ -659,7 +659,7 @@ async function itemPage(id) {
         el('p', { 'data-user': true, dir: 'auto' }, item.description),
         el('div', { class: 'row' }, textButton('Share link', shareListing), state.me && !mine && saveBtn),
         state.me && !mine && el('div', { class: 'row' },
-          textButton('Report listing', () => reportDialog('listing', item.id)),
+          textButton('Report listing', () => reportDialog('listing', item.id, item.owner_id, item.owner)),
           textButton('Block trader', () => blockUser(item.owner_id, item.owner)))),
       offerBar),
     fromTrader.length > 0 && el('section', { class: 'more-from-trader' },
@@ -887,7 +887,7 @@ async function wantedPage() {
             ? [el('p', { class: 'meta' }, 'Your listings that fit:'), fits.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title)))]
             : el('p', { class: 'meta' }, 'None of your listings fit this yet.'); })(),
           linkButton('Offer mine', `#/offer/${n.id}`, 'ink'),
-          textButton('Report', () => reportDialog('need', n.id)),
+          textButton('Report', () => reportDialog('need', n.id, n.user_id, n.owner)),
         ]);
     })) : empty('No wanted ads yet', 'Nobody has asked for a material so far.',
       button('Post the first one', () => { postBox.open = true; post.querySelector('[name=material]').focus(); }, 'line')),
@@ -1027,7 +1027,7 @@ async function tradeRow(t) {
     t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
     mineTurn && el('div', { class: 'row' }, button('Accept', () => act('accept', 'Accepted. Items are locked.'), 'main'),
       !t.wish_id && linkButton('Counter', `#/counter/${t.id}`, 'line'), button('Decline', () => act('decline'), 'line')),
-    t.status === 'pending' && !mineTurn && textButton('Withdraw offer', () => act('decline', 'Offer withdrawn.')),
+    t.status === 'pending' && proposer && !mineTurn && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
     t.status === 'accepted' && [
       el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
       el('div', { class: 'row' },
@@ -1041,7 +1041,7 @@ async function tradeRow(t) {
         [1, 2, 3, 4, 5].map((n) => button(`${n} ${n === 1 ? 'star' : 'stars'}`, () => act2('rate', { stars: n }, 'Thanks for rating.'), 'line')))),
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
     el('details', { class: 'more' }, el('summary', {}, 'More'),
-      el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id)), textButton('Block trader', () => blockUser(themId, them)))));
+      el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id, themId, them)), textButton('Block trader', () => blockUser(themId, them)))));
 }
 
 // One plain line saying whose move it is, from the existing status. It changes no rules.
@@ -1402,9 +1402,9 @@ function signInPage() {
 
 /* ---------- dialogs ---------- */
 
-function reportDialog(kind, targetId) {
+function reportDialog(kind, targetId, userId, name) {
   const dialog = $('dialog');
-  const reasons = ['Prohibited item', 'Looks like a scam', 'Wrong photos', 'Asks for money'];
+  const reasons = ['Prohibited item', 'Looks like a scam', 'Wrong photos', 'Asks for money', 'Asks to chat or pay outside the app'];
   const chips = el('div', { class: 'trades-filter', role: 'group', 'aria-label': 'Common reasons' }, reasons.map((r) => el('button', {
     type: 'button', class: 'chip', 'aria-pressed': 'false',
     onclick: (e) => {
@@ -1416,6 +1416,14 @@ function reportDialog(kind, targetId) {
   }, r)));
   dialog.replaceChildren(el('h2', {}, 'Report'), form('fields', async (d) => {
     await run(() => api('/reports', { kind, targetId, reason: d.reason }), 'Report sent to the admins.');
+    if (userId && userId !== state.me?.id) {
+      dialog.replaceChildren(el('h2', {}, 'Report sent'),
+        el('p', {}, 'Thank you. Do you also want to stop seeing this trader?'),
+        el('div', { class: 'row wide' },
+          button('Block this trader', () => { dialog.close(); blockUser(userId, name || translate('this trader')); }),
+          button('Close', () => dialog.close(), 'line')));
+      return;
+    }
     dialog.close();
   }, chips, area('What happened?', 'reason', { required: true, maxlength: 500 }),
   el('div', { class: 'row wide' }, submit('Send report'), button('Close', () => dialog.close(), 'line'))));

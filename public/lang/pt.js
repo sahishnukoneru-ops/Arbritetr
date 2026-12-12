@@ -891,4 +891,10 @@ export default {
 "Flexible on size: up to {0}% smaller": "Tamanho flexível: até {0}% menor",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "Escolha a flexibilidade do tamanho: nenhuma, 10%, 25% ou 50%.",
 "More from this trader": "Mais deste usuário",
+"Asks to chat or pay outside the app": "Pede para conversar ou pagar fora do app",
+"Report sent": "Denúncia enviada",
+"Thank you. Do you also want to stop seeing this trader?": "Obrigado. Quer também deixar de ver este usuário?",
+"Block this trader": "Bloquear este usuário",
+"this trader": "este usuário",
+"Only the person who made the offer can withdraw it.": "Só quem fez a oferta pode retirá-la.",
 };

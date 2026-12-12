@@ -892,4 +892,10 @@ export default {
 "Flexible on size: up to {0}% smaller": "Flexible sa laki: hanggang {0}% na mas maliit",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "Piliin kung gaano flexible ang laki: wala, 10%, 25% o 50%.",
 "More from this trader": "Higit pa mula sa trader na ito",
+"Asks to chat or pay outside the app": "Humihiling na makipag-chat o magbayad sa labas ng app",
+"Report sent": "Naipadala ang ulat",
+"Thank you. Do you also want to stop seeing this trader?": "Salamat. Gusto mo bang hindi mo na rin makita ang trader na ito?",
+"Block this trader": "I-block ang trader na ito",
+"this trader": "ang trader na ito",
+"Only the person who made the offer can withdraw it.": "Ang gumawa lang ng alok ang puwedeng umatras nito.",
 };

@@ -891,4 +891,10 @@ export default {
 "Flexible on size: up to {0}% smaller": "Linh hoạt về kích thước: nhỏ hơn tối đa {0}%",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "Chọn mức linh hoạt về kích thước: không, 10%, 25% hoặc 50%.",
 "More from this trader": "Thêm từ người trao đổi này",
+"Asks to chat or pay outside the app": "Yêu cầu trò chuyện hoặc trả tiền ngoài ứng dụng",
+"Report sent": "Đã gửi báo cáo",
+"Thank you. Do you also want to stop seeing this trader?": "Cảm ơn bạn. Bạn có muốn không thấy người này nữa không?",
+"Block this trader": "Chặn người này",
+"this trader": "người này",
+"Only the person who made the offer can withdraw it.": "Chỉ người đã gửi đề nghị mới có thể rút lại.",
 };

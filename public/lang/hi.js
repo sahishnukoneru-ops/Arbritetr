@@ -891,4 +891,10 @@ export default {
 "Flexible on size: up to {0}% smaller": "आकार में लचीलापन: {0}% तक छोटा चलेगा",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "आकार का लचीलापन चुनें: कोई नहीं, 10%, 25% या 50%।",
 "More from this trader": "इस ट्रेडर की और चीज़ें",
+"Asks to chat or pay outside the app": "ऐप के बाहर चैट या भुगतान करने को कहता है",
+"Report sent": "रिपोर्ट भेज दी गई",
+"Thank you. Do you also want to stop seeing this trader?": "धन्यवाद। क्या आप इस ट्रेडर को देखना भी बंद करना चाहते हैं?",
+"Block this trader": "इस ट्रेडर को ब्लॉक करें",
+"this trader": "यह ट्रेडर",
+"Only the person who made the offer can withdraw it.": "केवल प्रस्ताव भेजने वाला ही उसे वापस ले सकता है।",
 };

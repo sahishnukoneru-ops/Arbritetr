@@ -892,4 +892,10 @@ export default {
 "Flexible on size: up to {0}% smaller": "サイズは柔軟：最大{0}%小さくてもOK",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "サイズの柔軟さを選んでください：なし、10%、25%、50%。",
 "More from this trader": "この出品者の他の出品",
+"Asks to chat or pay outside the app": "アプリ外でのチャットや支払いを求める",
+"Report sent": "報告を送信しました",
+"Thank you. Do you also want to stop seeing this trader?": "ありがとうございます。このユーザーを今後表示しないようにしますか？",
+"Block this trader": "このユーザーをブロック",
+"this trader": "このユーザー",
+"Only the person who made the offer can withdraw it.": "オファーを取り下げられるのは、出した本人だけです。",
 };

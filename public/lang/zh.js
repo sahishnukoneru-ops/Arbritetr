@@ -892,4 +892,10 @@ export default {
 "Flexible on size: up to {0}% smaller": "尺寸可灵活：最多小 {0}%",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "请选择尺寸的灵活度：无、10%、25% 或 50%。",
 "More from this trader": "该用户的更多物品",
+"Asks to chat or pay outside the app": "要求在应用外聊天或付款",
+"Report sent": "举报已发送",
+"Thank you. Do you also want to stop seeing this trader?": "谢谢。你也想不再看到这位用户吗？",
+"Block this trader": "屏蔽此用户",
+"this trader": "此用户",
+"Only the person who made the offer can withdraw it.": "只有发出报价的人才能撤回。",
 };

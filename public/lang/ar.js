@@ -892,4 +892,10 @@ export default {
 "Flexible on size: up to {0}% smaller": "مرونة في الحجم: أصغر بنسبة تصل إلى {0}%",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "اختر مرونة الحجم: بدون أو 10% أو 25% أو 50%.",
 "More from this trader": "المزيد من هذا المتداول",
+"Asks to chat or pay outside the app": "يطلب المحادثة أو الدفع خارج التطبيق",
+"Report sent": "تم إرسال البلاغ",
+"Thank you. Do you also want to stop seeing this trader?": "شكرًا لك. هل تريد أيضًا ألا ترى هذا المتداول؟",
+"Block this trader": "حظر هذا المتداول",
+"this trader": "هذا المتداول",
+"Only the person who made the offer can withdraw it.": "يمكن فقط لمن قدّم العرض أن يسحبه.",
 };

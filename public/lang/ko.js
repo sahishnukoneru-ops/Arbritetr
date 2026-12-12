@@ -891,4 +891,10 @@ export default {
 "Flexible on size: up to {0}% smaller": "크기 유연: 최대 {0}% 작아도 됨",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "크기 유연성을 선택하세요: 없음, 10%, 25% 또는 50%.",
 "More from this trader": "이 트레이더의 다른 물품",
+"Asks to chat or pay outside the app": "앱 밖에서 대화하거나 결제하자고 함",
+"Report sent": "신고를 보냈습니다",
+"Thank you. Do you also want to stop seeing this trader?": "감사합니다. 이 사용자를 더 이상 보지 않으시겠어요?",
+"Block this trader": "이 사용자 차단",
+"this trader": "이 사용자",
+"Only the person who made the offer can withdraw it.": "제안한 사람만 철회할 수 있습니다.",
 };
