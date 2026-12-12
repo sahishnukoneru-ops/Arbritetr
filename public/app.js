@@ -507,7 +507,7 @@ async function itemPage(id) {
     const dialog = el('dialog', { class: 'viewer', 'aria-label': translate('Photo viewer') },
       el('button', { type: 'button', class: 'viewer-close', 'aria-label': translate('Close'), onclick: () => dialog.close() }, '\u00D7'),
       prev, img, next, count);
-    dialog.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && all.length > 1) move(d); });
+    dialog.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && all.length > 1) move(document.dir === 'rtl' || getComputedStyle(dialog).direction === 'rtl' ? -d : d); });
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => { dialog.remove(); picture.focus(); });
     document.body.append(dialog);
@@ -531,7 +531,8 @@ async function itemPage(id) {
     },
     // Left and right arrows move between photos.
     onkeydown: (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      const dir = getComputedStyle(e.currentTarget).direction === 'rtl' ? -1 : 1;
+      const step = ({ ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0) * dir;
       const next = step && e.currentTarget.parentNode.children[i + step];
       if (next) { e.preventDefault(); next.focus(); next.click(); }
     },

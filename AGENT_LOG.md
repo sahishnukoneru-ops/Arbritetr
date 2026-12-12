@@ -195,3 +195,9 @@ Newest first.
 ## 2026-12-11 (late run)
 - Team: researcher A (Arabic/German 375px QA of newest features, 7 ideas, found Arabic size bidi bugs), researcher B (sell/trades/counter QA in ar and de, 8 ideas, same bug; it did no web research and said so), developers 1 to 3 (sell checklist, meeting-spot chips, More from this trader). All three developer features already existed on agent/next (the Ideas list was stale), so their branches were discarded unmerged. Lead fixed the real bug: `ltr()` around size text in counter picker, item Size row and wanted titles. Moved stale Ideas out, added 7 fresh ones.
 - `npm test` run before push. Not viewed in a browser after the fix; researcher web research was thin (one search by A, none by B).
+
+## 2026-12-12
+- Lead: merged nothing new (main already in agent/next); `npm test` 52/52 on Node 22.23.5; i18n check 12 languages 0 problems.
+- Researcher 1: 6 new marketplace ideas added to Ideas. Researcher 2: Chromium QA at 375px in de and ar (home, item, trader, mine, viewer): no overflow or console errors; found Arabic photo viewer arrow keys reversed. Did not view the home card grid, sort buttons or saved items in de/ar.
+- Developers 1-3 (Sell checklist, Meeting spots, More from trader) worked from a copy of main, not agent/next, and all three items were already built on agent/next, so their diffs were discarded. Lesson: Ideas list still showed built items.
+- Lead fixed the Arabic viewer arrow keys (see Done). Not re-run in a browser.

@@ -10,6 +10,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Offer page: "Swap value balance" bar comparing credits on both sides with a gentle "This looks uneven" nudge, never blocking (public/app.js offerPage, public/style.css). Credits only.
+- Trade page: "Propose a different public spot" with 3 presets from the existing meeting-spot list; other side must accept (public/app.js tradesPage, lib/market.js).
+- Home cards: "Wanted by others" chip when a wanted ad matches the item, from existing `matches` data (public/app.js listingCard).
+- Sell page: pickup-note preset chips (bring a bag, heavy item, fits in a car) shown on card and item page (public/app.js, lib/market.js).
+- Trades: "Offer history" collapsible timeline per trade from existing rows (public/app.js tradesPage).
+- Item page: "Similar open listings" row of up to 4 same-category items (public/app.js itemPage, lib/market.js).
+- Photo viewer: RTL-aware touch swipe direction and a reduced-motion-safe slide transition (public/app.js viewer, public/style.css).
+- Accessibility: one polite aria-live region announcing Saved/Unsaved, Link copied and sort changes (public/app.js, public/index.html).
 - "Listing changed since you offered" note on the trade card using an `updated` timestamp (lib/market.js, public/app.js tradesPage). Both sides still accept and confirm.
 - Trade page: "Tell someone / bring a friend" line with a copy-summary button, no phone or address (public/app.js tradesPage).
 - Bundle request: tick several of one trader's listings and send one offer (public/app.js, lib/market.js).
@@ -87,6 +95,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Arabic photo viewer: arrow keys and thumbnail arrows now follow reading direction (public/app.js, no new text). `npm test` 52/52. Found by Chromium QA (ArrowRight went to the next photo while Next sits on the left in RTL); the fix itself was not re-run in a browser.
 - Arabic size lines (Dec 11): size text in the counter/offer pickers, the item page Size row and wanted-ad titles now sit in a left-to-right run like cards do (public/app.js, 3 one-word edits, no new text). `npm test` passes. Not viewed in a browser after the change; found by a researcher run in Arabic at 375px.
 - "More from this trader" row, "Looks good" sell checklist and meeting-spot chips were already on agent/next; the three developers rebuilt them in parallel and the duplicates were discarded.
 - Home "Clear all filters" chip (shows when any filter, sort or Free to take is on; Free to take now refreshes chips). Checked in headless Chromium at 375px by the developer: shows, clears, no sideways scroll. Not checked: Arabic, German.
