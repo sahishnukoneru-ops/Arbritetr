@@ -148,6 +148,8 @@ function stopLocation() {
   write('whereAsk', 'no');
 }
 
+// Walking distance for the quick chip: 2 km, or 1 mile.
+const walkKm = () => (units() === 'metric' ? '2' : '1.6');
 const radiusOptions = () => (units() === 'metric'
   ? [['16.1', '10 km'], ['40.2', '25 km'], ['80.5', '50 km'], ['161', '100 km'], ['any', 'Anywhere']]
   : [['16.1', '10 mi'], ['40.2', '25 mi'], ['80.5', '50 mi'], ['161', '100 mi'], ['any', 'Anywhere']]);
@@ -205,6 +207,12 @@ async function savedIds() {
   }
   return savedCache.ids;
 }
+// Header "Saved (n)" link: the count follows the same cache the hearts use.
+function paintSavedCount() {
+  const a = document.querySelector('.saved-link');
+  if (!a) return;
+  savedIds().then((ids) => { if (ids) a.textContent = `${translate('Saved')} (${ids.size})`; });
+}
 function heartButton(l) {
   let on = false;
   const btn = el('button', { type: 'button', class: 'heart', 'aria-pressed': 'false', 'aria-label': translate('Save'), title: translate('Save') }, '\u2661');
@@ -222,6 +230,7 @@ function heartButton(l) {
       on = !on;
       (await savedIds())[on ? 'add' : 'delete'](l.id);
       paint();
+      paintSavedCount();
       announce(translate(on ? 'Saved' : 'Removed from saved'));
     } catch (err) { toast(err.message, true); }
   });
@@ -335,11 +344,13 @@ async function homePage() {
   const chips = el('div', { class: 'active-filters' });
   let latest = 0;
   let freeOnly = false;
+  let photoOnly = false;
+  let walking = false;
 
   let load = async (showWait = true) => {
     const ticket = ++latest;
     drawChips();
-    const query = searchQuery({ ...state.filter, radius: state.where ? state.radius : '' });
+    const query = searchQuery({ ...state.filter, radius: state.where ? (walking ? walkKm() : state.radius) : '' });
     const slow = showWait && setTimeout(() => results.replaceChildren(skeletons()), 250);
     const show = async (...nodes) => {
       const update = () => results.replaceChildren(...nodes);
@@ -350,7 +361,7 @@ async function homePage() {
     try {
       const found = await api(`/listings?${query}`);
       const gone = hiddenIds();
-      const list = (freeOnly ? found.filter((l) => l.credit_price === 0) : found).filter((l) => !gone.has(String(l.id)));
+      const list = found.filter((l) => (!freeOnly || l.credit_price === 0) && (!photoOnly || l.photo_count > 0 || l.photo) && !gone.has(String(l.id)));
       clearTimeout(slow);
       if (ticket !== latest) return;
       await show(
@@ -418,7 +429,15 @@ async function homePage() {
     type: 'button', class: 'sort-btn free-chip', 'aria-pressed': 'false',
     onclick: () => { freeOnly = !freeOnly; freeChip.setAttribute('aria-pressed', String(freeOnly)); drawChips(); load(); },
   }, 'Free to take');
-  quickSort.append(freeChip);
+  const photoChip = el('button', {
+    type: 'button', class: 'sort-btn photo-chip', 'aria-pressed': 'false',
+    onclick: () => { photoOnly = !photoOnly; syncControls(); drawChips(); load(); },
+  }, 'Has photo');
+  const walkChip = el('button', {
+    type: 'button', class: 'sort-btn walk-chip', 'aria-pressed': 'false',
+    onclick: () => { walking = !walking; syncControls(); drawChips(); load(); },
+  }, translate('Within walking distance') + (units() === 'metric' ? ' (2 km)' : ' (1 mi)'));
+  quickSort.append(freeChip, photoChip, ...(state.where ? [walkChip] : []));
   const sizeFields = [
     field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
@@ -427,7 +446,7 @@ async function homePage() {
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
   const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox,
-    textButton('Clear all', () => { state.filter = {}; freeOnly = false; syncControls(); drawIndustry(); load(); }));
+    textButton('Clear all', () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; syncControls(); drawIndustry(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
     clearTimeout(timer);
@@ -447,7 +466,9 @@ async function homePage() {
     condition.querySelector('select').value = state.filter.condition ?? '';
     sort.querySelector('select').value = state.filter.sort ?? '';
     freeChip.setAttribute('aria-pressed', String(freeOnly));
-    for (const b of quickSort.children) if (b !== freeChip) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
+    photoChip.setAttribute('aria-pressed', String(photoOnly));
+    walkChip.setAttribute('aria-pressed', String(walking));
+    for (const b of quickSort.children) if (b.dataset.sort !== undefined) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
     sizeBox.replaceChildren(...(state.filter.material ? sizeFields : [sizeHint]));
     for (const t of tiles.children) t.setAttribute('aria-pressed', String((state.filter.material ?? '') === t.dataset.material));
     const search = $('head').querySelector('.search input');
@@ -463,9 +484,9 @@ async function homePage() {
     };
     const plain = (parts) => parts.map((p) => (typeof p === 'string' ? translate(p) : p.textContent)).join('');
     const active = Object.entries(names).filter(([, parts]) => parts);
-    const clearAll = (active.length > 0 || freeOnly) && el('button', {
+    const clearAll = (active.length > 0 || freeOnly || photoOnly || walking) && el('button', {
       type: 'button', class: 'chip clear-all',
-      onclick: () => { state.filter = {}; freeOnly = false; syncControls(); drawIndustry(); load(); },
+      onclick: () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; syncControls(); drawIndustry(); load(); },
     }, 'Clear all filters');
     chips.replaceChildren(...active.map(([key, parts]) => el('button', {
       type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
@@ -589,7 +610,9 @@ async function itemPage(id) {
     try {
       await api(`/listings/${item.id}/save`, { saved: !isSaved });
       isSaved = !isSaved;
+      (await savedIds())?.[isSaved ? 'add' : 'delete'](item.id);
       paintSave();
+      paintSavedCount();
       announce(translate(isSaved ? 'Saved' : 'Removed from saved'));
     } catch (e) { toast(e.message, true); }
   });
@@ -917,13 +940,14 @@ async function minePage() {
   const list = await api(`/users/${state.me.id}/listings`);
   const blocked = await api('/blocked');
   const saved = await api('/saved');
+  if (state.toSaved) { state.toSaved = false; setTimeout(() => document.getElementById('saved-items')?.scrollIntoView({ block: 'start' }), 450); }
   const away = !!state.me.away;
   const awayBox = el('section', { class: 'away-box' }, el('h2', {}, 'Away mode'),
     el('p', {}, 'Hide your open listings from Home while you are away. Trades you already started carry on.'),
     away && el('p', { class: 'meta' }, el('strong', {}, 'Away mode is on')),
     button(away ? 'Turn off away mode' : 'Turn on away mode', () => run(() => api('/away', { away: !away }), away ? 'Away mode is off' : 'Away mode is on'), 'line'));
   return [heading('Your listings'), awayBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
-    el('section', {}, el('h2', {}, 'Saved items'),
+    el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
       grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')))),
     blocked.length > 0 && el('section', {}, el('h2', {}, 'Blocked people'),
       blocked.map((b) => el('p', { class: 'row' }, typed(b.name), ' ', textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${b.name} is unblocked.`))))),
@@ -1603,7 +1627,7 @@ function drawShell(route) {
   $('head').replaceChildren(
     el('a', { href: '#/', class: 'wordmark' }, el('span', { class: 'logo', 'aria-hidden': true }, signpost()), 'SwapYard'),
     searchBar(),
-    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'),
+    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'), me && el('a', { href: '#/mine', class: 'saved-link', onclick: () => { state.toSaved = true; } }, `${translate('Saved')} (0)`),
       link('impact', 'Impact'), me?.role === 'admin' && link('admin', 'Admin')),
     el('div', { class: 'row account' },
       el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },
@@ -1611,6 +1635,7 @@ function drawShell(route) {
       me ? [el('a', { class: 'credits', href: '#/wallet' }, coinIcon(), typed(me.first_name), ' · ', `${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
         : linkButton('Sign in', '#/signin', 'line'),
       linkButton('List an item', '#/sell', 'hot')));
+  paintSavedCount();
   // on phones the tab bar scrolls sideways: keep the current tab in view
   $('head').querySelector('nav a[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   {

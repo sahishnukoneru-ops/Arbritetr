@@ -937,4 +937,6 @@ export default {
 "Turn on away mode": "Включить режим «Не в сети»",
 "Turn off away mode": "Выключить режим «Не в сети»",
 "Away": "Не в сети",
+"Has photo": "С фото",
+"Within walking distance": "В пешей доступности",
 };

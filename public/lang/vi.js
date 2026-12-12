@@ -935,4 +935,6 @@ export default {
 "Turn on away mode": "Bật chế độ vắng mặt",
 "Turn off away mode": "Tắt chế độ vắng mặt",
 "Away": "Vắng mặt",
+"Has photo": "Có ảnh",
+"Within walking distance": "Trong tầm đi bộ",
 };

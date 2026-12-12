@@ -936,4 +936,6 @@ export default {
 "Turn on away mode": "不在モードをオンにする",
 "Turn off away mode": "不在モードをオフにする",
 "Away": "不在",
+"Has photo": "写真あり",
+"Within walking distance": "徒歩圏内",
 };

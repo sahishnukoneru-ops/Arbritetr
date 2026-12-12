@@ -935,4 +935,6 @@ export default {
 "Turn on away mode": "Activar modo ausente",
 "Turn off away mode": "Desactivar modo ausente",
 "Away": "Ausente",
+"Has photo": "Con foto",
+"Within walking distance": "A poca distancia a pie",
 };

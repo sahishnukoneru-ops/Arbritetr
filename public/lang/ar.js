@@ -936,4 +936,6 @@ export default {
 "Turn on away mode": "تشغيل وضع الغياب",
 "Turn off away mode": "إيقاف وضع الغياب",
 "Away": "غائب",
+"Has photo": "مع صورة",
+"Within walking distance": "على مسافة مشي",
 };

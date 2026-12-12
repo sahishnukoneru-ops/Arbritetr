@@ -936,4 +936,6 @@ export default {
 "Turn on away mode": "Abwesenheitsmodus einschalten",
 "Turn off away mode": "Abwesenheitsmodus ausschalten",
 "Away": "Abwesend",
+"Has photo": "Mit Foto",
+"Within walking distance": "In Gehweite",
 };

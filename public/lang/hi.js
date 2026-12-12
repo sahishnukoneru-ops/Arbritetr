@@ -935,4 +935,6 @@ export default {
 "Turn on away mode": "अनुपस्थिति मोड चालू करें",
 "Turn off away mode": "अनुपस्थिति मोड बंद करें",
 "Away": "अनुपस्थित",
+"Has photo": "फ़ोटो के साथ",
+"Within walking distance": "पैदल दूरी के भीतर",
 };

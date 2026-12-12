@@ -935,4 +935,6 @@ export default {
 "Turn on away mode": "부재 모드 켜기",
 "Turn off away mode": "부재 모드 끄기",
 "Away": "부재 중",
+"Has photo": "사진 있음",
+"Within walking distance": "걸어갈 수 있는 거리",
 };

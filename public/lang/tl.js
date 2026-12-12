@@ -936,4 +936,6 @@ export default {
 "Turn on away mode": "I-on ang away mode",
 "Turn off away mode": "I-off ang away mode",
 "Away": "Wala",
+"Has photo": "May litrato",
+"Within walking distance": "Malapit lang, kayang lakarin",
 };

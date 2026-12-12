@@ -15,3 +15,17 @@ test('the browser module is served from public and chat uses it', async () => {
   const { readFileSync } = await import('node:fs');
   assert.match(readFileSync(new URL('../public/app.js', import.meta.url), 'utf8'), /from '\.\/offsite\.js'/);
 });
+
+test('every local module app.js imports is actually served', async (t) => {
+  const { readFileSync } = await import('node:fs');
+  const { openDb } = await import('../lib/db.js');
+  const { createApp } = await import('../lib/app.js');
+  const server = createApp(openDb(), { demo: true });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const mods = [...readFileSync(new URL('../public/app.js', import.meta.url), 'utf8').matchAll(/from '\.\/([\w-]+\.js)'/g)].map((m) => m[1]);
+  for (const f of mods) {
+    const res = await fetch(`http://127.0.0.1:${server.address().port}/${f}`);
+    assert.equal(res.status, 200, f);
+  }
+});

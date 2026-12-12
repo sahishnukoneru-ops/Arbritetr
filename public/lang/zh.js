@@ -936,4 +936,6 @@ export default {
 "Turn on away mode": "开启离开模式",
 "Turn off away mode": "关闭离开模式",
 "Away": "离开中",
+"Has photo": "有照片",
+"Within walking distance": "步行可达",
 };
