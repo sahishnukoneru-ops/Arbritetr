@@ -900,4 +900,8 @@ export default {
 "Not interested": "रुचि नहीं है",
 "Hidden. Only on this device.": "छिपाया गया। केवल इस डिवाइस पर।",
 "Undo": "पूर्ववत करें",
+"Safe meeting tips": "सुरक्षित मुलाकात के सुझाव",
+"Bring a friend if the item is heavy.": "सामान भारी हो तो दोस्त को साथ ले जाएँ।",
+"Meet in daylight at a public spot.": "दिन की रोशनी में किसी सार्वजनिक जगह पर मिलें।",
+"Never pay or send codes up front.": "पहले से कभी भुगतान न करें और न कोड भेजें।",
 };

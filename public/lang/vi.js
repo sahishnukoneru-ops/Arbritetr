@@ -900,4 +900,8 @@ export default {
 "Not interested": "Không quan tâm",
 "Hidden. Only on this device.": "Đã ẩn. Chỉ trên thiết bị này.",
 "Undo": "Hoàn tác",
+"Safe meeting tips": "Mẹo gặp mặt an toàn",
+"Bring a friend if the item is heavy.": "Hãy đi cùng bạn bè nếu món đồ nặng.",
+"Meet in daylight at a public spot.": "Gặp vào ban ngày tại nơi công cộng.",
+"Never pay or send codes up front.": "Không bao giờ trả tiền hay gửi mã trước.",
 };

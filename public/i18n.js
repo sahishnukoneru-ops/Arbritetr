@@ -13,12 +13,23 @@ let code = 'en';
 
 const escape = (s) => s.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
 
+let latest = 0;
+let watching = null;
+
+// Loads a language file; tries once more (with a fresh URL, since browsers can cache a failed import) before giving up.
+export async function loadDict(known, importer = (url) => import(url)) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try { return (await importer(`/lang/${known}.js${attempt ? `?retry=${Date.now()}` : ''}`)).default ?? {}; } catch { /* retry once */ }
+  }
+  return null;
+}
+
 export async function setLanguage(next) {
   const known = LANGS.some(([c]) => c === next) ? next : 'en';
+  const ticket = ++latest;
   let dict = {};
-  if (known !== 'en') {
-    try { dict = (await import(`/lang/${known}.js`)).default; } catch { dict = {}; }
-  }
+  if (known !== 'en') dict = await loadDict(known) ?? {};
+  if (ticket !== latest) return; // a newer choice arrived while this file was loading
   code = known;
   exact = new Map();
   patterns = [];
@@ -36,6 +47,8 @@ export async function setLanguage(next) {
   document.documentElement.lang = known;
   document.documentElement.dir = RTL.has(known) ? 'rtl' : 'ltr';
   try { localStorage.setItem('lang', known); } catch { /* private mode: the choice just is not remembered */ }
+  // If the page was already showing text before the file arrived, translate it now.
+  if (watching && dict && Object.keys(dict).length) translateNode(watching);
 }
 
 export const language = () => code;
@@ -111,6 +124,7 @@ function translateNode(node) {
 
 // Translates everything added to the page from now on, and everything already there.
 export function watch(root = document.body) {
+  watching = root;
   new MutationObserver((records) => {
     for (const r of records) {
       if (r.type === 'attributes') translateNode(r.target);

@@ -901,4 +901,8 @@ export default {
 "Not interested": "Hindi interesado",
 "Hidden. Only on this device.": "Nakatago. Sa device na ito lang.",
 "Undo": "I-undo",
+"Safe meeting tips": "Mga tip para sa ligtas na pagkikita",
+"Bring a friend if the item is heavy.": "Magsama ng kaibigan kung mabigat ang item.",
+"Meet in daylight at a public spot.": "Magkita sa araw sa pampublikong lugar.",
+"Never pay or send codes up front.": "Huwag magbayad o magpadala ng code nang maaga.",
 };

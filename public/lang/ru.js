@@ -902,4 +902,8 @@ export default {
 "Not interested": "Не интересует",
 "Hidden. Only on this device.": "Скрыто. Только на этом устройстве.",
 "Undo": "Отменить",
+"Safe meeting tips": "Советы по безопасной встрече",
+"Bring a friend if the item is heavy.": "Если вещь тяжёлая, возьмите с собой друга.",
+"Meet in daylight at a public spot.": "Встречайтесь днём в общественном месте.",
+"Never pay or send codes up front.": "Никогда не платите и не отправляйте коды заранее.",
 };

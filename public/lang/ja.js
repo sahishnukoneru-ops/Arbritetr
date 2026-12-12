@@ -901,4 +901,8 @@ export default {
 "Not interested": "興味なし",
 "Hidden. Only on this device.": "非表示にしました。この端末のみ。",
 "Undo": "元に戻す",
+"Safe meeting tips": "安全に会うためのヒント",
+"Bring a friend if the item is heavy.": "重い物の場合は友だちと一緒に行きましょう。",
+"Meet in daylight at a public spot.": "昼間に公共の場所で会いましょう。",
+"Never pay or send codes up front.": "事前に支払ったりコードを送ったりしないでください。",
 };

@@ -901,4 +901,8 @@ export default {
 "Not interested": "不感兴趣",
 "Hidden. Only on this device.": "已隐藏。仅在此设备上。",
 "Undo": "撤销",
+"Safe meeting tips": "安全见面小贴士",
+"Bring a friend if the item is heavy.": "物品较重时，请带上朋友同行。",
+"Meet in daylight at a public spot.": "请在白天于公共场所见面。",
+"Never pay or send codes up front.": "切勿提前付款或发送验证码。",
 };

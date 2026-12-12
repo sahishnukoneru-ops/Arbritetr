@@ -900,4 +900,8 @@ export default {
 "Not interested": "Sem interesse",
 "Hidden. Only on this device.": "Oculto. Só neste dispositivo.",
 "Undo": "Desfazer",
+"Safe meeting tips": "Dicas para encontros seguros",
+"Bring a friend if the item is heavy.": "Leve um amigo se o item for pesado.",
+"Meet in daylight at a public spot.": "Encontre-se de dia em um local público.",
+"Never pay or send codes up front.": "Nunca pague nem envie códigos antecipadamente.",
 };

@@ -900,4 +900,8 @@ export default {
 "Not interested": "관심 없음",
 "Hidden. Only on this device.": "숨겼습니다. 이 기기에서만 적용됩니다.",
 "Undo": "실행 취소",
+"Safe meeting tips": "안전한 만남 팁",
+"Bring a friend if the item is heavy.": "물건이 무거우면 친구와 함께 가세요.",
+"Meet in daylight at a public spot.": "낮에 공공장소에서 만나세요.",
+"Never pay or send codes up front.": "미리 결제하거나 코드를 보내지 마세요.",
 };

@@ -901,4 +901,8 @@ export default {
 "Not interested": "Pas intéressé",
 "Hidden. Only on this device.": "Masqué. Seulement sur cet appareil.",
 "Undo": "Annuler",
+"Safe meeting tips": "Conseils pour se rencontrer en sécurité",
+"Bring a friend if the item is heavy.": "Venez avec un ami si l’objet est lourd.",
+"Meet in daylight at a public spot.": "Retrouvez-vous de jour dans un lieu public.",
+"Never pay or send codes up front.": "Ne payez jamais et n’envoyez aucun code à l’avance.",
 };

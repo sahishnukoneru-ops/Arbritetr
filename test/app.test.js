@@ -1126,3 +1126,14 @@ test('only the proposer can withdraw a pending offer', async (t) => {
   assert.equal((await riley(`/trades/${id2}/accept`, {})).status, 200);
   assert.equal((await sam(`/trades/${id2}/withdraw`, {})).status, 409);
 });
+
+test('language file loading retries once and then gives up quietly', async () => {
+  const { loadDict } = await import('../public/i18n.js');
+  let calls = 0;
+  const flaky = async () => { if (++calls < 2) throw new Error('network'); return { default: { Hello: 'Hallo' } }; };
+  assert.deepEqual(await loadDict('de', flaky), { Hello: 'Hallo' });
+  assert.equal(calls, 2);
+  calls = 0;
+  assert.equal(await loadDict('de', async () => { calls++; throw new Error('down'); }), null);
+  assert.equal(calls, 2);
+});
