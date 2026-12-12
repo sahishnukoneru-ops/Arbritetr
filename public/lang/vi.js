@@ -912,4 +912,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Chỉ người từ 18 tuổi trở lên mới được rút tiền. Hiện tại chạy ở chế độ thử nghiệm của Stripe nên không có tiền thật nào được chuyển.",
 "Running 10 minutes late": "Tôi sẽ đến muộn 10 phút",
 "I'm here": "Tôi đã đến rồi",
+"Report no-show": "Báo vắng mặt",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "Báo đối phương vắng mặt? Giao dịch sẽ bị hủy, tín dụng đang giữ trả về chủ của chúng và người kia sẽ được thông báo.",
+"Reported as a no-show. Trade cancelled, held credits released.": "Đã báo vắng mặt. Giao dịch đã hủy, tín dụng đang giữ đã được trả lại.",
+"Only accepted trades can be reported as a no-show.": "Chỉ giao dịch đã chấp nhận mới có thể báo vắng mặt.",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "Đã báo vắng mặt. Giao dịch này đã bị hủy và tín dụng đang giữ đã trả về chủ của chúng.",
 };

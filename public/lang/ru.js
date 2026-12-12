@@ -914,4 +914,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Вывод доступен только с 18 лет. Пока он работает в тестовом режиме Stripe, поэтому реальные деньги не двигаются.",
 "Running 10 minutes late": "Опаздываю на 10 минут",
 "I'm here": "Я на месте",
+"Report no-show": "Сообщить о неявке",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "Сообщить о неявке? Обмен будет отменён, замороженные кредиты вернутся владельцам, а другой человек получит уведомление.",
+"Reported as a no-show. Trade cancelled, held credits released.": "О неявке сообщено. Обмен отменён, замороженные кредиты освобождены.",
+"Only accepted trades can be reported as a no-show.": "О неявке можно сообщить только по принятым обменам.",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "Сообщено о неявке. Этот обмен отменён, замороженные кредиты вернулись владельцам.",
 };

@@ -1058,7 +1058,10 @@ async function tradeRow(t) {
       el('div', { class: 'row' },
         confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${them}.`)
           : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main'),
-        !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line')),
+        !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line'),
+        !t.proposer_received && !t.recipient_received && button('Report no-show', () => {
+          if (confirm(translate('Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.'))) act('no-show', 'Reported as a no-show. Trade cancelled, held credits released.');
+        }, 'line')),
     ],
     t.status === 'completed' && (t.myRating
       ? el('p', { class: 'meta' }, `You rated ${them} ${t.myRating} of 5 stars.`)

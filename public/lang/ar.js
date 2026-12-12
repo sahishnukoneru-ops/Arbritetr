@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "السحب النقدي لمن بلغ 18 عامًا أو أكثر. حاليًا يعمل في وضع الاختبار من Stripe، فلا تنتقل أموال حقيقية.",
 "Running 10 minutes late": "سأتأخر 10 دقائق",
 "I'm here": "وصلت",
+"Report no-show": "الإبلاغ عن عدم الحضور",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "الإبلاغ عن عدم الحضور؟ سيُلغى التبادل، وتعود الأرصدة المحجوزة إلى أصحابها، وسيُبلَّغ الطرف الآخر.",
+"Reported as a no-show. Trade cancelled, held credits released.": "تم الإبلاغ عن عدم الحضور. أُلغي التبادل وأُفرج عن الأرصدة المحجوزة.",
+"Only accepted trades can be reported as a no-show.": "لا يمكن الإبلاغ عن عدم الحضور إلا في التبادلات المقبولة.",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "تم الإبلاغ عن عدم الحضور. أُلغي هذا التبادل وعادت الأرصدة المحجوزة إلى أصحابها.",
 };

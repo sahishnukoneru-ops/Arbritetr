@@ -912,4 +912,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Cobrar es solo para mayores de 18 años. Por ahora funciona en modo de prueba de Stripe, así que no se mueve dinero real.",
 "Running 10 minutes late": "Llego 10 minutos tarde",
 "I'm here": "Ya estoy aquí",
+"Report no-show": "Informar de que no se presentó",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "¿Informar de que no se presentó? El intercambio se cancela, los créditos retenidos vuelven a sus dueños y se avisa a la otra persona.",
+"Reported as a no-show. Trade cancelled, held credits released.": "Informado como ausencia. Intercambio cancelado y créditos retenidos liberados.",
+"Only accepted trades can be reported as a no-show.": "Solo se puede informar de una ausencia en intercambios aceptados.",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "Ausencia informada. Este intercambio se canceló y los créditos retenidos volvieron a sus dueños.",
 };

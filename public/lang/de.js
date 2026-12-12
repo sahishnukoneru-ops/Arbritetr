@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Auszahlungen sind nur für Personen ab 18 Jahren. Aktuell läuft alles im Stripe-Testmodus, es wird also kein echtes Geld bewegt.",
 "Running 10 minutes late": "Ich bin 10 Minuten später da",
 "I'm here": "Ich bin da",
+"Report no-show": "Nichterscheinen melden",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "Nichterscheinen melden? Der Tausch wird abgebrochen, reservierte Credits gehen an ihre Besitzer zurück und die andere Person wird informiert.",
+"Reported as a no-show. Trade cancelled, held credits released.": "Nichterscheinen gemeldet. Tausch abgebrochen, reservierte Credits freigegeben.",
+"Only accepted trades can be reported as a no-show.": "Nur angenommene Tausche können als Nichterscheinen gemeldet werden.",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "Nichterscheinen gemeldet. Dieser Tausch wurde abgebrochen und reservierte Credits gingen an ihre Besitzer zurück.",
 };

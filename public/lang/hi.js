@@ -912,4 +912,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "कैश आउट केवल 18 साल या उससे ज़्यादा उम्र के लोगों के लिए है। अभी यह Stripe के टेस्ट मोड में चलता है, इसलिए असली पैसा नहीं जाता।",
 "Running 10 minutes late": "मुझे 10 मिनट देर होगी",
 "I'm here": "मैं पहुँच गया हूँ",
+"Report no-show": "न आने की रिपोर्ट करें",
+"Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.": "न आने की रिपोर्ट करें? ट्रेड रद्द हो जाएगा, रोके गए क्रेडिट उनके मालिकों को लौट जाएंगे और दूसरे व्यक्ति को बताया जाएगा।",
+"Reported as a no-show. Trade cancelled, held credits released.": "न आने की रिपोर्ट हुई। ट्रेड रद्द हुआ और रोके गए क्रेडिट छोड़ दिए गए।",
+"Only accepted trades can be reported as a no-show.": "केवल स्वीकार किए गए ट्रेड में न आने की रिपोर्ट की जा सकती है।",
+"No-show reported. This trade was cancelled and held credits went back to their owners.": "न आने की रिपोर्ट हुई। यह ट्रेड रद्द हुआ और रोके गए क्रेडिट उनके मालिकों को लौट गए।",
 };
