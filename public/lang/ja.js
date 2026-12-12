@@ -960,4 +960,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "無料クレジット（最初にもらった分とギフト）は使えますが、現金化はできません。",
 "Credits earned from purchased credits wait 14 days, then they are released.": "購入したクレジットで得たクレジットは14日間待ってから解放されます。",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "解放されたクレジットは同じレートで手数料なしに現金化できます。18歳以上のみ。",
+"On my way": "向かっています",
+"I have arrived": "到着しました",
+"{0} has arrived.": "{0} が到着しました。",
+"{0} is on the way.": "{0} が向かっています。",
+"Status shared. No location is sent.": "状況を共有しました。位置情報は送信されません。",
+"You said: I have arrived.": "あなたは「到着しました」と伝えました。",
+"You said: On my way.": "あなたは「向かっています」と伝えました。",
+"This only lets {0} know. It does not replace confirming the handoff.": "{0} に知らせるだけです。受け渡しの確認の代わりにはなりません。",
+"Pick On my way or I have arrived.": "「向かっています」か「到着しました」を選んでください。",
 };

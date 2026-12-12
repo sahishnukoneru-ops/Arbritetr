@@ -1184,3 +1184,29 @@ test('away column is added to an existing database without it', async () => {
   assert.ok(again.prepare('PRAGMA table_info(users)').all().some((c) => c.name === 'away'));
   again.close();
 });
+
+test('on my way / arrived is info only, parties only, accepted trades only', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'onway' })).status, 409);
+  await riley(`/trades/${id}/accept`, {});
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'teleported' })).status, 400);
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'onway' })).status, 200);
+  const theirs = (await riley('/trades')).data.find((x) => x.id === id);
+  assert.equal(theirs.theirStatus, 'onway');
+  assert.equal(theirs.myStatus, null);
+  assert.ok(theirs.theirStatusAt > 0);
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'arrived' })).status, 200);
+  assert.equal((await riley('/trades')).data.find((x) => x.id === id).theirStatus, 'arrived');
+  // Not a confirmation: the trade is still accepted and nothing was received.
+  const row = (await sam('/trades')).data.find((x) => x.id === id);
+  assert.equal(row.status, 'accepted');
+  assert.equal(row.proposer_received + row.recipient_received, 0);
+  const outsider = await as('admin@demo.test');
+  assert.equal((await outsider(`/trades/${id}/status`, { status: 'onway' })).status, 404);
+  await sam(`/trades/${id}/received`, {});
+  await riley(`/trades/${id}/received`, {});
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'arrived' })).status, 409);
+});

@@ -961,4 +961,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Бесплатные кредиты (стартовые и подарочные) можно тратить, но нельзя выводить.",
 "Credits earned from purchased credits wait 14 days, then they are released.": "Кредиты, заработанные с купленных кредитов, ждут 14 дней, затем освобождаются.",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Освобождённые кредиты можно вывести по тому же курсу без комиссии. Только для тех, кому 18 и больше.",
+"On my way": "Я в пути",
+"I have arrived": "Я на месте",
+"{0} has arrived.": "{0} на месте.",
+"{0} is on the way.": "{0} в пути.",
+"Status shared. No location is sent.": "Статус отправлен. Местоположение не передаётся.",
+"You said: I have arrived.": "Вы сообщили: Я на месте.",
+"You said: On my way.": "Вы сообщили: Я в пути.",
+"This only lets {0} know. It does not replace confirming the handoff.": "Это только уведомляет {0}. Это не заменяет подтверждение передачи.",
+"Pick On my way or I have arrived.": "Выберите «Я в пути» или «Я на месте».",
 };

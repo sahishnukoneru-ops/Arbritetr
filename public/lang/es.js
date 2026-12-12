@@ -959,4 +959,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Los créditos gratis (los iniciales y los regalos) se pueden gastar, pero nunca retirar.",
 "Credits earned from purchased credits wait 14 days, then they are released.": "Los créditos ganados con créditos comprados esperan 14 días y luego se liberan.",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Los créditos liberados se pueden retirar a la misma tarifa y sin comisión. Solo para mayores de 18.",
+"On my way": "Voy en camino",
+"I have arrived": "He llegado",
+"{0} has arrived.": "{0} ha llegado.",
+"{0} is on the way.": "{0} va en camino.",
+"Status shared. No location is sent.": "Estado compartido. No se envía ubicación.",
+"You said: I have arrived.": "Dijiste: He llegado.",
+"You said: On my way.": "Dijiste: Voy en camino.",
+"This only lets {0} know. It does not replace confirming the handoff.": "Esto solo avisa a {0}. No sustituye confirmar la entrega.",
+"Pick On my way or I have arrived.": "Elige Voy en camino o He llegado.",
 };

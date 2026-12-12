@@ -960,4 +960,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Gratis-Credits (die Start-Credits und Geschenke) kannst du ausgeben, aber nie auszahlen.",
 "Credits earned from purchased credits wait 14 days, then they are released.": "Credits, die du mit gekauften Credits verdienst, warten 14 Tage und werden dann freigegeben.",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Freigegebene Credits können zum gleichen Kurs ohne Gebühr ausgezahlt werden. Nur ab 18 Jahren.",
+"On my way": "Ich bin unterwegs",
+"I have arrived": "Ich bin angekommen",
+"{0} has arrived.": "{0} ist angekommen.",
+"{0} is on the way.": "{0} ist unterwegs.",
+"Status shared. No location is sent.": "Status geteilt. Es wird kein Standort gesendet.",
+"You said: I have arrived.": "Du hast gesagt: Ich bin angekommen.",
+"You said: On my way.": "Du hast gesagt: Ich bin unterwegs.",
+"This only lets {0} know. It does not replace confirming the handoff.": "Das informiert nur {0}. Es ersetzt nicht die Bestätigung der Übergabe.",
+"Pick On my way or I have arrived.": "Wähle Ich bin unterwegs oder Ich bin angekommen.",
 };

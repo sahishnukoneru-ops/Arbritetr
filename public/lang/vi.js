@@ -959,4 +959,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Tín dụng miễn phí (tín dụng ban đầu và quà tặng) có thể dùng nhưng không bao giờ rút được.",
 "Credits earned from purchased credits wait 14 days, then they are released.": "Tín dụng kiếm được từ tín dụng đã mua phải chờ 14 ngày rồi mới được giải phóng.",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Tín dụng đã giải phóng có thể rút với cùng tỷ giá, không mất phí. Chỉ dành cho người từ 18 tuổi.",
+"On my way": "Tôi đang đến",
+"I have arrived": "Tôi đã đến",
+"{0} has arrived.": "{0} đã đến.",
+"{0} is on the way.": "{0} đang trên đường đến.",
+"Status shared. No location is sent.": "Đã chia sẻ trạng thái. Không gửi vị trí.",
+"You said: I have arrived.": "Bạn đã báo: Tôi đã đến.",
+"You said: On my way.": "Bạn đã báo: Tôi đang đến.",
+"This only lets {0} know. It does not replace confirming the handoff.": "Việc này chỉ báo cho {0}. Nó không thay thế việc xác nhận bàn giao.",
+"Pick On my way or I have arrived.": "Chọn Tôi đang đến hoặc Tôi đã đến.",
 };

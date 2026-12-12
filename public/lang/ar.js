@@ -960,4 +960,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "يمكن إنفاق الأرصدة المجانية (الأرصدة الأولى والهدايا) لكن لا يمكن سحبها أبدًا.",
 "Credits earned from purchased credits wait 14 days, then they are released.": "الأرصدة المكتسبة من أرصدة مشتراة تنتظر 14 يومًا ثم تُحرَّر.",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "يمكن سحب الأرصدة المحرَّرة بالسعر نفسه وبلا رسوم. لمن بلغ 18 عامًا فأكثر فقط.",
+"On my way": "أنا في الطريق",
+"I have arrived": "وصلت",
+"{0} has arrived.": "وصل {0}.",
+"{0} is on the way.": "{0} في الطريق.",
+"Status shared. No location is sent.": "تمت مشاركة الحالة. لا يتم إرسال أي موقع.",
+"You said: I have arrived.": "قلت: وصلت.",
+"You said: On my way.": "قلت: أنا في الطريق.",
+"This only lets {0} know. It does not replace confirming the handoff.": "هذا يُعلم {0} فقط ولا يغني عن تأكيد التسليم.",
+"Pick On my way or I have arrived.": "اختر أنا في الطريق أو وصلت.",
 };

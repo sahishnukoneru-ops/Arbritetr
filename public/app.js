@@ -1189,6 +1189,13 @@ async function tradeRow(t) {
       el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
       el('div', { class: 'note tips' }, el('b', {}, 'Safe meeting tips'),
         el('ul', {}, ['Bring a friend if the item is heavy.', 'Meet in daylight at a public spot.', 'Never pay or send codes up front.'].map((x) => el('li', {}, x)))),
+      t.theirStatus && el('p', { class: 'note meet-status', role: 'status' }, t.theirStatus === 'arrived' ? `${them} has arrived.` : `${them} is on the way.`,
+        ' ', el('span', { class: 'meta' }, new Date(t.theirStatusAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))),
+      el('div', { class: 'row' },
+        button('On my way', () => act2('status', { status: 'onway' }, 'Status shared. No location is sent.'), 'line'),
+        button('I have arrived', () => act2('status', { status: 'arrived' }, 'Status shared. No location is sent.'), 'line')),
+      t.myStatus && el('p', { class: 'meta' }, t.myStatus === 'arrived' ? 'You said: I have arrived.' : 'You said: On my way.'),
+      el('p', { class: 'meta' }, `This only lets ${them} know. It does not replace confirming the handoff.`),
       el('div', { class: 'row' },
         confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${them}.`)
           : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main'),

@@ -959,4 +959,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "무료 크레딧(처음 받은 크레딧과 선물)은 쓸 수 있지만 현금으로 바꿀 수 없습니다.",
 "Credits earned from purchased credits wait 14 days, then they are released.": "구매한 크레딧으로 번 크레딧은 14일을 기다린 뒤 해제됩니다.",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "해제된 크레딧은 같은 비율로 수수료 없이 현금화할 수 있습니다. 18세 이상만 가능합니다.",
+"On my way": "가는 중이에요",
+"I have arrived": "도착했어요",
+"{0} has arrived.": "{0}님이 도착했어요.",
+"{0} is on the way.": "{0}님이 가는 중이에요.",
+"Status shared. No location is sent.": "상태를 공유했어요. 위치는 전송되지 않아요.",
+"You said: I have arrived.": "내가 알린 상태: 도착했어요.",
+"You said: On my way.": "내가 알린 상태: 가는 중이에요.",
+"This only lets {0} know. It does not replace confirming the handoff.": "{0}님에게 알리기만 해요. 인수 확인을 대신하지 않아요.",
+"Pick On my way or I have arrived.": "가는 중이에요 또는 도착했어요를 선택하세요.",
 };

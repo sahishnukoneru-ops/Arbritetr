@@ -959,4 +959,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "मुफ़्त क्रेडिट (शुरुआती और उपहार) खर्च किए जा सकते हैं, पर कभी निकाले नहीं जा सकते।",
 "Credits earned from purchased credits wait 14 days, then they are released.": "खरीदे गए क्रेडिट से कमाए क्रेडिट 14 दिन रुकते हैं, फिर जारी हो जाते हैं।",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "जारी किए गए क्रेडिट उसी दर पर बिना शुल्क निकाले जा सकते हैं। केवल 18 वर्ष या अधिक उम्र वालों के लिए।",
+"On my way": "मैं रास्ते में हूँ",
+"I have arrived": "मैं पहुँच गया",
+"{0} has arrived.": "{0} पहुँच गए।",
+"{0} is on the way.": "{0} रास्ते में हैं।",
+"Status shared. No location is sent.": "स्थिति साझा की गई। कोई लोकेशन नहीं भेजी जाती।",
+"You said: I have arrived.": "आपने कहा: मैं पहुँच गया।",
+"You said: On my way.": "आपने कहा: मैं रास्ते में हूँ।",
+"This only lets {0} know. It does not replace confirming the handoff.": "यह सिर्फ़ {0} को बताता है। यह हैंडऑफ़ की पुष्टि की जगह नहीं लेता।",
+"Pick On my way or I have arrived.": "मैं रास्ते में हूँ या मैं पहुँच गया चुनें।",
 };

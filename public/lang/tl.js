@@ -960,4 +960,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Ang mga libreng credit (panimula at regalo) ay magagamit pero hindi kailanman maca-cash out.",
 "Credits earned from purchased credits wait 14 days, then they are released.": "Ang mga credit na kinita mula sa nabiling credit ay naghihintay ng 14 na araw bago ilabas.",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Ang mga nailabas na credit ay maaaring i-cash out sa parehong rate nang walang bayad. 18 pataas lamang.",
+"On my way": "Papunta na ako",
+"I have arrived": "Nandito na ako",
+"{0} has arrived.": "Nakarating na si {0}.",
+"{0} is on the way.": "Papunta na si {0}.",
+"Status shared. No location is sent.": "Naibahagi ang status. Walang lokasyong ipinapadala.",
+"You said: I have arrived.": "Sinabi mo: Nandito na ako.",
+"You said: On my way.": "Sinabi mo: Papunta na ako.",
+"This only lets {0} know. It does not replace confirming the handoff.": "Ipinapaalam lang nito kay {0}. Hindi nito pinapalitan ang pagkumpirma ng palitan.",
+"Pick On my way or I have arrived.": "Piliin ang Papunta na ako o Nandito na ako.",
 };

@@ -960,4 +960,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "免费积分（初始积分和赠送积分）可以花掉，但永远不能提现。",
 "Credits earned from purchased credits wait 14 days, then they are released.": "用购买的积分赚到的积分要等 14 天才会释放。",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "已释放的积分可按相同汇率提现，不收手续费。仅限 18 岁及以上。",
+"On my way": "我在路上",
+"I have arrived": "我到了",
+"{0} has arrived.": "{0} 已到达。",
+"{0} is on the way.": "{0} 正在路上。",
+"Status shared. No location is sent.": "状态已分享，不会发送位置。",
+"You said: I have arrived.": "你说：我到了。",
+"You said: On my way.": "你说：我在路上。",
+"This only lets {0} know. It does not replace confirming the handoff.": "这只是通知 {0}，不能代替确认交接。",
+"Pick On my way or I have arrived.": "请选择“我在路上”或“我到了”。",
 };

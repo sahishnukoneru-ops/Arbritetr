@@ -960,4 +960,13 @@ export default {
 "Free credits (the ones you start with, and gifts) can be spent but never cashed out.": "Les crédits gratuits (ceux de départ et les cadeaux) se dépensent, mais ne peuvent jamais être encaissés.",
 "Credits earned from purchased credits wait 14 days, then they are released.": "Les crédits gagnés avec des crédits achetés attendent 14 jours, puis sont libérés.",
 "Released credits can be cashed out at the same rate with no fee. People 18 or older only.": "Les crédits libérés peuvent être encaissés au même taux, sans frais. Réservé aux 18 ans et plus.",
+"On my way": "Je suis en route",
+"I have arrived": "Je suis arrivé",
+"{0} has arrived.": "{0} est arrivé.",
+"{0} is on the way.": "{0} est en route.",
+"Status shared. No location is sent.": "Statut partagé. Aucune position n'est envoyée.",
+"You said: I have arrived.": "Vous avez dit : Je suis arrivé.",
+"You said: On my way.": "Vous avez dit : Je suis en route.",
+"This only lets {0} know. It does not replace confirming the handoff.": "Cela prévient seulement {0}. Cela ne remplace pas la confirmation de la remise.",
+"Pick On my way or I have arrived.": "Choisissez Je suis en route ou Je suis arrivé.",
 };
