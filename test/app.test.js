@@ -1151,3 +1151,36 @@ test('wallet lists earned credits still on hold with their release dates, soones
   assert.deepEqual(data.pending.map((p) => p.credits), [3, 4]);
   assert.ok(data.pending[0].releaseAt < data.pending[1].releaseAt);
 });
+
+test('away mode hides open listings from Home and flags the profile, trades unaffected', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const sid = (await sam('/me')).data.user.id;
+  const ownersOf = async (c) => (await c('/listings')).data.filter((l) => l.status === 'open').map((l) => l.owner_id);
+  assert.ok((await ownersOf(riley)).includes(sid));
+  assert.equal((await riley('/away', { away: true })).status, 200);
+  assert.equal((await riley('/away', { away: true })).status, 200); // idempotent
+  assert.equal((await sam('/away', { away: true })).data.away, true);
+  assert.ok(!(await ownersOf(riley)).includes(sid));
+  assert.equal((await riley(`/users/${sid}/profile`)).data.away, true);
+  assert.equal((await riley(`/users/${sid}/profile`)).data.listings.length, 0);
+  // The owner still sees their own listings, and /me reports the flag.
+  assert.ok((await sam(`/users/${sid}/listings`)).data.length > 0);
+  assert.equal((await sam('/me')).data.user.away, 1);
+  assert.equal((await sam('/away', { away: false })).data.away, false);
+  assert.ok((await ownersOf(riley)).includes(sid));
+  assert.equal((await riley(`/users/${sid}/profile`)).data.away, false);
+});
+
+test('away column is added to an existing database without it', async () => {
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const file = `${mkdtempSync(`${tmpdir()}/away-`)}/old.db`;
+  const first = openDb(file);
+  first.exec('ALTER TABLE users DROP COLUMN away');
+  first.close();
+  const again = openDb(file);
+  assert.ok(again.prepare('PRAGMA table_info(users)').all().some((c) => c.name === 'away'));
+  again.close();
+});

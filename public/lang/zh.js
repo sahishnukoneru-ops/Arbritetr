@@ -929,4 +929,11 @@ export default {
 "Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "赚取的积分会保留 14 天。每一批都会显示可提现的日期。",
 "{0} credits ready on {1}": "{0} 积分将于 {1} 可用",
 "Nothing is waiting. Credits you earn will show up here.": "没有等待中的积分。你赚到的积分会显示在这里。",
+"Away mode": "离开模式",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "你不在时，在首页隐藏你正在发布的物品。已开始的交换不受影响。",
+"Away mode is on": "离开模式已开启",
+"Away mode is off": "离开模式已关闭",
+"Turn on away mode": "开启离开模式",
+"Turn off away mode": "关闭离开模式",
+"Away": "离开中",
 };

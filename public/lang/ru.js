@@ -930,4 +930,11 @@ export default {
 "Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Заработанные кредиты удерживаются 14 дней. Для каждой партии указан день, когда их можно вывести.",
 "{0} credits ready on {1}": "{0} кредитов будут доступны {1}",
 "Nothing is waiting. Credits you earn will show up here.": "Ничего не ожидает. Заработанные кредиты появятся здесь.",
+"Away mode": "Режим «Не в сети»",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "Скрывает ваши открытые объявления на главной, пока вас нет. Уже начатые обмены продолжаются.",
+"Away mode is on": "Режим «Не в сети» включён",
+"Away mode is off": "Режим «Не в сети» выключен",
+"Turn on away mode": "Включить режим «Не в сети»",
+"Turn off away mode": "Выключить режим «Не в сети»",
+"Away": "Не в сети",
 };

@@ -929,4 +929,11 @@ export default {
 "Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Verdiente Credits werden 14 Tage gehalten. Jede Gruppe zeigt den Tag, an dem sie ausgezahlt werden kann.",
 "{0} credits ready on {1}": "{0} Credits bereit am {1}",
 "Nothing is waiting. Credits you earn will show up here.": "Nichts wartet. Credits, die du verdienst, erscheinen hier.",
+"Away mode": "Abwesenheitsmodus",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "Blende deine offenen Anzeigen auf der Startseite aus, solange du weg bist. Bereits begonnene Tausche laufen weiter.",
+"Away mode is on": "Abwesenheitsmodus ist an",
+"Away mode is off": "Abwesenheitsmodus ist aus",
+"Turn on away mode": "Abwesenheitsmodus einschalten",
+"Turn off away mode": "Abwesenheitsmodus ausschalten",
+"Away": "Abwesend",
 };

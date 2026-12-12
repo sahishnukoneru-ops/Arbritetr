@@ -928,4 +928,11 @@ export default {
 "Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Tín dụng kiếm được bị giữ 14 ngày. Mỗi lô cho biết ngày có thể rút.",
 "{0} credits ready on {1}": "{0} tín dụng sẵn sàng vào {1}",
 "Nothing is waiting. Credits you earn will show up here.": "Chưa có gì đang chờ. Tín dụng bạn kiếm được sẽ hiện ở đây.",
+"Away mode": "Chế độ vắng mặt",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "Ẩn các tin đang mở của bạn khỏi Trang chủ khi bạn vắng mặt. Các giao dịch đã bắt đầu vẫn tiếp tục.",
+"Away mode is on": "Chế độ vắng mặt đang bật",
+"Away mode is off": "Chế độ vắng mặt đã tắt",
+"Turn on away mode": "Bật chế độ vắng mặt",
+"Turn off away mode": "Tắt chế độ vắng mặt",
+"Away": "Vắng mặt",
 };

@@ -928,4 +928,11 @@ export default {
 "Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "얻은 크레딧은 14일간 보류됩니다. 각 묶음에 현금화할 수 있는 날짜가 표시됩니다.",
 "{0} credits ready on {1}": "{0} 크레딧은 {1}에 사용 가능",
 "Nothing is waiting. Credits you earn will show up here.": "대기 중인 항목이 없습니다. 얻은 크레딧이 여기에 표시됩니다.",
+"Away mode": "부재 모드",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "자리를 비운 동안 공개 중인 등록 물품을 홈에서 숨깁니다. 이미 시작한 교환은 그대로 진행됩니다.",
+"Away mode is on": "부재 모드가 켜졌습니다",
+"Away mode is off": "부재 모드가 꺼졌습니다",
+"Turn on away mode": "부재 모드 켜기",
+"Turn off away mode": "부재 모드 끄기",
+"Away": "부재 중",
 };

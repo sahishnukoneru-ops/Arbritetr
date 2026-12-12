@@ -929,4 +929,11 @@ export default {
 "Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "Ang mga nakuhang credits ay hawak ng 14 na araw. Ipinapakita ng bawat batch ang araw na maaari itong i-cash out.",
 "{0} credits ready on {1}": "{0} credits ang handa sa {1}",
 "Nothing is waiting. Credits you earn will show up here.": "Walang naghihintay. Lalabas dito ang mga credits na kikitain mo.",
+"Away mode": "Away mode",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "Itago ang iyong mga bukas na listing sa Home habang wala ka. Magpapatuloy ang mga trade na nasimulan na.",
+"Away mode is on": "Naka-on ang away mode",
+"Away mode is off": "Naka-off ang away mode",
+"Turn on away mode": "I-on ang away mode",
+"Turn off away mode": "I-off ang away mode",
+"Away": "Wala",
 };

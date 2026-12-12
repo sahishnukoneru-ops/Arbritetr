@@ -917,7 +917,12 @@ async function minePage() {
   const list = await api(`/users/${state.me.id}/listings`);
   const blocked = await api('/blocked');
   const saved = await api('/saved');
-  return [heading('Your listings'), grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
+  const away = !!state.me.away;
+  const awayBox = el('section', { class: 'away-box' }, el('h2', {}, 'Away mode'),
+    el('p', {}, 'Hide your open listings from Home while you are away. Trades you already started carry on.'),
+    away && el('p', { class: 'meta' }, el('strong', {}, 'Away mode is on')),
+    button(away ? 'Turn off away mode' : 'Turn on away mode', () => run(() => api('/away', { away: !away }), away ? 'Away mode is off' : 'Away mode is on'), 'line'));
+  return [heading('Your listings'), awayBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
     el('section', {}, el('h2', {}, 'Saved items'),
       grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')))),
     blocked.length > 0 && el('section', {}, el('h2', {}, 'Blocked people'),
@@ -1541,11 +1546,12 @@ function legalPage(which) {
 }
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, newMember, rating, listings, active } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, listings, active, away } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
       newMember && [' · ', el('span', { class: 'new-member' }, 'New member')],
+      away && [' · ', el('span', { class: 'new-member' }, 'Away')],
       rating && [' · ', fill('{0} of 5 stars ({1})', ltr(rating.average), ltr(rating.count))]),
     active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
     el('h2', {}, 'Open listings'),

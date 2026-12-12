@@ -929,4 +929,11 @@ export default {
 "Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "獲得したクレジットは14日間保留されます。各分に、現金化できる日が表示されます。",
 "{0} credits ready on {1}": "{0} クレジットは {1} に利用可能",
 "Nothing is waiting. Credits you earn will show up here.": "保留中のものはありません。獲得したクレジットはここに表示されます。",
+"Away mode": "不在モード",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "不在の間、公開中の出品をホームで非表示にします。すでに始まった交換はそのまま続きます。",
+"Away mode is on": "不在モードはオンです",
+"Away mode is off": "不在モードはオフです",
+"Turn on away mode": "不在モードをオンにする",
+"Turn off away mode": "不在モードをオフにする",
+"Away": "不在",
 };

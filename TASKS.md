@@ -16,9 +16,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Ask for another photo" preset chat message on single-photo listings plus a muted "1 photo" tag on the card (public/app.js listingCard, itemPage; QUICK_MESSAGES in lib/market.js). Buyers ask without typing.
 - Offer page: "Their recent swaps" line on the owner mini-profile, e.g. count and last date, hidden under 1 trade (lib/market.js profile, public/app.js offerPage). Shows whether the other side is active.
 - Home: "Within walking distance" quick chip (2 km / 1 mile) using existing device location, hidden when location is unknown (public/app.js home). Short handoffs to a public spot.
-- Chat: banner above a message that asks to move off-app or send codes (public/app.js chat render, keyword list in lib). Main scam signs.
 - Follow a trader: "Follow" on trader/item page and a "New from people you follow" row on Home, private list, open listings only (lib/market.js, public/app.js). Brings traders back for new spare materials.
-- Away mode: toggle on My listings that hides your open listings and shows "Away" on your profile; open trades unaffected (lib/market.js, public/app.js minePage). Stops offers you cannot answer.
 - After a completed trade, 3 preset thanks chips (Easy handoff, Item as described, Great swapping) shown as counts on the trader page, no free text (lib/market.js, public/app.js). Positive cue beside star ratings.
 - Own listings: "Still available?" renew-or-close prompt after 30 days idle, hide from Home until renewed (lib/market.js, public/app.js minePage). Fewer dead listings.
 - Trader page: "Usually meets at" line from the most-used public spots in completed trades, spot names only, hidden under 2 trades (lib/market.js, public/app.js).
@@ -26,7 +24,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trade page: "Save a record of the listing" snapshot of title, photos, size and condition at acceptance (lib/market.js, public/app.js tradesPage). Proof of what was agreed.
 - Item page: dismissible "How trading works in 3 steps" strip, dismissal in localStorage with try/catch (public/app.js itemPage). Fewer abandoned first trades.
 - New-account empty Trades and Wanted pages: 3-card "Start here" with one action each (public/app.js tradesPage, wantedPage).
-- Wallet: "Credits timeline" of purchases and 14-day pending earnings with release dates, per PAYMENTS.md (public/app.js walletPage).
 - Offer page: "Swap value balance" bar comparing credits on both sides with a gentle "This looks uneven" nudge, never blocking (public/app.js offerPage, public/style.css). Credits only.
 - Trade page: "Propose a different public spot" with 3 presets from the existing meeting-spot list; other side must accept (public/app.js tradesPage, lib/market.js).
 - Home cards: "Wanted by others" chip when a wanted ad matches the item, from existing `matches` data (public/app.js listingCard).
@@ -126,6 +123,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trade page: collapse quick-message chips behind a "Quick messages" disclosure showing 2 chips and a More toggle (public/app.js ~1011, public/style.css). Keeps the accepted-trade card short on phones.
 - Offer page: confirm-or-undo toast on "Withdraw offer" (public/app.js ~1053). Guards against accidental taps.
 - BUG (cosmetic): German trade step label hyphenates as "Angenom-men" at 375px (public/style.css, add hyphens: manual or smaller label). Reported by QA.
+- Trade page: "Respond within 48 hours" line on accepted trades with no spot or time agreed, with a one-tap "Suggest a time" using chat quick messages; never auto-cancels (public/app.js tradesPage). Stops accepted trades going quiet.
+- Sell page: "Handoff terms" chips (can wait up to a week, collect soon, flexible) on card and item page; a short deadline never replaces the public spot (public/app.js sellPage, listingCard, lib/market.js). Lets a trader decide before offering.
+- Item page: "What is covered in SwapYard" 3-line card behind an info icon by the Offer button (report, block, public spots; off-app trades get no help) (public/app.js itemPage). Original text, no refund promises.
+- Sell page: "Measurements given" warning (not blocking) when size is empty for wood, fabric, metal, with an "Add size" scroll (public/app.js sellPage). Size is the top doubt on spare materials.
+- Trade page: "Item as described?" Yes / Not quite after both confirm Met; Not quite opens the report dialog with a preset reason (public/app.js tradesPage, lib/trades.js). Positive count on trader page.
+- Home: muted "In a trade" tag and hidden Offer button on listings with an accepted trade (lib/market.js, public/app.js listingCard, itemPage). Check the existing "In a trade" string first.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -138,6 +141,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Chat off-app banner (Dec 12): received messages that ask for a code/PIN or to move off-app get a gentle note (public/offsite.js, shared check, never blocks; 2 phrases in 12 languages, test added). Not viewed in a browser; keyword lists are simple and give false positives.
+- Away mode (Dec 12): toggle on My listings hides your open listings from Home and similar items and shows "Away" on your profile; open trades unaffected (users.away column, POST /api/away, 7 phrases, 2 tests). Viewed My listings and profile at 375px in English; Arabic, German, Home feed not viewed.
+- Wallet credits timeline (Dec 12): pending 14-day earnings with release dates (walletInfo.pending, 4 phrases, test). Viewed at 375px in English and Arabic (text/scroll only for Arabic); German not viewed. Purchases and payouts stay in History.
 - Report no-show (Dec 12): button on accepted trades before either side confirms; cancels the trade, releases held credits to payer, adds a chat note, 5 per week limit (lib/trades.js, POST /api/trades/:id/no-show, 2 tests). Not viewed in a browser; chat note is English only.
 - Recent searches chips (last 5, localStorage) and a Hidden items manager with Show again on Home (public/app.js). Checked at 375px in Chromium in English only; Arabic/German and look not checked.
 - Fixed header credits pill wrapping and 'List an item' cut off, and overflowing preset chips on accepted trades at 375px (public/style.css). Checked in Chromium en, de, ar signed in; other widths/languages not checked.

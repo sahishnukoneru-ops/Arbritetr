@@ -928,4 +928,11 @@ export default {
 "Earned credits are held for 14 days. Each batch shows the day it can be cashed out.": "कमाए गए क्रेडिट 14 दिन रोके जाते हैं। हर बैच में वह दिन दिखता है जब उसे निकाला जा सकता है।",
 "{0} credits ready on {1}": "{0} क्रेडिट {1} को तैयार",
 "Nothing is waiting. Credits you earn will show up here.": "कुछ भी प्रतीक्षा में नहीं है। आप जो क्रेडिट कमाएँगे वे यहाँ दिखेंगे।",
+"Away mode": "अनुपस्थिति मोड",
+"Hide your open listings from Home while you are away. Trades you already started carry on.": "आपके बाहर रहने के दौरान होम से आपकी खुली लिस्टिंग छिपाएँ। शुरू हो चुके अदला-बदली जारी रहते हैं।",
+"Away mode is on": "अनुपस्थिति मोड चालू है",
+"Away mode is off": "अनुपस्थिति मोड बंद है",
+"Turn on away mode": "अनुपस्थिति मोड चालू करें",
+"Turn off away mode": "अनुपस्थिति मोड बंद करें",
+"Away": "अनुपस्थित",
 };
