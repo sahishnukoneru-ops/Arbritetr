@@ -907,4 +907,10 @@ export default {
 "Never pay or send codes up front.": "Huwag magbayad o magpadala ng code nang maaga.",
 "You are offline, changes are not saved": "Offline ka, hindi nase-save ang mga pagbabago",
 "Back online.": "Online ka na ulit.",
+"How credits work": "Paano gumagana ang credits",
+"Credits you buy with a card can be cashed out at the same rate.": "Ang credits na binili mo gamit ang card ay maaaring i-cash out sa parehong rate.",
+"Credits you earn from trades wait 14 days before they can be cashed out.": "Ang credits na kinita mo sa mga palitan ay maghihintay ng 14 na araw bago ma-cash out.",
+"Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Ang cash-out ay para sa 18 taong gulang pataas. Sa ngayon, nasa test mode ng Stripe ito, kaya walang totoong pera na gumagalaw.",
+"Running 10 minutes late": "Male-late ako ng 10 minuto",
+"I'm here": "Nandito na ako",
 };

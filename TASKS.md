@@ -62,7 +62,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Price check" line comparing the credits ask with the median of open listings of the same category (public/app.js itemPage, lib/market.js, uses existing listings only). Vinted-style fairness cue; no outside data and no money.
 - Trade page: "Handoff receipt" summary after both sides confirm (items, date, public spot, both first names) with a Print/Save button via window.print (public/app.js tradesPage, public/style.css print rules). Gives both traders a record, like Buy Nothing gifting threads.
 - Home: "Wanted near you" teaser row of up to 3 wanted ads that match the viewer's open listings, shown above the listings (public/app.js home, uses existing `matches` data). Depop/OLX style "people want this" prompt; helps traders offer what is already requested.
-- Trade chat: "Running 10 minutes late" and "I'm here" quick messages added to QUICK_MESSAGES (public/app.js tradesPage, keys.json). Fewer no-shows, no location shared.
 - Item page: show a count of how many people saved the item, count only, never names (lib/market.js, public/app.js itemPage). Shows demand.
 - My listings: "Relist like this" button that pre-fills the sell form without photos (public/app.js minePage, sellPage). Faster for similar items.
 - Nav: small unread dot on the Trades tab when something new arrived since the last visit, last-seen kept in localStorage in try/catch (public/app.js, public/style.css). No email or push needed.
@@ -78,7 +77,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer page: one-time "Stay in SwapYard" line explaining that trading outside the app loses report and block help (public/app.js offerPage, 1 key). Off-platform contact is the top scam route.
 - Sell page: optional "Say what is wrong with it" chips (scratches, missing parts, stained, cut edges) shown on card and item page (public/app.js, lib/market.js). Fewer "not as described" disputes.
 - Trade page: "Report a problem with this trade" button with presets that opens the existing report dialog pre-filled (public/app.js tradesPage). Clear in-flow path to report.
-- Home header at 375px: language select, Sign in and Add item on one compact row (public/style.css). In Arabic they use three rows and push content down.
 - Home: removable chips for each applied filter (public/app.js home). Traders see and undo what hides listings.
 - Trader and item page: "Joined {month year}" line from the new `users.created` column when above 0 (public/app.js, lib/market.js, 1 key).
 - Document title translated per language (public/app.js, public/i18n.js). Title stays English in ru and ar.
@@ -102,18 +100,18 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trades page: last-message preview and relative time on each trade card (public/app.js tradesPage). See which trade needs a reply.
 - Sell page: "Fix this" inline error text with scroll to the first missing field instead of the browser default (public/app.js sellPage, 1-2 keys). Fewer abandoned listings on a phone.
 - Offer page: "Offer sent" confirmation card with the offered item and a "Message them" button instead of a bare redirect (public/app.js offerPage). The trader knows it went through.
-- Wallet: 3-line "How credits work" explainer shown when total credits is 0, per PAYMENTS.md (public/app.js walletPage, 1 key).
-- Nav: edge fade hint when bottom/top tabs scroll off-screen at 375px; ru and de clip the last tab (public/style.css).
 - Item and trader pages: "Pickup area" chip with the coarse area and distance in km or miles (public/app.js itemPage, existing fields).
 - Trade chat: pinned "What we agreed" card (items, credits, spot, time) once accepted (public/app.js tradesPage, existing rows).
 - Trade page: "Met" greyed for 10 minutes after acceptance with a line explaining why; both sides still confirm (public/app.js tradesPage, 1 key).
 - Home: "Has photos" filter chip using `photo_count` (public/app.js home).
 - Offer page: gentle "Different kinds of material, check it fits" note when categories differ, never blocking (public/app.js offerPage, 1 key).
 - Item page: "Only 1 photo, ask for more" hint near the question box (public/app.js itemPage, 1 key).
-- Bug: German "Neu eingestellt" flag overlaps the heart on cards at 375px; cap `.flag` width with ellipsis (public/style.css:183).
-- Bug: heart on cards never calls `announce()`; add "Saved"/"Removed from saved" (public/app.js heartButton).
-- Bug: Arabic sell page "Photo tips" paragraph has no margin above the Title label (public/app.js sellPage / style.css).
 - Listing edit: no endpoint or `updated` column exists, so a "Listing edited {ago}" line cannot show yet; build edit with `updated`, then the line (public/app.js itemPage, lib/db.js).
+
+- Trade page: "Suggest a new time" with 3 presets (later today, tomorrow evening, weekend) that the other side must accept, same public spot (public/app.js tradesPage, lib/trades.js). Replaces cancel and re-offer when a schedule slips.
+- Trade chat: "Seen" marker under your last message once the other side opened the chat, no typing indicator or exact times (lib/trades.js, public/app.js tradesPage).
+- Sell page and trader page: optional "I can chat in" language chips from the 12 supported languages (lib/market.js, public/app.js, 1-2 keys). Helps pick partners you can talk to.
+- My listings: private "Seen by N people" count per open listing, count only, one per signed-in user (lib/market.js, public/app.js minePage).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -126,6 +124,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 12: trade chat quick messages "Running 10 minutes late" and "I'm here" (QUICK_MESSAGES is in public/app.js; test/quick-messages.test.js); wallet "How credits work" explainer when total credits is 0, matching PAYMENTS.md (4 keys, 12 languages); heart on cards announces Saved / Removed from saved; Photo tips paragraph spacing; CSS: German "Neu eingestellt" flag no longer overlaps the heart (checked by measurement, not with a signed-in heart), phone nav edge-fade hint, compact one-row phone header (viewed at 375px in en, de, ar, ru, signed out). Not checked: signed-in header, real phone, dark mode, screen reader for announce; translations machine-written.
 - Safe meeting tips card on accepted trades (public/app.js tradesPage, 4 phrases x 12 languages). `npm test` and i18n check pass; not viewed in a browser, Arabic and German not seen, translations machine-written.
 - Language file load retries once and re-translates the page when it arrives; overlapping language switches no longer overwrite each other (public/i18n.js, test). Not run in a browser.
 - Offline banner with toast (watchConnection in public/app.js, 2 phrases x 12 languages). Checked in headless Chrome at 375px (shows, hides, no sideways scroll); not seen in Arabic or German, no reduced-motion or screen reader check.

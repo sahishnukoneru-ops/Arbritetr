@@ -907,4 +907,10 @@ export default {
 "Never pay or send codes up front.": "切勿提前付款或发送验证码。",
 "You are offline, changes are not saved": "你已离线，更改不会保存",
 "Back online.": "已重新联网。",
+"How credits work": "积分如何运作",
+"Credits you buy with a card can be cashed out at the same rate.": "用银行卡购买的积分可以按相同汇率提现。",
+"Credits you earn from trades wait 14 days before they can be cashed out.": "通过交换赚到的积分需等待 14 天才能提现。",
+"Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "提现仅限 18 岁及以上的用户。目前使用 Stripe 测试模式，不会转移真实资金。",
+"Running 10 minutes late": "我会晚到10分钟",
+"I'm here": "我到了",
 };

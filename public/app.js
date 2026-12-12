@@ -221,6 +221,7 @@ function heartButton(l) {
       on = !on;
       (await savedIds())[on ? 'add' : 'delete'](l.id);
       paint();
+      announce(translate(on ? 'Saved' : 'Removed from saved'));
     } catch (err) { toast(err.message, true); }
   });
   return btn;
@@ -742,7 +743,7 @@ function photoUploader() {
     ondrop: (e) => { e.preventDefault(); add([...e.dataTransfer.files]); },
   }, el('span', {}, `Add photos (up to ${MAX_PHOTOS})`), input);
   draw();
-  return { photos, node: el('div', { class: 'wide uploader' }, tile, count, thumbs, el('p', { class: 'count photo-tips' }, 'Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.')) };
+  return { photos, node: el('div', { class: 'wide uploader' }, tile, count, thumbs, el('p', { class: 'count photo-tips want-post' },'Photo tips: use daylight, one clear shot of the whole item, and a close-up of any damage.')) };
 }
 
 const sizeInputs = () => [
@@ -992,7 +993,7 @@ async function counterPage(tradeId) {
 /* ---------- trades ---------- */
 
 // Tap-to-fill openers about a public meetup. They never mention prices or money.
-const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?'];
+const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here"];
 // Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
 const OFFSITE = /(\+?\d[\d\s().-]{7,}\d|https?:\/\/|www\.|\b[\w-]+\.(com|net|org|io|me|ly)\b|whats\s?app|telegram|paypal|venmo|cash\s?app)/i;
 const offSite = (text) => OFFSITE.test(text || '');
@@ -1300,6 +1301,10 @@ async function walletPage() {
       card(w.bought, 'from purchases'),
       card(w.earnedWaiting, 'earned, waiting', w.nextRelease ? translate(`Next ready ${day(w.nextRelease)}`) : null),
       card(w.cashable, 'ready to cash out')),
+    w.total === 0 && el('section', {}, el('h2', {}, 'How credits work'),
+      el('p', { class: 'meta' }, 'Credits you buy with a card can be cashed out at the same rate.'),
+      el('p', { class: 'meta' }, 'Credits you earn from trades wait 14 days before they can be cashed out.'),
+      el('p', { class: 'meta' }, 'Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.')),
     el('section', {}, el('h2', {}, 'Buy credits'),
       el('p', { class: 'meta' }, w.cardsOn
         ? 'You pay through Stripe. It shows the price in your own currency when it can. SwapYard never sees your card.'

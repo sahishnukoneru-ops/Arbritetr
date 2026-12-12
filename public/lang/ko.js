@@ -906,4 +906,10 @@ export default {
 "Never pay or send codes up front.": "미리 결제하거나 코드를 보내지 마세요.",
 "You are offline, changes are not saved": "오프라인 상태입니다. 변경 사항이 저장되지 않습니다",
 "Back online.": "다시 온라인 상태입니다.",
+"How credits work": "크레딧 이용 방법",
+"Credits you buy with a card can be cashed out at the same rate.": "카드로 구매한 크레딧은 같은 비율로 현금화할 수 있습니다.",
+"Credits you earn from trades wait 14 days before they can be cashed out.": "거래로 얻은 크레딧은 14일을 기다려야 현금화할 수 있습니다.",
+"Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "현금화는 18세 이상만 가능합니다. 현재는 Stripe 테스트 모드로 운영되어 실제 돈은 움직이지 않습니다.",
+"Running 10 minutes late": "10분 늦을 것 같아요",
+"I'm here": "도착했어요",
 };

@@ -906,4 +906,10 @@ export default {
 "Never pay or send codes up front.": "पहले से कभी भुगतान न करें और न कोड भेजें।",
 "You are offline, changes are not saved": "आप ऑफ़लाइन हैं, बदलाव सहेजे नहीं जाएंगे",
 "Back online.": "फिर से ऑनलाइन।",
+"How credits work": "क्रेडिट कैसे काम करते हैं",
+"Credits you buy with a card can be cashed out at the same rate.": "कार्ड से खरीदे गए क्रेडिट उसी दर पर कैश आउट किए जा सकते हैं।",
+"Credits you earn from trades wait 14 days before they can be cashed out.": "अदला-बदली से कमाए गए क्रेडिट को कैश आउट करने से पहले 14 दिन इंतज़ार करना पड़ता है।",
+"Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "कैश आउट केवल 18 साल या उससे ज़्यादा उम्र के लोगों के लिए है। अभी यह Stripe के टेस्ट मोड में चलता है, इसलिए असली पैसा नहीं जाता।",
+"Running 10 minutes late": "मुझे 10 मिनट देर होगी",
+"I'm here": "मैं पहुँच गया हूँ",
 };

@@ -908,4 +908,10 @@ export default {
 "Never pay or send codes up front.": "Никогда не платите и не отправляйте коды заранее.",
 "You are offline, changes are not saved": "Вы не в сети, изменения не сохраняются",
 "Back online.": "Снова в сети.",
+"How credits work": "Как работают кредиты",
+"Credits you buy with a card can be cashed out at the same rate.": "Кредиты, купленные картой, можно вывести по тому же курсу.",
+"Credits you earn from trades wait 14 days before they can be cashed out.": "Кредиты, заработанные обменами, ждут 14 дней, прежде чем их можно вывести.",
+"Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Вывод доступен только с 18 лет. Пока он работает в тестовом режиме Stripe, поэтому реальные деньги не двигаются.",
+"Running 10 minutes late": "Опаздываю на 10 минут",
+"I'm here": "Я на месте",
 };

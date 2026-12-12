@@ -907,4 +907,10 @@ export default {
 "Never pay or send codes up front.": "لا تدفع ولا ترسل أي رموز مسبقًا.",
 "You are offline, changes are not saved": "أنت غير متصل بالإنترنت، ولن يتم حفظ التغييرات",
 "Back online.": "عدت إلى الاتصال.",
+"How credits work": "كيف تعمل الأرصدة",
+"Credits you buy with a card can be cashed out at the same rate.": "الأرصدة التي تشتريها بالبطاقة يمكن سحبها نقدًا بالسعر نفسه.",
+"Credits you earn from trades wait 14 days before they can be cashed out.": "الأرصدة التي تكسبها من التبادلات تنتظر 14 يومًا قبل أن يمكن سحبها.",
+"Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "السحب النقدي لمن بلغ 18 عامًا أو أكثر. حاليًا يعمل في وضع الاختبار من Stripe، فلا تنتقل أموال حقيقية.",
+"Running 10 minutes late": "سأتأخر 10 دقائق",
+"I'm here": "وصلت",
 };

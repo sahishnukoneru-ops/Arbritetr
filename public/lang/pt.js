@@ -906,4 +906,10 @@ export default {
 "Never pay or send codes up front.": "Nunca pague nem envie códigos antecipadamente.",
 "You are offline, changes are not saved": "Você está offline, as alterações não são salvas",
 "Back online.": "De volta online.",
+"How credits work": "Como funcionam os créditos",
+"Credits you buy with a card can be cashed out at the same rate.": "Créditos comprados com cartão podem ser sacados à mesma taxa.",
+"Credits you earn from trades wait 14 days before they can be cashed out.": "Créditos ganhos em trocas esperam 14 dias antes de poderem ser sacados.",
+"Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "O saque é só para maiores de 18 anos. Por enquanto funciona no modo de teste da Stripe, então nenhum dinheiro real é movimentado.",
+"Running 10 minutes late": "Vou chegar 10 minutos atrasado",
+"I'm here": "Já cheguei",
 };

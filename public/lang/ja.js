@@ -907,4 +907,10 @@ export default {
 "Never pay or send codes up front.": "事前に支払ったりコードを送ったりしないでください。",
 "You are offline, changes are not saved": "オフラインです。変更は保存されません",
 "Back online.": "オンラインに戻りました。",
+"How credits work": "クレジットのしくみ",
+"Credits you buy with a card can be cashed out at the same rate.": "カードで購入したクレジットは、同じレートで現金化できます。",
+"Credits you earn from trades wait 14 days before they can be cashed out.": "取引で得たクレジットは、現金化できるまで14日間待ちます。",
+"Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "現金化は18歳以上の方のみです。現在は Stripe のテストモードで動いているため、実際のお金は動きません。",
+"Running 10 minutes late": "10分遅れます",
+"I'm here": "着きました",
 };

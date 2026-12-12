@@ -906,4 +906,10 @@ export default {
 "Never pay or send codes up front.": "Không bao giờ trả tiền hay gửi mã trước.",
 "You are offline, changes are not saved": "Bạn đang ngoại tuyến, thay đổi sẽ không được lưu",
 "Back online.": "Đã trực tuyến trở lại.",
+"How credits work": "Cách hoạt động của tín dụng",
+"Credits you buy with a card can be cashed out at the same rate.": "Tín dụng mua bằng thẻ có thể rút ra với cùng tỷ giá.",
+"Credits you earn from trades wait 14 days before they can be cashed out.": "Tín dụng kiếm được từ các lần trao đổi phải chờ 14 ngày mới có thể rút ra.",
+"Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Chỉ người từ 18 tuổi trở lên mới được rút tiền. Hiện tại chạy ở chế độ thử nghiệm của Stripe nên không có tiền thật nào được chuyển.",
+"Running 10 minutes late": "Tôi sẽ đến muộn 10 phút",
+"I'm here": "Tôi đã đến rồi",
 };
