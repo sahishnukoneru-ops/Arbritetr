@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-12
+- Full team run. Built an accessibility pass in public/style.css (white focus rings on the offer bar and own chat bubbles, reduced motion no longer hides entrance items, view transitions stop). `npm test` 57/57 on Node 22.23.5. Headless Chromium at 375px, signed-out pages only; new rings not rendered. Team: researcher 1 added 4 ideas (from memory, no web fetch); researcher 2 (browser bug check) still running at push time; developers 2 and 3 (meeting spots, "More from trader") found both already built on agent/next, so their patches were dropped; developer 1 (sell checklist) was also already built and its result was not used. Lead merged and tested.
+
 ## 2026-12-12 (full team run 9)
 - Researcher 1: 4 new ideas, no live web search (from memory of known patterns). Researcher 2: Chromium QA at 375px in en, ar, de; found a duplicated More-from-trader row (fixed by lead), no overflow or console errors; 3 ideas.
 - Developer 1: Safe meeting tips card. Developer 2: offline banner (checked in headless Chrome at 375px). Developer 3: language load retry and re-translate in public/i18n.js (not run in a browser). Developers worked from stale main, so the lead merged their patches 3-way by hand.

@@ -43,7 +43,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader page: that trader's wanted ads (public/app.js trader page).
 - Sell page: drag to reorder photos and a live preview of the listing card as you type (public/app.js sellPage uploader). Fewer bad listings.
 - Empty states with one clear next action and a friendly line on every list page (home with filters, wanted, trades, teachers, mine).
-- Accessibility pass: visible focus rings everywhere, every icon button labelled, colour contrast at least 4.5:1, reduced-motion respected by every animation in public/motion.js.
 - Item page: dismissible "Trade safety tips" note (public/app.js itemPage). Fewer scams.
 - Trader profile: "Replies within" hint from existing trade/message timestamps (lib/market.js, public/app.js). Tells a trader whether an offer is worth sending.
 - Trade page: a "Confirm the item first" checklist before tapping "Met" (public/app.js tradesPage). Slows bad handoffs; both sides still confirm.
@@ -118,6 +117,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Check in Arabic: trade step bar order on an accepted trade (public/app.js tradesPage); not confirmed as a bug.
 - Header on phone: collapse to wordmark plus a menu button with the credits pill inside (public/app.js drawShell, public/style.css).
 - Test: scan key pages at 375px for scrollWidth > clientWidth (test/ with Playwright if available, else a manual script).
+- Item and offer pages: "Usually replies within X" on the trader mini-profile from the gap between a first message and the first reply, hidden under 3 conversations (lib/market.js, public/app.js). Tells a trader if an offer will be answered.
+- Sell page: "Add a scale photo" hint when only 1 photo is attached (coin, ruler or hand for size), dismissible (public/app.js sellPage). Size is the main doubt with spare materials.
+- Trades page: "Meeting today" / "Meeting tomorrow" chip on accepted trades, sorted to the top of Active (public/app.js tradesPage). Fewer missed handoffs.
+- Wanted page: in-app "New match" dot on the Wanted tab when a new open listing fits a wanted ad (lib/market.js fits(), public/app.js). No email needed.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -130,6 +133,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Accessibility pass (Dec 12, public/style.css only): white focus ring on the offer bar and own chat bubbles (indigo on indigo was invisible), reduced motion no longer hides `.motion-wait` items and also stops view-transition animations. Checked in headless Chromium at 375px on signed-out pages (no unnamed controls, no contrast failures, Tab focus visible, reduced-motion run). Not checked: the new rings rendered (need signed-in state), logged-in pages, Arabic, German.
 - Dec 12: trade chat quick messages "Running 10 minutes late" and "I'm here" (QUICK_MESSAGES is in public/app.js; test/quick-messages.test.js); wallet "How credits work" explainer when total credits is 0, matching PAYMENTS.md (4 keys, 12 languages); heart on cards announces Saved / Removed from saved; Photo tips paragraph spacing; CSS: German "Neu eingestellt" flag no longer overlaps the heart (checked by measurement, not with a signed-in heart), phone nav edge-fade hint, compact one-row phone header (viewed at 375px in en, de, ar, ru, signed out). Not checked: signed-in header, real phone, dark mode, screen reader for announce; translations machine-written.
 - Safe meeting tips card on accepted trades (public/app.js tradesPage, 4 phrases x 12 languages). `npm test` and i18n check pass; not viewed in a browser, Arabic and German not seen, translations machine-written.
 - Language file load retries once and re-translates the page when it arrives; overlapping language switches no longer overwrite each other (public/i18n.js, test). Not run in a browser.

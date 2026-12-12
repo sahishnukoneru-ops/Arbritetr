@@ -298,6 +298,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .chat p { margin: 0; max-width: 85%; overflow-wrap: anywhere; }
 .chat .mine, .chat .theirs { padding: var(--s-8) var(--s-12); border-radius: var(--r-card); background: var(--surface); align-self: flex-start; }
 .chat .mine { background: var(--indigo); color: #fff; align-self: flex-end; }
+.chat .mine :focus-visible { outline-color: #fff; }
 .send { display: flex; gap: var(--s-8); margin-top: var(--s-8); }
 .send input { min-width: 0; }
 
@@ -362,6 +363,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 
   .item { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'photo' 'main' 'details'; grid-template-rows: none; gap: var(--s-16); }
   a.offer-bar { position: fixed; z-index: 9; left: var(--s-12); right: var(--s-12); bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + var(--s-8)); display: flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--s-8) var(--s-16); border-radius: var(--r-control); background: var(--indigo); color: #fff; font-weight: 600; text-decoration: none; box-shadow: var(--shadow-pop); }
+  a.offer-bar:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
   body:has(a.offer-bar) .site-foot { padding-bottom: 72px; }
   body:has(a.offer-bar) #toast { bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 68px); }
 
@@ -370,6 +372,8 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   .btn .roll { transform: none !important; }
+  .motion-wait { opacity: 1 !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
 /* matches, project pieces, teacher panel */
