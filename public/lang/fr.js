@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "L’encaissement est réservé aux personnes de 18 ans ou plus. Pour l’instant, il fonctionne en mode test de Stripe, donc aucun argent réel n’est déplacé.",
 "Running 10 minutes late": "J'ai 10 minutes de retard",
 "I'm here": "Je suis arrivé",
+"Recent searches": "Recherches récentes",
+"Clear recent searches": "Effacer les recherches récentes",
+"Hidden items": "Articles masqués",
+"Listings you marked Not interested. Only on this device.": "Annonces marquées Pas intéressé. Seulement sur cet appareil.",
+"Show again": "Afficher à nouveau",
 };

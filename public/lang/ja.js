@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "現金化は18歳以上の方のみです。現在は Stripe のテストモードで動いているため、実際のお金は動きません。",
 "Running 10 minutes late": "10分遅れます",
 "I'm here": "着きました",
+"Recent searches": "最近の検索",
+"Clear recent searches": "最近の検索を消去",
+"Hidden items": "非表示にしたアイテム",
+"Listings you marked Not interested. Only on this device.": "「興味なし」にした出品です。この端末のみ。",
+"Show again": "再表示",
 };

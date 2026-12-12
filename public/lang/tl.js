@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Ang cash-out ay para sa 18 taong gulang pataas. Sa ngayon, nasa test mode ng Stripe ito, kaya walang totoong pera na gumagalaw.",
 "Running 10 minutes late": "Male-late ako ng 10 minuto",
 "I'm here": "Nandito na ako",
+"Recent searches": "Mga kamakailang paghahanap",
+"Clear recent searches": "I-clear ang mga kamakailang paghahanap",
+"Hidden items": "Mga nakatagong item",
+"Listings you marked Not interested. Only on this device.": "Mga listing na minarkahan mong Hindi interesado. Sa device na ito lang.",
+"Show again": "Ipakita ulit",
 };

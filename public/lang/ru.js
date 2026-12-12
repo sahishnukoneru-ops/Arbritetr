@@ -914,4 +914,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Вывод доступен только с 18 лет. Пока он работает в тестовом режиме Stripe, поэтому реальные деньги не двигаются.",
 "Running 10 minutes late": "Опаздываю на 10 минут",
 "I'm here": "Я на месте",
+"Recent searches": "Недавние поиски",
+"Clear recent searches": "Очистить недавние поиски",
+"Hidden items": "Скрытые объявления",
+"Listings you marked Not interested. Only on this device.": "Объявления, которые вы отметили как «Не интересно». Только на этом устройстве.",
+"Show again": "Показать снова",
 };

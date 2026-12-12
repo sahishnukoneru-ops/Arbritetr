@@ -912,4 +912,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Cobrar es solo para mayores de 18 años. Por ahora funciona en modo de prueba de Stripe, así que no se mueve dinero real.",
 "Running 10 minutes late": "Llego 10 minutos tarde",
 "I'm here": "Ya estoy aquí",
+"Recent searches": "Búsquedas recientes",
+"Clear recent searches": "Borrar búsquedas recientes",
+"Hidden items": "Artículos ocultos",
+"Listings you marked Not interested. Only on this device.": "Anuncios que marcaste como No me interesa. Solo en este dispositivo.",
+"Show again": "Mostrar de nuevo",
 };

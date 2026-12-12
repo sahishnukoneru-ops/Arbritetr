@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "السحب النقدي لمن بلغ 18 عامًا أو أكثر. حاليًا يعمل في وضع الاختبار من Stripe، فلا تنتقل أموال حقيقية.",
 "Running 10 minutes late": "سأتأخر 10 دقائق",
 "I'm here": "وصلت",
+"Recent searches": "عمليات البحث الأخيرة",
+"Clear recent searches": "مسح عمليات البحث الأخيرة",
+"Hidden items": "العناصر المخفية",
+"Listings you marked Not interested. Only on this device.": "الإعلانات التي حددتها بعدم الاهتمام. على هذا الجهاز فقط.",
+"Show again": "إظهار مرة أخرى",
 };

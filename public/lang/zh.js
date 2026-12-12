@@ -913,4 +913,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "提现仅限 18 岁及以上的用户。目前使用 Stripe 测试模式，不会转移真实资金。",
 "Running 10 minutes late": "我会晚到10分钟",
 "I'm here": "我到了",
+"Recent searches": "最近搜索",
+"Clear recent searches": "清除最近搜索",
+"Hidden items": "已隐藏的物品",
+"Listings you marked Not interested. Only on this device.": "你标记为“不感兴趣”的商品。仅限此设备。",
+"Show again": "重新显示",
 };

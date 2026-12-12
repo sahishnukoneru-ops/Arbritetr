@@ -912,4 +912,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "Chỉ người từ 18 tuổi trở lên mới được rút tiền. Hiện tại chạy ở chế độ thử nghiệm của Stripe nên không có tiền thật nào được chuyển.",
 "Running 10 minutes late": "Tôi sẽ đến muộn 10 phút",
 "I'm here": "Tôi đã đến rồi",
+"Recent searches": "Tìm kiếm gần đây",
+"Clear recent searches": "Xóa tìm kiếm gần đây",
+"Hidden items": "Mục đã ẩn",
+"Listings you marked Not interested. Only on this device.": "Các tin bạn đã đánh dấu Không quan tâm. Chỉ trên thiết bị này.",
+"Show again": "Hiện lại",
 };

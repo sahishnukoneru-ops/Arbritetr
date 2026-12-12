@@ -912,4 +912,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "O saque é só para maiores de 18 anos. Por enquanto funciona no modo de teste da Stripe, então nenhum dinheiro real é movimentado.",
 "Running 10 minutes late": "Vou chegar 10 minutos atrasado",
 "I'm here": "Já cheguei",
+"Recent searches": "Pesquisas recentes",
+"Clear recent searches": "Limpar pesquisas recentes",
+"Hidden items": "Itens ocultos",
+"Listings you marked Not interested. Only on this device.": "Anúncios que você marcou como Sem interesse. Somente neste dispositivo.",
+"Show again": "Mostrar novamente",
 };

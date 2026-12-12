@@ -912,4 +912,9 @@ export default {
 "Cash-out is for people 18 or older. For now it runs in Stripe test mode, so no real money moves.": "कैश आउट केवल 18 साल या उससे ज़्यादा उम्र के लोगों के लिए है। अभी यह Stripe के टेस्ट मोड में चलता है, इसलिए असली पैसा नहीं जाता।",
 "Running 10 minutes late": "मुझे 10 मिनट देर होगी",
 "I'm here": "मैं पहुँच गया हूँ",
+"Recent searches": "हाल की खोजें",
+"Clear recent searches": "हाल की खोजें हटाएँ",
+"Hidden items": "छिपाई गई वस्तुएँ",
+"Listings you marked Not interested. Only on this device.": "वे लिस्टिंग जिन्हें आपने रुचि नहीं है के रूप में चिह्नित किया। केवल इसी डिवाइस पर।",
+"Show again": "फिर से दिखाएँ",
 };
