@@ -935,4 +935,8 @@ export default {
 "Turn on away mode": "부재 모드 켜기",
 "Turn off away mode": "부재 모드 끄기",
 "Away": "부재 중",
+"Share trade status": "교환 상태 공유",
+"Trade status copied.": "교환 상태를 복사했습니다.",
+"Copy this trade status:": "이 교환 상태를 복사하세요:",
+"SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "SwapYard 교환. 내가 {0}을(를) 주고 {1}을(를) 받습니다. 장소: {2}. 시작: {3}. 상태: {4}.",
 };

@@ -936,4 +936,8 @@ export default {
 "Turn on away mode": "不在モードをオンにする",
 "Turn off away mode": "不在モードをオフにする",
 "Away": "不在",
+"Share trade status": "交換の状況を共有",
+"Trade status copied.": "交換の状況をコピーしました。",
+"Copy this trade status:": "この交換の状況をコピーしてください：",
+"SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "SwapYardの交換。私は{0}を出し、{1}を受け取ります。場所：{2}。開始：{3}。状況：{4}。",
 };

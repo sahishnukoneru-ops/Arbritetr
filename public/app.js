@@ -1102,6 +1102,7 @@ async function tradeRow(t) {
       el('div', {}, el('p', { class: 'meta' }, 'You give'), side(proposer ? t.giveTitle : t.wantTitle, proposer ? t.giveLook : t.wantLook, net)),
       el('div', {}, el('p', { class: 'meta' }, 'You get'), side(proposer ? t.wantTitle : t.giveTitle, proposer ? t.wantLook : t.giveLook, -net))),
     el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
+    ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { class: 'row' }, textButton('Share trade status', () => shareTrade(t, proposer, net))),
     t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
     mineTurn && el('div', { class: 'row' }, button('Accept', () => act('accept', 'Accepted. Items are locked.'), 'main'),
       !t.wish_id && linkButton('Counter', `#/counter/${t.id}`, 'line'), button('Decline', () => act('decline'), 'line')),
@@ -1125,6 +1126,23 @@ async function tradeRow(t) {
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
     el('details', { class: 'more' }, el('summary', {}, 'More'),
       el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id, themId, them)), textButton('Block trader', () => blockUser(themId, them)))));
+}
+
+// A neutral line for a friend or parent: public spot, date, items, status. No names, phone, address or email.
+async function shareTrade(t, proposer, net) {
+  const part = (title, credits) => [title, credits > 0 && translate(creditsText(credits))].filter(Boolean).join(` ${translate('plus')} `) || translate('nothing');
+  const status = translate({ pending: 'Pending', accepted: 'Accepted', completed: 'Completed' }[t.status]);
+  const when = new Date(t.created).toLocaleDateString(language(), { year: 'numeric', month: 'short', day: 'numeric' });
+  const parts = [part(proposer ? t.giveTitle : t.wantTitle, net), part(proposer ? t.wantTitle : t.giveTitle, -net), translate(state.spots[t.spot] ?? ''), when, status];
+  const line = translate('SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.').replace(/\{(\d)\}/g, (_, i) => parts[i]);
+  try {
+    await navigator.clipboard.writeText(line);
+    toast('Trade status copied.');
+    announce(translate('Trade status copied.'));
+  } catch {
+    linkToast = `${translate('Copy this trade status:').trim()} ${line}`;
+    toast(linkToast);
+  }
 }
 
 // One plain line saying whose move it is, from the existing status. It changes no rules.

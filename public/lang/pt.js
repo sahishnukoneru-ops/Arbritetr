@@ -935,4 +935,8 @@ export default {
 "Turn on away mode": "Ativar modo ausente",
 "Turn off away mode": "Desativar modo ausente",
 "Away": "Ausente",
+"Share trade status": "Compartilhar status da troca",
+"Trade status copied.": "Status da troca copiado.",
+"Copy this trade status:": "Copie este status da troca:",
+"SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "Troca no SwapYard. Eu dou {0} e recebo {1}. Local: {2}. Início: {3}. Status: {4}.",
 };

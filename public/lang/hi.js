@@ -935,4 +935,8 @@ export default {
 "Turn on away mode": "अनुपस्थिति मोड चालू करें",
 "Turn off away mode": "अनुपस्थिति मोड बंद करें",
 "Away": "अनुपस्थित",
+"Share trade status": "अदला-बदली की स्थिति साझा करें",
+"Trade status copied.": "अदला-बदली की स्थिति कॉपी हो गई।",
+"Copy this trade status:": "यह अदला-बदली की स्थिति कॉपी करें:",
+"SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "SwapYard अदला-बदली। मैं {0} देता हूँ और {1} पाता हूँ। मिलने की जगह: {2}। शुरू: {3}। स्थिति: {4}।",
 };

@@ -936,4 +936,8 @@ export default {
 "Turn on away mode": "تشغيل وضع الغياب",
 "Turn off away mode": "إيقاف وضع الغياب",
 "Away": "غائب",
+"Share trade status": "مشاركة حالة التبادل",
+"Trade status copied.": "تم نسخ حالة التبادل.",
+"Copy this trade status:": "انسخ حالة التبادل هذه:",
+"SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "تبادل في SwapYard. أعطي {0} وأحصل على {1}. مكان اللقاء: {2}. البداية: {3}. الحالة: {4}.",
 };
