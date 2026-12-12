@@ -941,4 +941,7 @@ export default {
 "Trade status copied.": "Estado del trueque copiado.",
 "Copy this trade status:": "Copia este estado del trueque:",
 "SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "Trueque en SwapYard. Doy {0} y recibo {1}. Lugar: {2}. Inicio: {3}. Estado: {4}.",
+"Usually meets at: {0}": "Suele quedar en: {0}",
+"Their recent swaps: {0}": "Sus intercambios recientes: {0}",
+"Their recent swaps: {0}, last on {1}": "Sus intercambios recientes: {0}, el último el {1}",
 };

@@ -942,4 +942,7 @@ export default {
 "Trade status copied.": "交换状态已复制。",
 "Copy this trade status:": "复制此交换状态：",
 "SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "SwapYard 交换。我给出{0}，换得{1}。地点：{2}。开始：{3}。状态：{4}。",
+"Usually meets at: {0}": "常见见面地点：{0}",
+"Their recent swaps: {0}": "近期交换：{0}",
+"Their recent swaps: {0}, last on {1}": "近期交换：{0}，最近一次在 {1}",
 };

@@ -943,4 +943,7 @@ export default {
 "Trade status copied.": "Статус обмена скопирован.",
 "Copy this trade status:": "Скопируйте этот статус обмена:",
 "SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "Обмен в SwapYard. Я отдаю: {0}, получаю: {1}. Место: {2}. Начало: {3}. Статус: {4}.",
+"Usually meets at: {0}": "Обычно встречается: {0}",
+"Their recent swaps: {0}": "Недавние обмены: {0}",
+"Their recent swaps: {0}, last on {1}": "Недавние обмены: {0}, последний {1}",
 };

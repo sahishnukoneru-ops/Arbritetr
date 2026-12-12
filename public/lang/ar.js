@@ -942,4 +942,7 @@ export default {
 "Trade status copied.": "تم نسخ حالة التبادل.",
 "Copy this trade status:": "انسخ حالة التبادل هذه:",
 "SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "تبادل في SwapYard. أعطي {0} وأحصل على {1}. مكان اللقاء: {2}. البداية: {3}. الحالة: {4}.",
+"Usually meets at: {0}": "يلتقي عادة في: {0}",
+"Their recent swaps: {0}": "مبادلاته الأخيرة: {0}",
+"Their recent swaps: {0}, last on {1}": "مبادلاته الأخيرة: {0}، آخرها في {1}",
 };

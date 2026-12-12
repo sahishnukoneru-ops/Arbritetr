@@ -942,4 +942,7 @@ export default {
 "Trade status copied.": "Nakopya ang status ng palitan.",
 "Copy this trade status:": "Kopyahin ang status ng palitang ito:",
 "SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "Palitan sa SwapYard. Ibibigay ko ang {0} at kukunin ko ang {1}. Tagpuan: {2}. Nagsimula: {3}. Status: {4}.",
+"Usually meets at: {0}": "Karaniwang nakikipagkita sa: {0}",
+"Their recent swaps: {0}": "Mga kamakailang palit: {0}",
+"Their recent swaps: {0}, last on {1}": "Mga kamakailang palit: {0}, huli noong {1}",
 };

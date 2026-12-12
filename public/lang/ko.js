@@ -941,4 +941,7 @@ export default {
 "Trade status copied.": "교환 상태를 복사했습니다.",
 "Copy this trade status:": "이 교환 상태를 복사하세요:",
 "SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "SwapYard 교환. 내가 {0}을(를) 주고 {1}을(를) 받습니다. 장소: {2}. 시작: {3}. 상태: {4}.",
+"Usually meets at: {0}": "주로 만나는 곳: {0}",
+"Their recent swaps: {0}": "최근 교환: {0}",
+"Their recent swaps: {0}, last on {1}": "최근 교환: {0}, 마지막은 {1}",
 };

@@ -941,4 +941,7 @@ export default {
 "Trade status copied.": "Status da troca copiado.",
 "Copy this trade status:": "Copie este status da troca:",
 "SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "Troca no SwapYard. Eu dou {0} e recebo {1}. Local: {2}. Início: {3}. Status: {4}.",
+"Usually meets at: {0}": "Costuma encontrar em: {0}",
+"Their recent swaps: {0}": "Trocas recentes: {0}",
+"Their recent swaps: {0}, last on {1}": "Trocas recentes: {0}, a última em {1}",
 };
