@@ -937,4 +937,8 @@ export default {
 "Away": "Vắng mặt",
 "Has photo": "Có ảnh",
 "Within walking distance": "Trong tầm đi bộ",
+"Share trade status": "Chia sẻ trạng thái trao đổi",
+"Trade status copied.": "Đã sao chép trạng thái trao đổi.",
+"Copy this trade status:": "Sao chép trạng thái trao đổi này:",
+"SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "Trao đổi SwapYard. Tôi đưa {0} và nhận {1}. Địa điểm: {2}. Bắt đầu: {3}. Trạng thái: {4}.",
 };

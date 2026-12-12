@@ -938,4 +938,8 @@ export default {
 "Away": "Wala",
 "Has photo": "May litrato",
 "Within walking distance": "Malapit lang, kayang lakarin",
+"Share trade status": "Ibahagi ang status ng palitan",
+"Trade status copied.": "Nakopya ang status ng palitan.",
+"Copy this trade status:": "Kopyahin ang status ng palitang ito:",
+"SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "Palitan sa SwapYard. Ibibigay ko ang {0} at kukunin ko ang {1}. Tagpuan: {2}. Nagsimula: {3}. Status: {4}.",
 };

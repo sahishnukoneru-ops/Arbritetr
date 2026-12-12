@@ -938,4 +938,8 @@ export default {
 "Away": "离开中",
 "Has photo": "有照片",
 "Within walking distance": "步行可达",
+"Share trade status": "分享交换状态",
+"Trade status copied.": "交换状态已复制。",
+"Copy this trade status:": "复制此交换状态：",
+"SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "SwapYard 交换。我给出{0}，换得{1}。地点：{2}。开始：{3}。状态：{4}。",
 };

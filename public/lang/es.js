@@ -937,4 +937,8 @@ export default {
 "Away": "Ausente",
 "Has photo": "Con foto",
 "Within walking distance": "A poca distancia a pie",
+"Share trade status": "Compartir estado del trueque",
+"Trade status copied.": "Estado del trueque copiado.",
+"Copy this trade status:": "Copia este estado del trueque:",
+"SwapYard trade. I give {0} and get {1}. Meet at: {2}. Started: {3}. Status: {4}.": "Trueque en SwapYard. Doy {0} y recibo {1}. Lugar: {2}. Inicio: {3}. Estado: {4}.",
 };
