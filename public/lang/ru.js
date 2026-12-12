@@ -924,4 +924,6 @@ export default {
 "Hidden items": "Скрытые объявления",
 "Listings you marked Not interested. Only on this device.": "Объявления, которые вы отметили как «Не интересно». Только на этом устройстве.",
 "Show again": "Показать снова",
+"Never share a verification code or PIN with anyone, even a trade partner.": "Никогда не сообщай код подтверждения или PIN никому, даже партнёру по обмену.",
+"This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "Это сообщение предлагает уйти из SwapYard. Чаты вне приложения не защищены жалобами и блокировкой.",
 };

@@ -299,6 +299,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .chat .mine, .chat .theirs { padding: var(--s-8) var(--s-12); border-radius: var(--r-card); background: var(--surface); align-self: flex-start; }
 .chat .mine { background: var(--indigo); color: #fff; align-self: flex-end; }
 .chat .mine :focus-visible { outline-color: #fff; }
+.chat .chat-flag { align-self: flex-start; margin-top: calc(var(--s-8) * -0.5); font-size: var(--t-13); }
 .send { display: flex; gap: var(--s-8); margin-top: var(--s-8); }
 .send input { min-width: 0; }
 

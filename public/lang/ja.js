@@ -923,4 +923,6 @@ export default {
 "Hidden items": "非表示にしたアイテム",
 "Listings you marked Not interested. Only on this device.": "「興味なし」にした出品です。この端末のみ。",
 "Show again": "再表示",
+"Never share a verification code or PIN with anyone, even a trade partner.": "確認コードやPINは、交換相手にも絶対に教えないでください。",
+"This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "このメッセージはSwapYardの外に移ろうとしています。アプリ外のチャットは通報やブロックの対象になりません。",
 };

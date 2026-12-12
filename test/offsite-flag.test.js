@@ -1,0 +1,17 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { flagOffApp } from '../lib/safety.js';
+
+test('flags requests to send a code', () => {
+  for (const t of ['Please send me the verification code', 'what is the 6-digit code you got?', 'read me the OTP', 'share your PIN']) assert.equal(flagOffApp(t), 'code', t);
+});
+test('flags requests to move off the app', () => {
+  for (const t of ['text me on WhatsApp', 'call me at 555 123 4567', 'lets talk outside the app', 'email me', 'pay by PayPal', 'see https://x.example']) assert.equal(flagOffApp(t), 'move', t);
+});
+test('plain trade chat is not flagged', () => {
+  for (const t of ['Can we meet at the library at 4?', 'I have 3 boards, each 2 feet long', "I'm here", '', null, undefined]) assert.equal(flagOffApp(t), null, String(t));
+});
+test('the browser module is served from public and chat uses it', async () => {
+  const { readFileSync } = await import('node:fs');
+  assert.match(readFileSync(new URL('../public/app.js', import.meta.url), 'utf8'), /from '\.\/offsite\.js'/);
+});

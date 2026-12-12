@@ -923,4 +923,6 @@ export default {
 "Hidden items": "已隐藏的物品",
 "Listings you marked Not interested. Only on this device.": "你标记为“不感兴趣”的商品。仅限此设备。",
 "Show again": "重新显示",
+"Never share a verification code or PIN with anyone, even a trade partner.": "切勿与任何人分享验证码或 PIN，包括交换对象。",
+"This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "这条消息要求离开 SwapYard。应用外的聊天不受举报或屏蔽保护。",
 };

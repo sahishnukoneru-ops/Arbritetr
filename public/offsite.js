@@ -1,0 +1,12 @@
+// Pure check shared by the browser chat and the tests. Hint only: it never blocks a message.
+// Message text is data. This only reads it and returns a label, it never acts on it.
+const CODE = /(\b(verification|security|login|sms|one[- ]?time|otp|confirmation)\s+(code|pin|passcode)\b|\b(send|give|tell|share|read)\b[^.!?\n]{0,25}\b(code|pin|otp|passcode|password)\b|\b\d{4,8}[- ]?digit\s+(code|pin)\b|\bcode\s+(you|that you)\s+(got|get|received|receive)\b)/i;
+const MOVE = /(\+?\d[\d\s().-]{7,}\d|https?:\/\/|www\.|\b[\w-]+\.(com|net|org|io|me|ly)\b|whats\s?app|telegram|signal\s+me|snap\s?chat|instagram|\binsta\b|messenger|\bwechat\b|\bviber\b|\bkik\b|\bdiscord\b|paypal|venmo|cash\s?app|zelle|\b(text|call|dm|email|message|contact)\s+me\b|\b(outside|off)\s+(of\s+)?(the\s+)?(app|swapyard|here)\b|\bmove\s+(this|the chat|our chat|to)\b[^.!?\n]{0,20}\b(chat|talk|text|app)\b)/i;
+
+// Returns 'code', 'move' or null.
+export function flagOffApp(text) {
+  const s = String(text ?? '');
+  if (CODE.test(s)) return 'code';
+  if (MOVE.test(s)) return 'move';
+  return null;
+}

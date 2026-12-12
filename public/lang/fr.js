@@ -923,4 +923,6 @@ export default {
 "Hidden items": "Articles masqués",
 "Listings you marked Not interested. Only on this device.": "Annonces marquées Pas intéressé. Seulement sur cet appareil.",
 "Show again": "Afficher à nouveau",
+"Never share a verification code or PIN with anyone, even a trade partner.": "Ne partage jamais un code de vérification ou un code PIN, même avec ton partenaire d’échange.",
+"This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "Ce message demande de quitter SwapYard. Les discussions hors de l’appli ne sont pas couvertes par les signalements ni les blocages.",
 };

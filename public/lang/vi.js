@@ -922,4 +922,6 @@ export default {
 "Hidden items": "Mục đã ẩn",
 "Listings you marked Not interested. Only on this device.": "Các tin bạn đã đánh dấu Không quan tâm. Chỉ trên thiết bị này.",
 "Show again": "Hiện lại",
+"Never share a verification code or PIN with anyone, even a trade partner.": "Không bao giờ chia sẻ mã xác minh hoặc mã PIN với bất kỳ ai, kể cả người trao đổi.",
+"This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "Tin nhắn này yêu cầu rời khỏi SwapYard. Trò chuyện ngoài ứng dụng không được báo cáo hay chặn bảo vệ.",
 };

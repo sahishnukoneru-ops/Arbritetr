@@ -923,4 +923,6 @@ export default {
 "Hidden items": "Mga nakatagong item",
 "Listings you marked Not interested. Only on this device.": "Mga listing na minarkahan mong Hindi interesado. Sa device na ito lang.",
 "Show again": "Ipakita ulit",
+"Never share a verification code or PIN with anyone, even a trade partner.": "Huwag kailanman ibahagi ang verification code o PIN kaninuman, kahit sa kapalitan mo.",
+"This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "Hinihiling ng mensaheng ito na umalis sa SwapYard. Hindi saklaw ng mga report o block ang mga chat sa labas ng app.",
 };

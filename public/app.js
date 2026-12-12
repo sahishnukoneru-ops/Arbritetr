@@ -1,6 +1,7 @@
 import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, announce, swapIcon, coinIcon, signpost, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
+import { flagOffApp } from './offsite.js';
 
 const state = { where: null, radius: String(Math.round(50 * 1.609344 * 10) / 10), me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
 
@@ -1040,8 +1041,8 @@ async function counterPage(tradeId) {
 // Tap-to-fill openers about a public meetup. They never mention prices or money.
 const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here"];
 // Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
-const OFFSITE = /(\+?\d[\d\s().-]{7,}\d|https?:\/\/|www\.|\b[\w-]+\.(com|net|org|io|me|ly)\b|whats\s?app|telegram|paypal|venmo|cash\s?app)/i;
-const offSite = (text) => OFFSITE.test(text || '');
+const offSite = (text) => flagOffApp(text) !== null;
+const FLAG_NOTE = { code: 'Never share a verification code or PIN with anyone, even a trade partner.', move: 'This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.' };
 const OFFSITE_NOTE = 'Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.';
 
 async function chatBox(t) {
@@ -1051,7 +1052,11 @@ async function chatBox(t) {
   input.addEventListener('input', () => { warn.hidden = !(offSite(input.value) || list.some((m) => m.sender_id !== state.me.id && offSite(m.body))); });
   return el('div', { class: 'chat-wrap' },
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
-      ? list.map((m) => el('p', { class: m.sender_id === state.me.id ? 'mine' : 'theirs', 'data-user': true, dir: 'auto' }, m.body))
+      ? list.flatMap((m) => {
+        const mine = m.sender_id === state.me.id;
+        const flag = mine ? null : flagOffApp(m.body);
+        return [el('p', { class: mine ? 'mine' : 'theirs', 'data-user': true, dir: 'auto' }, m.body), flag && el('p', { class: 'note chat-flag', role: 'note' }, FLAG_NOTE[flag])];
+      })
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
     t.status === 'accepted' && el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),
       QUICK_MESSAGES.map((m) => button(m, (e) => {

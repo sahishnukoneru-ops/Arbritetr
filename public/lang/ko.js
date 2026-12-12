@@ -922,4 +922,6 @@ export default {
 "Hidden items": "숨긴 항목",
 "Listings you marked Not interested. Only on this device.": "'관심 없음'으로 표시한 게시물입니다. 이 기기에서만 적용됩니다.",
 "Show again": "다시 표시",
+"Never share a verification code or PIN with anyone, even a trade partner.": "인증 코드나 PIN은 교환 상대에게도 절대 알려주지 마세요.",
+"This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.": "이 메시지는 SwapYard 밖으로 옮기자고 합니다. 앱 밖의 채팅은 신고나 차단으로 보호되지 않습니다.",
 };
