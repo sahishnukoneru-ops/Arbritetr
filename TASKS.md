@@ -122,6 +122,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trades page: "Meeting today" / "Meeting tomorrow" chip on accepted trades, sorted to the top of Active (public/app.js tradesPage). Fewer missed handoffs.
 - Wanted page: in-app "New match" dot on the Wanted tab when a new open listing fits a wanted ad (lib/market.js fits(), public/app.js). No email needed.
 
+- BUG (bug check Dec 12, 375px signed in, German/Arabic): header credits pill wraps one letter per line and the sell button label is cut off ("Artikel ein"); language select squeezed. Fix in public/style.css (.credits nowrap/ellipsis, header button flex-shrink 0 or wrap).
+- Scrolling nav and chip rows: end-edge fade and a one-time nudge so off-screen items are visible, mirrored for RTL, reduced motion respected (public/style.css, public/motion.css).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
