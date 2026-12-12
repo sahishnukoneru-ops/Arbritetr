@@ -891,4 +891,5 @@ export default {
 "Up to 50% smaller": "最大50%小さくてもOK",
 "Flexible on size: up to {0}% smaller": "サイズは柔軟：最大{0}%小さくてもOK",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "サイズの柔軟さを選んでください：なし、10%、25%、50%。",
+"More from this trader": "この出品者の他の出品",
 };

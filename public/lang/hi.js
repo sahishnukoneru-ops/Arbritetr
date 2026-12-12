@@ -890,4 +890,5 @@ export default {
 "Up to 50% smaller": "50% तक छोटा चलेगा",
 "Flexible on size: up to {0}% smaller": "आकार में लचीलापन: {0}% तक छोटा चलेगा",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "आकार का लचीलापन चुनें: कोई नहीं, 10%, 25% या 50%।",
+"More from this trader": "इस ट्रेडर की और चीज़ें",
 };

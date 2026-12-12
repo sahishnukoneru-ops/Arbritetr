@@ -891,4 +891,5 @@ export default {
 "Up to 50% smaller": "Jusqu'à 50 % plus petit",
 "Flexible on size: up to {0}% smaller": "Taille flexible : jusqu'à {0} % plus petit",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "Choisissez la flexibilité de la taille : aucune, 10 %, 25 % ou 50 %.",
+"More from this trader": "Plus de ce membre",
 };

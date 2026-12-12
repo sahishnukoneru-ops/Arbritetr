@@ -891,4 +891,5 @@ export default {
 "Up to 50% smaller": "أصغر بنسبة تصل إلى 50%",
 "Flexible on size: up to {0}% smaller": "مرونة في الحجم: أصغر بنسبة تصل إلى {0}%",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "اختر مرونة الحجم: بدون أو 10% أو 25% أو 50%.",
+"More from this trader": "المزيد من هذا المتداول",
 };

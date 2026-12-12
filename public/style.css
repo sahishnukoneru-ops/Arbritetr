@@ -18,6 +18,9 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t-15)/1.5 var(--font); overflow-x: clip; }
 ::selection { background: var(--indigo); color: #fff; }
 :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+html { scroll-padding-top: 140px; scroll-padding-bottom: 80px; } /* focused things stay clear of the sticky header and bottom bar */
+.btn-main:focus-visible, .btn-ink:focus-visible, a.offer-bar:focus-visible { outline-color: var(--indigo); box-shadow: 0 0 0 2px #fff; }
+@media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
 a { color: inherit; text-underline-offset: 3px; touch-action: manipulation; }
 b, strong { font-weight: 600; }
 .skip { position: absolute; left: var(--s-8); top: -100px; }
@@ -476,3 +479,6 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .read-checks .check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .read-checks input[type=checkbox] { width: 22px; height: 22px; flex: none; accent-color: currentColor; }
 .read-checks input[type=checkbox]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* More from this trader (item page) */
+.more-trader { margin-top: 2rem; }

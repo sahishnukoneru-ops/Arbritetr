@@ -890,4 +890,5 @@ export default {
 "Up to 50% smaller": "Nhỏ hơn tối đa 50%",
 "Flexible on size: up to {0}% smaller": "Linh hoạt về kích thước: nhỏ hơn tối đa {0}%",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "Chọn mức linh hoạt về kích thước: không, 10%, 25% hoặc 50%.",
+"More from this trader": "Thêm từ người trao đổi này",
 };

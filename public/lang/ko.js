@@ -890,4 +890,5 @@ export default {
 "Up to 50% smaller": "최대 50% 작아도 됨",
 "Flexible on size: up to {0}% smaller": "크기 유연: 최대 {0}% 작아도 됨",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "크기 유연성을 선택하세요: 없음, 10%, 25% 또는 50%.",
+"More from this trader": "이 트레이더의 다른 물품",
 };

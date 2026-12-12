@@ -892,4 +892,5 @@ export default {
 "Up to 50% smaller": "До 50% меньше",
 "Flexible on size: up to {0}% smaller": "Гибкий размер: до {0}% меньше",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "Выберите гибкость по размеру: нет, 10%, 25% или 50%.",
+"More from this trader": "Ещё от этого участника",
 };

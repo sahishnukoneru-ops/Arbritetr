@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-12 (full team run 8)
+- Lead: agent/next already had main; `npm test` 53/53 on Node 22.23.5, i18n check 0 problems. Developers worked from stale main, so I ported only the new parts by hand and dropped the duplicate sell checklist.
+- Researcher 1: 4 new ideas from memory of marketplace patterns (no live web search; ideas added to Ideas). Researcher 2: Chromium QA at 375px in en, ar, de (home, saved, trader, item, viewer): no overflow or console errors; Arabic card dot placement noted as an idea.
+- Developer 1 (sell checklist): already built on agent/next; diff discarded. Developer 2: More from this trader row (merged). Developer 3: accessibility CSS (merged; its motion.js change dropped, live reduced-motion already existed).
+- Not verified: Arabic and German views of the new row, real phone, machine translations.
+
 ## 2026-12-12 (full team run 7)
 - Researcher 1: 5 ideas plus 3 bugs (German flag overlaps heart, heart does not announce, announcer blocked by CSP); one web search; de and ar at 375px. Researcher 2: 5 ideas plus a cramped Arabic Photo tips bug; one web search; ar, de, ru at 375px, no console errors.
 - Dev A: Arabic weight row fix; its "Listing edited" line was dormant (no `updated` column or edit endpoint exists), so the lead removed it and logged the idea. Dev B: offer page read-ticks (checked at 375px) and double period fix. Dev C: wanted-ad size tolerance with migration and test.

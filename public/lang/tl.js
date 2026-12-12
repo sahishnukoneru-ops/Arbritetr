@@ -891,4 +891,5 @@ export default {
 "Up to 50% smaller": "Hanggang 50% na mas maliit",
 "Flexible on size: up to {0}% smaller": "Flexible sa laki: hanggang {0}% na mas maliit",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "Piliin kung gaano flexible ang laki: wala, 10%, 25% o 50%.",
+"More from this trader": "Higit pa mula sa trader na ito",
 };

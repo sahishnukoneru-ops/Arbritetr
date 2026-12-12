@@ -10,6 +10,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Trade page: "Withdraw offer" button on an unanswered offer, only before anyone accepts (public/app.js tradesPage, lib/market.js). Undo a mistaken offer without a dispute.
+- Home cards: "Not interested" x hiding a listing in this browser, ids in localStorage with try/catch, plus Undo (public/app.js listingCard). Fresher feed.
+- Report dialog: after sending, offer "Block this trader" as one tap (public/app.js report dialog, 2 keys). Next safety step at the right moment.
+- Trader page: "Usually meets at" line from the most-used public spots in completed trades, spot names only, hidden under 2 trades (lib/market.js, public/app.js).
+- Arabic cards: dimensions line can lose its leading dot (bidi); wrap in ltr()/bdi (public/app.js listingCard ~232).
 - Photo viewer: double-tap/pinch zoom (public/app.js viewer, public/style.css). Lets a trader judge detail before meeting.
 - Trade page: "Save a record of the listing" snapshot of title, photos, size and condition at acceptance (lib/market.js, public/app.js tradesPage). Proof of what was agreed.
 - Item page: dismissible "How trading works in 3 steps" strip, dismissal in localStorage with try/catch (public/app.js itemPage). Fewer abandoned first trades.
@@ -113,6 +118,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Item page "More from this trader" row (other open listings of the same trader, signed in only; 1 phrase in 12 languages, machine-written). Checked in headless Chromium at 375px in English: row shows 7 cards, hidden on own listing, no overflow or errors. Not checked: Arabic, German, trader with no other listings.
+- Accessibility CSS: scroll-padding so focused items clear the sticky header and bottom bar, focus halo on dark buttons, forced-colors ring. Not viewed in a browser; contrast not measured.
 - Wanted ads "Flexible on size" (exact, 10, 25, 50 percent smaller): `needs.tolerance`, `fits()` in lib/market.js, form select and ad line in wantedPage; test added. Not viewed in a browser; translations machine-written.
 - Offer page "Before you send" ticks (size read, condition read) that enable Send; keyboard path and 375px checked in headless Chromium; not checked in Arabic or German, nor an actual send.
 - Fixed Arabic weight row order (ltr bdi) and the double period in "Next step" names (not viewed in a browser). Fixed the live-region announcer being blocked by CSP (inline style replaced by `.sr`; not re-run in a browser).

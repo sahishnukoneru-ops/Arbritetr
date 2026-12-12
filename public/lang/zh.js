@@ -891,4 +891,5 @@ export default {
 "Up to 50% smaller": "最多小 50%",
 "Flexible on size: up to {0}% smaller": "尺寸可灵活：最多小 {0}%",
 "Pick how flexible the size is: none, 10%, 25% or 50%.": "请选择尺寸的灵活度：无、10%、25% 或 50%。",
+"More from this trader": "该用户的更多物品",
 };
