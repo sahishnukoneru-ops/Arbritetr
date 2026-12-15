@@ -974,4 +974,8 @@ export default {
 "What time suits you?": "몇 시가 편하세요?",
 "Quick messages": "빠른 메시지",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "물건을 잡아두기 위한 보증금이나 선결제는 절대 하지 마세요. 먼저 공공장소에서 물건을 확인하세요.",
+"Add a pickup note:": "수령 메모 추가:",
+"Bring a bag": "가방을 가져오세요",
+"Heavy item": "무거운 물건",
+"Fits in a car": "승용차에 들어갑니다",
 };

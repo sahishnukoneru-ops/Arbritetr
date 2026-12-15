@@ -975,4 +975,8 @@ export default {
 "What time suits you?": "你什么时间方便？",
 "Quick messages": "快捷消息",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "切勿为保留物品支付订金或预付款。请先在公共地点查看物品。",
+"Add a pickup note:": "添加取货备注：",
+"Bring a bag": "请带袋子",
+"Heavy item": "物品较重",
+"Fits in a car": "可放进小汽车",
 };

@@ -975,4 +975,8 @@ export default {
 "What time suits you?": "ما الوقت المناسب لك؟",
 "Quick messages": "رسائل سريعة",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "لا تدفع أبدًا عربونًا أو دفعة مقدمة لحجز غرض. افحصه أولًا في المكان العام.",
+"Add a pickup note:": "أضف ملاحظة للاستلام:",
+"Bring a bag": "أحضر حقيبة",
+"Heavy item": "غرض ثقيل",
+"Fits in a car": "يتسع في سيارة",
 };

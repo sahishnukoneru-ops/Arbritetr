@@ -975,4 +975,8 @@ export default {
 "What time suits you?": "何時なら都合がいいですか？",
 "Quick messages": "クイックメッセージ",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "品物を取り置くための手付金や前払いは絶対に払わないでください。まず公共の場所で品物を確認しましょう。",
+"Add a pickup note:": "受け渡しメモを追加:",
+"Bring a bag": "袋を持参してください",
+"Heavy item": "重い品物",
+"Fits in a car": "車に載ります",
 };
