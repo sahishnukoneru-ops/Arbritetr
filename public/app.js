@@ -84,6 +84,8 @@ const heading = (text, lede) => el('div', { class: 'page-head' }, el('h1', { 'da
 const empty = (title, why, action) => el('div', { class: 'empty' }, el('h3', {}, title), el('p', {}, why), action);
 const needSignIn = () => [heading('Your account'), empty('Sign in first', 'Browsing is open to everyone. Trading and listing need an account.', linkButton('Sign in or join', '#/signin', 'main'))];
 // Text typed by people is wrapped like this, so the translator never touches it.
+// A name like "Riley C." already ends in a dot; drop it where a sentence adds its own full stop.
+const noDot = (name) => String(name ?? '').replace(/\.+$/, '');
 const typed = (text) => el('bdi', { 'data-user': true, dir: 'auto' }, text);
 // Isolated pieces inside a sentence: a typed name keeps its own direction, numbers and sizes always read left to right.
 const who = (text) => el('bdi', { 'data-user': true, dir: 'auto' }, text);
@@ -591,7 +593,7 @@ function creditChoice(value = 0) {
 const creditsFrom = (d) => (d.creditMode === 'add' ? 1 : d.creditMode === 'ask' ? -1 : 0) * Number(d.creditAmount || 0);
 
 // One plain sentence saying what the form will send, kept up to date as choices change.
-function liveSummary(node, read) {
+function liveSummary(node, read, label) {
   const line = el('p', { class: 'offer-summary', 'aria-live': 'polite' });
   const draw = () => {
     const d = Object.fromEntries(new FormData(node));
@@ -600,7 +602,7 @@ function liveSummary(node, read) {
     const part = (title, n) => [title, n > 0 && translate(creditsText(n))].filter(Boolean).join(` ${translate('plus')} `) || translate('nothing');
     line.textContent = `You give ${part(give, credits)} and get ${part(get, -credits)}. Meet at: ${translate(state.spots[d.spot] ?? '')}.`;
   };
-  node.querySelector('[type=submit]').before(line);
+  node.querySelector('[type=submit]').before(...(label ? [el('p', { class: 'meta' }, label)] : []), line);
   node.addEventListener('input', draw);
   node.addEventListener('change', draw);
   draw();
@@ -1059,7 +1061,7 @@ async function minePage() {
     el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
       grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')))),
     blocked.length > 0 && el('section', {}, el('h2', {}, 'Blocked people'),
-      blocked.map((b) => el('p', { class: 'row' }, typed(b.name), ' ', textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${b.name} is unblocked.`))))),
+      blocked.map((b) => el('p', { class: 'row' }, typed(b.name), ' ', textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${noDot(b.name)} is unblocked.`))))),
     el('section', {}, el('h2', {}, 'Delete my account'),
       el('p', {}, 'This removes your name, listings and wanted ads and signs you out. Your credits are lost. Finish or cancel accepted trades first.'),
       form('sheet fields', (d) => confirm(translate('Delete your account for good?')) && run(() => api('/account/delete', d), 'Your account is deleted.', '#/'),
@@ -1159,7 +1161,7 @@ async function offerPage(needId) {
   offer.querySelector('.read-checks').before(offerCompare(offer, mine, available));
   return [
     heading(`Offer to ${need.owner}`, `They need ${materialWord(need.material)}, ${size(need)}.`),
-    liveSummary(offer, (d) => ({ give: titleOf(mine, d.give), get: titleOf(available, d.want), credits: creditsFrom(d) })),
+    liveSummary(offer, (d) => ({ give: titleOf(mine, d.give), get: titleOf(available, d.want), credits: creditsFrom(d) }), 'Your offer'),
   ];
 }
 
@@ -1333,9 +1335,9 @@ async function tradeRow(t) {
         button('On my way', () => act2('status', { status: 'onway' }, 'Status shared. No location is sent.'), 'line'),
         button('I have arrived', () => act2('status', { status: 'arrived' }, 'Status shared. No location is sent.'), 'line')),
       t.myStatus && el('p', { class: 'meta' }, t.myStatus === 'arrived' ? 'You said: I have arrived.' : 'You said: On my way.'),
-      el('p', { class: 'meta' }, `This only lets ${them} know. It does not replace confirming the handoff.`),
+      el('p', { class: 'meta' }, `This only lets ${noDot(them)} know. It does not replace confirming the handoff.`),
       el('div', { class: 'row' },
-        confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${them}.`)
+        confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${noDot(them)}.`)
           : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main'),
         t.turn_id === state.me.id && !t.proposer_received && !t.recipient_received && undoAcceptButton(t, () => act('undo', 'Back to pending. Items unlocked.')),
         !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line'),
@@ -1812,7 +1814,7 @@ function reportDialog(kind, targetId, userId, name, presets, prefill = '') {
 
 function blockUser(userId, name) {
   if (confirm(translate(`Block ${name}? You will stop seeing each other's posts. You can unblock them under My listings.`))) {
-    run(() => api(`/users/${userId}/block`, {}), `${name} is blocked.`, '#/');
+    run(() => api(`/users/${userId}/block`, {}), `${noDot(name)} is blocked.`, '#/');
   }
 }
 

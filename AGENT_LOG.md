@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-15 (run 18, full team)
+- Researcher 1: 5 ideas from 2 web searches (Which?, Vinted safety, Buy Nothing/Trash Nothing pickup norms; snippets only). Researcher 2 (Chromium QA, 375px en/ar/de, signed in): no overflow or console errors; found Arabic bidi order in "Who brings what", Arabic credits pill order, German stepper hyphenation, German "Sam B.." (fixed now); 4 ideas added.
+- Developer 1: German double-period fix and "Your offer" label. Developer 2: Trades "Next step" bar, dropped: agent/next already has the "Waiting for me" chip, so it was redundant. Developer 3: search synonyms. Developers worked from stale main; lead applied patches by hand.
+- Lead: `npm test` and i18n check (1014 keys, 0 problems) on Node 22.23.5. Not verified: any of this in a browser, Arabic/German, real phone.
+
 ## 2026-12-15 (run 17, full team)
 - Researcher 1: 5 ideas from general knowledge (no live web search). Researcher 2 (Chromium QA, 375px en/ar/de): no overflow or console errors; found a German double-period nit; 4 ideas added.
 - Developer 1: chat report-from-message button. Developer 2: Wanted "Expired (n)" group with Renew all. Developer 3: sell page draft autosave, dropped because agent/next already has a draft feature (sessionStorage); wasted run for that slot. Lead hand-merged patches (agent/next signature of reportDialog had changed).

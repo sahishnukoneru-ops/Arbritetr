@@ -11,17 +11,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 ## Ideas (researchers add, developers build from the top)
 - Item page: "Join the waitlist" on a listing that is in a trade, private queue, owner sees a count only, first in line gets an in-app note if the trade falls through (public/app.js itemPage, lib/market.js). Keeps interest alive.
-- Search synonyms: "ply" finds plywood, "2x4" finds lumber, via a small static map (lib/market.js search). Fewer missed matches.
 - Trader page: "Traded so far" category counts, hidden under 3 completed trades (lib/market.js profile, public/app.js). Real history, no invented stats.
 - Item page: "Wrong category? Suggest a fix" presets through the existing report endpoint (public/app.js itemPage). Cleaner search.
 - Display unit toggle cm/in and kg/lb remembered in localStorage with try/catch (public/app.js size helpers).
 - Trades page: item name and photo thumbnail inside "Who brings what", names in bdi (public/app.js tradesPage).
 - Trade chat: "Add to calendar" .ics download with the public spot as location (public/app.js chatBox).
 - Home: keep the condition chip choice in the URL hash (public/app.js home).
-- Bug (de): "Das informiert nur Riley C.." double period; use one name helper that strips a trailing dot (public/lang/de.js line ~970, public/app.js).
 - Gratitude note after a completed trade: one optional thank-you line shown on the trade card and trader page (public/app.js tradesPage, lib/trades.js). Builds trust.
 - Late-change chip in chat when the meeting spot or time changes within 2 hours of the meetup: "Check it is still public" (public/app.js chat, offsite.js). Last-minute location changes are a known scam sign.
-- Offer page: read-only "Your offer" summary above Send (public/app.js offerPage). Fewer mistaken offers.
 - Home: "Recent searches" chips under the search box, last 5, Clear link, localStorage with try/catch (public/app.js home).
 - Chat header: "..." menu holding Block, Report and Mute so safety actions are one tap away (public/app.js chatBox, existing endpoints).
 - Home category tiles: grey out and disable tiles with count 0 (public/app.js tiles, style.css).
@@ -201,6 +198,15 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Login: replace "Too many attempts" with "Try again in N minutes" from the server's retry time (server.js, public/app.js signin). Shared school Wi-Fi users know to wait.
 - Item page: "Owner last active N days ago" note beside the offer button when over 7 days (public/app.js itemPage). Avoids offers to quiet traders.
 - Wording: German "Condition guide" is "Zustandsführer"; "Zustandsratgeber" reads better (public/lang/de.js, i18n/keys.json). Needs a native speaker.
+- Accepted trade: "Pick a deadline" presets (today, within 2 days, within 4 days) that both sides see, with a gentle "Deadline passed" line, no auto-cancel (public/app.js tradesPage, lib/trades.js). Commitment date like Buy Nothing groups.
+- No-show second chance: after a reported no-show, one tap "Offer one more date" reopens time slots once (lib/trades.js, public/app.js tradesPage). Saves a good trade; credits and public spot rule untouched.
+- Item page and trade card: "Report a problem within 48 hours of the handoff" protection-window line (public/app.js itemPage, tradesPage). Clear time limits build trust; no refund promise.
+- Home: "Longest listed" quick sort so quiet listings get seen (public/app.js home).
+- Name helper `nameOf(user)` stripping trailing dots, used in every "{0}" phrase (public/app.js); noDot covers only 4 sentences so far.
+- Header credits pill: render number and word as one bdi unit so Arabic reads "5 credits" next to the name correctly (public/app.js header).
+- Trades card: wrap item names in bdi and sizes in dir=ltr in "Who brings what"; Arabic mixes order (public/app.js tradesPage).
+- Trades page: collapse two empty "No photo yet" boxes into one slim row; German card is ~2670px tall at 375px (public/app.js, style.css).
+- Bug (de): stepper label "Angenomm/en" still hyphen-broken at 375px (public/style.css).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -213,6 +219,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Search synonyms (Dec 15): about 16 groups (ply/plywood, 2x4/lumber, denim/jeans, mdf, pvc, aluminum...) widen the listing search (lib/market.js searchTerms, test added). Not checked: UI, multi-word queries like "2x4 pine".
+- Dec 15: German double period "Sam B.." fixed in 4 sentences with `noDot`; offer page shows a "Your offer" label above the live summary. Not viewed in a browser; Arabic and German not seen.
 - Chat "..." button on each received message opens the report dialog pre-filled with that message (public/app.js chatBox, reportDialog; 1 phrase in 12 languages). Checked in headless Chromium at 375px (dialog filled, sent, no errors). Not checked: Arabic/German, that the report reached the admin view, tap target is about 30px.
 - Wanted page: collapsed "Expired (n)" group with "Renew all" (3 phrases in 12 languages). Checked at 375px in English with seeded ads. Not checked: Arabic/German, error cases.
 - Run 16 (Dec 15): Home condition chips (New, Good, Used; client-side, combinable, reset by Clear all); item page "Listed N days ago" (amber after 30 days) and Report-listing presets; accepted trades get "Copy meeting spot" and a "Who brings what" card with Copy list (lib/trades.js now also returns size and weight of both items). 11 phrases x 12 languages (machine translated). Checked in headless Chromium at 375px: chips (en, ar), listed line (en, ar), who-brings-what and copy list (en, ar). Not checked: amber stale style, report dialog presets, Copy meeting spot click, clipboard fallback, German, real phone.
