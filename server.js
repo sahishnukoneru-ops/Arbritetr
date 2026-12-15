@@ -1,7 +1,7 @@
 import { mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { mailConfigured } from './lib/mail.js';
 import { fileURLToPath } from 'node:url';
-import { openDb, seedSamples, seedDemoTrades } from './lib/db.js';
+import { openDb, seedSamples, seedDemoTrades, seedDemoSam } from './lib/db.js';
 import { createApp } from './lib/app.js';
 import { backupConfig, restoreIfMissing, startBackups, keyKind } from './lib/backup.js';
 
@@ -29,7 +29,7 @@ const db = openDb(dbPath);
 // SAMPLE_DATA=1 adds the sample listings on a public site too; their accounts cannot be signed in to there.
 if (demo || process.env.SAMPLE_DATA === '1') seedSamples(db, { lock: !demo });
 // Sample trades only in demo mode, never on a public site.
-if (demo) seedDemoTrades(db);
+if (demo) { seedDemoTrades(db); seedDemoSam(db); }
 
 // Optional HTTPS for testing on a phone (TLS_KEY and TLS_CERT are file paths).
 const tls = process.env.TLS_KEY && process.env.TLS_CERT
