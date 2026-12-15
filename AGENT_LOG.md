@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-15 (run 19, full team)
+- Researcher 1: 5 ideas (1 web search covering Facebook Marketplace/Depop only; 3 from general knowledge). Researcher 2 (Chromium QA, 375px en/ar/de, signed in, no overflow or console errors): found German "Angenommen" still breaking mid-word, Arabic Latin commas and card size-row wrapping; 4 ideas plus 2 bug lines added.
+- Developer 1: multi-word search AND with whole-word synonyms (lib/market.js, new test). Developer 2: Wanted "Expired N days ago" and per-card Renew. Developer 3: translated report-from-message prefix with dir=auto quote. All worked in the shared tree on different areas, no merge needed.
+- Lead: `npm test` 85/85, i18n check 1020 keys 0 problems on Node 22.23.5. Not verified: any change in a browser, Arabic/German layout, real phone; translations machine-written; plural forms of "Expired {0} days ago".
+
 ## 2026-12-15 (run 18, full team)
 - Researcher 1: 5 ideas from 2 web searches (Which?, Vinted safety, Buy Nothing/Trash Nothing pickup norms; snippets only). Researcher 2 (Chromium QA, 375px en/ar/de, signed in): no overflow or console errors; found Arabic bidi order in "Who brings what", Arabic credits pill order, German stepper hyphenation, German "Sam B.." (fixed now); 4 ideas added.
 - Developer 1: German double-period fix and "Your offer" label. Developer 2: Trades "Next step" bar, dropped: agent/next already has the "Waiting for me" chip, so it was redundant. Developer 3: search synonyms. Developers worked from stale main; lead applied patches by hand.

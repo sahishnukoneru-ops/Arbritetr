@@ -10,9 +10,15 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Bug: multi-word search ("pine 2x4") returns nothing and the synonym "board" matches inside "Cardboard"; split into AND-ed words with whole-word matching (lib/market.js searchTerms, listings filter).
-- Bug: report dialog prefill "Unsafe or unwanted message: ..." is English in ar/de and mixes direction; translate it and show the quote in a dir=auto block (public/app.js ~1234, 1 key).
-- Wanted page: "Expired" ads show how many days ago they lapsed, plus a per-card Renew (public/app.js wantedPage).
+- Safety page: static `#/safety` linked from footer and item page safety line (public/app.js, keys x 12). One place to read the rules before a first meetup.
+- Closed-listing page: a dead shared link shows "no longer available", similar open listings and a Post a wanted ad button (public/app.js itemPage, lib/market.js).
+- Home filter chip "Easy to carry" for listings 10 kg or less when weight is given (public/app.js home). Helps traders without a car.
+- Saved lists: private named lists on saved items (lib/market.js, public/app.js minePage).
+- Data saver toggle: load photos only on tap, auto on when saveData is set (public/app.js listingCard, style.css).
+- Bug: German trade stepper still breaks "Angenommen" mid-word at 375px (public/style.css stepper label).
+- Bug: Arabic traded-so-far list uses Latin commas, and listing card size rows wrap badly; use bdi/dir=ltr dims helper plus Intl.ListFormat (public/app.js).
+- Trade card: one-time "Run through" 3-line checklist when a trade turns Accepted, dismissal in localStorage with try/catch (public/app.js tradesPage).
+- Sell page: "Opening hours of the spot" preset shown on the trade card (public/app.js, lib/market.js, lib/trades.js). Closed spots cause no-shows.
 - Sell page: "What's included" tick row (all parts, manual, fixings) saved with the listing and shown on the item page (public/app.js, lib/market.js). Fewer "not as described" disputes.
 - Trade card: "Running late" and "Can't make it" one-tap presets that notify the other side (public/app.js tradesPage, lib/trades.js). Missed pickups are the top complaint on free-swap groups.
 - Sell and item page: "Access at the spot" chips (step-free, stairs, parking nearby, bring a helper) (public/app.js, lib/market.js). Heavy materials fail on access.
@@ -223,6 +229,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 19 (Dec 15): multi-word search is AND-ed with whole-word synonyms (`searchGroups`, lib/market.js, test added; side effect: a typed word now matches only at the start of a word, so "wood" no longer finds "plywood"). Wanted page shows "Expired N days ago" and a per-card Renew (4 phrases x 12 languages). Report-from-chat prefix is translated and the quoted message shown in a dir=auto block (1 phrase x 12). `npm test` 85/85, i18n check 0 problems. Not viewed in a browser; translations machine-written.
 - Trader page "Traded so far" material counts, shown only from 3 completed trades (lib/market.js tradedSoFar, public/app.js traderPage, 1 phrase in 12 languages, test). `npm test` 82/82. Not viewed in a browser; Arabic and German not checked; translations machine-written.
 - Trades page "Who brings what" now has a thumbnail per item and names in bdi (public/app.js handoffCard, style.css). Viewed at 375px in English with the "No photo yet" placeholder only; real photos, Arabic, German not checked.
 - Home: category tiles with 0 listings are greyed and disabled; condition chips are kept in the URL hash (#/?cond=good). Checked at 375px in headless Chromium (hash survives reload, no errors); screenshot not looked at; Back from an item, Arabic and German not checked.

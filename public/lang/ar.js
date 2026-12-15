@@ -1015,4 +1015,9 @@ export default {
 "Expired ads renewed for 30 days.": "تم تجديد الإعلانات المنتهية لمدة 30 يومًا.",
 "Report message": "الإبلاغ عن الرسالة",
 "Traded so far: {0}": "تم تبادله حتى الآن: {0}",
+"Expired today": "انتهت اليوم",
+"Expired yesterday": "انتهت أمس",
+"Expired {0} days ago": "انتهت منذ {0} أيام",
+"Renew": "تجديد",
+"Unsafe or unwanted message:": "رسالة غير آمنة أو غير مرغوب فيها:",
 };

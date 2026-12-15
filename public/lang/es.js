@@ -1014,4 +1014,9 @@ export default {
 "Expired ads renewed for 30 days.": "Anuncios vencidos renovados por 30 días.",
 "Report message": "Denunciar mensaje",
 "Traded so far: {0}": "Intercambiado hasta ahora: {0}",
+"Expired today": "Venció hoy",
+"Expired yesterday": "Venció ayer",
+"Expired {0} days ago": "Venció hace {0} días",
+"Renew": "Renovar",
+"Unsafe or unwanted message:": "Mensaje inseguro o no deseado:",
 };

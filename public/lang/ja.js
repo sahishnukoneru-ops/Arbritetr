@@ -1015,4 +1015,9 @@ export default {
 "Expired ads renewed for 30 days.": "期限切れの募集を30日間更新しました。",
 "Report message": "メッセージを報告",
 "Traded so far: {0}": "これまでの交換:{0}",
+"Expired today": "今日期限切れ",
+"Expired yesterday": "昨日期限切れ",
+"Expired {0} days ago": "{0}日前に期限切れ",
+"Renew": "更新",
+"Unsafe or unwanted message:": "危険または不要なメッセージ：",
 };

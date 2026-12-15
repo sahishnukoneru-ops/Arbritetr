@@ -1014,4 +1014,9 @@ export default {
 "Expired ads renewed for 30 days.": "Đã gia hạn các tin cần tìm hết hạn thêm 30 ngày.",
 "Report message": "Báo cáo tin nhắn",
 "Traded so far: {0}": "Đã trao đổi cho đến nay: {0}",
+"Expired today": "Hết hạn hôm nay",
+"Expired yesterday": "Hết hạn hôm qua",
+"Expired {0} days ago": "Hết hạn {0} ngày trước",
+"Renew": "Gia hạn",
+"Unsafe or unwanted message:": "Tin nhắn không an toàn hoặc không mong muốn:",
 };

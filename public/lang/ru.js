@@ -1016,4 +1016,9 @@ export default {
 "Expired ads renewed for 30 days.": "Истекшие объявления продлены на 30 дней.",
 "Report message": "Пожаловаться на сообщение",
 "Traded so far: {0}": "Обменено на данный момент: {0}",
+"Expired today": "Истекло сегодня",
+"Expired yesterday": "Истекло вчера",
+"Expired {0} days ago": "Истекло {0} дн. назад",
+"Renew": "Продлить",
+"Unsafe or unwanted message:": "Небезопасное или нежелательное сообщение:",
 };

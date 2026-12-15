@@ -1101,11 +1101,13 @@ async function wantedPage() {
       el('p', { 'data-user': true, dir: 'auto' }, n.note),
       own ? [
         n.expired && el('p', { class: 'meta' }, 'Hidden from others after 30 days.'),
+        n.expired && (() => { const ago = Math.max(0, Math.floor((Date.now() - (n.created + 30 * 864e5)) / 864e5));
+          return el('p', { class: 'meta expiry soon' }, ago < 1 ? 'Expired today' : ago < 2 ? 'Expired yesterday' : fill('Expired {0} days ago', ago)); })(),
         !n.expired && (() => { const left = Math.ceil((n.created + 30 * 864e5 - Date.now()) / 864e5);
           return el('p', { class: left < 5 ? 'meta expiry soon' : 'meta expiry' }, left < 2 ? 'Expires in less than a day' : fill('Expires in {0} days', left)); })(),
         el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
         n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title))),
-        button('Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed for 30 days.'), 'line'),
+        button(n.expired ? 'Renew' : 'Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed for 30 days.'), 'line'),
         textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
       ] : [
         (() => { const fits = n.matches.filter((m) => m.owner_id === state.me.id); return fits.length
@@ -1239,7 +1241,7 @@ async function chatBox(t) {
         const bubble = el('p', { class: mine ? 'mine' : 'theirs', 'data-user': true, dir: 'auto' }, m.body);
         return [mine ? bubble : el('div', { class: 'msg-in' }, bubble,
           el('button', { type: 'button', class: 'text-btn msg-report', 'aria-label': 'Report message', title: 'Report message',
-            onclick: () => reportDialog('trade', t.id, themId, them, undefined, `Unsafe or unwanted message: "${m.body}"\n`) }, '...')),
+            onclick: () => reportDialog('trade', t.id, themId, them, undefined, 'Unsafe or unwanted message:', m.body) }, '...')),
         flag && el('p', { class: 'note chat-flag', role: 'note' }, FLAG_NOTE[flag])];
       })
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
@@ -1795,7 +1797,7 @@ function signInPage() {
 
 /* ---------- dialogs ---------- */
 
-function reportDialog(kind, targetId, userId, name, presets, prefill = '') {
+function reportDialog(kind, targetId, userId, name, presets, prefill = '', quote = '') {
   const dialog = $('dialog');
   const reasons = presets ?? ['Prohibited item', 'Looks like a scam', 'Wrong photos', 'Asks for money', 'Asks to chat or pay outside the app'];
   const chips = el('div', { class: 'trades-filter', role: 'group', 'aria-label': 'Common reasons' }, reasons.map((r) => el('button', {
@@ -1808,7 +1810,7 @@ function reportDialog(kind, targetId, userId, name, presets, prefill = '') {
     },
   }, r)));
   dialog.replaceChildren(el('h2', {}, 'Report'), form('fields', async (d) => {
-    await run(() => api('/reports', { kind, targetId, reason: d.reason }), 'Report sent to the admins.');
+    await run(() => api('/reports', { kind, targetId, reason: quote ? `${d.reason}\n"${quote}"`.slice(0, 500) : d.reason }), 'Report sent to the admins.');
     if (userId && userId !== state.me?.id) {
       dialog.replaceChildren(el('h2', {}, 'Report sent'),
         el('p', {}, 'Thank you. Do you also want to stop seeing this trader?'),
@@ -1818,10 +1820,10 @@ function reportDialog(kind, targetId, userId, name, presets, prefill = '') {
       return;
     }
     dialog.close();
-  }, chips, area('What happened?', 'reason', { required: true, maxlength: 500 }),
+  }, chips, quote && el('blockquote', { class: 'note', 'data-user': true, dir: 'auto' }, quote.slice(0, 300)), area('What happened?', 'reason', { required: true, maxlength: 500 }),
   el('div', { class: 'row wide' }, submit('Send report'), button('Close', () => dialog.close(), 'line'))));
   dialog.showModal();
-  if (prefill) { const box = dialog.querySelector('textarea'); box.value = prefill.slice(0, 500); box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+  if (prefill) { const box = dialog.querySelector('textarea'); box.value = `${translate(prefill)} `.slice(0, 500); box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
 }
 
 function blockUser(userId, name) {

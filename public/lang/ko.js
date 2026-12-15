@@ -1014,4 +1014,9 @@ export default {
 "Expired ads renewed for 30 days.": "만료된 구함 글을 30일 갱신했습니다.",
 "Report message": "메시지 신고",
 "Traded so far: {0}": "지금까지 교환: {0}",
+"Expired today": "오늘 만료됨",
+"Expired yesterday": "어제 만료됨",
+"Expired {0} days ago": "{0}일 전에 만료됨",
+"Renew": "갱신",
+"Unsafe or unwanted message:": "안전하지 않거나 원치 않는 메시지:",
 };
