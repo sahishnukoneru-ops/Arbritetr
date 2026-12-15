@@ -991,4 +991,6 @@ export default {
 "Hidden from others after 30 days.": "30日後、他の人には表示されません。",
 "Ad renewed for 30 days.": "募集を30日間更新しました。",
 "Back to top": "ページの先頭へ",
+"Undo accept": "承諾を取り消す",
+"Back to pending. Items unlocked.": "保留に戻りました。アイテムのロックを解除しました。",
 };

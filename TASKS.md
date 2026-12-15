@@ -10,13 +10,18 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Item page: "Ask for a close-up" presets (edges, surface, label) that notify the owner to reply with a photo (public/app.js itemPage, existing question box). Judge condition before offering.
+- Trader page: "9 of 10 handoffs completed" follow-through fraction from existing trade rows, only from 3 trades (lib/market.js profile, public/app.js). Picks dependable partners.
+- Offer page: "I can collect / I can bring it" presets with a match line (public/app.js offerPage, lib/trades.js). Avoids who-moves deadlocks; public spot rule stays.
+- Sell page: early inline note when the title matches the banned items list (public/app.js sellPage). Fewer rejected posts.
+- Item page: "Typical swap" hint, similar open listings' credit range in the same category (public/app.js itemPage, lib/market.js). Helps judge a fair offer.
+- Trades page: sticky "Next step" line, e.g. "1 needs your reply, 1 to meet", scrolls to the first one (public/app.js tradesPage). Long Arabic cards are hard to scan.
+- Sell page: tip "Add a photo with a tape measure" when exactly 1 photo (public/app.js sellPage).
+- Wanted page: "Expires in N days" line on own ads, amber under 5 days (public/app.js wantedPage).
 - Offer page: preset "Why this swap works" chips (similar size, I can collect today, flexible on time) sent as a tag line, no free text (public/app.js offer page, lib/trades.js). Owner decides faster. (Researcher, from general knowledge, no web search.)
 - Item page, owner only: "Offers waiting: N" and a compare list sorted by distance (public/app.js itemPage, minePage). Both sides still accept and confirm.
 - Save heart: pop plus short toast with Undo on save/unsave (public/app.js ~226, public/motion.css).
-- Bug (QA, still open): Arabic photo viewer arrows show reversed glyphs (public/app.js ~672, style.css ~436); Arabic wanted-ad title period misplaced (wrap name in bdi, wantedPage); Arabic cards show a stray leading dot and the condition word wraps alone (listingCard).
-- Home: row of category tiles with open-listing counts that set the category filter in one tap (public/app.js home, public/style.css). Browse by material on a phone without opening Filters.
 - Sell page: suggest a category from title keywords (e.g. plywood, denim) with one-tap accept, never overriding the choice (public/app.js sellPage). Better categorised listings.
-- Trade page: 10-minute "Undo accept" window after accepting that returns the trade to pending (lib/trades.js, public/app.js tradesPage). Covers a mis-tap; both sides still accept and confirm.
 - Saved-search alert toggle next to the search box, "Alert me when someone lists [material]" (public/app.js, server.js).
 - Offer page: "Looking for" chips (short preset list of material categories) on trader profile and sell page, used to rank "Items you could swap" (public/app.js, lib/market.js). Hints what a partner might accept without free text or money.
 - Trade card: "Confirm the handoff" checklist with 3 tickable preset lines saved per trade and shown to both sides before Met (public/app.js tradesPage, lib/trades.js). Spots "not as described" before the swap.
@@ -187,6 +192,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 15: "Undo accept" (10 minutes, accepter only, before either side confirms; back to pending, credits and items released; both sides still accept and confirm): POST /api/trades/:id/undo, `accepted_at` column, test, 2 phrases in 12 languages. `npm test` passes. Not viewed in a browser; translations machine-written.
+- Dec 15: open-listing counts on the Home category tiles (public/app.js, style.css; counts all open listings, ignores distance). Seen at 375px in headless Chromium in English only; Arabic and German not viewed.
+- Dec 15: Arabic fixes: viewer arrows no longer double-flipped, wanted-ad title name in bdi (needTitle). Seen at 375px in Arabic by a developer (viewer, home cards); wanted cards checked in DOM only. Not checked: arrow keys in RTL, German.
 - Run 12 (Dec 15): Decline with a reason (3 preset reasons, allowlisted server side, proposer sees "Declined: ..."; new `decline_reason` column); wanted ads expire after 30 days with a "Still looking?" renew button (POST /api/needs/:id/renew, hidden from others and from matches when expired); Back to top button on Home after 3 screens (RTL-aware, no animation under reduced motion); Arabic bidi isolates around names spliced into translated sentences (public/i18n.js). Tests 77/77, i18n check passes. Back-to-top checked in headless Chromium at 375px in English and Arabic (position, click, label); Arabic name fix checked by calling translate() only. Not viewed: decline row swap, Still looking? button, any trade card in Arabic, reduced-motion, real phone. Translations machine-written.
 - Dec 15: trade chat on accepted trades shows a "Suggested meeting spots" row (public spots from SPOTS); tapping fills the message box, still editable (public/app.js chatBox, 1 phrase x 12 languages, machine-written). `npm test` 76/76, i18n check passes. Not viewed in a browser (no 375px, Arabic or German look).
 - Dec 15: swipe left/right on the item page photo (touch only, flips in RTL, tap after a swipe does not open the viewer). Checked with touch emulation at 375px in headless Chromium (3-photo listing). Not checked: Arabic swipe, real finger, vertical scroll from the photo.

@@ -991,4 +991,6 @@ export default {
 "Hidden from others after 30 days.": "Nakatago sa iba pagkalipas ng 30 araw.",
 "Ad renewed for 30 days.": "Na-renew ang ad nang 30 araw.",
 "Back to top": "Bumalik sa itaas",
+"Undo accept": "I-undo ang pagtanggap",
+"Back to pending. Items unlocked.": "Bumalik sa pending. Na-unlock na ang mga item.",
 };

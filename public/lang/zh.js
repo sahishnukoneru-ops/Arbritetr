@@ -991,4 +991,6 @@ export default {
 "Hidden from others after 30 days.": "30 天后对其他人隐藏。",
 "Ad renewed for 30 days.": "求购信息已续期 30 天。",
 "Back to top": "返回顶部",
+"Undo accept": "撤销接受",
+"Back to pending. Items unlocked.": "已恢复为待处理。物品已解锁。",
 };

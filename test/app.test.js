@@ -1233,3 +1233,34 @@ test('wanted ads expire after 30 days, vanish for others, and Still looking? ren
   assert.ok((await ids(riley)).includes(id));
   assert.equal((await sam('/needs')).data.find((n) => n.id === id).expired, false);
 });
+
+test('undo accept: only the accepter, within 10 minutes, before the handoff; credits come back', async (t) => {
+  const { db, as, credits } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', { recipientId: 3, credits: 3, spot: 'library', wantListing: 2 });
+  await riley(`/trades/${id}/accept`, {});
+  assert.equal(await credits(sam), 2);
+  assert.equal((await sam(`/trades/${id}/undo`, {})).status, 403);
+  assert.equal((await riley(`/trades/${id}/undo`, {})).status, 200);
+  assert.equal(await credits(sam), 5);
+  assert.equal(await credits(riley), 5);
+  const row = () => db.prepare('SELECT status, turn_id FROM trades WHERE id = ?').get(id);
+  assert.equal(row().status, 'pending');
+  assert.equal(db.prepare("SELECT status FROM listings WHERE id = 2").get().status, 'open');
+  assert.equal((await riley(`/trades/${id}/undo`, {})).status, 409);
+  // Both sides must still accept and confirm.
+  assert.equal((await riley(`/trades/${id}/accept`, {})).status, 200);
+  assert.equal(await credits(sam), 2);
+  await riley(`/trades/${id}/received`, {});
+  assert.equal(db.prepare('SELECT status FROM trades WHERE id = ?').get(id).status, 'accepted');
+  assert.equal((await riley(`/trades/${id}/undo`, {})).status, 409);
+  await sam(`/trades/${id}/received`, {});
+  assert.equal(row().status, 'completed');
+  assert.equal(await credits(riley), 8);
+  // After the window the undo is refused but cancel still works.
+  const { data: { id: id2 } } = await sam('/trades', { recipientId: 3, credits: 1, spot: 'library', wantListing: 4 });
+  await riley(`/trades/${id2}/accept`, {});
+  db.prepare('UPDATE trades SET accepted_at = ? WHERE id = ?').run(Date.now() - 11 * 60 * 1000, id2);
+  assert.equal((await riley(`/trades/${id2}/undo`, {})).status, 409);
+});

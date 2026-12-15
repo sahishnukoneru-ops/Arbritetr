@@ -991,4 +991,6 @@ export default {
 "Hidden from others after 30 days.": "Masquée aux autres après 30 jours.",
 "Ad renewed for 30 days.": "Annonce renouvelée pour 30 jours.",
 "Back to top": "Haut de page",
+"Undo accept": "Annuler l'acceptation",
+"Back to pending. Items unlocked.": "Retour en attente. Articles débloqués.",
 };

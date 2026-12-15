@@ -990,4 +990,6 @@ export default {
 "Hidden from others after 30 days.": "Ẩn với người khác sau 30 ngày.",
 "Ad renewed for 30 days.": "Đã gia hạn tin tìm mua thêm 30 ngày.",
 "Back to top": "Lên đầu trang",
+"Undo accept": "Hoàn tác chấp nhận",
+"Back to pending. Items unlocked.": "Đã quay lại chờ xử lý. Đã mở khóa vật phẩm.",
 };

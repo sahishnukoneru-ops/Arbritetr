@@ -992,4 +992,6 @@ export default {
 "Hidden from others after 30 days.": "Через 30 дней скрыто от других.",
 "Ad renewed for 30 days.": "Объявление продлено на 30 дней.",
 "Back to top": "Наверх",
+"Undo accept": "Отменить принятие",
+"Back to pending. Items unlocked.": "Снова в ожидании. Вещи разблокированы.",
 };

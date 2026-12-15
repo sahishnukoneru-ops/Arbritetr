@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-15 (full team, run 3)
+- Researcher 1: 5 ideas (2 web searches on Vinted and Buy Nothing/Freecycle; rest from general knowledge). Researcher 2: Chromium QA at 375px in en, ar, de signed in: no overflow or console errors, no new bugs; 4 ideas from general knowledge, no web browsing.
+- Developer A: Arabic fixes (viewer arrow double flip, wanted title bdi). Developer B: counts on category tiles (tiles already existed). Developer C: Undo accept (server, button, test, 2 phrases). Developers worked from stale main, so the lead merged by hand and kept agent/next's versions where they had already fixed the same code (size bdi, RTL arrow keys).
+- Lead: `npm test` 78/78 and i18n check 0 problems on Node 22.23.5 (app asks for 24). Not verified: undo button in a browser, Arabic/German of counts, real phone, machine translations.
+
 ## 2026-12-15
 - Full team. Researcher 1 gave 4 ideas from general knowledge (it ran no web searches). Researcher 2 checked newest features at 375px in English, Arabic, German in headless Chromium: no overflow or console errors; found Arabic bugs (viewer arrow glyphs, wanted title period, card dot), logged in Ideas. Developer 1 found the sell checklist, More-from-trader and empty states already built, then added touch swipe on item photos. Developer 2 added suggested meeting spots to the accepted-trade chat. Developer 3 did the accessibility fixes (heart contrast, reduced motion). Lead merged strings (1 new phrase x 12 languages), `npm test` 76/76, i18n check 0 problems on Node 22.23.5. Not checked: real phone, Arabic/German views of new features, translations are machine-written.
 

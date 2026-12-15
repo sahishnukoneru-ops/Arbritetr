@@ -416,7 +416,7 @@ async function homePage() {
     [['', 'All'], ...materialOptions()].map(([value, text]) => el('button', {
       type: 'button', class: 'cat', 'data-fade': true, 'data-material': value,
       onclick: () => { state.filter.material = value; syncControls(); load(); },
-    }, el('span', {}, text))));
+    }, el('span', {}, text), el('small', { class: 'cat-count' }, String(value ? open.filter((l) => l.material === value).length : open.length)))));
 
   const f = state.filter;
   const condition = select('Condition', 'condition', [['', 'Any'], ['new', 'New'], ['good', 'Good'], ['used', 'Used']], f.condition);
@@ -1050,6 +1050,12 @@ async function minePage() {
 
 /* ---------- wanted board ---------- */
 
+// "Sam K. needs wood": the name sits in a <bdi> so its period and direction stay put in right-to-left text.
+function needTitle(owner, word) {
+  const phrase = translate(owner == null ? 'You need {0}' : '{0} needs {1}');
+  return phrase.split(/(\{[01]\})/).filter(Boolean).map((part) => (part === '{0}' ? (owner == null ? word : el('bdi', { 'data-user': true }, owner)) : part === '{1}' ? word : part));
+}
+
 async function wantedPage() {
   if (!state.me) return needSignIn();
   const list = await api('/needs');
@@ -1063,7 +1069,7 @@ async function wantedPage() {
       const own = n.user_id === state.me.id;
       const picture = el('div', { class: 'art' }, art({ material: n.material }));
       return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` }, picture,
-        el('h3', {}, own ? `You need ${materialWord(n.material)}` : `${n.owner} needs ${materialWord(n.material)}`),
+        el('h3', {}, needTitle(own ? null : n.owner, materialWord(n.material))),
         el('p', { class: 'meta' }, el('bdi', { dir: 'ltr' }, size(n))),
         n.tolerance > 0 && el('p', { class: 'meta' }, fill('Flexible on size: up to {0}% smaller', n.tolerance)),
         el('p', { 'data-user': true, dir: 'auto' }, n.note),
@@ -1271,6 +1277,7 @@ async function tradeRow(t) {
       el('div', { class: 'row' },
         confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${them}.`)
           : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main'),
+        t.turn_id === state.me.id && !t.proposer_received && !t.recipient_received && t.accepted_at && Date.now() - t.accepted_at < 10 * 60 * 1000 && button('Undo accept', () => act('undo', 'Back to pending. Items unlocked.'), 'line'),
         !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line'),
         !t.proposer_received && !t.recipient_received && button('Report no-show', () => {
           if (confirm(translate('Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.'))) act('no-show', 'Reported as a no-show. Trade cancelled, held credits released.');

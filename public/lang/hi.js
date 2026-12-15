@@ -990,4 +990,6 @@ export default {
 "Hidden from others after 30 days.": "30 दिन बाद दूसरों से छिप जाता है।",
 "Ad renewed for 30 days.": "विज्ञापन 30 दिन के लिए नवीनीकृत हुआ।",
 "Back to top": "ऊपर जाएँ",
+"Undo accept": "स्वीकार वापस लें",
+"Back to pending. Items unlocked.": "लंबित पर वापस। वस्तुएँ अनलॉक हो गईं।",
 };

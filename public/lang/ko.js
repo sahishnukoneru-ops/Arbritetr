@@ -990,4 +990,6 @@ export default {
 "Hidden from others after 30 days.": "30일이 지나면 다른 사람에게 보이지 않습니다.",
 "Ad renewed for 30 days.": "구함 글을 30일 연장했습니다.",
 "Back to top": "맨 위로",
+"Undo accept": "수락 취소",
+"Back to pending. Items unlocked.": "대기 상태로 돌아갔습니다. 물품 잠금이 풀렸습니다.",
 };

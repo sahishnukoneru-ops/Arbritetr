@@ -991,4 +991,6 @@ export default {
 "Hidden from others after 30 days.": "يُخفى عن الآخرين بعد 30 يومًا.",
 "Ad renewed for 30 days.": "تم تجديد الإعلان لمدة 30 يومًا.",
 "Back to top": "العودة إلى الأعلى",
+"Undo accept": "التراجع عن القبول",
+"Back to pending. Items unlocked.": "عاد إلى قيد الانتظار. تم فتح العناصر.",
 };
