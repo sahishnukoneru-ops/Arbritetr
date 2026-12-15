@@ -1013,4 +1013,5 @@ export default {
 "Renew all": "सभी नवीनीकृत करें",
 "Expired ads renewed for 30 days.": "समाप्त विज्ञापन 30 दिनों के लिए नवीनीकृत किए गए।",
 "Report message": "संदेश की रिपोर्ट करें",
+"Traded so far: {0}": "अब तक अदला-बदली: {0}",
 };

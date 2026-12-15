@@ -108,6 +108,8 @@ main:focus { outline: 0; }
 /* category chips */
 .cats { display: flex; gap: var(--s-8); overflow-x: auto; padding: var(--s-16) var(--s-4) var(--s-8); scrollbar-width: thin; }
 .cat { flex: none; display: inline-flex; align-items: center; gap: var(--s-8); min-height: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); padding: var(--s-4) var(--s-16) var(--s-4) var(--s-8); font: 500 var(--t-13) var(--font); color: var(--ink); cursor: pointer; }
+.cat:disabled { opacity: 0.5; cursor: not-allowed; }
+.cat:disabled:hover { border-color: var(--line); }
 .cat-art { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; flex: none; }
 .cat-art > * { width: 100%; height: 100%; display: block; object-fit: cover; }
 .cat[aria-pressed="true"] { background: var(--indigo-tint); border-color: var(--indigo); color: var(--indigo-dark); box-shadow: inset 0 0 0 1px var(--indigo); }
@@ -566,3 +568,8 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .want-expired > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .want-expired[open] > summary { margin-bottom: var(--s-8); }
 .want-expired > .grid { margin-top: var(--s-12); }
+.bring-list { list-style: none; padding-inline-start: 0 !important; display: grid; gap: var(--s-8); }
+.bring-list li { display: flex; align-items: center; gap: var(--s-12); min-width: 0; }
+.bring-list .bring-art { width: 56px; height: 56px; aspect-ratio: auto; flex: none; }
+.bring-list .bring-art .nophoto { font-size: 0.6rem; padding: 2px; }
+.bring-list .bring-text { min-width: 0; overflow-wrap: anywhere; }

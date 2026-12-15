@@ -1013,4 +1013,5 @@ export default {
 "Renew all": "Renovar todos",
 "Expired ads renewed for 30 days.": "Anúncios expirados renovados por 30 dias.",
 "Report message": "Denunciar mensagem",
+"Traded so far: {0}": "Trocado até agora: {0}",
 };

@@ -19,3 +19,19 @@ test('followThrough counts completed of completed+cancelled, hidden under 3, cou
   assert.deepEqual(p.followThrough, { done: 2, total: 3 });
   assert.doesNotMatch(JSON.stringify(p.followThrough), /@|dob|lat|lng|email/i);
 });
+
+test('tradedSoFar counts materials the trader handed over, hidden under 3 completed trades', async () => {
+  const { tradedSoFar } = await import('../lib/market.js');
+  const db = openDb();
+  seedDemo(db);
+  db.prepare('DELETE FROM trades').run();
+  const add = db.prepare("INSERT INTO trades (proposer_id, recipient_id, want_listing, give_listing, credits, turn_id, status, spot, created, completed) VALUES (2, 3, 1, 2, 0, 3, 'completed', 'library', 1, 1000)");
+  add.run(); add.run();
+  assert.equal(tradedSoFar(db, 3), null);
+  add.run();
+  const r = tradedSoFar(db, 3);
+  const mine = db.prepare('SELECT material FROM listings WHERE id IN (1, 2) AND owner_id = 3').all();
+  assert.equal(r?.reduce((a, x) => a + x.count, 0) ?? 0, mine.length * 3);
+  assert.deepEqual(traderProfile(db, null, 3).tradedSoFar, r);
+  assert.doesNotMatch(JSON.stringify(r), /@|dob|lat|lng|email|area/i);
+});

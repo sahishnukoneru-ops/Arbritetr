@@ -1014,4 +1014,5 @@ export default {
 "Renew all": "تجديد الكل",
 "Expired ads renewed for 30 days.": "تم تجديد الإعلانات المنتهية لمدة 30 يومًا.",
 "Report message": "الإبلاغ عن الرسالة",
+"Traded so far: {0}": "تم تبادله حتى الآن: {0}",
 };

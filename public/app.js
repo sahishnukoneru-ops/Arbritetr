@@ -137,7 +137,7 @@ async function startLocation() {
   if (watching === null) {
     watching = navigator.geolocation.watchPosition((p) => {
       // Only the home page re-draws by itself, so forms are never wiped while someone types.
-      if (takePosition(spot(p)) && (location.hash === '' || location.hash === '#/')) render(false);
+      if (takePosition(spot(p)) && ['', '#/'].includes(location.hash.split('?')[0])) render(false);
     }, () => {}, { maximumAge: 300000 });
   }
 }
@@ -351,7 +351,11 @@ async function homePage() {
   let freeOnly = false;
   let photoOnly = false;
   let walking = false;
-  const conds = new Set(); // client-side condition chips: empty means any
+  // client-side condition chips: empty means any. Kept in the hash (#/?cond=new,good) so reload and Back restore them.
+  const conds = new Set(new URLSearchParams(location.hash.split('?')[1] ?? '').get('cond')?.split(',').filter((c) => ['new', 'good', 'used'].includes(c)));
+  const keepConds = () => {
+    try { history.replaceState(history.state, '', conds.size ? `#/?cond=${[...conds].join(',')}` : '#/'); } catch { /* hash stays as it was */ }
+  };
 
   let load = async (showWait = true) => {
     const ticket = ++latest;
@@ -421,6 +425,9 @@ async function homePage() {
       type: 'button', class: 'cat', 'data-fade': true, 'data-material': value,
       onclick: () => { state.filter.material = value; syncControls(); load(); },
     }, el('span', {}, text), el('small', { class: 'cat-count' }, String(value ? open.filter((l) => l.material === value).length : open.length)))));
+  // A category with nothing open is greyed out and cannot be picked (unless it is already the chosen one).
+  const dimEmpty = () => { for (const t of tiles.children) t.disabled = t.dataset.material !== '' && t.querySelector('.cat-count').textContent === '0' && state.filter.material !== t.dataset.material; };
+  dimEmpty();
 
   const f = state.filter;
   const condition = select('Condition', 'condition', [['', 'Any'], ['new', 'New'], ['good', 'Good'], ['used', 'Used']], f.condition);
@@ -445,7 +452,7 @@ async function homePage() {
   }, translate('Within walking distance') + (units() === 'metric' ? ' (2 km)' : ' (1 mi)'));
   const condChips = [['new', 'New'], ['good', 'Good'], ['used', 'Used']].map(([value, text]) => el('button', {
     type: 'button', class: 'sort-btn cond-chip', 'data-cond': value, 'aria-pressed': 'false',
-    onclick: () => { conds.has(value) ? conds.delete(value) : conds.add(value); syncControls(); load(false); },
+    onclick: () => { conds.has(value) ? conds.delete(value) : conds.add(value); keepConds(); syncControls(); load(false); },
   }, text));
   quickSort.append(freeChip, photoChip, ...condChips, ...(state.where ? [walkChip] : []));
   const sizeFields = [
@@ -456,7 +463,7 @@ async function homePage() {
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
   const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox,
-    textButton('Clear all', () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; conds.clear(); syncControls(); drawIndustry(); load(); }));
+    textButton('Clear all', () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; conds.clear(); keepConds(); syncControls(); drawIndustry(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
     clearTimeout(timer);
@@ -482,6 +489,7 @@ async function homePage() {
     for (const b of quickSort.children) if (b.dataset.sort !== undefined) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
     sizeBox.replaceChildren(...(state.filter.material ? sizeFields : [sizeHint]));
     for (const t of tiles.children) t.setAttribute('aria-pressed', String((state.filter.material ?? '') === t.dataset.material));
+    dimEmpty();
     const search = $('head').querySelector('.search input');
     if (search) search.value = state.filter.q ?? '';
   }
@@ -1386,7 +1394,11 @@ function handoffCard(t, proposer, them, net) {
   const box = el('div');
   return el('div', { class: 'note tips', 'data-handoff': true },
     el('b', {}, 'Who brings what'),
-    el('ul', {}, lines.map((x) => el('li', { 'data-user': true, dir: 'auto' }, x))),
+    el('ul', { class: 'bring-list' }, [[mine, mineText, 'You bring {0}', null], [theirs, theirText, '{0} brings {1}', them]].map(([l, text, key, name]) => {
+      // Photo thumbnail plus the sentence; names sit in <bdi> so Arabic and German names keep their direction.
+      const parts = translate(key).split(/(\{\d\})/).map((p) => (key.startsWith('{0}') ? (p === '{0}' ? who(name) : p === '{1}' ? typed(text) : p) : (p === '{0}' ? typed(text) : p)));
+      return el('li', { dir: 'auto' }, el('span', { class: 'pick-art bring-art' }, l ? art(l) : null), el('span', { class: 'bring-text' }, parts));
+    })),
     el('div', { class: 'row' }, textButton('Copy list', () => copyText(lines.join('\n'), 'List copied.', box))), box);
 }
 
@@ -1839,7 +1851,7 @@ const recentSwapsText = (r) => r.last
   : fill('Their recent swaps: {0}', ltr(r.count));
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, newMember, rating, listings, active, away, meetsAt, recent, followThrough } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, listings, active, away, meetsAt, recent, followThrough, tradedSoFar } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
@@ -1849,6 +1861,7 @@ async function traderPage(id) {
     active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
     recent && el('p', { class: 'trader' }, recentSwapsText(recent)),
     followThrough && el('p', { class: 'trader' }, fill('{0} of {1} handoffs completed', ltr(followThrough.done), ltr(followThrough.total))),
+    tradedSoFar && el('p', { class: 'trader' }, fill('Traded so far: {0}', tradedSoFar.flatMap((t, i) => [i ? ', ' : '', el('span', {}, cap(t.material)), ' ', ltr(t.count)]))),
     meetsAt?.length > 0 && el('p', { class: 'trader' }, fill('Usually meets at: {0}', meetsAt.map((k) => translate(state.spots[k] ?? '')).filter(Boolean).join(', '))),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
@@ -2049,7 +2062,7 @@ function backToTop() {
     el('span', { 'aria-hidden': 'true' }, '↑'));
   document.body.append(up);
   const update = () => {
-    const home = location.hash === '' || location.hash === '#/' || location.hash === '#';
+    const home = ['', '#/', '#'].includes(location.hash.split('?')[0]);
     up.hidden = !(home && scrollY > innerHeight * 3);
   };
   addEventListener('scroll', update, { passive: true });
