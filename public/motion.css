@@ -52,6 +52,21 @@
   }
   article.listing > a:active { translate: 0 -2px; }
 
+  /* ---------- save button press pop, springs back on release ---------- */
+  .row button:not(.chip)[aria-pressed] { transition: scale 380ms cubic-bezier(.34, 1.56, .64, 1); }
+  .row button:not(.chip)[aria-pressed]:active { scale: .88; transition-duration: 90ms; }
+  .row button:not(.chip)[aria-pressed="true"] { animation: save-pop 420ms cubic-bezier(.34, 1.56, .64, 1); }
+
+  /* ---------- trade stepper: the colour fills along the reading direction ---------- */
+  .steps li { position: relative; }
+  .steps li.done, .steps li.now { border-top-color: var(--line); }
+  .steps li.done::after, .steps li.now::after { content: ''; position: absolute; top: -4px; inset-inline: 0; height: 4px; background: var(--success); transform-origin: left; animation: step-fill 650ms var(--vt-ease) both; }
+  .steps li.now::after { background: var(--indigo); }
+  .steps li:nth-child(2)::after { animation-delay: 120ms; }
+  .steps li:nth-child(3)::after { animation-delay: 240ms; }
+  .steps li:nth-child(4)::after { animation-delay: 360ms; }
+  [dir="rtl"] .steps li::after { transform-origin: right; }
+
   /* ---------- dialog open and close ---------- */
   body dialog { opacity: 0; translate: 0 36px; scale: .9; transition: opacity 260ms var(--vt-ease), translate 320ms var(--vt-ease), scale 320ms var(--vt-ease), overlay 320ms allow-discrete, display 320ms allow-discrete; }
   body dialog[open] { opacity: 1; translate: 0 0; scale: 1; animation: none; }
@@ -80,3 +95,5 @@
 @keyframes vt-in-left { from { opacity: 0; transform: translateX(-60px); } }
 @keyframes vt-pop-in { from { opacity: 0; transform: scale(.8); } }
 @keyframes vt-pop-out { to { opacity: 0; transform: scale(.8); } }
+@keyframes save-pop { 40% { scale: 1.18; } }
+@keyframes step-fill { from { transform: scaleX(0); } }

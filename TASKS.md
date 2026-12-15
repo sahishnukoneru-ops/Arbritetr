@@ -10,6 +10,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Home: row of category tiles with open-listing counts that set the category filter in one tap (public/app.js home, public/style.css). Browse by material on a phone without opening Filters.
+- Sell page: suggest a category from title keywords (e.g. plywood, denim) with one-tap accept, never overriding the choice (public/app.js sellPage). Better categorised listings.
+- Trade page: 10-minute "Undo accept" window after accepting that returns the trade to pending (lib/trades.js, public/app.js tradesPage). Covers a mis-tap; both sides still accept and confirm.
+- Wanted ads: expire after 30 days with a "Still looking?" renew button (lib/market.js, public/app.js wantedPage). Stale wants stop drawing offers.
+- Bug (QA): Arabic trade card title ".Riley C تبادل مع" puts the period on the wrong side; wrap the name in bdi (public/app.js tradesPage). Offline shows banner and toast with the same text; drop the toast while the banner shows.
+- Saved-search alert toggle next to the search box, "Alert me when someone lists [material]" (public/app.js, server.js).
 - Offer page: "Looking for" chips (short preset list of material categories) on trader profile and sell page, used to rank "Items you could swap" (public/app.js, lib/market.js). Hints what a partner might accept without free text or money.
 - Trade card: "Confirm the handoff" checklist with 3 tickable preset lines saved per trade and shown to both sides before Met (public/app.js tradesPage, lib/trades.js). Spots "not as described" before the swap.
 - Home: "Newly listed" digest counting open listings since last visit, jump to Newest sort, localStorage with try/catch (public/app.js home). Orients repeat visitors.

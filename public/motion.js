@@ -117,11 +117,20 @@ function enter(node, delay) {
   }
 }
 
+// Home cards come in one after another, 40ms apart, for the first 8. Reduced motion gets a plain fade.
+const STAGGER = 40;
+const STAGGERED = 8;
+const homeCards = (root) => (root.classList?.contains('page-home') ? [...root.querySelectorAll('article.listing[data-card]')].slice(0, STAGGERED) : []);
+
 export function playMotion(root) {
   clearMotion();
   const kept = [...root.querySelectorAll('[data-vt-keep]')];
   kept.forEach((n) => delete n.dataset.vtKeep);
-  if (reduced()) return;
+  if (reduced()) {
+    homeCards(root).forEach((n) => animate(n, { opacity: 0 }, { opacity: 1 }, 200));
+    return;
+  }
+  const staggered = homeCards(root);
   context = gsap.context(() => {}, root);
 
   const banner = root.querySelector('.banner');
@@ -135,7 +144,11 @@ export function playMotion(root) {
   nodes.forEach((node) => {
     const box = node.getBoundingClientRect();
     if (box.top >= innerHeight) later.push(node);
-    else if (box.bottom > 0) enter(node, node.matches('.cat') ? 150 + cats++ * 40 : Math.min(order++ * 70, 700));
+    else if (box.bottom > 0) {
+      const slot = staggered.indexOf(node);
+      if (slot >= 0) enter(node, 120 + slot * STAGGER);
+      else enter(node, node.matches('.cat') ? 150 + cats++ * 40 : Math.min(order++ * 70, 700));
+    }
   });
   if (later.length) {
     watcher = new IntersectionObserver((entries, observer) => {

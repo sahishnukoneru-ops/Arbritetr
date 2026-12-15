@@ -1226,7 +1226,7 @@ async function tradeRow(t) {
       el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
       el('div', { class: 'note tips' }, el('b', {}, 'Safe meeting tips'),
         el('ul', {}, ['Bring a friend if the item is heavy.', 'Meet in daylight at a public spot.', 'Never pay or send codes up front.'].map((x) => el('li', {}, x)))),
-      t.theirStatus && el('p', { class: 'note meet-status', role: 'status' }, t.theirStatus === 'arrived' ? `${them} has arrived.` : `${them} is on the way.`,
+      t.theirStatus && el('p', { class: 'note meet-status', role: 'status' }, fill(t.theirStatus === 'arrived' ? '{0} has arrived.' : '{0} is on the way.', who(them)),
         ' ', el('span', { class: 'meta' }, new Date(t.theirStatusAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))),
       el('div', { class: 'row' },
         button('On my way', () => act2('status', { status: 'onway' }, 'Status shared. No location is sent.'), 'line'),
@@ -1846,7 +1846,12 @@ async function render(fresh = true) {
   }
 }
 
-addEventListener('hashchange', () => { if (location.hash !== '#main') render(); });
+addEventListener('hashchange', () => {
+  if (location.hash === '#main') return;
+  // A "Sorted by ..." or "Saved" note belongs to the page being left; do not read it out on the next one.
+  const live = $('announcer'); if (live) live.textContent = '';
+  render();
+});
 
 // Offline bar: a thin strip at the top while the browser reports no connection.
 // toast() is the page's polite live region, so screen readers hear the change too.

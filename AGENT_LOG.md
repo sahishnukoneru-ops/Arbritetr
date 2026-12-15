@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-15
+- Full team run. Shipped: staggered Home card entrance, save-button press pop and trade stepper fill (public/motion.css, motion.js; reduced-motion safe, RTL fill from the right), Arabic meet-status name wrapped in bdi, "Sorted by" live region cleared on route change, stepper labels no longer auto-hyphenated (German "Angenom-men"). `npm test` 76/76, i18n check 0 problems on Node 22.23.5.
+- Researcher 1: 5 ideas (one web search, only general pages came back; one idea, Blocked list, was already built and dropped). Researcher 2: Chromium QA at 375px in en/ar/de, no console errors or overflow; reported 7 polish items, ideas added. Developer 1: motion (merged). Developer 3: viewer RTL swipe was already built; bdi and announcer fixes (merged). Developer 2: Recently viewed strip, see below if merged.
+- Not verified: stagger, stepper fill and save pop were not seen animating; Arabic/German of new parts; real phone. Researcher 2 reported viewer arrows not mirrored in Arabic, but style.css already flips them (`[dir=rtl] .viewer-nav`), so I left it unchanged and did not re-check.
+
 ## 2026-12-12
 - Full team run. Built an accessibility pass in public/style.css (white focus rings on the offer bar and own chat bubbles, reduced motion no longer hides entrance items, view transitions stop). `npm test` 57/57 on Node 22.23.5. Headless Chromium at 375px, signed-out pages only; new rings not rendered. Team: researcher 1 added 4 ideas (from memory, no web fetch); researcher 2 (browser bug check, en/ar/de at 375px) found the header crowding bug and no script errors, recorded in TASKS.md; developers 2 and 3 (meeting spots, "More from trader") found both already built on agent/next, so their patches were dropped; developer 1 (sell checklist) was also already built and its result was not used. Lead merged and tested.
 
