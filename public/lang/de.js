@@ -1013,4 +1013,5 @@ export default {
 "Expired ({0})": "Abgelaufen ({0})",
 "Renew all": "Alle erneuern",
 "Expired ads renewed for 30 days.": "Abgelaufene Gesuche für 30 Tage erneuert.",
+"Report message": "Nachricht melden",
 };

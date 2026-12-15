@@ -1012,4 +1012,5 @@ export default {
 "Expired ({0})": "Expirados ({0})",
 "Renew all": "Renovar todos",
 "Expired ads renewed for 30 days.": "Anúncios expirados renovados por 30 dias.",
+"Report message": "Denunciar mensagem",
 };

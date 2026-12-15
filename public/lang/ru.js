@@ -1014,4 +1014,5 @@ export default {
 "Expired ({0})": "Истекшие ({0})",
 "Renew all": "Продлить все",
 "Expired ads renewed for 30 days.": "Истекшие объявления продлены на 30 дней.",
+"Report message": "Пожаловаться на сообщение",
 };

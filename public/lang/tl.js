@@ -1013,4 +1013,5 @@ export default {
 "Expired ({0})": "Nag-expire ({0})",
 "Renew all": "I-renew lahat",
 "Expired ads renewed for 30 days.": "Na-renew ang mga nag-expire na ad sa loob ng 30 araw.",
+"Report message": "I-report ang mensahe",
 };

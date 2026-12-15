@@ -1012,4 +1012,5 @@ export default {
 "Expired ({0})": "समाप्त ({0})",
 "Renew all": "सभी नवीनीकृत करें",
 "Expired ads renewed for 30 days.": "समाप्त विज्ञापन 30 दिनों के लिए नवीनीकृत किए गए।",
+"Report message": "संदेश की रिपोर्ट करें",
 };

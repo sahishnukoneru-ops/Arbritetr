@@ -1012,4 +1012,5 @@ export default {
 "Expired ({0})": "만료됨 ({0})",
 "Renew all": "모두 갱신",
 "Expired ads renewed for 30 days.": "만료된 구함 글을 30일 갱신했습니다.",
+"Report message": "메시지 신고",
 };

@@ -1013,4 +1013,5 @@ export default {
 "Expired ({0})": "已过期（{0}）",
 "Renew all": "全部续期",
 "Expired ads renewed for 30 days.": "已将过期的求购信息续期 30 天。",
+"Report message": "举报消息",
 };

@@ -304,6 +304,8 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .note { background: var(--warning-tint); color: var(--warning); border-radius: var(--r-control); padding: var(--s-12) var(--s-16); margin: 0; font-size: var(--t-13); }
 .chat { max-height: 220px; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border-radius: var(--r-card); padding: var(--s-12); display: flex; flex-direction: column; gap: var(--s-8); }
 .chat p { margin: 0; max-width: 85%; overflow-wrap: anywhere; }
+.chat .msg-in { display: flex; align-items: center; gap: var(--s-8); max-width: 100%; }
+.chat .msg-report { margin: 0; padding: var(--s-8); text-decoration: none; }
 .chat .mine, .chat .theirs { padding: var(--s-8) var(--s-12); border-radius: var(--r-card); background: var(--surface); align-self: flex-start; }
 .chat .mine { background: var(--indigo); color: #fff; align-self: flex-end; }
 .chat .mine :focus-visible { outline-color: #fff; }

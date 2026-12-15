@@ -10,14 +10,20 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Item page: "Join the waitlist" on a listing that is in a trade, private queue, owner sees a count only, first in line gets an in-app note if the trade falls through (public/app.js itemPage, lib/market.js). Keeps interest alive.
+- Search synonyms: "ply" finds plywood, "2x4" finds lumber, via a small static map (lib/market.js search). Fewer missed matches.
+- Trader page: "Traded so far" category counts, hidden under 3 completed trades (lib/market.js profile, public/app.js). Real history, no invented stats.
+- Item page: "Wrong category? Suggest a fix" presets through the existing report endpoint (public/app.js itemPage). Cleaner search.
+- Display unit toggle cm/in and kg/lb remembered in localStorage with try/catch (public/app.js size helpers).
+- Trades page: item name and photo thumbnail inside "Who brings what", names in bdi (public/app.js tradesPage).
+- Trade chat: "Add to calendar" .ics download with the public spot as location (public/app.js chatBox).
+- Home: keep the condition chip choice in the URL hash (public/app.js home).
+- Bug (de): "Das informiert nur Riley C.." double period; use one name helper that strips a trailing dot (public/lang/de.js line ~970, public/app.js).
 - Gratitude note after a completed trade: one optional thank-you line shown on the trade card and trader page (public/app.js tradesPage, lib/trades.js). Builds trust.
 - Late-change chip in chat when the meeting spot or time changes within 2 hours of the meetup: "Check it is still public" (public/app.js chat, offsite.js). Last-minute location changes are a known scam sign.
-- Chat: "..." on a received message opens the report dialog pre-filled with that message and a preset reason (public/app.js chatBox, existing report endpoint). Moderators see exactly what was sent.
-- Sell page: autosave the form as a draft in localStorage (try/catch, no photos) with a "Restore draft" line (public/app.js sellPage). A lost listing on a phone no longer means retyping.
 - Offer page: read-only "Your offer" summary above Send (public/app.js offerPage). Fewer mistaken offers.
 - Home: "Recent searches" chips under the search box, last 5, Clear link, localStorage with try/catch (public/app.js home).
 - Chat header: "..." menu holding Block, Report and Mute so safety actions are one tap away (public/app.js chatBox, existing endpoints).
-- Wanted page: collapsed "Expired (n)" group with one "Renew all" button (public/app.js wantedPage).
 - Home category tiles: grey out and disable tiles with count 0 (public/app.js tiles, style.css).
 - Item page: "Ask for a close-up" presets (edges, surface, label) that notify the owner to reply with a photo (public/app.js itemPage, existing question box). Judge condition before offering.
 - Offer page: "I can collect / I can bring it" presets with a match line (public/app.js offerPage, lib/trades.js). Avoids who-moves deadlocks; public spot rule stays.
@@ -207,6 +213,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Chat "..." button on each received message opens the report dialog pre-filled with that message (public/app.js chatBox, reportDialog; 1 phrase in 12 languages). Checked in headless Chromium at 375px (dialog filled, sent, no errors). Not checked: Arabic/German, that the report reached the admin view, tap target is about 30px.
+- Wanted page: collapsed "Expired (n)" group with "Renew all" (3 phrases in 12 languages). Checked at 375px in English with seeded ads. Not checked: Arabic/German, error cases.
 - Run 16 (Dec 15): Home condition chips (New, Good, Used; client-side, combinable, reset by Clear all); item page "Listed N days ago" (amber after 30 days) and Report-listing presets; accepted trades get "Copy meeting spot" and a "Who brings what" card with Copy list (lib/trades.js now also returns size and weight of both items). 11 phrases x 12 languages (machine translated). Checked in headless Chromium at 375px: chips (en, ar), listed line (en, ar), who-brings-what and copy list (en, ar). Not checked: amber stale style, report dialog presets, Copy meeting spot click, clipboard fallback, German, real phone.
 - Sell page shows the meaning of the chosen condition (New, Good, Used) under the choices, reusing existing phrases (public/app.js sellPage, style.css). `npm test` passes; not viewed in a browser.
 - Wanted page: own ads show "Expires in N days" (amber under 5 days; "Expires in less than a day") computed from `created` plus the 30-day rule (public/app.js, style.css, 2 phrases in 12 languages). Not viewed in a browser.

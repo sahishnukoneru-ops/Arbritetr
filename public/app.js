@@ -1224,7 +1224,13 @@ async function chatBox(t) {
       ? list.flatMap((m) => {
         const mine = m.sender_id === state.me.id;
         const flag = mine ? null : flagOffApp(m.body);
-        return [el('p', { class: mine ? 'mine' : 'theirs', 'data-user': true, dir: 'auto' }, m.body), flag && el('p', { class: 'note chat-flag', role: 'note' }, FLAG_NOTE[flag])];
+        const themId = t.proposer_id === state.me.id ? t.recipient_id : t.proposer_id;
+        const them = t.proposer_id === state.me.id ? t.recipient : t.proposer;
+        const bubble = el('p', { class: mine ? 'mine' : 'theirs', 'data-user': true, dir: 'auto' }, m.body);
+        return [mine ? bubble : el('div', { class: 'msg-in' }, bubble,
+          el('button', { type: 'button', class: 'text-btn msg-report', 'aria-label': 'Report message', title: 'Report message',
+            onclick: () => reportDialog('trade', t.id, themId, them, undefined, `Unsafe or unwanted message: "${m.body}"\n`) }, '...')),
+        flag && el('p', { class: 'note chat-flag', role: 'note' }, FLAG_NOTE[flag])];
       })
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
     t.status === 'accepted' && el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),
@@ -1775,7 +1781,7 @@ function signInPage() {
 
 /* ---------- dialogs ---------- */
 
-function reportDialog(kind, targetId, userId, name, presets) {
+function reportDialog(kind, targetId, userId, name, presets, prefill = '') {
   const dialog = $('dialog');
   const reasons = presets ?? ['Prohibited item', 'Looks like a scam', 'Wrong photos', 'Asks for money', 'Asks to chat or pay outside the app'];
   const chips = el('div', { class: 'trades-filter', role: 'group', 'aria-label': 'Common reasons' }, reasons.map((r) => el('button', {
@@ -1801,6 +1807,7 @@ function reportDialog(kind, targetId, userId, name, presets) {
   }, chips, area('What happened?', 'reason', { required: true, maxlength: 500 }),
   el('div', { class: 'row wide' }, submit('Send report'), button('Close', () => dialog.close(), 'line'))));
   dialog.showModal();
+  if (prefill) { const box = dialog.querySelector('textarea'); box.value = prefill.slice(0, 500); box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
 }
 
 function blockUser(userId, name) {
