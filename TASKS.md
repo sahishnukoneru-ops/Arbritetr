@@ -12,12 +12,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 ## Ideas (researchers add, developers build from the top)
 - Seller "Saved pickup details": save your usual pickup note once and prefill the sell form (public/app.js sellPage, lib/market.js). Saves retyping on each listing.
 - Trade page: "Approximate arrival" presets (within the hour, this afternoon, this evening) set in advance and shown to the other side, no location (public/app.js tradesPage, lib/trades.js). Fewer waiting-around meetups.
-- Chat: red-flag line "Never pay a deposit to hold an item" when a message mentions deposit/advance/hold (public/offsite.js, chat render, test). OLX-style scam warning.
 - Trade card after Met: 48-hour "Something wrong?" window that opens the report dialog with preset reasons (public/app.js tradesPage, lib/trades.js). Makes the report path easy to find.
 - Report dialog: attach a read-only summary of what was agreed (items, spot, time) (public/app.js, lib/market.js). Reviewers see the deal without chat copying.
-- Trades: if Share trade status clipboard fails, show the text in a selectable box (public/app.js shareTrade). Long toast in ar/de.
-- Demo seed: one accepted trade, one wanted ad and one pending-earnings credit for sam so QA can check offer compare, wallet timeline and chips (lib/db.js demo seed, test).
-- BUG (QA, run 8): German "Neu eingestellt" flag on cards is clipped at 375px (`.flag` in public/style.css); not zoomed on, unconfirmed visually.
 - Chat: gentle "unusual request" note when a message suggests meeting at a home or private place, with public spots and Report (public/offsite.js, chat render, test).
 - Follow a trader: "Follow" on trader/item page and a "New from people you follow" row on Home, private list, open listings only (lib/market.js, public/app.js). Brings traders back for new spare materials.
 - After a completed trade, 3 preset thanks chips (Easy handoff, Item as described, Great swapping) shown as counts on the trader page, no free text (lib/market.js, public/app.js). Positive cue beside star ratings.
@@ -144,6 +140,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trades page: rename the "Waiting for me" tab to "My move" and add a "Waiting on them" tab with offers I sent and their Withdraw buttons (public/app.js tradesPage, 2 keys). Today the tab name confuses.
 - Trades page: one-line summary of each card above the safety tips (e.g. "Meet at the library, waiting for both to confirm"); accepted cards are about 1000px tall on a phone (public/app.js, public/style.css).
 - Chat: group the 5 quick-message presets behind a "Quick messages" toggle; they take about 250px per accepted trade (public/app.js chat render).
+- Sell page: strip EXIF/GPS from photos by redrawing on a canvas before upload, with a one-line note (public/app.js sellPage uploader, test for helper). Phone photos can leak home location.
+- Trade page: collapsed "Arrive early, leave if it feels wrong" card within 24h of the agreed time (public/app.js tradesPage). Safety nudge when it matters.
+- Sell page: collapse optional fields behind "More details (optional)" so title, photo, size, condition are above the fold (public/app.js sellPage). Fewer abandoned listings on phones.
+- Toasts: role=status, longer minimum time, pause on hover/focus, Dismiss button, no slide under reduced motion (public/app.js toast, public/motion.js). Easy-to-miss toasts.
+- Chat: "Public meeting spots only" warning with an Insert public spot button when a message says "my place/house/address" (public/offsite.js, chat render). Merge with the unusual-request idea.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -156,6 +157,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 9: deposit red-flag in chat (public/offsite.js, 1 phrase in 12 languages; unit-tested, not viewed in a browser); Share trade status shows a selectable box if the clipboard fails (not exercised in a browser); German card flag wraps instead of clipping (checked 375px de, screenshot viewed; Arabic not checked); demo account sam gets a sample accepted trade, wanted ad and pending earning (lib/db.js seedDemoSam, test; UI not viewed).
 - Dec 12 run 8: "On my way" / "I have arrived" one-tap status on accepted trades (info only, no location; 4 trades columns, POST /api/trades/:id/status, test; viewed 375px en and ar). Muted "1 photo" tag on single-photo cards, item-page hint and a "Could you send another photo of the item?" trade chat quick message (tag seen in Arabic; chips not clicked; demo data has no one-photo listing, tested with intercepted data). German wallet heading now "Guthaben". The wallet "How credits work" explainer already existed, so the second one was dropped. The Arabic "Saved" nav bug could not be reproduced (a harmless RTL nav padding rule was added).
 - Dec 12 run 7: Trades page remembers the Active/Waiting for me/Done chip (sessionStorage); chat shows a gentle note when a typed time is before 7am or after 8pm (text match only, never blocks); Arabic My listings now translates seeded wanted phrases (4 keys); item page "Still available?" button re-checks the listing and shows a status line (no pre-trade chat, which the rules do not allow); Offer page "Your offer / Their item" compare card (viewed at 375px in en and ar, live update not exercised). Machine translations; German not viewed.
 - Dec 12 run 6: header "Saved (n)" link; Home "Has photo" and "Within walking distance" chips (2 km / 1 mi, only with device location); "Share trade status" button on trade cards (neutral line, no names/phone/address); "Their recent swaps" on trader page and item owner line, "Usually meets at" on trader page (hidden under 2 trades). Fixed: `offsite.js` was not served, so the browser app was blank (test added). Checked at 375px in headless Chromium en only for chips, Saved link, trader page; not checked: share button in a browser, Arabic/German, walking chip with nearby results; translations machine-written.
