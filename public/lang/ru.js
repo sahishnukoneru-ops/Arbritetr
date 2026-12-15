@@ -997,4 +997,7 @@ export default {
 "This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "Похоже на то, что мы не разрешаем (лезвия, электроинструменты, химикаты, батареи, оружие). Объявление будет отклонено.",
 "Tip: add a second photo with a tape measure beside the item so people can judge the size.": "Совет: добавьте второе фото с рулеткой рядом с вещью, чтобы можно было оценить размер.",
 "{0} of {1} handoffs completed": "Завершено передач: {0} из {1}",
+"Expires in less than a day": "Истекает менее чем через день",
+"Expires in {0} days": "Истекает через {0} дн.",
+"Undo accept ({0} min left)": "Отменить принятие (осталось {0} мин)",
 };

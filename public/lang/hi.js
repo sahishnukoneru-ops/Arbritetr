@@ -995,4 +995,7 @@ export default {
 "This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "यह ऐसी चीज़ लगती है जिसकी हम अनुमति नहीं देते (धारदार चीज़ें, बिजली के औज़ार, रसायन, बैटरी, हथियार)। इसे अस्वीकार कर दिया जाएगा।",
 "Tip: add a second photo with a tape measure beside the item so people can judge the size.": "सुझाव: सामान के पास मापने का फ़ीता रखकर एक और फ़ोटो जोड़ें, ताकि लोग आकार का अंदाज़ा लगा सकें।",
 "{0} of {1} handoffs completed": "{1} में से {0} हैंडऑफ़ पूरे हुए",
+"Expires in less than a day": "एक दिन से कम में समाप्त होगा",
+"Expires in {0} days": "{0} दिन में समाप्त होगा",
+"Undo accept ({0} min left)": "स्वीकृति वापस लें ({0} मिनट शेष)",
 };

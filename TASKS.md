@@ -10,19 +10,24 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Gratitude note after a completed trade: one optional thank-you line shown on the trade card and trader page (public/app.js tradesPage, lib/trades.js). Builds trust.
+- Late-change chip in chat when the meeting spot or time changes within 2 hours of the meetup: "Check it is still public" (public/app.js chat, offsite.js). Last-minute location changes are a known scam sign.
+- Home: condition filter chips (New, Good, Used) beside the existing chips, client-side only (public/app.js home). Hide worn stock in one tap.
+- Item page: "Listed N days ago" line from `created`, amber after 30 days (public/app.js itemPage). Fresh versus stale at a glance.
+- Chat: "..." on a received message opens the report dialog pre-filled with that message and a preset reason (public/app.js chatBox, existing report endpoint). Moderators see exactly what was sent.
+- Trade page: "Who brings what" card on accepted trades with each side's item, size and weight and a copy button (public/app.js tradesPage). Prepares for heavy handoffs.
+- Trade page: "Copy meeting spot" button next to the chosen public spot (public/app.js tradesPage, existing SPOTS). No maps SDK or tracking.
+- Item page: "Report this listing" presets (banned item, wrong category, misleading photos) under the question box (public/app.js itemPage, existing report dialog).
 - Sell page: autosave the form as a draft in localStorage (try/catch, no photos) with a "Restore draft" line (public/app.js sellPage). A lost listing on a phone no longer means retyping.
-- Sell page: "What does Good mean?" info line under condition with plain grade definitions (public/app.js sellPage). Sellers and buyers read condition the same way.
 - Offer page: read-only "Your offer" summary above Send (public/app.js offerPage). Fewer mistaken offers.
 - Home: "Recent searches" chips under the search box, last 5, Clear link, localStorage with try/catch (public/app.js home).
 - Chat header: "..." menu holding Block, Report and Mute so safety actions are one tap away (public/app.js chatBox, existing endpoints).
-- Trades page: countdown on the Undo accept button ("Undo, 7 min left") (public/app.js tradesPage).
 - Wanted page: collapsed "Expired (n)" group with one "Renew all" button (public/app.js wantedPage).
 - Home category tiles: grey out and disable tiles with count 0 (public/app.js tiles, style.css).
 - Item page: "Ask for a close-up" presets (edges, surface, label) that notify the owner to reply with a photo (public/app.js itemPage, existing question box). Judge condition before offering.
 - Offer page: "I can collect / I can bring it" presets with a match line (public/app.js offerPage, lib/trades.js). Avoids who-moves deadlocks; public spot rule stays.
 - Item page: "Typical swap" hint, similar open listings' credit range in the same category (public/app.js itemPage, lib/market.js). Helps judge a fair offer.
 - Trades page: sticky "Next step" line, e.g. "1 needs your reply, 1 to meet", scrolls to the first one (public/app.js tradesPage). Long Arabic cards are hard to scan.
-- Wanted page: "Expires in N days" line on own ads, amber under 5 days (public/app.js wantedPage).
 - Offer page: preset "Why this swap works" chips (similar size, I can collect today, flexible on time) sent as a tag line, no free text (public/app.js offer page, lib/trades.js). Owner decides faster. (Researcher, from general knowledge, no web search.)
 - Item page, owner only: "Offers waiting: N" and a compare list sorted by distance (public/app.js itemPage, minePage). Both sides still accept and confirm.
 - Save heart: pop plus short toast with Undo on save/unsave (public/app.js ~226, public/motion.css).
@@ -196,6 +201,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Sell page shows the meaning of the chosen condition (New, Good, Used) under the choices, reusing existing phrases (public/app.js sellPage, style.css). `npm test` passes; not viewed in a browser.
+- Wanted page: own ads show "Expires in N days" (amber under 5 days; "Expires in less than a day") computed from `created` plus the 30-day rule (public/app.js, style.css, 2 phrases in 12 languages). Not viewed in a browser.
+- Trades: "Undo accept (N min left)" refreshes about every 30 seconds and disappears when the 10 minutes end; server still decides (public/app.js, 1 phrase in 12 languages). Timer swap not tested live; not viewed in a browser.
 - Run 13 (Dec 15): Trader page shows "N of M handoffs completed" from 3 completed or cancelled trades (lib/market.js followThrough, test added; 1 phrase in 12 languages, machine translated). Sell page: inline warning when the title looks like a banned item (regex copied from lib/security.js, warning only, server still decides) and a tip to add a tape-measure photo when exactly 1 photo (2 phrases in 12 languages). Home first paint now plays the staggered card entrance (it was skipped when the location lookup re-rendered). npm test 79/79, i18n check passes. Not viewed in a browser: trader line, sell notes; stagger checked by logging animations at 375px en/ar and reduced motion only.
 - Dec 15: "Undo accept" (10 minutes, accepter only, before either side confirms; back to pending, credits and items released; both sides still accept and confirm): POST /api/trades/:id/undo, `accepted_at` column, test, 2 phrases in 12 languages. `npm test` passes. Not viewed in a browser; translations machine-written.
 - Dec 15: open-listing counts on the Home category tiles (public/app.js, style.css; counts all open listings, ignores distance). Seen at 375px in headless Chromium in English only; Arabic and German not viewed.

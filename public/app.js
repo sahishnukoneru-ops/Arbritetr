@@ -953,6 +953,8 @@ async function sellPage() {
   // Early heads-up only (the server still decides). Keep this list in step with BANNED in lib/security.js.
   const BANNED_TITLE = /\b(knife|knives|blades?|firearms?|ammo|ammunition|fireworks?|batter(y|ies)|lithium|solvents?|acids?|gasoline|propane|pesticides?|asbestos|chainsaws?|power\s?tools?)\b/i;
   const bannedNote = el('p', { class: 'note', role: 'status', hidden: true }, 'This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.');
+  const CONDITION_HELP = { new: 'New: unused, still in its original state.', good: 'Good: used a little, no damage that affects use.', used: 'Used: clear wear or marks, still usable. Check the photos.' };
+  const conditionHelp = el('p', { class: 'meta condition-help', 'aria-live': 'polite' }, CONDITION_HELP.good);
   const tapeNote = el('p', { class: 'note', role: 'status', hidden: true }, 'Tip: add a second photo with a tape measure beside the item so people can judge the size.');
   const sheet = (legend, ...kids) => el('fieldset', { class: 'sheet' }, el('legend', {}, legend), el('div', { class: 'fields' }, kids));
   let sending = false;
@@ -1010,6 +1012,7 @@ async function sellPage() {
       sheet('Details',
         width, thickness,
         choices('Condition', 'condition', [['new', 'New'], ['good', 'Good'], ['used', 'Used']], 'good'),
+        conditionHelp,
         area('Description', 'description', { maxlength: 400 }),
         pickupChips(),
         select('Wanted material (for matching)', 'wantsMaterial', [['', 'Open to offers'], ...materialOptions()]),
@@ -1022,6 +1025,9 @@ async function sellPage() {
   checkDup(sheetForm.querySelector('[name=title]')?.value || '');
   bannedNote.hidden = !BANNED_TITLE.test(sheetForm.querySelector('[name=title]')?.value || '');
   sheetForm.addEventListener('input', (e) => { if (e.target.name === 'title') { checkDup(e.target.value); bannedNote.hidden = !BANNED_TITLE.test(e.target.value); } });
+  const showCondition = () => { const c = sheetForm.querySelector('[name=condition]:checked')?.value; conditionHelp.textContent = translate(CONDITION_HELP[c] || CONDITION_HELP.good); };
+  sheetForm.addEventListener('change', (e) => { if (e.target.name === 'condition') showCondition(); });
+  showCondition();
   const keep = () => saveDraft(sheetForm);
   sheetForm.addEventListener('input', keep);
   sheetForm.addEventListener('change', keep);
@@ -1080,6 +1086,8 @@ async function wantedPage() {
         el('p', { 'data-user': true, dir: 'auto' }, n.note),
         own ? [
           n.expired && el('p', { class: 'meta' }, 'Hidden from others after 30 days.'),
+          !n.expired && (() => { const left = Math.ceil((n.created + 30 * 864e5 - Date.now()) / 864e5);
+            return el('p', { class: left < 5 ? 'meta expiry soon' : 'meta expiry' }, left < 2 ? 'Expires in less than a day' : fill('Expires in {0} days', left)); })(),
           el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
           n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title))),
           button('Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed for 30 days.'), 'line'),
@@ -1228,6 +1236,29 @@ async function chatBox(t) {
 
 const DECLINE_REASONS = { more_credits: 'Needs more credits', different_item: 'Prefers a different item', different_spot: 'Prefers a different meeting spot' };
 
+// "Undo accept (7 min left)": the label refreshes at most every 30 seconds and the button leaves when the 10 minutes end.
+// The timer stops by itself once the button is off the page (route change or redraw). The server still decides.
+const UNDO_WINDOW_MS = 10 * 60 * 1000;
+function undoAcceptButton(t, onUndo) {
+  const left = () => (t.accepted_at ? t.accepted_at + UNDO_WINDOW_MS - Date.now() : 0);
+  const draw = () => {
+    const mins = Math.ceil(left() / 60000);
+    return button(fill('Undo accept ({0} min left)', mins).join(''), onUndo, 'line');
+  };
+  if (left() <= 0) return null;
+  let btn = draw();
+  const tick = () => {
+    if (!btn.isConnected) return;
+    if (left() <= 0) { btn.remove(); return; }
+    const next = draw();
+    btn.replaceWith(next);
+    btn = next;
+    setTimeout(tick, Math.min(30000, Math.max(1000, left())));
+  };
+  setTimeout(tick, Math.min(30000, Math.max(1000, left())));
+  return btn;
+}
+
 async function tradeRow(t) {
   const proposer = t.proposer_id === state.me.id;
   const them = proposer ? t.recipient : t.proposer;
@@ -1282,7 +1313,7 @@ async function tradeRow(t) {
       el('div', { class: 'row' },
         confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${them}.`)
           : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main'),
-        t.turn_id === state.me.id && !t.proposer_received && !t.recipient_received && t.accepted_at && Date.now() - t.accepted_at < 10 * 60 * 1000 && button('Undo accept', () => act('undo', 'Back to pending. Items unlocked.'), 'line'),
+        t.turn_id === state.me.id && !t.proposer_received && !t.recipient_received && undoAcceptButton(t, () => act('undo', 'Back to pending. Items unlocked.')),
         !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line'),
         !t.proposer_received && !t.recipient_received && button('Report no-show', () => {
           if (confirm(translate('Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.'))) act('no-show', 'Reported as a no-show. Trade cancelled, held credits released.');

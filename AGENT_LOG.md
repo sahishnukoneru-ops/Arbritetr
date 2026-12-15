@@ -302,3 +302,8 @@ Newest first.
 - Developer B: trader follow-through line (lib/market.js, test, 1 key). Not viewed in a browser.
 - Developer C: first-paint staggered entrance hook in render() (app.js). I did NOT keep its reduced-motion fade in motion.js, because an earlier accessibility pass removed it on purpose. Not checked: German, real phone, layout shift.
 - Lead: merged the three diffs (key/lang conflicts resolved by keeping both), `npm test` 79/79 on Node 22.23.5, i18n check passes. Node 22 not 24; node:sqlite works.
+
+## 2026-12-15 (run 15, full team)
+- Researcher 1: 6 ideas from 4 WebSearch queries (Vinted, Depop, Craigslist, Facebook Marketplace; snippets only, Depop results were marketing). Researcher 2: Chromium QA at 375px in en, ar, de on a copy of the repo: 0 console errors, no sideways scroll; nit: seeded sample text stays English in ar/de (seed data). Not checked: Undo accept click, dark mode, reduced motion, 9 other languages, real phone. 3 ideas from snippets only.
+- Dev 1: sell page shows the meaning of the chosen condition (reuses existing phrases). Dev 2: wanted page "Expires in N days" on own ads (2 phrases). Dev 3: "Undo accept (N min left)" refreshing label (1 phrase).
+- Lead: applied the three diffs by hand onto agent/next, merged translations by script into the 12 language files. `npm test` 79/79, i18n check 999 keys 0 problems on Node 22.23.5. None of the three features viewed in a browser; the countdown timer swap was not exercised; machine translations unreviewed.

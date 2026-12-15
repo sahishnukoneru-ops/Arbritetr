@@ -996,4 +996,7 @@ export default {
 "This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "يبدو هذا شيئًا لا نسمح به (شفرات، أدوات كهربائية، مواد كيميائية، بطاريات، أسلحة). سيتم رفضه.",
 "Tip: add a second photo with a tape measure beside the item so people can judge the size.": "نصيحة: أضف صورة ثانية مع شريط قياس بجانب القطعة ليتمكن الآخرون من تقدير حجمها.",
 "{0} of {1} handoffs completed": "تم إكمال {0} من {1} عمليات تسليم",
+"Expires in less than a day": "تنتهي خلال أقل من يوم",
+"Expires in {0} days": "تنتهي بعد {0} أيام",
+"Undo accept ({0} min left)": "تراجع عن القبول (متبقي {0} دقيقة)",
 };

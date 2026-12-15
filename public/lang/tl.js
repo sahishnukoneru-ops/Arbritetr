@@ -996,4 +996,7 @@ export default {
 "This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "Mukhang bagay ito na hindi namin pinapayagan (matatalim na talim, power tool, kemikal, baterya, armas). Tatanggihan ito.",
 "Tip: add a second photo with a tape measure beside the item so people can judge the size.": "Tip: magdagdag ng pangalawang litrato na may measuring tape sa tabi ng item para masukat ng iba ang laki.",
 "{0} of {1} handoffs completed": "{0} sa {1} handoff ang natapos",
+"Expires in less than a day": "Mag-e-expire sa loob ng wala pang isang araw",
+"Expires in {0} days": "Mag-e-expire sa loob ng {0} araw",
+"Undo accept ({0} min left)": "I-undo ang pag-accept ({0} min na lang)",
 };

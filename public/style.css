@@ -556,3 +556,6 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 /* Open-listing count on each category tile. */
 .cat-count { min-inline-size: 1.5em; padding: 0 var(--s-4); border-radius: var(--r-pill); background: var(--bg); color: var(--muted, #6b6b80); font: 500 var(--t-12, 0.75rem) var(--font); text-align: center; font-variant-numeric: tabular-nums; }
 .cat[aria-pressed="true"] .cat-count { background: var(--surface); color: var(--indigo-dark); }
+.condition-help { grid-column: 1 / -1; margin-block: 0; }
+
+.meta.expiry.soon { background: var(--warning-tint); color: var(--warning); border-radius: var(--r-control); padding: var(--s-4) var(--s-8); width: fit-content; font-weight: 600; }

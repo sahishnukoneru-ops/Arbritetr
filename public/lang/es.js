@@ -995,4 +995,7 @@ export default {
 "This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "Esto parece algo que no permitimos (cuchillas, herramientas eléctricas, químicos, baterías, armas). Será rechazado.",
 "Tip: add a second photo with a tape measure beside the item so people can judge the size.": "Consejo: añade una segunda foto con una cinta métrica junto al artículo para que se pueda juzgar el tamaño.",
 "{0} of {1} handoffs completed": "{0} de {1} entregas completadas",
+"Expires in less than a day": "Caduca en menos de un día",
+"Expires in {0} days": "Caduca en {0} días",
+"Undo accept ({0} min left)": "Deshacer aceptación (quedan {0} min)",
 };
