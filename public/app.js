@@ -84,7 +84,7 @@ const heading = (text, lede) => el('div', { class: 'page-head' }, el('h1', { 'da
 const empty = (title, why, action) => el('div', { class: 'empty' }, el('h3', {}, title), el('p', {}, why), action);
 const needSignIn = () => [heading('Your account'), empty('Sign in first', 'Browsing is open to everyone. Trading and listing need an account.', linkButton('Sign in or join', '#/signin', 'main'))];
 // Text typed by people is wrapped like this, so the translator never touches it.
-const typed = (text) => el('span', { 'data-user': true, dir: 'auto' }, text);
+const typed = (text) => el('bdi', { 'data-user': true, dir: 'auto' }, text);
 // Isolated pieces inside a sentence: a typed name keeps its own direction, numbers and sizes always read left to right.
 const who = (text) => el('bdi', { 'data-user': true, dir: 'auto' }, text);
 const ltr = (text) => el('bdi', { dir: 'ltr' }, text);
@@ -1068,8 +1068,10 @@ async function wantedPage() {
         n.tolerance > 0 && el('p', { class: 'meta' }, fill('Flexible on size: up to {0}% smaller', n.tolerance)),
         el('p', { 'data-user': true, dir: 'auto' }, n.note),
         own ? [
+          n.expired && el('p', { class: 'meta' }, 'Hidden from others after 30 days.'),
           el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
           n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title))),
+          button('Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed for 30 days.'), 'line'),
           textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
         ] : [
           (() => { const fits = n.matches.filter((m) => m.owner_id === state.me.id); return fits.length
@@ -1213,6 +1215,8 @@ async function chatBox(t) {
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }
 
+const DECLINE_REASONS = { more_credits: 'Needs more credits', different_item: 'Prefers a different item', different_spot: 'Prefers a different meeting spot' };
+
 async function tradeRow(t) {
   const proposer = t.proposer_id === state.me.id;
   const them = proposer ? t.recipient : t.proposer;
@@ -1243,9 +1247,15 @@ async function tradeRow(t) {
     el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { class: 'row' }, textButton('Share trade status', () => shareTrade(t, proposer, net))),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { id: 'share-box' }),
+    t.status === 'declined' && proposer && DECLINE_REASONS[t.decline_reason] && el('p', { class: 'note' }, translate('Declined: {0}').replace('{0}', translate(DECLINE_REASONS[t.decline_reason]))),
     t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
     mineTurn && el('div', { class: 'row' }, button('Accept', () => act('accept', 'Accepted. Items are locked.'), 'main'),
-      !t.wish_id && linkButton('Counter', `#/counter/${t.id}`, 'line'), button('Decline', () => act('decline'), 'line')),
+      !t.wish_id && linkButton('Counter', `#/counter/${t.id}`, 'line'), button('Decline', (e) => {
+        const row = e.currentTarget.closest('.row');
+        row.replaceChildren(el('p', { class: 'meta' }, 'Why are you declining?'),
+          ...Object.entries(DECLINE_REASONS).map(([code, text]) => button(text, () => act2('decline', { reason: code }), 'line')),
+          button('Decline without a reason', () => act('decline'), 'line'));
+      }, 'line')),
     t.status === 'pending' && proposer && !mineTurn && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
     t.status === 'accepted' && [
       el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
@@ -1893,6 +1903,7 @@ function watchConnection() {
   if (!navigator.onLine) show(true, false);
 }
 watchConnection();
+backToTop();
 startSmoothScroll();
 hideHeaderOnScroll($('head'));
 state.where = read('where');
@@ -1918,3 +1929,16 @@ async function shareListing() {
 // A copy-link message belongs to the page it was made on, so it goes when the route changes.
 let linkToast = '';
 addEventListener('hashchange', () => { if (linkToast && $('toast').textContent === linkToast) toast(''); linkToast = ''; });
+
+// A round button that appears on the home page after about 3 screens of scrolling and returns to the top.
+function backToTop() {
+  const up = el('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to top', hidden: true, onclick: () => { jumpToTop(); $('main').focus({ preventScroll: true }); } },
+    el('span', { 'aria-hidden': 'true' }, '↑'));
+  document.body.append(up);
+  const update = () => {
+    const home = location.hash === '' || location.hash === '#/' || location.hash === '#';
+    up.hidden = !(home && scrollY > innerHeight * 3);
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('hashchange', update);
+}

@@ -11,16 +11,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 ## Ideas (researchers add, developers build from the top)
 - Offer page: preset "Why this swap works" chips (similar size, I can collect today, flexible on time) sent as a tag line, no free text (public/app.js offer page, lib/trades.js). Owner decides faster. (Researcher, from general knowledge, no web search.)
-- Trade card: "Decline with a reason" with 3 preset reasons shown to the proposer (public/app.js tradesPage, lib/trades.js). Proposer knows what to change.
 - Item page, owner only: "Offers waiting: N" and a compare list sorted by distance (public/app.js itemPage, minePage). Both sides still accept and confirm.
-- Home: floating "Back to top" button after about 3 screens, RTL-aware, instant under reduced motion (public/app.js, public/style.css, public/motion.css).
 - Save heart: pop plus short toast with Undo on save/unsave (public/app.js ~226, public/motion.css).
 - Bug (QA, still open): Arabic photo viewer arrows show reversed glyphs (public/app.js ~672, style.css ~436); Arabic wanted-ad title period misplaced (wrap name in bdi, wantedPage); Arabic cards show a stray leading dot and the condition word wraps alone (listingCard).
 - Home: row of category tiles with open-listing counts that set the category filter in one tap (public/app.js home, public/style.css). Browse by material on a phone without opening Filters.
 - Sell page: suggest a category from title keywords (e.g. plywood, denim) with one-tap accept, never overriding the choice (public/app.js sellPage). Better categorised listings.
 - Trade page: 10-minute "Undo accept" window after accepting that returns the trade to pending (lib/trades.js, public/app.js tradesPage). Covers a mis-tap; both sides still accept and confirm.
-- Wanted ads: expire after 30 days with a "Still looking?" renew button (lib/market.js, public/app.js wantedPage). Stale wants stop drawing offers.
-- Bug (QA): Arabic trade card title ".Riley C تبادل مع" puts the period on the wrong side; wrap the name in bdi (public/app.js tradesPage). Offline shows banner and toast with the same text; drop the toast while the banner shows.
 - Saved-search alert toggle next to the search box, "Alert me when someone lists [material]" (public/app.js, server.js).
 - Offer page: "Looking for" chips (short preset list of material categories) on trader profile and sell page, used to rank "Items you could swap" (public/app.js, lib/market.js). Hints what a partner might accept without free text or money.
 - Trade card: "Confirm the handoff" checklist with 3 tickable preset lines saved per trade and shown to both sides before Met (public/app.js tradesPage, lib/trades.js). Spots "not as described" before the swap.
@@ -170,6 +166,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Nav (375px): fade/chevron scroll hint, or put Saved and Trades first, so they are discoverable (public/style.css, public/app.js nav). QA run 9: Saved sits past the viewport edge.
 - RTL: wrap person names in `<bdi>` in the meet-status and trade title lines (public/app.js ~line 1195) so Arabic sentences with a Latin name keep punctuation order. QA run 9, unconfirmed.
 - Trades: small "seen" state next to the On my way / arrived status (public/app.js trades card). Less worry at a meetup.
+- Item page: "Similar items" row of up to 6 open listings in the same category and a close size, excluding the viewer's own (public/app.js itemPage). Compare options without going back to Home.
+- Trade page: "Add to calendar" on accepted trades with an agreed time, a plain .ics built in the browser with the public spot name and time only (public/app.js tradesPage). Fewer forgotten handoffs.
+- Home search with zero results: "Nothing yet for [search]" with a one-tap "Post a wanted ad" pre-filled with the search words and a "Clear filters" link (public/app.js home, wantedPage). Turns a dead end into a request.
+- Home: "Recently swapped" strip of up to 6 completed trades showing item title, category and month only, no names, hidden when none (lib/market.js, public/app.js home). Real proof that swaps happen.
+- Home: "Best match for me" sort ranking open listings by overlap with the viewer's own wanted ads, using `matches`/`fits()` (lib/market.js, public/app.js home). Likely swaps first.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -182,6 +183,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 12 (Dec 15): Decline with a reason (3 preset reasons, allowlisted server side, proposer sees "Declined: ..."; new `decline_reason` column); wanted ads expire after 30 days with a "Still looking?" renew button (POST /api/needs/:id/renew, hidden from others and from matches when expired); Back to top button on Home after 3 screens (RTL-aware, no animation under reduced motion); Arabic bidi isolates around names spliced into translated sentences (public/i18n.js). Tests 77/77, i18n check passes. Back-to-top checked in headless Chromium at 375px in English and Arabic (position, click, label); Arabic name fix checked by calling translate() only. Not viewed: decline row swap, Still looking? button, any trade card in Arabic, reduced-motion, real phone. Translations machine-written.
 - Dec 15: trade chat on accepted trades shows a "Suggested meeting spots" row (public spots from SPOTS); tapping fills the message box, still editable (public/app.js chatBox, 1 phrase x 12 languages, machine-written). `npm test` 76/76, i18n check passes. Not viewed in a browser (no 375px, Arabic or German look).
 - Dec 15: swipe left/right on the item page photo (touch only, flips in RTL, tap after a swipe does not open the viewer). Checked with touch emulation at 375px in headless Chromium (3-photo listing). Not checked: Arabic swipe, real finger, vertical scroll from the photo.
 - Dec 15: accessibility pass (mostly already in place): saved heart colour now 5:1 instead of 2.8:1, reduced motion no longer fades the home cards. Contrast computed from tokens; not rendered in a browser; not every icon button in app.js audited.

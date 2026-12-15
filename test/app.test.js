@@ -156,6 +156,10 @@ test('outsiders, blocked users and cross-site form posts are refused', async (t)
   assert.equal((await sam('/admin')).status, 403);
   assert.equal((await client()('/trades')).status, 401);
   assert.equal((await sam(`/trades/${id}/decline`, {}, { 'Content-Type': 'text/plain' })).status, 415);
+  // Decline reasons: allowlist only, stored on the trade, visible to the proposer.
+  assert.equal((await riley(`/trades/${id}/decline`, { reason: 'free text here' })).status, 400);
+  assert.equal((await riley(`/trades/${id}/decline`, { reason: 'more_credits' })).status, 200);
+  assert.equal((await sam('/trades')).data.find((x) => x.id === id).decline_reason, 'more_credits');
   await riley('/users/2/block', {});
   assert.equal((await sam('/trades', swap)).status, 403);
   assert.ok((await sam('/listings')).data.every((l) => l.owner_id !== 3));
@@ -1209,4 +1213,23 @@ test('on my way / arrived is info only, parties only, accepted trades only', asy
   await sam(`/trades/${id}/received`, {});
   await riley(`/trades/${id}/received`, {});
   assert.equal((await sam(`/trades/${id}/status`, { status: 'arrived' })).status, 409);
+});
+
+test('wanted ads expire after 30 days, vanish for others, and Still looking? renews them', async (t) => {
+  const { db, as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const id = (await sam('/needs', { material: 'rope', length: 10, note: 'Fresh ad' })).data.id
+    ?? db.prepare('SELECT MAX(id) AS id FROM needs').get().id;
+  const ids = async (c) => (await c('/needs')).data.map((n) => n.id);
+  assert.ok((await ids(riley)).includes(id));
+  db.prepare('UPDATE needs SET created = ? WHERE id = ?').run(Date.now() - 31 * 24 * 60 * 60 * 1000, id);
+  assert.ok(!(await ids(riley)).includes(id), 'others no longer see it');
+  const own = (await sam('/needs')).data.find((n) => n.id === id);
+  assert.equal(own.expired, true);
+  assert.deepEqual(own.matches, []);
+  assert.equal((await riley(`/needs/${id}/renew`, {})).status, 404, 'only the owner can renew');
+  assert.equal((await sam(`/needs/${id}/renew`, {})).status, 200);
+  assert.ok((await ids(riley)).includes(id));
+  assert.equal((await sam('/needs')).data.find((n) => n.id === id).expired, false);
 });

@@ -550,3 +550,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 
 /* swipe */
 .art.big.zoomable { touch-action: pan-y; }
+/* back to top: bottom corner on the reading-end side, so it flips in right-to-left languages */
+.to-top { position: fixed; z-index: 8; inset-inline-end: var(--s-16); bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + var(--s-16)); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--indigo); color: #fff; font: 700 20px/1 var(--font); cursor: pointer; box-shadow: var(--shadow-pop); }
+.to-top:hover { background: var(--indigo-dark); }
+.to-top[hidden] { display: none; }

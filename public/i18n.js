@@ -81,6 +81,8 @@ export function translate(text) {
   return unitLabels(translateWords(t), t);
 }
 
+const isolate = (piece) => (RTL.has(code) && piece ? `\u2068${piece}\u2069` : piece);
+
 function translateWords(text) {
   if (code === 'en' || !text) return text;
   const lead = /^\s*/.exec(text)[0];
@@ -92,7 +94,8 @@ function translateWords(text) {
   for (const [pattern, out] of patterns) {
     const m = pattern.exec(core);
     // Pieces such as a field name inside "{0} is required." are translated too.
-    if (m) return lead + out.replace(/\{(\d)\}/g, (_, i) => translateWords(m[Number(i) + 1] ?? '')) + trail;
+    // In right-to-left text each piece is isolated, so a Latin name keeps its own direction and the full stop stays at the end.
+    if (m) return lead + out.replace(/\{(\d)\}/g, (_, i) => isolate(translateWords(m[Number(i) + 1] ?? ''))) + trail;
   }
   return text;
 }

@@ -97,3 +97,7 @@
 @keyframes vt-pop-out { to { opacity: 0; transform: scale(.8); } }
 @keyframes save-pop { 40% { scale: 1.18; } }
 @keyframes step-fill { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .to-top:not([hidden]) { animation: vt-pop-in 250ms var(--vt-ease, ease-out) both; }
+}

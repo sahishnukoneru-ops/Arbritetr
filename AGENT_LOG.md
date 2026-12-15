@@ -282,3 +282,11 @@ Newest first.
 - Researcher 1: 6 ideas from 2 generic web searches (Vinted/Depop/Freecycle UX, motion guidance); Buy Nothing, OLX, Craigslist, eBay not searched. Researcher 2 (Chromium QA, 375px en/ar/de): no console errors, no sideways scroll; found Arabic share-box layout bug (fixed by lead, not re-viewed), Arabic name bidi nit and stale live region (both in Ideas); 1-photo tag, saved list, trader page content not exercised; 3 ideas added.
 - Dev 1: private-place chat note (offsite.js, test). Dev 2: sell pickup chips. Dev 3: viewer swipe + transition.
 - Lead: merged three branches; i18n files conflicted by appending, kept both. `npm test` 76/76, i18n check 980 keys 0 problems on Node 22.23.5 (before the small share-box CSS fix; rerun below). Machine translations unreviewed.
+
+## 2026-12-15 (run 12)
+- Lead: lock was free; merged nothing new from main (already up to date); `npm test` 76/76 before, 77/77 after. Developers worked in worktrees cut from older main, so I applied their patches with 3-way merge, resolved conflicts by hand (decline route kept next to the existing withdraw route; `typed()` now returns bdi) and merged their i18n keys with a script. i18n check passes in 12 languages.
+- Researcher 1: proposed 5 ideas (added to Ideas). It had no web search tool, so ideas come from general knowledge, not fresh browsing.
+- Researcher 2: browser bug check at 375px (English, Arabic, German); report not received when this entry was written, nothing added from it.
+- Developer 1: decline with a reason (lib/trades.js, lib/db.js, lib/app.js, tradesPage). Not rendered in a browser.
+- Developer 2: wanted ad expiry and renew (lib/market.js, lib/matching.js, wantedPage). Not rendered in a browser; /matches with an expired ad is not tested.
+- Developer 3: Back to top button and Arabic name isolates (public/i18n.js, app.js, css). Checked in headless Chromium for the button; visual look not inspected.
