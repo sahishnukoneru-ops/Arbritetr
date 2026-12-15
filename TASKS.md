@@ -190,6 +190,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Meeting-spot chips: one scroll-snapping row with a "Pick one, then edit" hint, tapped chip stays highlighted (public/app.js chatBox, style.css). The 5 stacked chips push the message box far down on a phone.
 - Photo viewer: rubber-band bounce at the first and last photo instead of wrapping, dot indicators that flip in RTL (public/app.js viewer, style.css, motion.css). Wrap-around in Arabic confused the tester.
 
+- Sell/item page: pickup access chips (steps or stairs, lift, parking) shown on the item page (public/app.js sellPage, itemPage, lib/market.js). Heavy loads can be judged before offering.
+- Item page: when a listing has an accepted trade, other offers show "Waiting, item is in a trade" plus a "Notify me if it falls through" toggle, in-app only (public/app.js itemPage, lib/market.js). One person per pickup, interest kept alive.
+- Trader page: "Quick responder" tag when 80%+ of first messages were answered in 30 days, hidden under 5 conversations (lib/market.js, public/app.js). Shows whether an offer is worth sending.
+- Meeting spot chips: type tag (Police station lobby, Library, Cafe) and "Best for evening" hint (public/app.js SPOTS, 12 languages). Pick the safest spot at a glance.
+- Accepted trade: "Cancel in good time" button until 2 hours before the meet, sends a preset chat line, returns held credits, not counted as a no-show (public/app.js tradesPage, lib/trades.js, test). Polite early exits beat no-shows.
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
