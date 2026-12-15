@@ -992,4 +992,7 @@ export default {
 "Back to top": "ऊपर जाएँ",
 "Undo accept": "स्वीकार वापस लें",
 "Back to pending. Items unlocked.": "लंबित पर वापस। वस्तुएँ अनलॉक हो गईं।",
+"This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "यह ऐसी चीज़ लगती है जिसकी हम अनुमति नहीं देते (धारदार चीज़ें, बिजली के औज़ार, रसायन, बैटरी, हथियार)। इसे अस्वीकार कर दिया जाएगा।",
+"Tip: add a second photo with a tape measure beside the item so people can judge the size.": "सुझाव: सामान के पास मापने का फ़ीता रखकर एक और फ़ोटो जोड़ें, ताकि लोग आकार का अंदाज़ा लगा सकें।",
+"{0} of {1} handoffs completed": "{1} में से {0} हैंडऑफ़ पूरे हुए",
 };

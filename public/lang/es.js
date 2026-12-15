@@ -992,4 +992,7 @@ export default {
 "Back to top": "Volver arriba",
 "Undo accept": "Deshacer aceptación",
 "Back to pending. Items unlocked.": "Vuelve a pendiente. Artículos liberados.",
+"This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "Esto parece algo que no permitimos (cuchillas, herramientas eléctricas, químicos, baterías, armas). Será rechazado.",
+"Tip: add a second photo with a tape measure beside the item so people can judge the size.": "Consejo: añade una segunda foto con una cinta métrica junto al artículo para que se pueda juzgar el tamaño.",
+"{0} of {1} handoffs completed": "{0} de {1} entregas completadas",
 };

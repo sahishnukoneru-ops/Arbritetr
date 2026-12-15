@@ -10,13 +10,18 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Sell page: autosave the form as a draft in localStorage (try/catch, no photos) with a "Restore draft" line (public/app.js sellPage). A lost listing on a phone no longer means retyping.
+- Sell page: "What does Good mean?" info line under condition with plain grade definitions (public/app.js sellPage). Sellers and buyers read condition the same way.
+- Offer page: read-only "Your offer" summary above Send (public/app.js offerPage). Fewer mistaken offers.
+- Home: "Recent searches" chips under the search box, last 5, Clear link, localStorage with try/catch (public/app.js home).
+- Chat header: "..." menu holding Block, Report and Mute so safety actions are one tap away (public/app.js chatBox, existing endpoints).
+- Trades page: countdown on the Undo accept button ("Undo, 7 min left") (public/app.js tradesPage).
+- Wanted page: collapsed "Expired (n)" group with one "Renew all" button (public/app.js wantedPage).
+- Home category tiles: grey out and disable tiles with count 0 (public/app.js tiles, style.css).
 - Item page: "Ask for a close-up" presets (edges, surface, label) that notify the owner to reply with a photo (public/app.js itemPage, existing question box). Judge condition before offering.
-- Trader page: "9 of 10 handoffs completed" follow-through fraction from existing trade rows, only from 3 trades (lib/market.js profile, public/app.js). Picks dependable partners.
 - Offer page: "I can collect / I can bring it" presets with a match line (public/app.js offerPage, lib/trades.js). Avoids who-moves deadlocks; public spot rule stays.
-- Sell page: early inline note when the title matches the banned items list (public/app.js sellPage). Fewer rejected posts.
 - Item page: "Typical swap" hint, similar open listings' credit range in the same category (public/app.js itemPage, lib/market.js). Helps judge a fair offer.
 - Trades page: sticky "Next step" line, e.g. "1 needs your reply, 1 to meet", scrolls to the first one (public/app.js tradesPage). Long Arabic cards are hard to scan.
-- Sell page: tip "Add a photo with a tape measure" when exactly 1 photo (public/app.js sellPage).
 - Wanted page: "Expires in N days" line on own ads, amber under 5 days (public/app.js wantedPage).
 - Offer page: preset "Why this swap works" chips (similar size, I can collect today, flexible on time) sent as a tag line, no free text (public/app.js offer page, lib/trades.js). Owner decides faster. (Researcher, from general knowledge, no web search.)
 - Item page, owner only: "Offers waiting: N" and a compare list sorted by distance (public/app.js itemPage, minePage). Both sides still accept and confirm.
@@ -26,7 +31,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer page: "Looking for" chips (short preset list of material categories) on trader profile and sell page, used to rank "Items you could swap" (public/app.js, lib/market.js). Hints what a partner might accept without free text or money.
 - Trade card: "Confirm the handoff" checklist with 3 tickable preset lines saved per trade and shown to both sides before Met (public/app.js tradesPage, lib/trades.js). Spots "not as described" before the swap.
 - Home: "Newly listed" digest counting open listings since last visit, jump to Newest sort, localStorage with try/catch (public/app.js home). Orients repeat visitors.
-- Motion: staggered card entrance on first Home render (~40ms, first 8 cards), plain fade under reduced motion (public/motion.js, public/motion.css).
 - Motion: save-heart press pop and trade-step stepper fill easing, instant under reduced motion, RTL-aware (public/style.css, public/motion.css).
 - Item page: "Compare with my listing" sheet showing size, condition, credits side by side (public/app.js itemPage). Credits only.
 - Mark a listing "Reserved for 24h" with a tag that stops duplicate offers (public/app.js, lib/market.js).
@@ -192,6 +196,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 13 (Dec 15): Trader page shows "N of M handoffs completed" from 3 completed or cancelled trades (lib/market.js followThrough, test added; 1 phrase in 12 languages, machine translated). Sell page: inline warning when the title looks like a banned item (regex copied from lib/security.js, warning only, server still decides) and a tip to add a tape-measure photo when exactly 1 photo (2 phrases in 12 languages). Home first paint now plays the staggered card entrance (it was skipped when the location lookup re-rendered). npm test 79/79, i18n check passes. Not viewed in a browser: trader line, sell notes; stagger checked by logging animations at 375px en/ar and reduced motion only.
 - Dec 15: "Undo accept" (10 minutes, accepter only, before either side confirms; back to pending, credits and items released; both sides still accept and confirm): POST /api/trades/:id/undo, `accepted_at` column, test, 2 phrases in 12 languages. `npm test` passes. Not viewed in a browser; translations machine-written.
 - Dec 15: open-listing counts on the Home category tiles (public/app.js, style.css; counts all open listings, ignores distance). Seen at 375px in headless Chromium in English only; Arabic and German not viewed.
 - Dec 15: Arabic fixes: viewer arrows no longer double-flipped, wanted-ad title name in bdi (needTitle). Seen at 375px in Arabic by a developer (viewer, home cards); wanted cards checked in DOM only. Not checked: arrow keys in RTL, German.

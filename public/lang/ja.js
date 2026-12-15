@@ -993,4 +993,7 @@ export default {
 "Back to top": "ページの先頭へ",
 "Undo accept": "承諾を取り消す",
 "Back to pending. Items unlocked.": "保留に戻りました。アイテムのロックを解除しました。",
+"This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "許可していない物のようです（刃物、電動工具、化学薬品、電池、武器）。投稿は拒否されます。",
+"Tip: add a second photo with a tape measure beside the item so people can judge the size.": "ヒント：品物の横にメジャーを置いた写真をもう1枚追加すると、大きさが伝わりやすくなります。",
+"{0} of {1} handoffs completed": "{1} 件中 {0} 件の受け渡しが完了",
 };

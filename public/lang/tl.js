@@ -993,4 +993,7 @@ export default {
 "Back to top": "Bumalik sa itaas",
 "Undo accept": "I-undo ang pagtanggap",
 "Back to pending. Items unlocked.": "Bumalik sa pending. Na-unlock na ang mga item.",
+"This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "Mukhang bagay ito na hindi namin pinapayagan (matatalim na talim, power tool, kemikal, baterya, armas). Tatanggihan ito.",
+"Tip: add a second photo with a tape measure beside the item so people can judge the size.": "Tip: magdagdag ng pangalawang litrato na may measuring tape sa tabi ng item para masukat ng iba ang laki.",
+"{0} of {1} handoffs completed": "{0} sa {1} handoff ang natapos",
 };

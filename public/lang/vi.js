@@ -992,4 +992,7 @@ export default {
 "Back to top": "Lên đầu trang",
 "Undo accept": "Hoàn tác chấp nhận",
 "Back to pending. Items unlocked.": "Đã quay lại chờ xử lý. Đã mở khóa vật phẩm.",
+"This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "Có vẻ đây là món chúng tôi không cho phép (dao lưỡi, dụng cụ điện, hóa chất, pin, vũ khí). Bài đăng sẽ bị từ chối.",
+"Tip: add a second photo with a tape measure beside the item so people can judge the size.": "Mẹo: thêm một ảnh thứ hai có thước dây đặt cạnh món đồ để mọi người đánh giá được kích thước.",
+"{0} of {1} handoffs completed": "Đã hoàn tất {0} trên {1} lần trao đổi",
 };

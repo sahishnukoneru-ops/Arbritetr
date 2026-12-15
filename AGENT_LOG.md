@@ -295,3 +295,10 @@ Newest first.
 - Developer 1: decline with a reason (lib/trades.js, lib/db.js, lib/app.js, tradesPage). Not rendered in a browser.
 - Developer 2: wanted ad expiry and renew (lib/market.js, lib/matching.js, wantedPage). Not rendered in a browser; /matches with an expired ad is not tested.
 - Developer 3: Back to top button and Arabic name isolates (public/i18n.js, app.js, css). Checked in headless Chromium for the button; visual look not inspected.
+
+## 2026-12-15 (run 13)
+- Researcher 1: 6 ideas from general knowledge of marketplace sites (no live fetches), added to Ideas. Researcher 2: headless Chromium at 375px in en/ar/de on undo accept, category counts, decline reasons, wanted expiry, back to top, photo viewer, saved items: no bugs found; 3 ideas added. Not checked by R2: clicking Undo, submitting a decline reason, Renew, Arabic viewer keys, dark mode, real phone.
+- Developer A: sell page banned-title note and tape-measure tip (app.js sellPage, 2 keys). Not viewed in a browser.
+- Developer B: trader follow-through line (lib/market.js, test, 1 key). Not viewed in a browser.
+- Developer C: first-paint staggered entrance hook in render() (app.js). I did NOT keep its reduced-motion fade in motion.js, because an earlier accessibility pass removed it on purpose. Not checked: German, real phone, layout shift.
+- Lead: merged the three diffs (key/lang conflicts resolved by keeping both), `npm test` 79/79 on Node 22.23.5, i18n check passes. Node 22 not 24; node:sqlite works.

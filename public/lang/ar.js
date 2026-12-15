@@ -993,4 +993,7 @@ export default {
 "Back to top": "العودة إلى الأعلى",
 "Undo accept": "التراجع عن القبول",
 "Back to pending. Items unlocked.": "عاد إلى قيد الانتظار. تم فتح العناصر.",
+"This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "يبدو هذا شيئًا لا نسمح به (شفرات، أدوات كهربائية، مواد كيميائية، بطاريات، أسلحة). سيتم رفضه.",
+"Tip: add a second photo with a tape measure beside the item so people can judge the size.": "نصيحة: أضف صورة ثانية مع شريط قياس بجانب القطعة ليتمكن الآخرون من تقدير حجمها.",
+"{0} of {1} handoffs completed": "تم إكمال {0} من {1} عمليات تسليم",
 };

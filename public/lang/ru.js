@@ -994,4 +994,7 @@ export default {
 "Back to top": "Наверх",
 "Undo accept": "Отменить принятие",
 "Back to pending. Items unlocked.": "Снова в ожидании. Вещи разблокированы.",
+"This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "Похоже на то, что мы не разрешаем (лезвия, электроинструменты, химикаты, батареи, оружие). Объявление будет отклонено.",
+"Tip: add a second photo with a tape measure beside the item so people can judge the size.": "Совет: добавьте второе фото с рулеткой рядом с вещью, чтобы можно было оценить размер.",
+"{0} of {1} handoffs completed": "Завершено передач: {0} из {1}",
 };

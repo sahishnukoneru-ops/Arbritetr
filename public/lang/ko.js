@@ -992,4 +992,7 @@ export default {
 "Back to top": "맨 위로",
 "Undo accept": "수락 취소",
 "Back to pending. Items unlocked.": "대기 상태로 돌아갔습니다. 물품 잠금이 풀렸습니다.",
+"This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "허용되지 않는 물품으로 보입니다(날붙이, 전동 공구, 화학 물질, 배터리, 무기). 등록이 거부됩니다.",
+"Tip: add a second photo with a tape measure beside the item so people can judge the size.": "팁: 물품 옆에 줄자를 놓고 찍은 사진을 한 장 더 추가하면 크기를 가늠하기 쉬워요.",
+"{0} of {1} handoffs completed": "인계 {1}건 중 {0}건 완료",
 };

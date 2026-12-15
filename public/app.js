@@ -950,6 +950,10 @@ async function sellPage() {
     const s = v.trim().toLowerCase();
     dupNote.hidden = !s || !myListings.some((l) => l.status === 'open' && String(l.title).trim().toLowerCase() === s);
   };
+  // Early heads-up only (the server still decides). Keep this list in step with BANNED in lib/security.js.
+  const BANNED_TITLE = /\b(knife|knives|blades?|firearms?|ammo|ammunition|fireworks?|batter(y|ies)|lithium|solvents?|acids?|gasoline|propane|pesticides?|asbestos|chainsaws?|power\s?tools?)\b/i;
+  const bannedNote = el('p', { class: 'note', role: 'status', hidden: true }, 'This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.');
+  const tapeNote = el('p', { class: 'note', role: 'status', hidden: true }, 'Tip: add a second photo with a tape measure beside the item so people can judge the size.');
   const sheet = (legend, ...kids) => el('fieldset', { class: 'sheet' }, el('legend', {}, legend), el('div', { class: 'fields' }, kids));
   let sending = false;
   const [length, width, thickness] = sizeInputs();
@@ -974,7 +978,7 @@ async function sellPage() {
       li.firstChild.textContent = ok ? '✓ ' : '○ ';
     });
   };
-  new MutationObserver(tick).observe(uploader.node, { childList: true, subtree: true });
+  new MutationObserver(() => { tick(); tapeNote.hidden = uploader.photos.length !== 1; }).observe(uploader.node, { childList: true, subtree: true });
   setTimeout(() => { const f = checklist.closest('form'); f?.addEventListener('input', tick); f?.addEventListener('change', tick); tick(); });
   const sheetForm = form('sell', async (d) => {
       if (sending) return;
@@ -993,9 +997,9 @@ async function sellPage() {
         progress.done();
       }
     },
-    sheet('Quick listing', uploader.node,
+    sheet('Quick listing', uploader.node, tapeNote,
       field('Title', 'title', { required: true, maxlength: 60 }),
-      dupNote,
+      dupNote, bannedNote,
       choices('Material', 'material', materialOptions(), state.materials[0]),
       kindPick,
       length,
@@ -1016,7 +1020,8 @@ async function sellPage() {
     el('div', {}, submit('Publish listing', 'main')));
   restoreDraft(sheetForm);
   checkDup(sheetForm.querySelector('[name=title]')?.value || '');
-  sheetForm.addEventListener('input', (e) => { if (e.target.name === 'title') checkDup(e.target.value); });
+  bannedNote.hidden = !BANNED_TITLE.test(sheetForm.querySelector('[name=title]')?.value || '');
+  sheetForm.addEventListener('input', (e) => { if (e.target.name === 'title') { checkDup(e.target.value); bannedNote.hidden = !BANNED_TITLE.test(e.target.value); } });
   const keep = () => saveDraft(sheetForm);
   sheetForm.addEventListener('input', keep);
   sheetForm.addEventListener('change', keep);
@@ -1740,7 +1745,7 @@ const recentSwapsText = (r) => r.last
   : fill('Their recent swaps: {0}', ltr(r.count));
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, newMember, rating, listings, active, away, meetsAt, recent } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, listings, active, away, meetsAt, recent, followThrough } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
@@ -1749,6 +1754,7 @@ async function traderPage(id) {
       rating && [' · ', fill('{0} of 5 stars ({1})', ltr(rating.average), ltr(rating.count))]),
     active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
     recent && el('p', { class: 'trader' }, recentSwapsText(recent)),
+    followThrough && el('p', { class: 'trader' }, fill('{0} of {1} handoffs completed', ltr(followThrough.done), ltr(followThrough.total))),
     meetsAt?.length > 0 && el('p', { class: 'trader' }, fill('Usually meets at: {0}', meetsAt.map((k) => translate(state.spots[k] ?? '')).filter(Boolean).join(', '))),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
@@ -1877,7 +1883,13 @@ async function render(fresh = true) {
         }
       }
     };
-    if (!fresh) return await inPlace(update);
+    if (!fresh) {
+      // The very first paint can arrive here (the location lookup replaces it): give the page its entrance once.
+      const first = shown.route === null;
+      await inPlace(update);
+      if (first && ticket === turn) playMotion($('main'));
+      return;
+    }
     // Name the picture on the old page before it is captured.
     if (route === 'item') moveName(state.clicked?.isConnected ? state.clicked : cardArt(id));
     state.clicked = null;

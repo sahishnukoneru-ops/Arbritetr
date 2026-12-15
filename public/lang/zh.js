@@ -993,4 +993,7 @@ export default {
 "Back to top": "返回顶部",
 "Undo accept": "撤销接受",
 "Back to pending. Items unlocked.": "已恢复为待处理。物品已解锁。",
+"This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.": "这看起来是我们不允许的物品（刀刃、电动工具、化学品、电池、武器）。发布会被拒绝。",
+"Tip: add a second photo with a tape measure beside the item so people can judge the size.": "小贴士：再添加一张物品旁放着卷尺的照片，方便他人判断尺寸。",
+"{0} of {1} handoffs completed": "已完成 {0} / {1} 次交接",
 };
