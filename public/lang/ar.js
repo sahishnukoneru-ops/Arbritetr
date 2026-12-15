@@ -1010,4 +1010,7 @@ export default {
 "Copy list": "نسخ القائمة",
 "List copied.": "تم نسخ القائمة.",
 "Copy this text:": "انسخ هذا النص:",
+"Expired ({0})": "منتهية ({0})",
+"Renew all": "تجديد الكل",
+"Expired ads renewed for 30 days.": "تم تجديد الإعلانات المنتهية لمدة 30 يومًا.",
 };

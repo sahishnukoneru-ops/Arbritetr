@@ -1011,4 +1011,7 @@ export default {
 "Copy list": "Скопировать список",
 "List copied.": "Список скопирован.",
 "Copy this text:": "Скопируйте этот текст:",
+"Expired ({0})": "Истекшие ({0})",
+"Renew all": "Продлить все",
+"Expired ads renewed for 30 days.": "Истекшие объявления продлены на 30 дней.",
 };

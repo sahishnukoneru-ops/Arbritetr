@@ -1010,4 +1010,7 @@ export default {
 "Copy list": "Copier la liste",
 "List copied.": "Liste copiée.",
 "Copy this text:": "Copie ce texte :",
+"Expired ({0})": "Expirées ({0})",
+"Renew all": "Tout renouveler",
+"Expired ads renewed for 30 days.": "Annonces expirées renouvelées pour 30 jours.",
 };

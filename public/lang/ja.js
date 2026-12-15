@@ -1010,4 +1010,7 @@ export default {
 "Copy list": "リストをコピー",
 "List copied.": "リストをコピーしました。",
 "Copy this text:": "このテキストをコピーしてください：",
+"Expired ({0})": "期限切れ（{0}）",
+"Renew all": "すべて更新",
+"Expired ads renewed for 30 days.": "期限切れの募集を30日間更新しました。",
 };

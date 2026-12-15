@@ -1080,33 +1080,38 @@ async function wantedPage() {
   const post = form('sheet fields', (d) => run(() => api('/needs', d), 'Wanted ad posted.'),
     ...dimensionFields(), select('Flexible on size', 'tolerance', [['0', 'Exact size'], ['10', 'Up to 10% smaller'], ['25', 'Up to 25% smaller'], ['50', 'Up to 50% smaller']]), field('Note', 'note', { maxlength: 200 }), el('div', { class: 'wide' }, submit('Post wanted ad')));
   const postBox = el('details', { class: 'want-post' }, el('summary', {}, 'Post a wanted ad'), post);
+  const live = list.filter((n) => !n.expired), expired = list.filter((n) => n.expired);
+  const card = (n) => {
+    const own = n.user_id === state.me.id;
+    const picture = el('div', { class: 'art' }, art({ material: n.material }));
+    return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` }, picture,
+      el('h3', {}, needTitle(own ? null : n.owner, materialWord(n.material))),
+      el('p', { class: 'meta' }, el('bdi', { dir: 'ltr' }, size(n))),
+      n.tolerance > 0 && el('p', { class: 'meta' }, fill('Flexible on size: up to {0}% smaller', n.tolerance)),
+      el('p', { 'data-user': true, dir: 'auto' }, n.note),
+      own ? [
+        n.expired && el('p', { class: 'meta' }, 'Hidden from others after 30 days.'),
+        !n.expired && (() => { const left = Math.ceil((n.created + 30 * 864e5 - Date.now()) / 864e5);
+          return el('p', { class: left < 5 ? 'meta expiry soon' : 'meta expiry' }, left < 2 ? 'Expires in less than a day' : fill('Expires in {0} days', left)); })(),
+        el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
+        n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title))),
+        button('Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed for 30 days.'), 'line'),
+        textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
+      ] : [
+        (() => { const fits = n.matches.filter((m) => m.owner_id === state.me.id); return fits.length
+          ? [el('p', { class: 'meta' }, 'Your listings that fit:'), fits.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title)))]
+          : el('p', { class: 'meta' }, 'None of your listings fit this yet.'); })(),
+        linkButton('Offer mine', `#/offer/${n.id}`, 'ink'),
+        textButton('Report', () => reportDialog('need', n.id, n.user_id, n.owner)),
+      ]);
+    };
   return [
     heading('Wanted', 'Say what you need. We show which listings can be cut to fit.'),
     postBox,
-    list.length ? el('div', { class: 'grid' }, list.map((n) => {
-      const own = n.user_id === state.me.id;
-      const picture = el('div', { class: 'art' }, art({ material: n.material }));
-      return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` }, picture,
-        el('h3', {}, needTitle(own ? null : n.owner, materialWord(n.material))),
-        el('p', { class: 'meta' }, el('bdi', { dir: 'ltr' }, size(n))),
-        n.tolerance > 0 && el('p', { class: 'meta' }, fill('Flexible on size: up to {0}% smaller', n.tolerance)),
-        el('p', { 'data-user': true, dir: 'auto' }, n.note),
-        own ? [
-          n.expired && el('p', { class: 'meta' }, 'Hidden from others after 30 days.'),
-          !n.expired && (() => { const left = Math.ceil((n.created + 30 * 864e5 - Date.now()) / 864e5);
-            return el('p', { class: left < 5 ? 'meta expiry soon' : 'meta expiry' }, left < 2 ? 'Expires in less than a day' : fill('Expires in {0} days', left)); })(),
-          el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
-          n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title))),
-          button('Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed for 30 days.'), 'line'),
-          textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
-        ] : [
-          (() => { const fits = n.matches.filter((m) => m.owner_id === state.me.id); return fits.length
-            ? [el('p', { class: 'meta' }, 'Your listings that fit:'), fits.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title)))]
-            : el('p', { class: 'meta' }, 'None of your listings fit this yet.'); })(),
-          linkButton('Offer mine', `#/offer/${n.id}`, 'ink'),
-          textButton('Report', () => reportDialog('need', n.id, n.user_id, n.owner)),
-        ]);
-    })) : empty('No wanted ads yet', 'Nobody has asked for a material so far.',
+    list.length ? [live.length > 0 && el('div', { class: 'grid' }, live.map(card)), expired.length > 0 && el('details', { class: 'want-expired' },
+      el('summary', {}, fill('Expired ({0})', expired.length)),
+      button('Renew all', () => run(() => Promise.all(expired.map((n) => api(`/needs/${n.id}/renew`, {}))), 'Expired ads renewed for 30 days.'), 'line'),
+      el('div', { class: 'grid' }, expired.map(card)))] : empty('No wanted ads yet', 'Nobody has asked for a material so far.',
       button('Post the first one', () => { postBox.open = true; post.querySelector('[name=material]').focus(); }, 'line')),
   ];
 }

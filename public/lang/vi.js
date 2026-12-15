@@ -1009,4 +1009,7 @@ export default {
 "Copy list": "Sao chép danh sách",
 "List copied.": "Đã sao chép danh sách.",
 "Copy this text:": "Hãy sao chép đoạn này:",
+"Expired ({0})": "Đã hết hạn ({0})",
+"Renew all": "Gia hạn tất cả",
+"Expired ads renewed for 30 days.": "Đã gia hạn các tin cần tìm hết hạn thêm 30 ngày.",
 };

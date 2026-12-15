@@ -1009,4 +1009,7 @@ export default {
 "Copy list": "सूची कॉपी करें",
 "List copied.": "सूची कॉपी हो गई।",
 "Copy this text:": "यह टेक्स्ट कॉपी करें:",
+"Expired ({0})": "समाप्त ({0})",
+"Renew all": "सभी नवीनीकृत करें",
+"Expired ads renewed for 30 days.": "समाप्त विज्ञापन 30 दिनों के लिए नवीनीकृत किए गए।",
 };

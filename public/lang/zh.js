@@ -1010,4 +1010,7 @@ export default {
 "Copy list": "复制清单",
 "List copied.": "清单已复制。",
 "Copy this text:": "请复制这段文字：",
+"Expired ({0})": "已过期（{0}）",
+"Renew all": "全部续期",
+"Expired ads renewed for 30 days.": "已将过期的求购信息续期 30 天。",
 };

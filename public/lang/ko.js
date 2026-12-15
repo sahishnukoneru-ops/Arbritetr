@@ -1009,4 +1009,7 @@ export default {
 "Copy list": "목록 복사",
 "List copied.": "목록을 복사했어요.",
 "Copy this text:": "이 텍스트를 복사하세요:",
+"Expired ({0})": "만료됨 ({0})",
+"Renew all": "모두 갱신",
+"Expired ads renewed for 30 days.": "만료된 구함 글을 30일 갱신했습니다.",
 };

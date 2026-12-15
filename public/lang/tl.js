@@ -1010,4 +1010,7 @@ export default {
 "Copy list": "Kopyahin ang listahan",
 "List copied.": "Nakopya ang listahan.",
 "Copy this text:": "Kopyahin ang tekstong ito:",
+"Expired ({0})": "Nag-expire ({0})",
+"Renew all": "I-renew lahat",
+"Expired ads renewed for 30 days.": "Na-renew ang mga nag-expire na ad sa loob ng 30 araw.",
 };
