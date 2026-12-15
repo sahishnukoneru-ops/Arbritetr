@@ -4,7 +4,7 @@ Newest first.
 
 ## 2026-12-15
 - Full team run. Shipped: staggered Home card entrance, save-button press pop and trade stepper fill (public/motion.css, motion.js; reduced-motion safe, RTL fill from the right), Arabic meet-status name wrapped in bdi, "Sorted by" live region cleared on route change, stepper labels no longer auto-hyphenated (German "Angenom-men"). `npm test` 76/76, i18n check 0 problems on Node 22.23.5.
-- Researcher 1: 5 ideas (one web search, only general pages came back; one idea, Blocked list, was already built and dropped). Researcher 2: Chromium QA at 375px in en/ar/de, no console errors or overflow; reported 7 polish items, ideas added. Developer 1: motion (merged). Developer 3: viewer RTL swipe was already built; bdi and announcer fixes (merged). Developer 2: Recently viewed strip, see below if merged.
+- Researcher 1: 5 ideas (one web search, only general pages came back; one idea, Blocked list, was already built and dropped). Researcher 2: Chromium QA at 375px in en/ar/de, no console errors or overflow; reported 7 polish items, ideas added. Developer 1: motion (merged). Developer 3: viewer RTL swipe was already built; bdi and announcer fixes (merged). Developer 2: Recently viewed strip was already built on agent/next, so its patch was discarded.
 - Not verified: stagger, stepper fill and save pop were not seen animating; Arabic/German of new parts; real phone. Researcher 2 reported viewer arrows not mirrored in Arabic, but style.css already flips them (`[dir=rtl] .viewer-nav`), so I left it unchanged and did not re-check.
 
 ## 2026-12-12
