@@ -1210,3 +1210,87 @@ test('on my way / arrived is info only, parties only, accepted trades only', asy
   await riley(`/trades/${id}/received`, {});
   assert.equal((await sam(`/trades/${id}/status`, { status: 'arrived' })).status, 409);
 });
+
+// ---- bug check (bugcheck/cloud-1) ----
+
+test('signup: an email that never verified can sign up again and gets a fresh code (no permanent lockout)', async (t) => {
+  await start(t);
+  const post = async (path, body) => {
+    const res = await fetch(`${globalThis.__base}/api${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    return { status: res.status, data: await res.json() };
+  };
+  const form = { email: 'lost@example.test', password: 'first-pass!', firstName: 'Lo', lastInitial: 'S', dob: '2000-01-01' };
+  const first = await post('/signup', form);
+  assert.equal(first.status, 200);
+  // Five wrong guesses lock the first code.
+  for (let i = 0; i < 5; i++) await post('/verify', { email: form.email, code: '000000' });
+  assert.equal((await post('/verify', { email: form.email, code: first.data.devCode })).status, 400, 'locked out');
+  // Signing up again starts over.
+  const again = await post('/signup', { ...form, password: 'second-pass!' });
+  assert.equal(again.status, 200);
+  assert.equal((await post('/verify', { email: form.email, code: again.data.devCode })).status, 200);
+  assert.equal((await post('/login', { email: form.email, password: 'first-pass!' })).status, 401, 'old password no longer works');
+  assert.equal((await post('/login', { email: form.email, password: 'second-pass!' })).status, 200);
+  // A verified email is still taken.
+  assert.equal((await post('/signup', { ...form, password: 'third-pass!' })).status, 409);
+});
+
+test('backup restore: storage errors or a wrong secret refuse to start empty (so the good copy is not overwritten)', async (t) => {
+  const { createServer: makeHttp } = await import('node:http');
+  const { mkdtempSync, rmSync, existsSync, readdirSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { seal, backupConfig, restoreIfMissing } = await import('../lib/backup.js');
+  let mode = 'down';
+  const storage = makeHttp((req, res) => {
+    if (mode === 'down') res.writeHead(503).end('{"message":"unavailable"}');
+    else if (mode === 'sealed-with-other-secret' && req.url.endsWith('snapshot-a.bin')) res.writeHead(200).end(seal(Buffer.from('x'), 'some-other-secret'));
+    else res.writeHead(404).end('{}');
+  });
+  await new Promise((r) => storage.listen(0, '127.0.0.1', r));
+  const dir = mkdtempSync(join(tmpdir(), 'swapyard-test-'));
+  t.after(() => { storage.close(); rmSync(dir, { recursive: true, force: true }); });
+  const cfg = backupConfig({ SUPABASE_URL: `http://127.0.0.1:${storage.address().port}`, SUPABASE_SERVICE_KEY: 'service-key-secret', BACKUP_SECRET: 'a-test-secret' });
+  const file = join(dir, 'market.db');
+  const logs = [];
+  const opts = { retries: 2, retryMs: 0 };
+  for (const m of ['down', 'sealed-with-other-secret']) {
+    mode = m;
+    await assert.rejects(restoreIfMissing(file, cfg, (x) => logs.push(x), opts), /Not starting with an empty database/, m);
+    assert.ok(!existsSync(file), 'no empty database is created');
+  }
+  assert.ok(!logs.join('\n').includes('service-key-secret') && !logs.join('\n').includes('a-test-secret'), 'secrets never logged');
+  // Really nothing saved: starting empty is fine.
+  mode = 'empty';
+  assert.equal(await restoreIfMissing(file, cfg, () => {}, opts), false);
+  assert.deepEqual(readdirSync(dir), [], 'no temp files left behind');
+});
+
+test('every plain server error message has a translation key', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const keys = new Set(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')));
+  const missing = [];
+  for (const f of readdirSync(new URL('../lib/', import.meta.url)).filter((n) => n.endsWith('.js'))) {
+    const source = readFileSync(new URL(`../lib/${f}`, import.meta.url), 'utf8');
+    for (const m of source.matchAll(/fail\(\s*'((?:\\.|[^'\\])*)'/g)) {
+      const message = m[1].replaceAll("\\'", "'");
+      if (!keys.has(message)) missing.push(`${f}: ${message}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('static page text in index.html (skip link) has a translation key', async () => {
+  const { readFileSync } = await import('node:fs');
+  const keys = new Set(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')));
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const skip = />([^<]+)<\/a>/.exec(/<a class="skip"[^>]*>[^<]*<\/a>/.exec(html)[0])[1];
+  assert.ok(keys.has(skip), `missing key: ${skip}`);
+});
+
+test('item page: the owner line wraps long unbroken text (no sideways scrolling on phones)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../public/style.css', import.meta.url), 'utf8');
+  const rule = /^\.trader \{[^}]*\}/m.exec(css)?.[0] ?? '';
+  assert.match(rule, /overflow-wrap:\s*anywhere/);
+});

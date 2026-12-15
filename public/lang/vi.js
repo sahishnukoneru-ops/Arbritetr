@@ -980,4 +980,6 @@ export default {
 "Heavy item": "Món đồ nặng",
 "Fits in a car": "Vừa trong xe hơi",
 "Can we meet at {0}?": "Mình gặp nhau ở {0} được không?",
+"That trader is not available.": "Người giao dịch này không khả dụng.",
+"Skip to content": "Chuyển đến nội dung",
 };

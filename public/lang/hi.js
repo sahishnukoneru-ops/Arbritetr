@@ -980,4 +980,6 @@ export default {
 "Heavy item": "भारी सामान",
 "Fits in a car": "कार में आ जाता है",
 "Can we meet at {0}?": "क्या हम {0} पर मिल सकते हैं?",
+"That trader is not available.": "यह ट्रेडर उपलब्ध नहीं है।",
+"Skip to content": "सामग्री पर जाएँ",
 };

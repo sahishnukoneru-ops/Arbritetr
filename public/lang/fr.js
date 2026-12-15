@@ -981,4 +981,6 @@ export default {
 "Heavy item": "Objet lourd",
 "Fits in a car": "Tient dans une voiture",
 "Can we meet at {0}?": "On peut se retrouver à {0} ?",
+"That trader is not available.": "Ce membre n'est pas disponible.",
+"Skip to content": "Aller au contenu",
 };

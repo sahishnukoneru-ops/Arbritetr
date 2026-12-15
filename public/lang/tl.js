@@ -981,4 +981,6 @@ export default {
 "Heavy item": "Mabigat na gamit",
 "Fits in a car": "Kasya sa kotse",
 "Can we meet at {0}?": "Pwede ba tayong magkita sa {0}?",
+"That trader is not available.": "Hindi available ang trader na ito.",
+"Skip to content": "Lumaktaw sa nilalaman",
 };

@@ -981,4 +981,6 @@ export default {
 "Heavy item": "重い品物",
 "Fits in a car": "車に載ります",
 "Can we meet at {0}?": "{0}で会えますか?",
+"That trader is not available.": "このトレーダーは利用できません。",
+"Skip to content": "コンテンツへスキップ",
 };

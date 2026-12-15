@@ -982,4 +982,6 @@ export default {
 "Heavy item": "Тяжёлый предмет",
 "Fits in a car": "Поместится в машину",
 "Can we meet at {0}?": "Можем встретиться: {0}?",
+"That trader is not available.": "Этот пользователь недоступен.",
+"Skip to content": "Перейти к содержимому",
 };

@@ -981,4 +981,6 @@ export default {
 "Heavy item": "物品较重",
 "Fits in a car": "可放进小汽车",
 "Can we meet at {0}?": "我们可以在{0}见面吗?",
+"That trader is not available.": "该交易者不可用。",
+"Skip to content": "跳到内容",
 };

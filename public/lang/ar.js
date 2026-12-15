@@ -981,4 +981,6 @@ export default {
 "Heavy item": "غرض ثقيل",
 "Fits in a car": "يتسع في سيارة",
 "Can we meet at {0}?": "هل يمكننا اللقاء عند {0}؟",
+"That trader is not available.": "هذا المتداول غير متاح.",
+"Skip to content": "تخطَّ إلى المحتوى",
 };

@@ -980,4 +980,6 @@ export default {
 "Heavy item": "무거운 물건",
 "Fits in a car": "승용차에 들어갑니다",
 "Can we meet at {0}?": "{0}에서 만날 수 있을까요?",
+"That trader is not available.": "이 거래자는 이용할 수 없습니다.",
+"Skip to content": "본문으로 건너뛰기",
 };
