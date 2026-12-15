@@ -459,6 +459,10 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 
 .art.big.zoomable { cursor: zoom-in; }
 .viewer { border: 0; padding: 0; background: #000; color: #fff; width: 100vw; height: 100dvh; max-width: none; max-height: none; }
+.viewer { touch-action: pan-y; }
+.viewer img.slide { animation: viewer-slide .22s ease-out; }
+@keyframes viewer-slide { from { opacity: 0; transform: translateX(var(--slide-from, 0)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .viewer img.slide { animation: none; } }
 .viewer::backdrop { background: #000; }
 .viewer img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .viewer button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }

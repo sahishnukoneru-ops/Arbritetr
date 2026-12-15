@@ -653,7 +653,7 @@ async function itemPage(id) {
   let shown = 0;
   // Tap or press Enter on the big photo to see it full screen. Arrows and Escape work too.
   const viewer = () => {
-    let at = shown;
+    let at = shown, swiped = false;
     const img = el('img', { alt: item.title });
     const count = el('p', { class: 'viewer-count', 'aria-live': 'polite' });
     const draw = () => {
@@ -661,14 +661,32 @@ async function itemPage(id) {
       count.hidden = all.length < 2;
       count.textContent = translate('Photo {0} of {1}').replace('{0}', at + 1).replace('{1}', all.length);
     };
-    const move = (d) => { at = (at + d + all.length) % all.length; draw(); };
+    const isRtl = () => document.dir === 'rtl' || getComputedStyle(dialog).direction === 'rtl';
+    const move = (d) => {
+      at = (at + d + all.length) % all.length; draw();
+      // Slide in from the side the next photo "lives" on; the CSS turns this off for reduced motion.
+      img.style.setProperty('--slide-from', `${d * (isRtl() ? -1 : 1) * 40}px`);
+      img.classList.remove('slide'); void img.offsetWidth; img.classList.add('slide');
+    };
     const prev = el('button', { type: 'button', class: 'viewer-nav prev', 'aria-label': translate('Previous photo'), onclick: () => move(-1) }, '\u2039');
     const next = el('button', { type: 'button', class: 'viewer-nav next', 'aria-label': translate('Next photo'), onclick: () => move(1) }, '\u203A');
     const dialog = el('dialog', { class: 'viewer', 'aria-label': translate('Photo viewer') },
       el('button', { type: 'button', class: 'viewer-close', 'aria-label': translate('Close'), onclick: () => dialog.close() }, '\u00D7'),
       prev, img, next, count);
-    dialog.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && all.length > 1) move(document.dir === 'rtl' || getComputedStyle(dialog).direction === 'rtl' ? -d : d); });
-    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && all.length > 1) move(isRtl() ? -d : d); });
+    // Swipe: finger moving left shows the next photo (right in RTL).
+    let start = null;
+    dialog.addEventListener('pointerdown', (e) => { start = e.isPrimary && !e.target.closest('button') ? { x: e.clientX, y: e.clientY } : null; });
+    dialog.addEventListener('pointercancel', () => { start = null; });
+    dialog.addEventListener('pointerup', (e) => {
+      if (!start || all.length < 2) { start = null; return; }
+      const dx = e.clientX - start.x, dy = e.clientY - start.y; start = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      e.preventDefault();
+      swiped = true; setTimeout(() => { swiped = false; }, 0);
+      move((dx < 0 ? 1 : -1) * (isRtl() ? -1 : 1));
+    });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog && !swiped) dialog.close(); });
     dialog.addEventListener('close', () => { dialog.remove(); picture.focus(); });
     document.body.append(dialog);
     draw();
