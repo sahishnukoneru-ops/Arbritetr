@@ -1183,6 +1183,7 @@ async function tradeRow(t) {
       el('div', {}, el('p', { class: 'meta' }, 'You get'), side(proposer ? t.wantTitle : t.giveTitle, proposer ? t.wantLook : t.giveLook, -net))),
     el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { class: 'row' }, textButton('Share trade status', () => shareTrade(t, proposer, net))),
+    ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { id: 'share-box' }),
     t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
     mineTurn && el('div', { class: 'row' }, button('Accept', () => act('accept', 'Accepted. Items are locked.'), 'main'),
       !t.wish_id && linkButton('Counter', `#/counter/${t.id}`, 'line'), button('Decline', () => act('decline'), 'line')),
@@ -1227,8 +1228,14 @@ async function shareTrade(t, proposer, net) {
     toast('Trade status copied.');
     announce(translate('Trade status copied.'));
   } catch {
-    linkToast = `${translate('Copy this trade status:').trim()} ${line}`;
-    toast(linkToast);
+    // No clipboard access: show the line in a read-only box the trader can select and copy by hand.
+    const box = $('share-box');
+    if (!box) { linkToast = `${translate('Copy this trade status:').trim()} ${line}`; toast(linkToast); return; }
+    const field = el('textarea', { class: 'share-text', readonly: true, rows: 3, 'aria-label': translate('Copy this trade status:') }, line);
+    field.value = line;
+    box.replaceChildren(el('label', { class: 'note' }, translate('Copy this trade status:'), field));
+    field.focus();
+    field.select();
   }
 }
 
