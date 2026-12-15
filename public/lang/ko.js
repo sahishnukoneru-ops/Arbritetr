@@ -973,4 +973,5 @@ export default {
 "Could you send another photo of the item?": "물건 사진을 한 장 더 보내 주실 수 있나요?",
 "What time suits you?": "몇 시가 편하세요?",
 "Quick messages": "빠른 메시지",
+"Never pay a deposit or advance to hold an item. Check it at the public spot first.": "물건을 잡아두기 위한 보증금이나 선결제는 절대 하지 마세요. 먼저 공공장소에서 물건을 확인하세요.",
 };

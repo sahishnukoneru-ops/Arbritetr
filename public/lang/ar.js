@@ -974,4 +974,5 @@ export default {
 "Could you send another photo of the item?": "هل يمكنك إرسال صورة أخرى للغرض؟",
 "What time suits you?": "ما الوقت المناسب لك؟",
 "Quick messages": "رسائل سريعة",
+"Never pay a deposit or advance to hold an item. Check it at the public spot first.": "لا تدفع أبدًا عربونًا أو دفعة مقدمة لحجز غرض. افحصه أولًا في المكان العام.",
 };

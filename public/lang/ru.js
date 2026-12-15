@@ -975,4 +975,5 @@ export default {
 "Could you send another photo of the item?": "Можете прислать ещё одно фото вещи?",
 "What time suits you?": "Какое время вам подходит?",
 "Quick messages": "Быстрые сообщения",
+"Never pay a deposit or advance to hold an item. Check it at the public spot first.": "Никогда не вносите залог или предоплату, чтобы удержать вещь. Сначала осмотрите её в общественном месте.",
 };

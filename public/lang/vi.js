@@ -973,4 +973,5 @@ export default {
 "Could you send another photo of the item?": "Bạn có thể gửi thêm một ảnh của món đồ không?",
 "What time suits you?": "Bạn tiện giờ nào?",
 "Quick messages": "Tin nhắn nhanh",
+"Never pay a deposit or advance to hold an item. Check it at the public spot first.": "Đừng bao giờ trả tiền đặt cọc hay trả trước để giữ món đồ. Hãy kiểm tra món đồ ở nơi công cộng trước.",
 };

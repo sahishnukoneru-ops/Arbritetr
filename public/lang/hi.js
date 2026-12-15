@@ -973,4 +973,5 @@ export default {
 "Could you send another photo of the item?": "क्या आप सामान की एक और फ़ोटो भेज सकते हैं?",
 "What time suits you?": "आपके लिए कौन सा समय ठीक रहेगा?",
 "Quick messages": "त्वरित संदेश",
+"Never pay a deposit or advance to hold an item. Check it at the public spot first.": "किसी चीज़ को रोके रखने के लिए कभी जमा राशि या अग्रिम भुगतान न करें। पहले सार्वजनिक जगह पर चीज़ को जाँचें।",
 };

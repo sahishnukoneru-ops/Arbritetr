@@ -974,4 +974,5 @@ export default {
 "Could you send another photo of the item?": "Puwede ka bang magpadala ng isa pang larawan ng item?",
 "What time suits you?": "Anong oras ang bagay sa iyo?",
 "Quick messages": "Mabilis na mensahe",
+"Never pay a deposit or advance to hold an item. Check it at the public spot first.": "Huwag magbayad ng deposito o paunang bayad para ireserba ang item. Suriin muna ito sa pampublikong lugar.",
 };

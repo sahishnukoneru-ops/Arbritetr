@@ -974,4 +974,5 @@ export default {
 "Could you send another photo of the item?": "可以再发一张物品的照片吗？",
 "What time suits you?": "你什么时间方便？",
 "Quick messages": "快捷消息",
+"Never pay a deposit or advance to hold an item. Check it at the public spot first.": "切勿为保留物品支付订金或预付款。请先在公共地点查看物品。",
 };

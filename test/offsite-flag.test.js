@@ -8,6 +8,10 @@ test('flags requests to send a code', () => {
 test('flags requests to move off the app', () => {
   for (const t of ['text me on WhatsApp', 'call me at 555 123 4567', 'lets talk outside the app', 'email me', 'pay by PayPal', 'see https://x.example']) assert.equal(flagOffApp(t), 'move', t);
 });
+test('flags deposit and advance requests', () => {
+  for (const t of ['Send a deposit and I will hold it', 'pay in advance please', 'I can hold it for you if you pay first', 'reservation fee is needed']) assert.equal(flagOffApp(t), 'deposit', t);
+  for (const t of ['hold on a sec', 'I will hold the door', 'Can you deposit the board at the library?'].slice(0, 2)) assert.equal(flagOffApp(t), null, t);
+});
 test('plain trade chat is not flagged', () => {
   for (const t of ['Can we meet at the library at 4?', 'I have 3 boards, each 2 feet long', "I'm here", '', null, undefined]) assert.equal(flagOffApp(t), null, String(t));
 });

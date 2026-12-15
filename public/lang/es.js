@@ -973,4 +973,5 @@ export default {
 "Could you send another photo of the item?": "¿Puedes enviar otra foto del artículo?",
 "What time suits you?": "¿Qué hora te viene bien?",
 "Quick messages": "Mensajes rápidos",
+"Never pay a deposit or advance to hold an item. Check it at the public spot first.": "Nunca pagues un depósito ni un adelanto para reservar un artículo. Revísalo primero en el lugar público.",
 };

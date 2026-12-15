@@ -1112,7 +1112,7 @@ async function counterPage(tradeId) {
 const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here", 'Could you send another photo of the item?'];
 // Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
 const offSite = (text) => flagOffApp(text) !== null;
-const FLAG_NOTE = { code: 'Never share a verification code or PIN with anyone, even a trade partner.', move: 'This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.' };
+const FLAG_NOTE = { code: 'Never share a verification code or PIN with anyone, even a trade partner.', deposit: 'Never pay a deposit or advance to hold an item. Check it at the public spot first.', move: 'This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.' };
 const OFFSITE_NOTE = 'Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.';
 
 // Gentle hint only: never blocks sending. Finds a clock time such as "6am", "9:30 pm" or "21:15" before 7am or after 8pm.

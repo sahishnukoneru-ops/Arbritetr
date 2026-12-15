@@ -974,4 +974,5 @@ export default {
 "Could you send another photo of the item?": "別の写真を送ってもらえますか？",
 "What time suits you?": "何時なら都合がいいですか？",
 "Quick messages": "クイックメッセージ",
+"Never pay a deposit or advance to hold an item. Check it at the public spot first.": "品物を取り置くための手付金や前払いは絶対に払わないでください。まず公共の場所で品物を確認しましょう。",
 };

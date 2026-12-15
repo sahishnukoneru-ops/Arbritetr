@@ -3,10 +3,13 @@
 const CODE = /(\b(verification|security|login|sms|one[- ]?time|otp|confirmation)\s+(code|pin|passcode)\b|\b(send|give|tell|share|read)\b[^.!?\n]{0,25}\b(code|pin|otp|passcode|password)\b|\b\d{4,8}[- ]?digit\s+(code|pin)\b|\bcode\s+(you|that you)\s+(got|get|received|receive)\b)/i;
 const MOVE = /(\+?\d[\d\s().-]{7,}\d|https?:\/\/|www\.|\b[\w-]+\.(com|net|org|io|me|ly)\b|whats\s?app|telegram|signal\s+me|snap\s?chat|instagram|\binsta\b|messenger|\bwechat\b|\bviber\b|\bkik\b|\bdiscord\b|paypal|venmo|cash\s?app|zelle|\b(text|call|dm|email|message|contact)\s+me\b|\b(outside|off)\s+(of\s+)?(the\s+)?(app|swapyard|here)\b|\bmove\s+(this|the chat|our chat|to)\b[^.!?\n]{0,20}\b(chat|talk|text|app)\b)/i;
 
-// Returns 'code', 'move' or null.
+const DEPOSIT = /\b(deposit|down\s?payment|advance\s+(payment|fee)|pay\s+(in\s+)?advance|pay\s+(me\s+)?(first|up\s?front)|upfront|reservation\s+fee|(hold|reserve|save)\s+(it|this|that|the\s+(item|board|piece))\s+for\s+you|to\s+(hold|reserve)\s+(it|this|that|the\s+item))\b/i;
+
+// Returns 'code', 'deposit', 'move' or null.
 export function flagOffApp(text) {
   const s = String(text ?? '');
   if (CODE.test(s)) return 'code';
+  if (DEPOSIT.test(s)) return 'deposit';
   if (MOVE.test(s)) return 'move';
   return null;
 }
