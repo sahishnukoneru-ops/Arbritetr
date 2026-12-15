@@ -3,7 +3,7 @@
 Newest first.
 
 ## 2026-12-15 (run 16, full team)
-- Researcher 1: 5 ideas from 3 web searches (Craigslist, Freecycle/Buy Nothing, OLX/Facebook/eBay; search snippets only, no pages opened). Researcher 2 (Chromium QA): see below if it reported.
+- Researcher 1: 5 ideas from 3 web searches (Craigslist, Freecycle/Buy Nothing, OLX/Facebook/eBay; search snippets only, no pages opened). Researcher 2 (Chromium QA, 375px en/ar/de, signed in): no sideways scroll or console errors on 7 pages; condition hint, German expiry and follow-through lines fine; undo countdown and Arabic expiry line not seen; 4 ideas added (one is a German wording nit).
 - Developer 1: item page listed-age line and report presets. Developer 2: Home condition chips (Recent searches was already built). Developer 3: Copy meeting spot and Who brings what (one line added in lib/trades.js). Developers' patches applied 3-way; i18n files conflicted by appending, kept both (keys.json rebuilt).
 - Lead: `npm test` 79/79, i18n check 1010 keys 0 problems on Node 22.23.5. Not verified: see TASKS.md Done; machine translations unreviewed.
 

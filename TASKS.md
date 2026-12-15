@@ -191,6 +191,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Meeting spot chips: type tag (Police station lobby, Library, Cafe) and "Best for evening" hint (public/app.js SPOTS, 12 languages). Pick the safest spot at a glance.
 - Accepted trade: "Cancel in good time" button until 2 hours before the meet, sends a preset chat line, returns held credits, not counted as a no-show (public/app.js tradesPage, lib/trades.js, test). Polite early exits beat no-shows.
 
+- Undo-accept button: also show the clock time the window closes (public/app.js undoAcceptButton). Traders see exactly when it ends.
+- Login: replace "Too many attempts" with "Try again in N minutes" from the server's retry time (server.js, public/app.js signin). Shared school Wi-Fi users know to wait.
+- Item page: "Owner last active N days ago" note beside the offer button when over 7 days (public/app.js itemPage). Avoids offers to quiet traders.
+- Wording: German "Condition guide" is "Zustandsführer"; "Zustandsratgeber" reads better (public/lang/de.js, i18n/keys.json). Needs a native speaker.
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
