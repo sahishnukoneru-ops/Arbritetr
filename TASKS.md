@@ -171,6 +171,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Home search with zero results: "Nothing yet for [search]" with a one-tap "Post a wanted ad" pre-filled with the search words and a "Clear filters" link (public/app.js home, wantedPage). Turns a dead end into a request.
 - Home: "Recently swapped" strip of up to 6 completed trades showing item title, category and month only, no names, hidden when none (lib/market.js, public/app.js home). Real proof that swaps happen.
 - Home: "Best match for me" sort ranking open listings by overlap with the viewer's own wanted ads, using `matches`/`fits()` (lib/market.js, public/app.js home). Likely swaps first.
+- Bug (QA run 12, German at 375px): trade step label "Angenommen" breaks mid-word as "Angenomm / en" (public/style.css step bar labels); German "Can we meet at {0}?" reads "bei Eingang der Stadtbibliothek", ungrammatical, use a case-free phrase like "Treffpunkt-Vorschlag: {0}" (public/lang/de.js, check ru, hi, ja). German header/bottom nav clips with no scroll hint (maybe an edge fade).
+- Trade card step bar: current step as a filled pill with a ~200ms slide-in, labels that never break mid-word, own scroll-snap strip on narrow phones (public/app.js tradesPage, style.css, motion.css). Readable in German and Russian.
+- Meeting-spot chips: one scroll-snapping row with a "Pick one, then edit" hint, tapped chip stays highlighted (public/app.js chatBox, style.css). The 5 stacked chips push the message box far down on a phone.
+- Photo viewer: rubber-band bounce at the first and last photo instead of wrapping, dot indicators that flip in RTL (public/app.js viewer, style.css, motion.css). Wrap-around in Arabic confused the tester.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.

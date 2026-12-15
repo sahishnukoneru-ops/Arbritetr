@@ -286,7 +286,7 @@ Newest first.
 ## 2026-12-15 (run 12)
 - Lead: lock was free; merged nothing new from main (already up to date); `npm test` 76/76 before, 77/77 after. Developers worked in worktrees cut from older main, so I applied their patches with 3-way merge, resolved conflicts by hand (decline route kept next to the existing withdraw route; `typed()` now returns bdi) and merged their i18n keys with a script. i18n check passes in 12 languages.
 - Researcher 1: proposed 5 ideas (added to Ideas). It had no web search tool, so ideas come from general knowledge, not fresh browsing.
-- Researcher 2: browser bug check at 375px (English, Arabic, German); report not received when this entry was written, nothing added from it.
+- Researcher 2: headless Chromium QA at 375px in English, Arabic and German (signed in as a demo user): no console errors, no sideways scroll, swipe and save heart work. Found German step label breaking mid-word, an ungrammatical German meeting-spot sentence and the still-open Arabic viewer arrow glyphs; these and 3 ideas went into Ideas. Not checked: real phone, reduced motion, Nearest sort, other languages. Report arrived after the push; recorded in a follow-up commit.
 - Developer 1: decline with a reason (lib/trades.js, lib/db.js, lib/app.js, tradesPage). Not rendered in a browser.
 - Developer 2: wanted ad expiry and renew (lib/market.js, lib/matching.js, wantedPage). Not rendered in a browser; /matches with an expired ad is not tested.
 - Developer 3: Back to top button and Arabic name isolates (public/i18n.js, app.js, css). Checked in headless Chromium for the button; visual look not inspected.
