@@ -1294,3 +1294,13 @@ test('item page: the owner line wraps long unbroken text (no sideways scrolling 
   const rule = /^\.trader \{[^}]*\}/m.exec(css)?.[0] ?? '';
   assert.match(rule, /overflow-wrap:\s*anywhere/);
 });
+
+test('the server-written no-show chat note is translatable (the page must not mark it as typed text)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const server = readFileSync(new URL('../lib/trades.js', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  const note = /'(No-show reported\.[^']*)'/.exec(server)[1];
+  assert.ok(page.includes(`NO_SHOW_NOTE = '${note}'`), 'page and server use the same sentence');
+  assert.ok(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')).includes(note));
+  assert.match(page, /'data-user': system \? null : true/);
+});

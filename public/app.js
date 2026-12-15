@@ -299,6 +299,7 @@ const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-la
 /* ---------- home ---------- */
 
 const SIZE_KEYS = ['length', 'width', 'thickness'];
+const NO_SHOW_NOTE = 'No-show reported. This trade was cancelled and held credits went back to their owners.';
 
 // Industries and their items, loaded once.
 let industries = null;
@@ -1191,7 +1192,9 @@ async function chatBox(t) {
       ? list.flatMap((m) => {
         const mine = m.sender_id === state.me.id;
         const flag = mine ? null : flagOffApp(m.body);
-        return [el('p', { class: mine ? 'mine' : 'theirs', 'data-user': true, dir: 'auto' }, m.body), flag && el('p', { class: 'note chat-flag', role: 'note' }, FLAG_NOTE[flag])];
+        // The no-show note is written by the server, not typed by a person, so it can be translated.
+        const system = m.body === NO_SHOW_NOTE;
+        return [el('p', { class: mine ? 'mine' : 'theirs', 'data-user': system ? null : true, dir: 'auto' }, m.body), flag && el('p', { class: 'note chat-flag', role: 'note' }, FLAG_NOTE[flag])];
       })
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
     t.status === 'accepted' && el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),
