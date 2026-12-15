@@ -974,5 +974,9 @@ export default {
 "What time suits you?": "Bạn tiện giờ nào?",
 "Quick messages": "Tin nhắn nhanh",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "Đừng bao giờ trả tiền đặt cọc hay trả trước để giữ món đồ. Hãy kiểm tra món đồ ở nơi công cộng trước.",
-"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "Đây là một yêu cầu bất thường. Hãy gặp ở nơi công cộng và dùng Báo cáo nếu có điều gì không ổn."
+"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "Đây là một yêu cầu bất thường. Hãy gặp ở nơi công cộng và dùng Báo cáo nếu có điều gì không ổn.",
+"Add a pickup note:": "Thêm ghi chú nhận hàng:",
+"Bring a bag": "Mang theo túi",
+"Heavy item": "Món đồ nặng",
+"Fits in a car": "Vừa trong xe hơi",
 };

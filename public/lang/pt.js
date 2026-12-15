@@ -974,5 +974,9 @@ export default {
 "What time suits you?": "Que horas ficam bem para você?",
 "Quick messages": "Mensagens rápidas",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "Nunca pague sinal ou adiantamento para reservar um item. Confira-o primeiro no local público.",
-"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "Este pedido é incomum. Encontrem-se num local público e use Denunciar se algo parecer errado."
+"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "Este pedido é incomum. Encontrem-se num local público e use Denunciar se algo parecer errado.",
+"Add a pickup note:": "Adicione uma nota de retirada:",
+"Bring a bag": "Traga uma sacola",
+"Heavy item": "Item pesado",
+"Fits in a car": "Cabe em um carro",
 };

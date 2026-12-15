@@ -906,6 +906,21 @@ function restoreDraft(f) {
   } catch { /* ignore a bad draft */ }
 }
 
+// One-tap pickup notes that append to the description, which shows on the item page.
+const PICKUP_NOTES = ['Bring a bag', 'Heavy item', 'Fits in a car'];
+function pickupChips() {
+  return el('div', { class: 'row presets wide' }, el('span', { class: 'meta' }, 'Add a pickup note:'),
+    PICKUP_NOTES.map((n) => button(n, (e) => {
+      const box = e.target.closest('form')?.querySelector('[name=description]');
+      if (!box) return;
+      const text = translate(n);
+      if (box.value.includes(text)) return;
+      const next = box.value.trim() ? `${box.value.trim().replace(/[.!?。]$/, '')}. ${text}.` : `${text}.`;
+      if (next.length > (box.maxLength > 0 ? box.maxLength : 400)) return;
+      box.value = next;
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    }, 'line')));
+}
 async function sellPage() {
   if (!state.me) return needSignIn();
   const uploader = photoUploader();
@@ -975,6 +990,7 @@ async function sellPage() {
         width, thickness,
         choices('Condition', 'condition', [['new', 'New'], ['good', 'Good'], ['used', 'Used']], 'good'),
         area('Description', 'description', { maxlength: 400 }),
+        pickupChips(),
         select('Wanted material (for matching)', 'wantsMaterial', [['', 'Open to offers'], ...materialOptions()]),
         field(units() === 'metric' ? 'Estimated weight (kg)' : 'Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),

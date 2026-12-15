@@ -975,5 +975,9 @@ export default {
 "What time suits you?": "Anong oras ang bagay sa iyo?",
 "Quick messages": "Mabilis na mensahe",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "Huwag magbayad ng deposito o paunang bayad para ireserba ang item. Suriin muna ito sa pampublikong lugar.",
-"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "Hindi karaniwan ang hiling na ito. Magkita na lang sa pampublikong lugar, at gamitin ang Report kung may kakaiba."
+"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "Hindi karaniwan ang hiling na ito. Magkita na lang sa pampublikong lugar, at gamitin ang Report kung may kakaiba.",
+"Add a pickup note:": "Magdagdag ng tala sa pagkuha:",
+"Bring a bag": "Magdala ng bag",
+"Heavy item": "Mabigat na gamit",
+"Fits in a car": "Kasya sa kotse",
 };

@@ -974,5 +974,9 @@ export default {
 "What time suits you?": "आपके लिए कौन सा समय ठीक रहेगा?",
 "Quick messages": "त्वरित संदेश",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "किसी चीज़ को रोके रखने के लिए कभी जमा राशि या अग्रिम भुगतान न करें। पहले सार्वजनिक जगह पर चीज़ को जाँचें।",
-"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "यह एक असामान्य अनुरोध है। इसके बजाय किसी सार्वजनिक जगह पर मिलें, और कुछ गलत लगे तो रिपोर्ट करें।"
+"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "यह एक असामान्य अनुरोध है। इसके बजाय किसी सार्वजनिक जगह पर मिलें, और कुछ गलत लगे तो रिपोर्ट करें।",
+"Add a pickup note:": "लेने का नोट जोड़ें:",
+"Bring a bag": "थैला साथ लाएँ",
+"Heavy item": "भारी सामान",
+"Fits in a car": "कार में आ जाता है",
 };

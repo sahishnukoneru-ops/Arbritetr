@@ -976,5 +976,9 @@ export default {
 "What time suits you?": "Какое время вам подходит?",
 "Quick messages": "Быстрые сообщения",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "Никогда не вносите залог или предоплату, чтобы удержать вещь. Сначала осмотрите её в общественном месте.",
-"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "Это необычная просьба. Лучше встретиться в общественном месте, а если что-то настораживает, нажмите «Пожаловаться»."
+"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "Это необычная просьба. Лучше встретиться в общественном месте, а если что-то настораживает, нажмите «Пожаловаться».",
+"Add a pickup note:": "Добавьте заметку о самовывозе:",
+"Bring a bag": "Возьмите сумку",
+"Heavy item": "Тяжёлый предмет",
+"Fits in a car": "Поместится в машину",
 };
