@@ -974,4 +974,5 @@ export default {
 "What time suits you?": "¿Qué hora te viene bien?",
 "Quick messages": "Mensajes rápidos",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "Nunca pagues un depósito ni un adelanto para reservar un artículo. Revísalo primero en el lugar público.",
+"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "Es una petición poco habitual. Mejor queden en un lugar público y usa Denunciar si algo no te parece bien."
 };

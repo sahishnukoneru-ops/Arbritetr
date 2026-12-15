@@ -12,6 +12,17 @@ test('flags deposit and advance requests', () => {
   for (const t of ['Send a deposit and I will hold it', 'pay in advance please', 'I can hold it for you if you pay first', 'reservation fee is needed']) assert.equal(flagOffApp(t), 'deposit', t);
   for (const t of ['hold on a sec', 'I will hold the door', 'Can you deposit the board at the library?'].slice(0, 2)) assert.equal(flagOffApp(t), null, t);
 });
+test('flags a meetup at a home or private place', () => {
+  for (const t of ['Come to my house at 5', 'Can you swing by my apartment?', 'We can meet at my place', 'my car is parked behind the shop, get in my car', 'Pickup at my garage is fine', 'come over to my place']) assert.equal(flagOffApp(t), 'private', t);
+  for (const t of ['Can we meet at the library?', 'I love my car but it is too small for the boards', 'Meet at the school front office', 'This is my home town']) assert.equal(flagOffApp(t), null, t);
+  assert.equal(flagOffApp('text me on WhatsApp, come to my house'), 'move');
+});
+test('the private-place note has a translation in every language', async () => {
+  const { readFileSync } = await import('node:fs');
+  const k = 'This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.';
+  assert.match(readFileSync(new URL('../public/app.js', import.meta.url), 'utf8'), /private: 'This is an unusual request/);
+  assert.ok(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')).includes(k));
+});
 test('plain trade chat is not flagged', () => {
   for (const t of ['Can we meet at the library at 4?', 'I have 3 boards, each 2 feet long', "I'm here", '', null, undefined]) assert.equal(flagOffApp(t), null, String(t));
 });
