@@ -1265,7 +1265,7 @@ async function shareTrade(t, proposer, net) {
     // No clipboard access: show the line in a read-only box the trader can select and copy by hand.
     const box = $('share-box');
     if (!box) { linkToast = `${translate('Copy this trade status:').trim()} ${line}`; toast(linkToast); return; }
-    const field = el('textarea', { class: 'share-text', readonly: true, rows: 3, 'aria-label': translate('Copy this trade status:') }, line);
+    const field = el('textarea', { class: 'share-text', readonly: true, rows: 5, dir: 'auto', 'aria-label': translate('Copy this trade status:') }, line);
     field.value = line;
     box.replaceChildren(el('label', { class: 'note' }, translate('Copy this trade status:'), field));
     field.focus();

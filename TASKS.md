@@ -10,6 +10,16 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Offer page: "Looking for" chips (short preset list of material categories) on trader profile and sell page, used to rank "Items you could swap" (public/app.js, lib/market.js). Hints what a partner might accept without free text or money.
+- Trade card: "Confirm the handoff" checklist with 3 tickable preset lines saved per trade and shown to both sides before Met (public/app.js tradesPage, lib/trades.js). Spots "not as described" before the swap.
+- Home: "Newly listed" digest counting open listings since last visit, jump to Newest sort, localStorage with try/catch (public/app.js home). Orients repeat visitors.
+- Motion: staggered card entrance on first Home render (~40ms, first 8 cards), plain fade under reduced motion (public/motion.js, public/motion.css).
+- Motion: save-heart press pop and trade-step stepper fill easing, instant under reduced motion, RTL-aware (public/style.css, public/motion.css).
+- Item page: "Compare with my listing" sheet showing size, condition, credits side by side (public/app.js itemPage). Credits only.
+- Mark a listing "Reserved for 24h" with a tag that stops duplicate offers (public/app.js, lib/market.js).
+- Home: "Recently viewed" strip from localStorage, per viewer (public/app.js home).
+- Offer note: short 140-char note on an offer with the off-app flag hint (public/app.js, lib/trades.js).
+- Bug: Arabic status line "Riley C. في الطريق." reads oddly; wrap the name in bdi (public/app.js meet-status note). Bug: "Sorted by..." live region still read after route change (public/app.js).
 - Seller "Saved pickup details": save your usual pickup note once and prefill the sell form (public/app.js sellPage, lib/market.js). Saves retyping on each listing.
 - Trade page: "Approximate arrival" presets (within the hour, this afternoon, this evening) set in advance and shown to the other side, no location (public/app.js tradesPage, lib/trades.js). Fewer waiting-around meetups.
 - Trade card after Met: 48-hour "Something wrong?" window that opens the report dialog with preset reasons (public/app.js tradesPage, lib/trades.js). Makes the report path easy to find.
@@ -160,6 +170,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 10: chat note for private-place meeting requests (offsite.js, 1 phrase); photo viewer touch swipe, RTL-aware, with reduced-motion-safe slide (checked en/ar/reduced motion in Chromium 375px, not German or a real phone); sell page pickup-note chips (Bring a bag, Heavy item, Fits in a car; 4 phrases, seen at 375px English only); share-status fallback box now full width, 5 rows, dir=auto (Arabic fix, not re-viewed).
 - Run 9: deposit red-flag in chat (public/offsite.js, 1 phrase in 12 languages; unit-tested, not viewed in a browser); Share trade status shows a selectable box if the clipboard fails (not exercised in a browser); German card flag wraps instead of clipping (checked 375px de, screenshot viewed; Arabic not checked); demo account sam gets a sample accepted trade, wanted ad and pending earning (lib/db.js seedDemoSam, test; UI not viewed).
 - Dec 12 run 8: "On my way" / "I have arrived" one-tap status on accepted trades (info only, no location; 4 trades columns, POST /api/trades/:id/status, test; viewed 375px en and ar). Muted "1 photo" tag on single-photo cards, item-page hint and a "Could you send another photo of the item?" trade chat quick message (tag seen in Arabic; chips not clicked; demo data has no one-photo listing, tested with intercepted data). German wallet heading now "Guthaben". The wallet "How credits work" explainer already existed, so the second one was dropped. The Arabic "Saved" nav bug could not be reproduced (a harmless RTL nav padding rule was added).
 - Dec 12 run 7: Trades page remembers the Active/Waiting for me/Done chip (sessionStorage); chat shows a gentle note when a typed time is before 7am or after 8pm (text match only, never blocks); Arabic My listings now translates seeded wanted phrases (4 keys); item page "Still available?" button re-checks the listing and shows a status line (no pre-trade chat, which the rules do not allow); Offer page "Your offer / Their item" compare card (viewed at 375px in en and ar, live update not exercised). Machine translations; German not viewed.

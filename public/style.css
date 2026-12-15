@@ -540,4 +540,5 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .photo-one { position: absolute; right: var(--s-8); bottom: var(--s-8); color: var(--ink); background: var(--surface); opacity: .85; font-size: var(--t-13); line-height: 1.4; padding: var(--s-4) var(--s-8); border-radius: var(--r-control); }
 [dir="rtl"] .photo-one { right: auto; left: var(--s-8); }
 
-.share-text { margin-top: var(--s-4); resize: none; user-select: text; }
+.share-text { display: block; width: 100%; box-sizing: border-box; margin-top: var(--s-4); resize: none; user-select: text; }
+#share-box .note { display: block; }
