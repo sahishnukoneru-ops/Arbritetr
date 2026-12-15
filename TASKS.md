@@ -145,6 +145,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: collapse optional fields behind "More details (optional)" so title, photo, size, condition are above the fold (public/app.js sellPage). Fewer abandoned listings on phones.
 - Toasts: role=status, longer minimum time, pause on hover/focus, Dismiss button, no slide under reduced motion (public/app.js toast, public/motion.js). Easy-to-miss toasts.
 - Chat: "Public meeting spots only" warning with an Insert public spot button when a message says "my place/house/address" (public/offsite.js, chat render). Merge with the unusual-request idea.
+- Nav (375px): fade/chevron scroll hint, or put Saved and Trades first, so they are discoverable (public/style.css, public/app.js nav). QA run 9: Saved sits past the viewport edge.
+- RTL: wrap person names in `<bdi>` in the meet-status and trade title lines (public/app.js ~line 1195) so Arabic sentences with a Latin name keep punctuation order. QA run 9, unconfirmed.
+- Trades: small "seen" state next to the On my way / arrived status (public/app.js trades card). Less worry at a meetup.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
