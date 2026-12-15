@@ -5,11 +5,15 @@ const MOVE = /(\+?\d[\d\s().-]{7,}\d|https?:\/\/|www\.|\b[\w-]+\.(com|net|org|io
 
 const DEPOSIT = /\b(deposit|down\s?payment|advance\s+(payment|fee)|pay\s+(in\s+)?advance|pay\s+(me\s+)?(first|up\s?front)|upfront|reservation\s+fee|(hold|reserve|save)\s+(it|this|that|the\s+(item|board|piece))\s+for\s+you|to\s+(hold|reserve)\s+(it|this|that|the\s+item))\b/i;
 
-// Returns 'code', 'deposit', 'move' or null.
+// Suggests meeting at someone's home or other private place (house, apartment, car...). Hint only.
+const PRIVATE = /\b(come|coming|stop|swing|drop|head|pop)\s+(over\s+)?(to|by|in|round|around)?\s*(my|our)\s+(house|home|place|apartment|flat|condo|room|dorm|garage|basement|car|van|truck)\b|\b(meet|meeting|pick\s?up|pickup|hand\s?off|handoff|trade|swap)\b[^.!?\n]{0,25}\b(at|in|to)\s+(my|our)\s+(house|home|place|apartment|flat|condo|room|dorm|garage|basement|car|van|truck)\b|\b(my|our)\s+(house|home|place|apartment|flat|condo|dorm|garage|basement)\s+(is|works|would be)\s+(fine|better|easier|best|good)\b|\bcome\s+to\s+(my|our)\b|\bget\s+in\s+(my|the)\s+(car|van|truck)\b/i;
+
+// Returns 'code', 'deposit', 'move', 'private' or null.
 export function flagOffApp(text) {
   const s = String(text ?? '');
   if (CODE.test(s)) return 'code';
   if (DEPOSIT.test(s)) return 'deposit';
   if (MOVE.test(s)) return 'move';
+  if (PRIVATE.test(s)) return 'private';
   return null;
 }

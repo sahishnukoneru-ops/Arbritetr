@@ -975,4 +975,5 @@ export default {
 "What time suits you?": "你什么时间方便？",
 "Quick messages": "快捷消息",
 "Never pay a deposit or advance to hold an item. Check it at the public spot first.": "切勿为保留物品支付订金或预付款。请先在公共地点查看物品。",
+"This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.": "这是一个不寻常的请求。请改在公共场所见面，如果觉得不对劲，请使用“举报”。"
 };
