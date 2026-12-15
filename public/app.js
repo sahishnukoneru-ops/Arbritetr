@@ -187,7 +187,7 @@ const wantsText = (w) => (SAMPLE_WANTS.has(w) ? translate(w) : typed(w));
 /* ---------- listing age ---------- */
 
 // "3 days ago" in the app language, from the listing's created time. Returns null when the date is missing or invalid.
-function agoLine(l) {
+function agoLine(l, opts = {}) {
   const t = Number(l?.created);
   if (!Number.isFinite(t) || t <= 0) return null;
   const secs = Math.round((t - Date.now()) / 1000);
@@ -195,6 +195,7 @@ function agoLine(l) {
   const [unit, size] = steps.find(([, n]) => Math.abs(secs) >= n) ?? ['second', 1];
   try {
     const text = new Intl.RelativeTimeFormat(language(), { numeric: 'auto' }).format(Math.min(0, Math.round(secs / size)), unit);
+    if (opts.listed) return el('p', { class: `meta ago${Date.now() - t > 30 * 864e5 ? ' stale' : ''}` }, fill('Listed {0}', text));
     return el('p', { class: 'meta ago' }, text);
   } catch { return null; }
 }
@@ -348,6 +349,7 @@ async function homePage() {
   let freeOnly = false;
   let photoOnly = false;
   let walking = false;
+  const conds = new Set(); // client-side condition chips: empty means any
 
   let load = async (showWait = true) => {
     const ticket = ++latest;
@@ -363,7 +365,7 @@ async function homePage() {
     try {
       const found = await api(`/listings?${query}`);
       const gone = hiddenIds();
-      const list = found.filter((l) => (!freeOnly || l.credit_price === 0) && (!photoOnly || l.photo_count > 0 || l.photo) && !gone.has(String(l.id)));
+      const list = found.filter((l) => (!freeOnly || l.credit_price === 0) && (!photoOnly || l.photo_count > 0 || l.photo) && (conds.size === 0 || conds.has(l.condition)) && !gone.has(String(l.id)));
       clearTimeout(slow);
       if (ticket !== latest) return;
       await show(
@@ -439,7 +441,11 @@ async function homePage() {
     type: 'button', class: 'sort-btn walk-chip', 'aria-pressed': 'false',
     onclick: () => { walking = !walking; syncControls(); drawChips(); load(); },
   }, translate('Within walking distance') + (units() === 'metric' ? ' (2 km)' : ' (1 mi)'));
-  quickSort.append(freeChip, photoChip, ...(state.where ? [walkChip] : []));
+  const condChips = [['new', 'New'], ['good', 'Good'], ['used', 'Used']].map(([value, text]) => el('button', {
+    type: 'button', class: 'sort-btn cond-chip', 'data-cond': value, 'aria-pressed': 'false',
+    onclick: () => { conds.has(value) ? conds.delete(value) : conds.add(value); syncControls(); load(false); },
+  }, text));
+  quickSort.append(freeChip, photoChip, ...condChips, ...(state.where ? [walkChip] : []));
   const sizeFields = [
     field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
@@ -448,7 +454,7 @@ async function homePage() {
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
   const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox,
-    textButton('Clear all', () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; syncControls(); drawIndustry(); load(); }));
+    textButton('Clear all', () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; conds.clear(); syncControls(); drawIndustry(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
     clearTimeout(timer);
@@ -470,6 +476,7 @@ async function homePage() {
     freeChip.setAttribute('aria-pressed', String(freeOnly));
     photoChip.setAttribute('aria-pressed', String(photoOnly));
     walkChip.setAttribute('aria-pressed', String(walking));
+    for (const b of condChips) b.setAttribute('aria-pressed', String(conds.has(b.dataset.cond)));
     for (const b of quickSort.children) if (b.dataset.sort !== undefined) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
     sizeBox.replaceChildren(...(state.filter.material ? sizeFields : [sizeHint]));
     for (const t of tiles.children) t.setAttribute('aria-pressed', String((state.filter.material ?? '') === t.dataset.material));
@@ -488,7 +495,7 @@ async function homePage() {
     const active = Object.entries(names).filter(([, parts]) => parts);
     const clearAll = (active.length > 0 || freeOnly || photoOnly || walking) && el('button', {
       type: 'button', class: 'chip clear-all',
-      onclick: () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; syncControls(); drawIndustry(); load(); },
+      onclick: () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; conds.clear(); syncControls(); drawIndustry(); load(); },
     }, 'Clear all filters');
     chips.replaceChildren(...active.map(([key, parts]) => el('button', {
       type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
@@ -808,7 +815,7 @@ async function itemPage(id) {
             ownerNew && [' · ', el('span', { class: 'new-member' }, 'New member')],
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
-        agoLine(item),
+        agoLine(item, { listed: true }),
         ownerFacts?.recent && el('p', { class: 'trader' }, recentSwapsText(ownerFacts.recent)),
         (ownerVerified || ownerSwaps > 0) && el('ul', { class: 'trader-checks', 'aria-label': translate('Trader checklist') },
           ownerVerified && el('li', {}, '\u2713 ', translate('Email verified')),
@@ -827,7 +834,7 @@ async function itemPage(id) {
         !mine && all.length === 1 && el('p', { class: 'meta photo-hint' }, 'Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.'),
         el('div', { class: 'row' }, textButton('Share link', shareListing), state.me && !mine && saveBtn),
         state.me && !mine && el('div', { class: 'row' },
-          textButton('Report listing', () => reportDialog('listing', item.id, item.owner_id, item.owner)),
+          textButton('Report listing', () => reportDialog('listing', item.id, item.owner_id, item.owner, ['Prohibited item', 'Wrong category', 'Misleading photos'])),
           textButton('Block trader', () => blockUser(item.owner_id, item.owner)))),
       offerBar),
     fromTrader.length > 0 && el('section', { class: 'more-from-trader' },
@@ -1271,6 +1278,10 @@ async function tradeRow(t) {
       el('b', {}, title || credits > 0 ? [title && typed(title), title && credits > 0 && ' + ', credits > 0 && creditsText(credits)] : 'Nothing'));
   };
   const confirmed = proposer ? t.proposer_received : t.recipient_received;
+  const copyRow = () => {
+    const box = el('div');
+    return el('div', { class: 'row' }, textButton('Copy meeting spot', () => copyText(translate(state.spots[t.spot]), 'Meeting spot copied.', box)), box);
+  };
   const act = (name, done) => run(() => api(`/trades/${t.id}/${name}`, {}), done, null, `trade-${t.id}`);
   const act2 = (name, body, done) => run(() => api(`/trades/${t.id}/${name}`, body), done, null, `trade-${t.id}`);
   const mineTurn = t.status === 'pending' && t.turn_id === state.me.id;
@@ -1289,6 +1300,8 @@ async function tradeRow(t) {
     el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { class: 'row' }, textButton('Share trade status', () => shareTrade(t, proposer, net))),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { id: 'share-box' }),
+    t.status === 'accepted' && state.spots[t.spot] && copyRow(),
+    t.status === 'accepted' && handoffCard(t, proposer, them, net),
     t.status === 'declined' && proposer && DECLINE_REASONS[t.decline_reason] && el('p', { class: 'note' }, translate('Declined: {0}').replace('{0}', translate(DECLINE_REASONS[t.decline_reason]))),
     t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
     mineTurn && el('div', { class: 'row' }, button('Accept', () => act('accept', 'Accepted. Items are locked.'), 'main'),
@@ -1326,6 +1339,42 @@ async function tradeRow(t) {
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
     el('details', { class: 'more' }, el('summary', {}, 'More'),
       el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id, themId, them)), textButton('Block trader', () => blockUser(themId, them)))));
+}
+
+// Copy text to the clipboard. With no clipboard access, show it in a read-only box to copy by hand.
+async function copyText(text, doneKey, box) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(doneKey);
+    announce(translate(doneKey));
+  } catch {
+    const area = el('textarea', { class: 'share-text', readonly: true, rows: 4, dir: 'auto', 'aria-label': translate('Copy this text:') }, text);
+    area.value = text;
+    box.replaceChildren(el('label', { class: 'note' }, translate('Copy this text:'), area));
+    area.focus();
+    area.select();
+  }
+}
+
+// Each side's item with size and weight, so both know what to carry. Items come from the trade; nothing is guessed.
+function handoffCard(t, proposer, them, net) {
+  const mine = proposer ? t.giveLook : t.wantLook;
+  const theirs = proposer ? t.wantLook : t.giveLook;
+  const myCredits = net > 0 ? net : 0;
+  const theirCredits = net < 0 ? -net : 0;
+  const detail = (l, credits) => {
+    const bits = l ? [l.title, [size(l), l.pounds != null && weightText(l.pounds)].filter(Boolean).join(', ')].filter(Boolean) : [];
+    const text = bits.length > 1 ? `${bits[0]} (${bits[1]})` : bits[0] ?? '';
+    return [text, credits > 0 && translate(creditsText(credits))].filter(Boolean).join(` ${translate('plus')} `) || translate('nothing');
+  };
+  const mineText = detail(mine, myCredits);
+  const theirText = detail(theirs, theirCredits);
+  const lines = [translate('You bring {0}').replace('{0}', mineText), translate('{0} brings {1}').replace('{0}', them).replace('{1}', theirText)];
+  const box = el('div');
+  return el('div', { class: 'note tips', 'data-handoff': true },
+    el('b', {}, 'Who brings what'),
+    el('ul', {}, lines.map((x) => el('li', { 'data-user': true, dir: 'auto' }, x))),
+    el('div', { class: 'row' }, textButton('Copy list', () => copyText(lines.join('\n'), 'List copied.', box))), box);
 }
 
 // A neutral line for a friend or parent: public spot, date, items, status. No names, phone, address or email.
@@ -1721,9 +1770,9 @@ function signInPage() {
 
 /* ---------- dialogs ---------- */
 
-function reportDialog(kind, targetId, userId, name) {
+function reportDialog(kind, targetId, userId, name, presets) {
   const dialog = $('dialog');
-  const reasons = ['Prohibited item', 'Looks like a scam', 'Wrong photos', 'Asks for money', 'Asks to chat or pay outside the app'];
+  const reasons = presets ?? ['Prohibited item', 'Looks like a scam', 'Wrong photos', 'Asks for money', 'Asks to chat or pay outside the app'];
   const chips = el('div', { class: 'trades-filter', role: 'group', 'aria-label': 'Common reasons' }, reasons.map((r) => el('button', {
     type: 'button', class: 'chip', 'aria-pressed': 'false',
     onclick: (e) => {

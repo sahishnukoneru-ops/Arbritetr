@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-15 (run 16, full team)
+- Researcher 1: 5 ideas from 3 web searches (Craigslist, Freecycle/Buy Nothing, OLX/Facebook/eBay; search snippets only, no pages opened). Researcher 2 (Chromium QA): see below if it reported.
+- Developer 1: item page listed-age line and report presets. Developer 2: Home condition chips (Recent searches was already built). Developer 3: Copy meeting spot and Who brings what (one line added in lib/trades.js). Developers' patches applied 3-way; i18n files conflicted by appending, kept both (keys.json rebuilt).
+- Lead: `npm test` 79/79, i18n check 1010 keys 0 problems on Node 22.23.5. Not verified: see TASKS.md Done; machine translations unreviewed.
+
 ## 2026-12-15 (full team, run 3)
 - Researcher 1: 5 ideas (2 web searches on Vinted and Buy Nothing/Freecycle; rest from general knowledge). Researcher 2: Chromium QA at 375px in en, ar, de signed in: no overflow or console errors, no new bugs; 4 ideas from general knowledge, no web browsing.
 - Developer A: Arabic fixes (viewer arrow double flip, wanted title bdi). Developer B: counts on category tiles (tiles already existed). Developer C: Undo accept (server, button, test, 2 phrases). Developers worked from stale main, so the lead merged by hand and kept agent/next's versions where they had already fixed the same code (size bdi, RTL arrow keys).

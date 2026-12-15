@@ -492,6 +492,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .ago { font-size: var(--t-13); color: var(--muted); margin: 0; }
 .listing .ago { margin-top: var(--s-4, 4px); }
 .item-main .ago { margin: var(--s-8) 0; }
+.item-main .ago.stale { background: var(--warning-tint); color: var(--warning); border-radius: var(--r-control); padding: var(--s-4) var(--s-8); width: fit-content; font-weight: 600; }
 
 /* free chip */
 .free-chip { margin-inline-start: var(--s-4); }
