@@ -979,4 +979,5 @@ export default {
 "Bring a bag": "थैला साथ लाएँ",
 "Heavy item": "भारी सामान",
 "Fits in a car": "कार में आ जाता है",
+"Can we meet at {0}?": "क्या हम {0} पर मिल सकते हैं?",
 };

@@ -980,4 +980,5 @@ export default {
 "Bring a bag": "袋を持参してください",
 "Heavy item": "重い品物",
 "Fits in a car": "車に載ります",
+"Can we meet at {0}?": "{0}で会えますか?",
 };

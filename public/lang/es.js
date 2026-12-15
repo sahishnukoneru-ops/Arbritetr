@@ -979,4 +979,5 @@ export default {
 "Bring a bag": "Trae una bolsa",
 "Heavy item": "Artículo pesado",
 "Fits in a car": "Cabe en un coche",
+"Can we meet at {0}?": "¿Podemos vernos en {0}?",
 };

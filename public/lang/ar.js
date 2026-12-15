@@ -980,4 +980,5 @@ export default {
 "Bring a bag": "أحضر حقيبة",
 "Heavy item": "غرض ثقيل",
 "Fits in a car": "يتسع في سيارة",
+"Can we meet at {0}?": "هل يمكننا اللقاء عند {0}؟",
 };

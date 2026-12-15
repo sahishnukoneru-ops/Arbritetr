@@ -979,4 +979,5 @@ export default {
 "Bring a bag": "Mang theo túi",
 "Heavy item": "Món đồ nặng",
 "Fits in a car": "Vừa trong xe hơi",
+"Can we meet at {0}?": "Mình gặp nhau ở {0} được không?",
 };

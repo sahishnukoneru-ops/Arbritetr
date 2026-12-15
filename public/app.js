@@ -715,6 +715,23 @@ async function itemPage(id) {
       if (next) { e.preventDefault(); next.focus(); next.click(); }
     },
   }, el('img', { src, alt: '' }))));
+  // Swipe the big photo: finger moving left shows the next photo (right in RTL). Vertical scrolling is untouched.
+  if (gallery && item.photos.length > 1) {
+    let from = null, swipedAt = 0;
+    picture.addEventListener('pointerdown', (e) => { from = e.isPrimary && e.pointerType !== 'mouse' ? { x: e.clientX, y: e.clientY } : null; });
+    picture.addEventListener('pointercancel', () => { from = null; });
+    picture.addEventListener('pointerup', (e) => {
+      if (!from) return;
+      const dx = e.clientX - from.x, dy = e.clientY - from.y; from = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const rtl = getComputedStyle(picture).direction === 'rtl';
+      const i = shown + (dx < 0 ? 1 : -1) * (rtl ? -1 : 1);
+      if (i < 0 || i >= item.photos.length) return;
+      swipedAt = Date.now();
+      gallery.children[i].click();
+    });
+    picture.addEventListener('click', (e) => { if (Date.now() - swipedAt < 400) e.stopImmediatePropagation(); }, true);
+  }
   const spec = (k, v) => [el('dt', {}, k), el('dd', {}, v)];
   // Other open listings from the same trader (signed-in viewers only; hidden when there are none).
   const fromTrader = state.me && !mine && item.owner_id
@@ -1181,6 +1198,14 @@ async function chatBox(t) {
       QUICK_MESSAGES.map((m) => button(m, (e) => {
         const box = e.target.closest('.chat-wrap').querySelector('input[name=body]');
         box.value = translate(m);
+        box.dispatchEvent(new Event('input'));
+        box.focus();
+      }, 'line'))),
+    // Every listed spot is public, so tapping one only fills the box. The trader can still edit it before sending.
+    t.status === 'accepted' && el('div', { class: 'row presets spot-ideas' }, el('span', { class: 'meta' }, 'Suggested meeting spots:'),
+      Object.keys(state.spots).map((k) => button(state.spots[k], (e) => {
+        const box = e.target.closest('.chat-wrap').querySelector('input[name=body]');
+        box.value = translate('Can we meet at {0}?').replace('{0}', translate(state.spots[k]));
         box.dispatchEvent(new Event('input'));
         box.focus();
       }, 'line'))),

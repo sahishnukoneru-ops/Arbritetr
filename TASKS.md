@@ -10,6 +10,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Offer page: preset "Why this swap works" chips (similar size, I can collect today, flexible on time) sent as a tag line, no free text (public/app.js offer page, lib/trades.js). Owner decides faster. (Researcher, from general knowledge, no web search.)
+- Trade card: "Decline with a reason" with 3 preset reasons shown to the proposer (public/app.js tradesPage, lib/trades.js). Proposer knows what to change.
+- Item page, owner only: "Offers waiting: N" and a compare list sorted by distance (public/app.js itemPage, minePage). Both sides still accept and confirm.
+- Home: floating "Back to top" button after about 3 screens, RTL-aware, instant under reduced motion (public/app.js, public/style.css, public/motion.css).
+- Save heart: pop plus short toast with Undo on save/unsave (public/app.js ~226, public/motion.css).
+- Bug (QA, still open): Arabic photo viewer arrows show reversed glyphs (public/app.js ~672, style.css ~436); Arabic wanted-ad title period misplaced (wrap name in bdi, wantedPage); Arabic cards show a stray leading dot and the condition word wraps alone (listingCard).
 - Home: row of category tiles with open-listing counts that set the category filter in one tap (public/app.js home, public/style.css). Browse by material on a phone without opening Filters.
 - Sell page: suggest a category from title keywords (e.g. plywood, denim) with one-tap accept, never overriding the choice (public/app.js sellPage). Better categorised listings.
 - Trade page: 10-minute "Undo accept" window after accepting that returns the trade to pending (lib/trades.js, public/app.js tradesPage). Covers a mis-tap; both sides still accept and confirm.
@@ -176,6 +182,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 15: trade chat on accepted trades shows a "Suggested meeting spots" row (public spots from SPOTS); tapping fills the message box, still editable (public/app.js chatBox, 1 phrase x 12 languages, machine-written). `npm test` 76/76, i18n check passes. Not viewed in a browser (no 375px, Arabic or German look).
+- Dec 15: swipe left/right on the item page photo (touch only, flips in RTL, tap after a swipe does not open the viewer). Checked with touch emulation at 375px in headless Chromium (3-photo listing). Not checked: Arabic swipe, real finger, vertical scroll from the photo.
+- Dec 15: accessibility pass (mostly already in place): saved heart colour now 5:1 instead of 2.8:1, reduced motion no longer fades the home cards. Contrast computed from tokens; not rendered in a browser; not every icon button in app.js audited.
 - Run 10: chat note for private-place meeting requests (offsite.js, 1 phrase); photo viewer touch swipe, RTL-aware, with reduced-motion-safe slide (checked en/ar/reduced motion in Chromium 375px, not German or a real phone); sell page pickup-note chips (Bring a bag, Heavy item, Fits in a car; 4 phrases, seen at 375px English only); share-status fallback box now full width, 5 rows, dir=auto (Arabic fix, not re-viewed).
 - Run 9: deposit red-flag in chat (public/offsite.js, 1 phrase in 12 languages; unit-tested, not viewed in a browser); Share trade status shows a selectable box if the clipboard fails (not exercised in a browser); German card flag wraps instead of clipping (checked 375px de, screenshot viewed; Arabic not checked); demo account sam gets a sample accepted trade, wanted ad and pending earning (lib/db.js seedDemoSam, test; UI not viewed).
 - Dec 12 run 8: "On my way" / "I have arrived" one-tap status on accepted trades (info only, no location; 4 trades columns, POST /api/trades/:id/status, test; viewed 375px en and ar). Muted "1 photo" tag on single-photo cards, item-page hint and a "Could you send another photo of the item?" trade chat quick message (tag seen in Arabic; chips not clicked; demo data has no one-photo listing, tested with intercepted data). German wallet heading now "Guthaben". The wallet "How credits work" explainer already existed, so the second one was dropped. The Arabic "Saved" nav bug could not be reproduced (a harmless RTL nav padding rule was added).

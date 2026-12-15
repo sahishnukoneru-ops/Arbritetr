@@ -980,4 +980,5 @@ export default {
 "Bring a bag": "Magdala ng bag",
 "Heavy item": "Mabigat na gamit",
 "Fits in a car": "Kasya sa kotse",
+"Can we meet at {0}?": "Pwede ba tayong magkita sa {0}?",
 };

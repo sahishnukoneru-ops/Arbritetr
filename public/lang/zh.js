@@ -980,4 +980,5 @@ export default {
 "Bring a bag": "请带袋子",
 "Heavy item": "物品较重",
 "Fits in a car": "可放进小汽车",
+"Can we meet at {0}?": "我们可以在{0}见面吗?",
 };

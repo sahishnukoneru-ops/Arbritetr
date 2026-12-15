@@ -979,4 +979,5 @@ export default {
 "Bring a bag": "가방을 가져오세요",
 "Heavy item": "무거운 물건",
 "Fits in a car": "승용차에 들어갑니다",
+"Can we meet at {0}?": "{0}에서 만날 수 있을까요?",
 };

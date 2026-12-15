@@ -981,4 +981,5 @@ export default {
 "Bring a bag": "Возьмите сумку",
 "Heavy item": "Тяжёлый предмет",
 "Fits in a car": "Поместится в машину",
+"Can we meet at {0}?": "Можем встретиться: {0}?",
 };

@@ -117,7 +117,7 @@ function enter(node, delay) {
   }
 }
 
-// Home cards come in one after another, 40ms apart, for the first 8. Reduced motion gets a plain fade.
+// Home cards come in one after another, 40ms apart, for the first 8. Reduced motion gets no animation.
 const STAGGER = 40;
 const STAGGERED = 8;
 const homeCards = (root) => (root.classList?.contains('page-home') ? [...root.querySelectorAll('article.listing[data-card]')].slice(0, STAGGERED) : []);
@@ -126,10 +126,7 @@ export function playMotion(root) {
   clearMotion();
   const kept = [...root.querySelectorAll('[data-vt-keep]')];
   kept.forEach((n) => delete n.dataset.vtKeep);
-  if (reduced()) {
-    homeCards(root).forEach((n) => animate(n, { opacity: 0 }, { opacity: 1 }, 200));
-    return;
-  }
+  if (reduced()) return; // no movement and no fade at all
   const staggered = homeCards(root);
   context = gsap.context(() => {}, root);
 

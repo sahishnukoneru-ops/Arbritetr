@@ -18,6 +18,8 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t-15)/1.5 var(--font); overflow-x: clip; }
 ::selection { background: var(--indigo); color: #fff; }
 :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+/* a11y: saved heart was 2.8:1 on white; coral-text is 5:1 */
+button.heart[aria-pressed="true"] { color: var(--coral-text); }
 html { scroll-padding-top: 140px; scroll-padding-bottom: 80px; } /* focused things stay clear of the sticky header and bottom bar */
 .btn-main:focus-visible, .btn-ink:focus-visible, a.offer-bar:focus-visible { outline-color: var(--indigo); box-shadow: 0 0 0 2px #fff; }
 @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
@@ -542,3 +544,9 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 
 .share-text { display: block; width: 100%; box-sizing: border-box; margin-top: var(--s-4); resize: none; user-select: text; }
 #share-box .note { display: block; }
+
+/* meeting spots */
+.spot-ideas { margin-top: var(--s-8); }
+
+/* swipe */
+.art.big.zoomable { touch-action: pan-y; }
