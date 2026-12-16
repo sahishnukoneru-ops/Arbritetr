@@ -1278,3 +1278,17 @@ test('undo accept: only the accepter, within 10 minutes, before the handoff; cre
   db.prepare('UPDATE trades SET accepted_at = ? WHERE id = ?').run(Date.now() - 11 * 60 * 1000, id2);
   assert.equal((await riley(`/trades/${id2}/undo`, {})).status, 409);
 });
+
+test('calendar file escapes text, folds lines and rejects bad times', async () => {
+  const { buildIcs, icsEscape } = await import('../public/ics.js');
+  assert.equal(icsEscape('a,b;c\\d\ne'), 'a\\,b\;c\\\\d\\ne');
+  const ics = buildIcs({ id: 7, local: '2026-12-18T15:30', summary: 'Meetup', location: 'Library, Main St; door', description: 'x'.repeat(200) + 'é', now: new Date('2026-12-16T10:00:00Z') });
+  assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
+  assert.match(ics, /DTSTART:20261218T153000\r\n/);
+  assert.match(ics, /DTEND:20261218T163000\r\n/);
+  assert.match(ics, /LOCATION:Library\\, Main St\; door\r\n/);
+  assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
+  for (const line of ics.split('\r\n')) assert.ok(new TextEncoder().encode(line).length <= 75);
+  assert.equal(buildIcs({ id: 1, local: '2026-02-31T10:00', summary: 's' }), null);
+  assert.equal(buildIcs({ id: 1, local: '', summary: 's' }), null);
+});

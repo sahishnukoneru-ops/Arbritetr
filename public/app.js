@@ -1,5 +1,6 @@
 import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, announce, swapIcon, coinIcon, signpost, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
+import { buildIcs } from './ics.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 import { flagOffApp } from './offsite.js';
 import { freshIds } from './fresh.js';
@@ -1367,6 +1368,15 @@ async function chatBox(t) {
         box.dispatchEvent(new Event('input'));
         box.focus();
       }, 'line'))),
+    t.status === 'accepted' && form('calendar-add row', (d) => {
+      const text = buildIcs({ id: t.id, local: d.when, summary: translate('SwapYard meetup'), location: translate(state.spots[t.spot] ?? ''),
+        description: translate('Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.') });
+      if (!text) return;
+      const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+      const a = el('a', { href: url, download: `swapyard-trade-${t.id}.ics` });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }, el('input', { type: 'datetime-local', name: 'when', required: true, 'aria-label': 'Meeting time' }), submit('Add to calendar', 'line')),
     warn, late,
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }
