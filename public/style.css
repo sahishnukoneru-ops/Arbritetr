@@ -348,6 +348,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .foot-big { font-size: clamp(40px, 9vw, 110px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; color: var(--indigo-ink); }
 #toast { position: fixed; z-index: 20; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: var(--s-12) var(--s-16); border-radius: var(--r-card); background: var(--ink); color: #fff; box-shadow: var(--shadow-pop); translate: -50% 12px; opacity: 0; visibility: hidden; }
 #toast.show { opacity: 1; visibility: visible; translate: -50% 0; }
+#toast :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; } /* the toast colours flip with the theme: the ring follows the text colour */
 #toast.error { background: var(--danger); }
 dialog { border: 0; border-radius: var(--r-card); width: min(480px, 94vw); padding: var(--s-24); color: var(--ink); box-shadow: var(--shadow-pop); }
 dialog::backdrop { background: rgb(26 24 48 / 50%); }
@@ -556,7 +557,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .read-checks input[type=checkbox]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 /* More from this trader (item page) */
-.more-trader { margin-top: 2rem; }
+.more-trader, .more-from-trader { margin-top: 2rem; }
 
 .listing { position: relative; }
 .dismiss { position: absolute; right: var(--s-8); bottom: var(--s-8); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, var(--ink)); font-size: 20px; line-height: 1; cursor: pointer; }
