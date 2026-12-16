@@ -1135,4 +1135,11 @@ export default {
 "The owner says": "주인이 알리는 내용",
 "Move to another day:": "다른 날로 변경:",
 "Can we move our meetup to {0}, at the same public spot?": "만남을 {0}(으)로 옮길 수 있을까요? 같은 공공장소에서요.",
+"Ends today": "오늘 종료",
+"Ends tomorrow": "내일 종료",
+"Days left: {0}": "남은 일수: {0}",
+"Fits {0} or larger": "{0} 이상 크기에 맞음",
+"They did not show - make it available again": "상대가 오지 않음: 다시 등록하기",
+"Cancel this trade and make your item available again? The other person is told.": "이 거래를 취소하고 내 물건을 다시 이용 가능하게 할까요? 상대방에게 알림이 갑니다.",
+"Trade cancelled. Your item is available again.": "거래가 취소되었습니다. 내 물건이 다시 이용 가능합니다.",
 };

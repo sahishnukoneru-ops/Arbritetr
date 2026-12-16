@@ -1135,4 +1135,11 @@ export default {
 "The owner says": "मालिक के अनुसार",
 "Move to another day:": "दूसरे दिन पर ले जाएं:",
 "Can we move our meetup to {0}, at the same public spot?": "क्या हम अपनी मुलाकात {0} पर कर सकते हैं, उसी सार्वजनिक जगह पर?",
+"Ends today": "आज खत्म होता है",
+"Ends tomorrow": "कल खत्म होता है",
+"Days left: {0}": "बचे हुए दिन: {0}",
+"Fits {0} or larger": "{0} या उससे बड़ा फिट होता है",
+"They did not show - make it available again": "वे नहीं आए: दोबारा उपलब्ध करें",
+"Cancel this trade and make your item available again? The other person is told.": "यह अदला-बदली रद्द करें और अपनी वस्तु फिर उपलब्ध करें? दूसरे व्यक्ति को बताया जाएगा।",
+"Trade cancelled. Your item is available again.": "अदला-बदली रद्द हुई। आपकी वस्तु फिर उपलब्ध है।",
 };

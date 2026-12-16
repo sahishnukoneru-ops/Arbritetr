@@ -1135,4 +1135,11 @@ export default {
 "The owner says": "Sinasabi ng may-ari",
 "Move to another day:": "Ilipat sa ibang araw:",
 "Can we move our meetup to {0}, at the same public spot?": "Pwede ba nating ilipat ang ating pagkikita sa {0}, sa parehong pampublikong lugar?",
+"Ends today": "Matatapos ngayon",
+"Ends tomorrow": "Matatapos bukas",
+"Days left: {0}": "Natitirang araw: {0}",
+"Fits {0} or larger": "Kasya sa {0} o mas malaki",
+"They did not show - make it available again": "Hindi sumipot: gawing available ulit",
+"Cancel this trade and make your item available again? The other person is told.": "Kanselahin ang palitang ito at gawing available ulit ang item mo? Ipapaalam sa kabilang tao.",
+"Trade cancelled. Your item is available again.": "Nakansela ang palitan. Available ulit ang item mo.",
 };

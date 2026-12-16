@@ -1135,4 +1135,11 @@ export default {
 "The owner says": "يذكر المالك",
 "Move to another day:": "النقل إلى يوم آخر:",
 "Can we move our meetup to {0}, at the same public spot?": "هل يمكننا نقل لقائنا إلى {0}، في نفس المكان العام؟",
+"Ends today": "تنتهي اليوم",
+"Ends tomorrow": "تنتهي غدًا",
+"Days left: {0}": "الأيام المتبقية: {0}",
+"Fits {0} or larger": "يناسب {0} أو أكبر",
+"They did not show - make it available again": "لم يحضر: إتاحة العنصر مرة أخرى",
+"Cancel this trade and make your item available again? The other person is told.": "إلغاء هذه المقايضة وإتاحة عنصرك مرة أخرى؟ سيتم إبلاغ الطرف الآخر.",
+"Trade cancelled. Your item is available again.": "تم إلغاء المقايضة. عنصرك متاح مرة أخرى.",
 };

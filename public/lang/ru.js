@@ -1135,4 +1135,11 @@ export default {
 "The owner says": "Владелец сообщает",
 "Move to another day:": "Перенести на другой день:",
 "Can we move our meetup to {0}, at the same public spot?": "Можем перенести встречу на {0}, в том же общественном месте?",
+"Ends today": "Заканчивается сегодня",
+"Ends tomorrow": "Заканчивается завтра",
+"Days left: {0}": "Осталось дней: {0}",
+"Fits {0} or larger": "Подходит для {0} или больше",
+"They did not show - make it available again": "Не пришли: снова сделать доступным",
+"Cancel this trade and make your item available again? The other person is told.": "Отменить этот обмен и снова сделать вашу вещь доступной? Другой человек получит уведомление.",
+"Trade cancelled. Your item is available again.": "Обмен отменён. Ваша вещь снова доступна.",
 };

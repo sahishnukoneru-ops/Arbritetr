@@ -1135,4 +1135,11 @@ export default {
 "The owner says": "Chủ đồ cho biết",
 "Move to another day:": "Chuyển sang ngày khác:",
 "Can we move our meetup to {0}, at the same public spot?": "Chúng ta có thể dời buổi gặp sang {0}, tại cùng địa điểm công cộng không?",
+"Ends today": "Kết thúc hôm nay",
+"Ends tomorrow": "Kết thúc ngày mai",
+"Days left: {0}": "Số ngày còn lại: {0}",
+"Fits {0} or larger": "Vừa với {0} hoặc lớn hơn",
+"They did not show - make it available again": "Họ không đến: mở lại món đồ",
+"Cancel this trade and make your item available again? The other person is told.": "Hủy giao dịch này và mở lại món đồ của bạn? Người kia sẽ được thông báo.",
+"Trade cancelled. Your item is available again.": "Đã hủy giao dịch. Món đồ của bạn đã mở lại.",
 };

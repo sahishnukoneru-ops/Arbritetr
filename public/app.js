@@ -597,6 +597,7 @@ async function homePage() {
     if (radius) radius.querySelector('select').value = state.radius;
     if (quickRange) for (const b of quickRange.children) b.setAttribute('aria-pressed', String(state.radius === b.dataset.radius));
     sizeBox.replaceChildren(...(state.filter.material ? sizeFields : [sizeHint]));
+    sizeHint.hidden = [...FIT_KEYS, ...SIZE_KEYS].some((k) => state.filter[k]);
     for (const t of tiles.children) t.setAttribute('aria-pressed', String((state.filter.material ?? '') === t.dataset.material));
     dimEmpty();
     const search = $('head').querySelector('.search input');
@@ -605,11 +606,13 @@ async function homePage() {
 
   function drawChips() {
     const x = state.filter;
+    sizeHint.hidden = [...FIT_KEYS, ...SIZE_KEYS].some((k) => x[k]);
     const dim = (word, v) => v && [word, ` ${v} ${lengthUnit()}`];
     const names = {
       q: splitQ(x.q).include && [typed(`"${splitQ(x.q).include}"`)], industry: x.industry && [industryList.find((i) => i.id === x.industry)?.name ?? ''], item: x.item && [byItem.get(x.item)?.name ?? ''], material: x.material && [cap(x.material)], condition: x.condition && [cap(x.condition)],
       sort: x.sort && ['Fewest credits first'], length: dim('Length', x.length), width: dim('Width', x.width), thickness: dim('Thickness', x.thickness),
-      min_length: dim('Min length', x.min_length), min_width: dim('Min width', x.min_width),
+      min_length: !(x.min_length && x.min_width) && dim('Min length', x.min_length), min_width: !(x.min_length && x.min_width) && dim('Min width', x.min_width),
+      fit: x.min_length && x.min_width && fill('Fits {0} or larger', typed(`${x.min_length} x ${x.min_width} ${lengthUnit()}`)),
     };
     const plain = (parts) => parts.map((p) => (typeof p === 'string' ? translate(p) : p.textContent)).join('');
     const active = Object.entries(names).filter(([, parts]) => parts);
@@ -626,7 +629,7 @@ async function homePage() {
     }, 'Clear all filters');
     chips.replaceChildren(...without, ...active.map(([key, parts]) => el('button', {
       type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
-      onclick: () => { delete state.filter[key]; if (key === 'industry') delete state.filter.item; syncControls(); drawIndustry(); load(); },
+      onclick: () => { delete state.filter[key]; if (key === 'fit') for (const k of FIT_KEYS) delete state.filter[k]; if (key === 'industry') delete state.filter.item; syncControls(); drawIndustry(); load(); },
     }, parts, el('span', { 'aria-hidden': true }, ' \u00d7'))), ...(clearAll ? [clearAll] : []));
   }
 
@@ -1269,7 +1272,7 @@ async function wantedPage() {
         n.expired && (() => { const ago = Math.max(0, Math.floor((Date.now() - (n.created + n.days * 864e5)) / 864e5));
           return el('p', { class: 'meta expiry soon' }, ago < 1 ? 'Expired today' : ago < 2 ? 'Expired yesterday' : fill('Expired {0} days ago', ago)); })(),
         !n.expired && (() => { const left = Math.ceil((n.created + n.days * 864e5 - Date.now()) / 864e5);
-          return el('p', { class: left < 5 ? 'meta expiry soon' : 'meta expiry' }, left < 2 ? 'Expires in less than a day' : fill('Expires in {0} days', left)); })(),
+          return el('p', { class: left < 5 ? 'meta expiry soon' : 'meta expiry' }, left < 2 ? (new Date(n.created + n.days * 864e5).toDateString() === new Date().toDateString() ? 'Ends today' : 'Ends tomorrow') : fill('Days left: {0}', left)); })(),
         el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
         n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title))),
         button(n.expired ? 'Renew' : 'Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed.'), 'line'),
@@ -1581,6 +1584,9 @@ async function tradeRow(t) {
           : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main'),
         t.turn_id === state.me.id && !t.proposer_received && !t.recipient_received && undoAcceptButton(t, () => act('undo', 'Back to pending. Items unlocked.')),
         !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line'),
+        t.ownerNoShowAt && Date.now() >= t.ownerNoShowAt && !t.proposer_received && !t.recipient_received && button('They did not show - make it available again', () => {
+          if (confirm(translate('Cancel this trade and make your item available again? The other person is told.'))) act('owner-no-show', 'Trade cancelled. Your item is available again.');
+        }, 'line'),
         !t.proposer_received && !t.recipient_received && button('Report no-show', () => {
           if (confirm(translate('Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.'))) act('no-show', 'Reported as a no-show. Trade cancelled, held credits released.');
         }, 'line')),

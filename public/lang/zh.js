@@ -1135,4 +1135,11 @@ export default {
 "The owner says": "物主说明",
 "Move to another day:": "改到另一天:",
 "Can we move our meetup to {0}, at the same public spot?": "我们能把见面改到{0},仍在同一个公共地点吗?",
+"Ends today": "今天结束",
+"Ends tomorrow": "明天结束",
+"Days left: {0}": "剩余天数：{0}",
+"Fits {0} or larger": "适合 {0} 或更大",
+"They did not show - make it available again": "对方没有出现：重新上架",
+"Cancel this trade and make your item available again? The other person is told.": "取消此交换并让你的物品重新可用？会通知对方。",
+"Trade cancelled. Your item is available again.": "交换已取消。你的物品已重新可用。",
 };

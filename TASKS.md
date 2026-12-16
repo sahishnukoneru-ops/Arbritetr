@@ -10,11 +10,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Wanted ad card: show "Ends tomorrow" / "Ends today" when 1 day or less remains, and fix the German "Läuft in 30 Tage ab" and Arabic "30 أيام" grammar of the expiry line (public/app.js wantedPage, lang files).
-- Home filters: a chip showing the size filter ("Fits 40 x 10 in or larger") and hide the "Pick a category to filter by size" hint once a size field has a value (public/app.js home).
 - Offer page: "Message to include" select with 3 presets stored with the offer (public/app.js offerPage, lib/trades.js). Faster, no free text for scams.
 - Trade card: both sides tick "Item matched its photos" before Confirm, kept as a record for reports (public/app.js tradesPage, lib/trades.js).
-- Trade card, owner side: "They did not show - make it available again" one tap after the agreed time; cancels that trade, reopens the listing, keeps the no-show on record (lib/trades.js, public/app.js tradesPage). Frees stuck listings.
 - Sell page: required tick "These are photos of this exact item" with a hint that stock images are not allowed, saved as an "Own photos" chip (public/app.js sellPage, itemPage, lib/market.js). Answers the stock-photo scam pattern.
 - Report dialog: presets "Photos look like stock or copied images" and "Listing not as described" (public/app.js report dialog, i18n). Two-tap flag for fake listings.
 - Skeleton shimmer placeholders for listing cards while Home and search load, static under reduced motion, RTL-safe (public/style.css, public/app.js home). Feels faster on slow phones.
@@ -288,6 +285,13 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Seeded demo listings: translate names and descriptions per language or label "Sample (English)" (lib/db.js, public/app.js listingCard). Demo viewers in ar/de see mixed-language cards.
 - Add a Playwright smoke script (pages x 3 languages x 2 widths, overflow and console errors), skipped when Chromium is missing (test/qa-smoke.mjs). Catches layout regressions every run.
 
+- Sell/item page: "Home conditions" chips (smoke-free, pet-free, has pets) saved with the listing, shown on the item page (public/app.js sellPage/itemPage, lib/market.js). Fabric and wood hold smells; traders with allergies can skip a bad pickup.
+- Sell page: gentle non-blocking warning when a photo is very dark or low resolution, checked on a canvas before upload (public/app.js sellPage uploader). Clearer photos, fewer "not as described" disputes.
+- Sell/item/Home: fixed-list "Material details" per category (wood species and thickness, fabric fibre and width, metal type and gauge), filterable (lib/market.js, public/app.js). Search "oak 18 mm" instead of free text.
+- Item page: "Heavy: bring a second person" line from existing weight data at a fixed threshold such as 25 kg (public/app.js itemPage). Avoids failed pickups.
+- Offer page: "What I will use it for" preset chips (school project, home repair, art or craft, other), text only (public/app.js offerPage, lib/trades.js). Owners decide faster knowing the item goes to real use.
+- Sell page: show the 3 nearest public spots under the area field when location is on; tap to fill the pickup note (public/app.js sellPage, SPOTS data; needs coordinates in the repo data). Makes the safe choice one tap.
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -299,6 +303,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Wanted ad expiry line (Dec 16): "Ends today" / "Ends tomorrow", otherwise "Days left: N" (fixes German and Arabic plural grammar). 3 phrases x 12 languages. Not viewed in a browser.
+- Home size-fit chip (Dec 16): "Fits L x W unit or larger" replaces the two Min chips; the "pick a category" size hint hides once a size value is set. 1 phrase x 12 languages. Not viewed in a browser, Arabic/metric not checked.
+- Owner "They did not show - make it available again" (Dec 16): owner-only, 48 hours after accept (no meeting time is stored), refused once either side confirmed; releases holds, reopens listing, records cancel_reason no_show, tells the other side. Test added. Not viewed in a browser.
 - Dec 16 (run 10): sell page ticks "Cleaned and ready" / "Damage shown" with "The owner says" list on the item page (new columns, test; seen at 375px English only). "Usually trades in N days" on trader and item pages, shown from 5 completed trades (test; not viewed in a browser). "Move to another day" date buttons that fill the chat box in accepted trades (not viewed; real reschedule not built).
 
 - Dec 16 (run 4): Tell a friend button on accepted trade cards (share or copy, item titles and public spot only, no agreed time since trades store none); Close a listing with 3 preset reasons on My listings, open offers declined with "Item is no longer available" (POST /api/listings/:id/remove, test added); trader page "What do these mean?" badge explainer dialog. `npm test` 108/108, i18n check 0 problems. Not viewed after merge: none of the three clicked in a browser; Arabic/German unchecked; machine translations unreviewed. Close section seen at 375px before a final CSS tweak.

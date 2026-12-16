@@ -1135,4 +1135,11 @@ export default {
 "The owner says": "El dueño indica",
 "Move to another day:": "Cambiar a otro día:",
 "Can we move our meetup to {0}, at the same public spot?": "¿Podemos mover nuestro encuentro al {0}, en el mismo lugar público?",
+"Ends today": "Termina hoy",
+"Ends tomorrow": "Termina mañana",
+"Days left: {0}": "Días restantes: {0}",
+"Fits {0} or larger": "Cabe en {0} o más grande",
+"They did not show - make it available again": "No se presentó: volver a publicar",
+"Cancel this trade and make your item available again? The other person is told.": "¿Cancelar este intercambio y volver a dejar tu artículo disponible? Se avisa a la otra persona.",
+"Trade cancelled. Your item is available again.": "Intercambio cancelado. Tu artículo vuelve a estar disponible.",
 };

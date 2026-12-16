@@ -1135,4 +1135,11 @@ export default {
 "The owner says": "出品者からの申告",
 "Move to another day:": "別の日に変更:",
 "Can we move our meetup to {0}, at the same public spot?": "待ち合わせを{0}に変更できますか?場所は同じ公共の場所です。",
+"Ends today": "今日で終了",
+"Ends tomorrow": "明日で終了",
+"Days left: {0}": "残り日数：{0}",
+"Fits {0} or larger": "{0} 以上のサイズに対応",
+"They did not show - make it available again": "相手が来なかった：再び公開する",
+"Cancel this trade and make your item available again? The other person is told.": "この取引をキャンセルして、あなたの品物を再び公開しますか？相手に通知されます。",
+"Trade cancelled. Your item is available again.": "取引をキャンセルしました。品物は再び公開されています。",
 };
