@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-16 (ninth run, full team)
+- Built: wanted ads "Stays up for" 7/14/30 days with per-ad expiry and test (dev B; not viewed in a browser; "close when matched" not built); item page Safe-swap checklist with Report buttons (dev C; en and ar viewed at 375px signed out, Report buttons not clicked). Dev A found the "Couldn't load" banner already built and changed nothing. Researcher 1: 4 ideas from 2 searches (snippets only; eBay, OLX, Craigslist not searched). Researcher 2 (Chromium QA, en/ar/de 375px): no console errors or sideways scroll on Home, My listings, Trades, item page; found the "Pick a category to filter by size." hint contradicting the visible size fields (added to Ideas); not checked: filtering with sizes, hold flag on other users' pages, Meet at on the offer form. Lead merged patches B and C (i18n merged by script). `npm test` 104/104, i18n check 12 languages 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-16 (eighth run, full team)
 - Built: owner "Pending pickup" hold (dev A: setHold, POST /api/listings/:id/hold, new offers refused while held, 7 phrases, 3 tests; not viewed in a browser, route not hit over HTTP); "How to find us" block on accepted trades (dev B, 3 phrases; not viewed). Dev C found category tiles and "Listed N days ago" already built and only removed stale idea lines. Researcher 1: 5 ideas from 7 searches (snippets only). Researcher 2 (Chromium QA, en/ar/de at 375px): no console errors or sideways scroll; found metric size-fit labels untranslated, fixed with 2 "(cm)" keys (1098 keys, 0 problems). Not checked: filter results, imperial units, My reports Closed state, .ics contents, real phone. Lead merged A and B (i18n conflicts resolved by script). `npm test` 103/103, i18n check 1096 keys 0 problems, Node 22.23.5. Translations machine-written.
 

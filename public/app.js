@@ -966,6 +966,15 @@ async function itemPage(id) {
             el('li', {}, 'Good: used a little, no damage that affects use.'),
             el('li', {}, 'Used: clear wear or marks, still usable. Check the photos.'))),
         el('p', { class: 'safety-tip' }, 'Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.', ' ', el('a', { href: '#/safety' }, 'Read the safety rules')),
+        !mine && el('section', { class: 'swap-checklist', 'aria-labelledby': 'swap-checklist-h' },
+          el('h3', { id: 'swap-checklist-h' }, 'Safe-swap checklist'),
+          el('p', { class: 'meta' }, 'Walk away and report if you see any of these:'),
+          el('ul', {}, [
+            ['Asks for a deposit or any money to hold the item.', 'Asks for money'],
+            ['Asks you to leave SwapYard to chat or pay.', 'Asks to chat or pay outside the app'],
+            ['Asks to meet at a private place, not a public spot.', 'Asks to meet in a private place'],
+          ].map(([text, reason]) => el('li', {}, el('span', {}, text),
+            state.me && textButton('Report this', () => reportDialog('listing', item.id, item.owner_id, item.owner, undefined, translate(reason))))))),
         el('p', { 'data-user': true, dir: 'auto' }, item.description),
         !mine && all.length === 1 && el('p', { class: 'meta photo-hint' }, 'Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.'),
         el('div', { class: 'row' }, textButton('Share link', shareListing), state.me && !mine && saveBtn),
@@ -1226,7 +1235,7 @@ async function wantedPage() {
   if (!state.me) return needSignIn();
   const list = await api('/needs');
   const post = form('sheet fields', (d) => run(() => api('/needs', d), 'Wanted ad posted.'),
-    ...dimensionFields(), select('Flexible on size', 'tolerance', [['0', 'Exact size'], ['10', 'Up to 10% smaller'], ['25', 'Up to 25% smaller'], ['50', 'Up to 50% smaller']]), field('Note', 'note', { maxlength: 200 }), el('div', { class: 'wide' }, submit('Post wanted ad')));
+    ...dimensionFields(), select('Flexible on size', 'tolerance', [['0', 'Exact size'], ['10', 'Up to 10% smaller'], ['25', 'Up to 25% smaller'], ['50', 'Up to 50% smaller']]), select('Stays up for', 'days', [['30', '30 days'], ['14', '14 days'], ['7', '7 days']]), field('Note', 'note', { maxlength: 200 }), el('div', { class: 'wide' }, submit('Post wanted ad')));
   const postBox = el('details', { class: 'want-post' }, el('summary', {}, 'Post a wanted ad'), post);
   const live = list.filter((n) => !n.expired), expired = list.filter((n) => n.expired);
   const card = (n) => {
@@ -1238,14 +1247,14 @@ async function wantedPage() {
       n.tolerance > 0 && el('p', { class: 'meta' }, fill('Flexible on size: up to {0}% smaller', n.tolerance)),
       el('p', { 'data-user': true, dir: 'auto' }, n.note),
       own ? [
-        n.expired && el('p', { class: 'meta' }, 'Hidden from others after 30 days.'),
-        n.expired && (() => { const ago = Math.max(0, Math.floor((Date.now() - (n.created + 30 * 864e5)) / 864e5));
+        n.expired && el('p', { class: 'meta' }, fill('Hidden from others after {0} days.', n.days)),
+        n.expired && (() => { const ago = Math.max(0, Math.floor((Date.now() - (n.created + n.days * 864e5)) / 864e5));
           return el('p', { class: 'meta expiry soon' }, ago < 1 ? 'Expired today' : ago < 2 ? 'Expired yesterday' : fill('Expired {0} days ago', ago)); })(),
-        !n.expired && (() => { const left = Math.ceil((n.created + 30 * 864e5 - Date.now()) / 864e5);
+        !n.expired && (() => { const left = Math.ceil((n.created + n.days * 864e5 - Date.now()) / 864e5);
           return el('p', { class: left < 5 ? 'meta expiry soon' : 'meta expiry' }, left < 2 ? 'Expires in less than a day' : fill('Expires in {0} days', left)); })(),
         el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
         n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title))),
-        button(n.expired ? 'Renew' : 'Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed for 30 days.'), 'line'),
+        button(n.expired ? 'Renew' : 'Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed.'), 'line'),
         textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
       ] : [
         (() => { const fits = n.matches.filter((m) => m.owner_id === state.me.id); return fits.length
@@ -1260,7 +1269,7 @@ async function wantedPage() {
     postBox,
     list.length ? [live.length > 0 && el('div', { class: 'grid' }, live.map(card)), expired.length > 0 && el('details', { class: 'want-expired' },
       el('summary', {}, fill('Expired ({0})', expired.length)),
-      button('Renew all', () => run(() => Promise.all(expired.map((n) => api(`/needs/${n.id}/renew`, {}))), 'Expired ads renewed for 30 days.'), 'line'),
+      button('Renew all', () => run(() => Promise.all(expired.map((n) => api(`/needs/${n.id}/renew`, {}))), 'Expired ads renewed.'), 'line'),
       el('div', { class: 'grid' }, expired.map(card)))] : empty('No wanted ads yet', 'Nobody has asked for a material so far.',
       button('Post the first one', () => { postBox.open = true; post.querySelector('[name=material]').focus(); }, 'line')),
   ];

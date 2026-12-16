@@ -1264,6 +1264,28 @@ test('wanted ads expire after 30 days, vanish for others, and Still looking? ren
   assert.equal((await sam('/needs')).data.find((n) => n.id === id).expired, false);
 });
 
+test('wanted ads can stay up for 7, 14 or 30 days and expire on their own clock', async (t) => {
+  const { db, as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  assert.equal((await sam('/needs', { material: 'rope', length: 10, days: 5 })).status, 400);
+  const post = async (days) => {
+    assert.equal((await sam('/needs', { material: 'rope', length: 10, note: `For ${days}`, ...(days ? { days } : {}) })).status, 200);
+    return db.prepare('SELECT MAX(id) AS id FROM needs').get().id;
+  };
+  const week = await post(7), fortnight = await post(14), dflt = await post(null);
+  assert.equal(db.prepare('SELECT days FROM needs WHERE id = ?').get(dflt).days, 30);
+  const DAY = 24 * 60 * 60 * 1000;
+  for (const id of [week, fortnight, dflt]) db.prepare('UPDATE needs SET created = ? WHERE id = ?').run(Date.now() - 10 * DAY, id);
+  const seen = async (c) => (await c('/needs')).data.map((n) => n.id);
+  const others = await seen(riley);
+  assert.ok(!others.includes(week) && others.includes(fortnight) && others.includes(dflt));
+  assert.equal((await sam('/needs')).data.find((n) => n.id === week).expired, true);
+  assert.equal((await sam(`/needs/${week}/renew`, {})).status, 200);
+  assert.ok((await seen(riley)).includes(week), 'renewing restarts the 7-day clock');
+  assert.equal(db.prepare('SELECT days FROM needs WHERE id = ?').get(week).days, 7);
+});
+
 test('undo accept: only the accepter, within 10 minutes, before the handoff; credits come back', async (t) => {
   const { db, as, credits } = await start(t);
   const sam = await as('sam@demo.test');

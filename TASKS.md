@@ -11,8 +11,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 ## Ideas (researchers add, developers build from the top)
 - Trade card: "Leaving now, about 15 min" one-tap preset sent to the other side, shown 2 hours (public/app.js tradesPage, lib/trades.js). Ends vague waiting at the public spot.
-- Item page: static "Safe-swap checklist" of 3 warning signs (deposit asked, leave the app, private place) with Report links (public/app.js itemPage). No genuine trade needs these.
-- Wanted ad: "Close when matched" or auto-expire after 7/14 days (public/app.js wantedPage, lib/market.js). Stops messages to a met need.
 - Offer page: optional backup listing offered if the first is declined, one tap "Would this work instead?" (public/app.js offerPage, lib/trades.js).
 - Owner "Ready to collect" with 3 preset windows (weekday evenings, weekends, mornings) as a card chip (public/app.js minePage + listingCard, lib/market.js). Fewer time back-and-forths.
 - Accepted trade: one "How to find us" block with the chosen public spot and pickup note plus a plain maps link, never a home address (public/app.js tradesPage, lib/trades.js). Helps strangers find the handoff.
@@ -30,7 +28,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: private "Hide this trader" soft hide kept in localStorage with try/catch, Undo toast, not shown to them (public/app.js itemPage, traderPage, home). Cuts noise without Block.
 - Item page: "Usually trades in N days" from the median created-to-completed time, shown only with 5 or more completed trades, counts only (lib/market.js, public/app.js itemPage).
 - Home: "List / Gallery" view toggle (compact rows vs photo cards), remembered in localStorage with try/catch (public/app.js home, public/style.css). Lets a phone trader scan many listings fast.
-- App-wide: friendly "Couldn't load" banner with Retry when a fetch fails or the phone is offline (public/app.js api helper, public/style.css). Traders do not think offers vanished on weak signal.
 - Chat: show preset quick messages in the reader's language, with a small "Sent in {language}" note (public/app.js chatBox, public/i18n.js). Two traders with different languages can read each other's presets.
 - Home: "Your next meetup" card for the soonest accepted trade with an agreed time (public/app.js home). A trader opening the app sees the handoff at once.
 - Own listings: "Mark as taken / traded elsewhere" one-tap close with 3 preset reasons; listing leaves Home and open offers get an in-app decline note (lib/market.js, public/app.js minePage). Stops messages about gone items.
@@ -264,6 +261,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Home search: clear the search box when leaving Home, and fix the double space in the German "Ohne  oak" exclusion chip (public/app.js near the `without` chip). Found by QA.
 - Demo: seed one accepted trade for the demo account so Run through, Undo accept and the 48-hour line can be checked and shown (lib/db.js seedDemoSam).
 - Closed-listing page: show similar open items of the same material, plus a next step (public/app.js, lib/market.js). A dead link still leads somewhere.
+- Wanted ad: "Close when matched" one-tap close (public/app.js wantedPage, lib/market.js). Auto-expire is built; this is the manual half.
+- Home filters: hide the "Pick a category to filter by size." hint when the size fields work without a category, or hide the fields until one is picked (public/app.js home filters, about line 565). QA found the two contradict.
+- Blind ratings: after a completed trade each side's rating stays hidden until both have rated or 7 days pass (lib/trades.js, public/app.js tradesPage, traderPage). Stops retaliation, keeps the trust signal honest.
+- Accepted trade: "Can't make it" reschedule preset with 3 time chips; sent 2+ hours ahead it is not counted as a no-show (lib/trades.js, public/app.js tradesPage). Protects the other trader from waiting.
+- Home: radius chips "Within 5 / 10 / 25 km" from device location, remembered in localStorage with try/catch (public/app.js home, lib/market.js). Shows items a trader can collect quickly.
+- Sell page: live "Ready to post" line listing what is missing (photo, size, condition, defects, pickup note) as tappable hints, never blocking (public/app.js sellPage). Fuller listings, fewer questions.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -276,6 +279,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Wanted ads stay up 7, 14 or 30 days (default 30; `needs.days`, 400 on other values, test added, renew keeps own length). `npm test` passes; not viewed in a browser. 'Close when matched' not built.
+- Item page Safe-swap checklist (3 warning signs, Report buttons open the existing report dialog with a reason; signed-in, not on own listing). Viewed at 375px in en and ar signed out only; Report buttons not clicked.
 - "How to find us" block on accepted trades: spot name, advice to agree the exact place in chat, plain OpenStreetMap search link for the place type (no address sent), 3 phrases x 12 languages. `npm test` passes; not viewed in a browser. Note: the map link points to an outside site (link only, user-clicked).
 - (Dec 16) Owner "Pending pickup" one-tap hold: item page button flips it on/off, cards show a Pending pickup flag, new offers on a held item are refused (lib/market.js setHold, lib/trades.js propose; unit-tested, not viewed in a browser).
 - Run 7 (Dec 16): decline presets now Already promised / Not what I need / Too far / Different size please (old keys still valid); Home "Fits my size" at-least-long/wide filter with chips (`atLeast` in lib/market.js, test added); My reports rows with Received/Closed status chip and hint, German wrap fix; double-space fix in exclusion chip. Size filter viewed at 375px in English only; the other changes not viewed in a browser.

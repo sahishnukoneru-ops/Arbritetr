@@ -511,6 +511,11 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .condition-guide ul { margin: var(--s-8) 0 0; padding-inline-start: var(--s-24, 24px); font-size: var(--t-13); color: var(--muted); }
 .condition-guide summary { cursor: pointer; }
 .safety-tip { font-size: var(--t-13); color: var(--muted); margin: var(--s-8) 0; }
+.swap-checklist { margin: var(--s-8) 0; font-size: var(--t-13); }
+.swap-checklist h3 { margin: 0 0 var(--s-4); font-size: var(--t-14, 1rem); }
+.swap-checklist ul { list-style: none; margin: var(--s-4) 0 0; padding: 0; }
+.swap-checklist li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-4) var(--s-8); padding: var(--s-4) 0; border-top: 1px solid var(--line); }
+.swap-checklist li > span { flex: 1 1 14rem; }
 /* item page: offer-sent chip */
 .offer-chip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin: 0 0 var(--s-12); }
 .offer-chip .chip { cursor: default; }
@@ -576,7 +581,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .bring-list .bring-art .nophoto { font-size: 0.6rem; padding: 2px; }
 .bring-list .bring-text { min-width: 0; overflow-wrap: anywhere; }
 
-.runthrough { border: 1px solid var(--line, currentColor); border-radius: var(--r-control); padding: var(--s-12) var(--s-16); margin: var(--s-12) 0; animation: rt-in .25s ease-out; }
+.runthrough { border: 1px solid var(--line); border-radius: var(--r-control); padding: var(--s-12) var(--s-16); margin: var(--s-12) 0; animation: rt-in .25s ease-out; }
 .runthrough h4 { margin: 0 0 var(--s-8, 8px); }
 .runthrough ol { margin: 0 0 var(--s-12); padding-inline-start: 1.4em; }
 @keyframes rt-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
@@ -620,5 +625,5 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .report-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4) var(--s-12); }
 .report-row .meta { margin: var(--s-4) 0 0; }
 
-.find-us { margin-top: var(--s-8); padding: var(--s-8); border: 1px solid var(--line, currentColor); border-radius: 8px; }
+.find-us { margin-top: var(--s-8); padding: var(--s-8); border: 1px solid var(--line); border-radius: 8px; }
 .find-us h4, .find-us p { margin: 0 0 var(--s-8); }
