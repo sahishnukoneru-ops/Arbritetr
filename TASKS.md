@@ -28,6 +28,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - My listings: owner "Still available" one-tap refresh on listings older than 30 days, once per 7 days (lib/market.js, minePage). Keeps stale listings honest.
 - Home: "Save this search" chip in localStorage (max 5, try/catch) with "N new since you looked" from `created` (public/app.js home). No tracking.
 - Rating step: optional fixed tags (As described, On time, Easy to deal with, Item differed) shown on trader page from 3 ratings (lib/trades.js, traderPage).
+- BUG (QA run 14): "They did not show - make it available again" button overflows its card at 375px (3px en, 11px de); let trade-card action buttons wrap and cap at max-width 100% (public/style.css, tradesPage ~line 1605).
+- No-show action: one-line confirm before "They did not show" and visual separation from the report-no-show button (public/app.js tradesPage). Hard to undo.
+- Check: home size hint "Pick a category to filter by size." stays visible after setting the "at least" fit fields (public/app.js home); and whether "Take listing down" removes without a confirm.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
