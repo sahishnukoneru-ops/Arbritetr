@@ -1077,6 +1077,8 @@ export default {
 "Download again": "تنزيل مرة أخرى",
 "At least this long (in)": "بطول لا يقل عن (in)",
 "At least this wide (in)": "بعرض لا يقل عن (in)",
+"At least this long (cm)": "بطول لا يقل عن (cm)",
+"At least this wide (cm)": "بعرض لا يقل عن (cm)",
 "Min length": "الحد الأدنى للطول",
 "Min width": "الحد الأدنى للعرض",
 "Already promised to someone else": "وُعد بها شخص آخر بالفعل",

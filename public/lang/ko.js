@@ -1077,6 +1077,8 @@ export default {
 "Download again": "다시 다운로드",
 "At least this long (in)": "이 길이 이상 (in)",
 "At least this wide (in)": "이 너비 이상 (in)",
+"At least this long (cm)": "이 길이 이상 (cm)",
+"At least this wide (cm)": "이 너비 이상 (cm)",
 "Min length": "최소 길이",
 "Min width": "최소 너비",
 "Already promised to someone else": "이미 다른 분과 약속했어요",

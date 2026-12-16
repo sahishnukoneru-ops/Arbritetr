@@ -1077,6 +1077,8 @@ export default {
 "Download again": "I-download muli",
 "At least this long (in)": "Hindi bababa sa haba na ito (in)",
 "At least this wide (in)": "Hindi bababa sa lapad na ito (in)",
+"At least this long (cm)": "Hindi bababa sa haba na ito (cm)",
+"At least this wide (cm)": "Hindi bababa sa lapad na ito (cm)",
 "Min length": "Pinakamababang haba",
 "Min width": "Pinakamababang lapad",
 "Already promised to someone else": "Pangako na sa iba",

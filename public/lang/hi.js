@@ -1077,6 +1077,8 @@ export default {
 "Download again": "फिर से डाउनलोड करें",
 "At least this long (in)": "कम से कम इतना लंबा (in)",
 "At least this wide (in)": "कम से कम इतना चौड़ा (in)",
+"At least this long (cm)": "कम से कम इतना लंबा (cm)",
+"At least this wide (cm)": "कम से कम इतना चौड़ा (cm)",
 "Min length": "न्यूनतम लंबाई",
 "Min width": "न्यूनतम चौड़ाई",
 "Already promised to someone else": "पहले ही किसी और से वादा किया है",

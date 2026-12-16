@@ -1077,6 +1077,8 @@ export default {
 "Download again": "再次下载",
 "At least this long (in)": "长度至少 (in)",
 "At least this wide (in)": "宽度至少 (in)",
+"At least this long (cm)": "长度至少 (cm)",
+"At least this wide (cm)": "宽度至少 (cm)",
 "Min length": "最小长度",
 "Min width": "最小宽度",
 "Already promised to someone else": "已答应了别人",

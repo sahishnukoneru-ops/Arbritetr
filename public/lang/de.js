@@ -1077,6 +1077,8 @@ export default {
 "Download again": "Erneut herunterladen",
 "At least this long (in)": "Mindestens so lang (in)",
 "At least this wide (in)": "Mindestens so breit (in)",
+"At least this long (cm)": "Mindestens so lang (cm)",
+"At least this wide (cm)": "Mindestens so breit (cm)",
 "Min length": "Mindestlänge",
 "Min width": "Mindestbreite",
 "Already promised to someone else": "Schon jemand anderem versprochen",

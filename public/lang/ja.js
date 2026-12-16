@@ -1077,6 +1077,8 @@ export default {
 "Download again": "もう一度ダウンロード",
 "At least this long (in)": "この長さ以上 (in)",
 "At least this wide (in)": "この幅以上 (in)",
+"At least this long (cm)": "この長さ以上 (cm)",
+"At least this wide (cm)": "この幅以上 (cm)",
 "Min length": "最小の長さ",
 "Min width": "最小の幅",
 "Already promised to someone else": "すでに他の人と約束しています",

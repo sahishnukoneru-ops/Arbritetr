@@ -1077,6 +1077,8 @@ export default {
 "Download again": "Tải lại",
 "At least this long (in)": "Dài ít nhất (in)",
 "At least this wide (in)": "Rộng ít nhất (in)",
+"At least this long (cm)": "Dài ít nhất (cm)",
+"At least this wide (cm)": "Rộng ít nhất (cm)",
 "Min length": "Dài tối thiểu",
 "Min width": "Rộng tối thiểu",
 "Already promised to someone else": "Đã hứa với người khác",

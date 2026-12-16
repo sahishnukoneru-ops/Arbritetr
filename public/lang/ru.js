@@ -1077,6 +1077,8 @@ export default {
 "Download again": "Скачать ещё раз",
 "At least this long (in)": "Длина не меньше (in)",
 "At least this wide (in)": "Ширина не меньше (in)",
+"At least this long (cm)": "Длина не меньше (cm)",
+"At least this wide (cm)": "Ширина не меньше (cm)",
 "Min length": "Мин. длина",
 "Min width": "Мин. ширина",
 "Already promised to someone else": "Уже обещано другому",
