@@ -241,7 +241,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .gallery img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; display: block; }
 /* Keeps the label and its separator from splitting across lines. */
 .new-member { font-weight: 600; white-space: nowrap; }
-.trader { color: var(--muted); font-size: var(--t-15); margin: 0 0 var(--s-16); }
+.trader { color: var(--muted); font-size: var(--t-15); margin: 0 0 var(--s-16); overflow-wrap: anywhere; }
 .trader-checks { list-style: none; padding: 0; margin: calc(-1 * var(--s-8)) 0 var(--s-16); display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-16); color: var(--muted); font-size: var(--t-15); }
 .specs { display: grid; grid-template-columns: auto 1fr; margin: 0 0 var(--s-16); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-4) var(--s-16); }
 .specs dt, .specs dd { margin: 0; padding: var(--s-12) 0; border-bottom: 1px solid var(--line); }

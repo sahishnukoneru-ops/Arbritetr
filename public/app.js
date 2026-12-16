@@ -386,6 +386,7 @@ const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-la
 
 const SIZE_KEYS = ['length', 'width', 'thickness'];
 const FIT_KEYS = ['min_length', 'min_width'];
+const NO_SHOW_NOTE = 'No-show reported. This trade was cancelled and held credits went back to their owners.';
 
 // Industries and their items, loaded once.
 let industries = null;
@@ -1430,9 +1431,11 @@ async function chatBox(t) {
       ? list.flatMap((m) => {
         const mine = m.sender_id === state.me.id;
         const flag = mine ? null : flagOffApp(m.body);
+        // The no-show note is written by the server, not typed by a person, so it can be translated.
+        const system = m.body === NO_SHOW_NOTE;
         const themId = t.proposer_id === state.me.id ? t.recipient_id : t.proposer_id;
         const them = t.proposer_id === state.me.id ? t.recipient : t.proposer;
-        const bubble = el('p', { class: mine ? 'mine' : 'theirs', 'data-user': true, dir: 'auto' }, m.body);
+        const bubble = el('p', { class: mine ? 'mine' : 'theirs', 'data-user': system ? null : true, dir: 'auto' }, m.body);
         return [mine ? bubble : el('div', { class: 'msg-in' }, bubble,
           el('button', { type: 'button', class: 'text-btn msg-report', 'aria-label': 'Report message', title: 'Report message',
             onclick: () => reportDialog('trade', t.id, themId, them, undefined, 'Unsafe or unwanted message:', m.body) }, '...')),

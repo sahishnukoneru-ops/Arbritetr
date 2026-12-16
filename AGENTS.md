@@ -12,6 +12,14 @@ separate files. The lead reviews, merges their work, tests and writes the log.
 - Keep one open pull request from `agent/next` to `main`, with a plain summary of what changed and what is unchecked.
 - Never force push. Never rewrite history.
 
+## Bugs first (owner rule, Dec 15; this overrides "every run must ship a real improvement" until Dec 20)
+- Pull request #6 (`bugcheck/cloud-2`) holds the bug-checked work. At the start of a run, if `agent/next` does not yet contain it, merge `origin/bugcheck/cloud-2` into `agent/next` (a normal merge, never a force push or rebase). If it has been merged into `main`, merge `main` instead.
+- Before building anything new, read the open "Bug" lines in TASKS.md and fix them, each with a test. Real bugs found by the researchers come first, then new features.
+- Developers build a new feature only after the open bugs are fixed or are listed as not fixable. A run that only fixes bugs and adds tests counts as a real improvement.
+- Researchers spend their time on checks, not new ideas: headless Chromium at 375px in English, German and Arabic, signed in and signed out, plus the sign-up, trade, wallet and backup paths. Do not add to the Ideas list while it has 6 or more unbuilt ideas.
+- New on-screen text written by the server (not typed by a person) must be translatable: do not mark it `data-user`, and add its key to all 12 language files.
+- Do not change the owner-only rules below.
+
 ## Run lock
 Branch `agent/lock`, file `.agent-lock`, holds a UTC time or `free`. If it is under 90 minutes old, stop.
 Set it at the start of a run and set it to `free` at the end.
