@@ -1029,4 +1029,9 @@ export default {
 "Members must be 16 or older.": "يجب أن يكون عمر الأعضاء 16 عامًا أو أكثر.",
 "Report a listing or message, or block a member, if something feels wrong. Reported or unsafe accounts can be suspended by an admin.": "أبلغ عن إعلان أو رسالة، أو احظر عضوًا، إذا شعرت أن هناك خطبًا. يمكن للمشرف تعليق الحسابات المبلغ عنها أو غير الآمنة.",
 "Read the safety rules": "اقرأ قواعد السلامة",
+"Run through": "مراجعة سريعة",
+"Meet in a public place.": "التقيا في مكان عام.",
+"Check the item before you hand anything over.": "افحص الغرض قبل أن تسلّم أي شيء.",
+"Both of you confirm in the app.": "يؤكد كلاكما في التطبيق.",
+"Got it": "حسنًا",
 };

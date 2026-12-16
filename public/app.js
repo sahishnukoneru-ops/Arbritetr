@@ -1340,6 +1340,7 @@ async function tradeRow(t) {
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { class: 'row' }, textButton('Share trade status', () => shareTrade(t, proposer, net))),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { id: 'share-box' }),
     t.status === 'accepted' && state.spots[t.spot] && copyRow(),
+    t.status === 'accepted' && runThroughCard(),
     t.status === 'accepted' && handoffCard(t, proposer, them, net),
     t.status === 'declined' && proposer && DECLINE_REASONS[t.decline_reason] && el('p', { class: 'note' }, translate('Declined: {0}').replace('{0}', translate(DECLINE_REASONS[t.decline_reason]))),
     t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
@@ -1396,6 +1397,20 @@ async function copyText(text, doneKey, box) {
 }
 
 // Each side's item with size and weight, so both know what to carry. Items come from the trade; nothing is guessed.
+const RUNTHROUGH_KEY = 'swapyard-runthrough-seen';
+function runThroughCard() {
+  let seen = false;
+  try { seen = localStorage.getItem(RUNTHROUGH_KEY) === '1'; } catch { /* storage blocked: show the card */ }
+  if (seen) return null;
+  const card = el('section', { class: 'runthrough', 'aria-label': translate('Run through') },
+    el('h4', {}, 'Run through'),
+    el('ol', {}, el('li', {}, 'Meet in a public place.'), el('li', {}, 'Check the item before you hand anything over.'), el('li', {}, 'Both of you confirm in the app.')),
+    button('Got it', () => {
+      try { localStorage.setItem(RUNTHROUGH_KEY, '1'); } catch { /* ignore */ }
+      card.remove();
+    }, 'line'));
+  return card;
+}
 function handoffCard(t, proposer, them, net) {
   const mine = proposer ? t.giveLook : t.wantLook;
   const theirs = proposer ? t.wantLook : t.giveLook;

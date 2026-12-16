@@ -1029,4 +1029,9 @@ export default {
 "Members must be 16 or older.": "会员必须年满 16 岁。",
 "Report a listing or message, or block a member, if something feels wrong. Reported or unsafe accounts can be suspended by an admin.": "如果感觉不对劲，请举报商品或消息，或屏蔽该会员。被举报或不安全的账号可能会被管理员停用。",
 "Read the safety rules": "阅读安全规则",
+"Run through": "快速回顾",
+"Meet in a public place.": "在公共场所见面。",
+"Check the item before you hand anything over.": "交出任何东西之前先检查物品。",
+"Both of you confirm in the app.": "双方都在应用中确认。",
+"Got it": "知道了",
 };

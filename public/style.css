@@ -574,3 +574,9 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .bring-list .bring-art { width: 56px; height: 56px; aspect-ratio: auto; flex: none; }
 .bring-list .bring-art .nophoto { font-size: 0.6rem; padding: 2px; }
 .bring-list .bring-text { min-width: 0; overflow-wrap: anywhere; }
+
+.runthrough { border: 1px solid var(--line, currentColor); border-radius: var(--r-control); padding: var(--s-12) var(--s-16); margin: var(--s-12) 0; animation: rt-in .25s ease-out; }
+.runthrough h4 { margin: 0 0 var(--s-8, 8px); }
+.runthrough ol { margin: 0 0 var(--s-12); padding-inline-start: 1.4em; }
+@keyframes rt-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .runthrough { animation: none; } }

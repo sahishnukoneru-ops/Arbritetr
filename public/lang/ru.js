@@ -1030,4 +1030,9 @@ export default {
 "Members must be 16 or older.": "Участникам должно быть 16 лет или больше.",
 "Report a listing or message, or block a member, if something feels wrong. Reported or unsafe accounts can be suspended by an admin.": "Если что-то кажется неправильным, пожалуйтесь на объявление или сообщение либо заблокируйте участника. Администратор может приостановить аккаунты, на которые пожаловались, или небезопасные.",
 "Read the safety rules": "Прочитать правила безопасности",
+"Run through": "Краткая памятка",
+"Meet in a public place.": "Встречайтесь в общественном месте.",
+"Check the item before you hand anything over.": "Проверьте вещь, прежде чем что-либо передавать.",
+"Both of you confirm in the app.": "Оба подтверждаете в приложении.",
+"Got it": "Понятно",
 };

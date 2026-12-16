@@ -1029,4 +1029,9 @@ export default {
 "Members must be 16 or older.": "会員は16歳以上である必要があります。",
 "Report a listing or message, or block a member, if something feels wrong. Reported or unsafe accounts can be suspended by an admin.": "おかしいと感じたら、出品やメッセージを報告するか、会員をブロックしてください。報告された、または安全でないアカウントは管理者が停止することがあります。",
 "Read the safety rules": "安全ルールを読む",
+"Run through": "流れの確認",
+"Meet in a public place.": "人目のある場所で会いましょう。",
+"Check the item before you hand anything over.": "何かを渡す前に品物を確認しましょう。",
+"Both of you confirm in the app.": "お二人ともアプリで確認しましょう。",
+"Got it": "了解",
 };

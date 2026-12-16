@@ -1029,4 +1029,9 @@ export default {
 "Members must be 16 or older.": "Dapat 16 taong gulang pataas ang mga miyembro.",
 "Report a listing or message, or block a member, if something feels wrong. Reported or unsafe accounts can be suspended by an admin.": "Mag-ulat ng listing o mensahe, o i-block ang miyembro, kung may mali. Maaaring suspindihin ng admin ang mga account na naiulat o hindi ligtas.",
 "Read the safety rules": "Basahin ang mga patakaran sa kaligtasan",
+"Run through": "Mabilis na balik-tanaw",
+"Meet in a public place.": "Magkita sa pampublikong lugar.",
+"Check the item before you hand anything over.": "Suriin ang gamit bago mag-abot ng kahit ano.",
+"Both of you confirm in the app.": "Pareho kayong magkumpirma sa app.",
+"Got it": "Sige",
 };

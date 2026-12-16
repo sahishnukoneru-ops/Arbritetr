@@ -1028,4 +1028,9 @@ export default {
 "Members must be 16 or older.": "Thành viên phải từ 16 tuổi trở lên.",
 "Report a listing or message, or block a member, if something feels wrong. Reported or unsafe accounts can be suspended by an admin.": "Hãy báo cáo tin đăng hoặc tin nhắn, hoặc chặn thành viên, nếu có điều gì không ổn. Quản trị viên có thể đình chỉ các tài khoản bị báo cáo hoặc không an toàn.",
 "Read the safety rules": "Đọc quy tắc an toàn",
+"Run through": "Lướt qua các bước",
+"Meet in a public place.": "Gặp nhau ở nơi công cộng.",
+"Check the item before you hand anything over.": "Kiểm tra món đồ trước khi trao bất cứ thứ gì.",
+"Both of you confirm in the app.": "Cả hai cùng xác nhận trong ứng dụng.",
+"Got it": "Đã hiểu",
 };

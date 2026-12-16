@@ -1028,4 +1028,9 @@ export default {
 "Members must be 16 or older.": "सदस्यों की उम्र 16 वर्ष या उससे अधिक होनी चाहिए।",
 "Report a listing or message, or block a member, if something feels wrong. Reported or unsafe accounts can be suspended by an admin.": "कुछ गलत लगे तो किसी लिस्टिंग या संदेश की रिपोर्ट करें, या सदस्य को ब्लॉक करें। रिपोर्ट किए गए या असुरक्षित खातों को एडमिन निलंबित कर सकता है।",
 "Read the safety rules": "सुरक्षा नियम पढ़ें",
+"Run through": "एक नज़र में",
+"Meet in a public place.": "सार्वजनिक जगह पर मिलें।",
+"Check the item before you hand anything over.": "कुछ भी देने से पहले सामान जाँच लें।",
+"Both of you confirm in the app.": "आप दोनों ऐप में पुष्टि करें।",
+"Got it": "समझ गया",
 };

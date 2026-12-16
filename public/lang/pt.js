@@ -1028,4 +1028,9 @@ export default {
 "Members must be 16 or older.": "Os membros devem ter 16 anos ou mais.",
 "Report a listing or message, or block a member, if something feels wrong. Reported or unsafe accounts can be suspended by an admin.": "Denuncie um anúncio ou mensagem, ou bloqueie um membro, se algo parecer errado. Contas denunciadas ou inseguras podem ser suspensas por um administrador.",
 "Read the safety rules": "Ler as regras de segurança",
+"Run through": "Resumo rápido",
+"Meet in a public place.": "Encontrem-se num local público.",
+"Check the item before you hand anything over.": "Confira o item antes de entregar qualquer coisa.",
+"Both of you confirm in the app.": "Os dois confirmam no app.",
+"Got it": "Entendi",
 };
