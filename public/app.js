@@ -1640,7 +1640,7 @@ function findUsCard(t, copy) {
     el('h4', {}, 'How to find us'),
     el('p', {}, name),
     el('p', { class: 'meta' }, 'Agree the exact place in the chat. Never share a home address.'),
-    el('div', { class: 'row' }, el('a', { class: 'btn line', href: `https://www.openstreetmap.org/search?query=${encodeURIComponent(name)}`, target: '_blank', rel: 'noopener noreferrer' }, translate('Find one on the map')), copy));
+    el('div', { class: 'row' }, el('a', { class: 'btn btn-line', href: `https://www.openstreetmap.org/search?query=${encodeURIComponent(name)}`, target: '_blank', rel: 'noopener noreferrer' }, translate('Find one on the map')), copy));
 }
 
 function runThroughCard() {

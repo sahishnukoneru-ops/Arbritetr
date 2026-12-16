@@ -292,6 +292,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer page: "What I will use it for" preset chips (school project, home repair, art or craft, other), text only (public/app.js offerPage, lib/trades.js). Owners decide faster knowing the item goes to real use.
 - Sell page: show the 3 nearest public spots under the area field when location is on; tap to fill the pickup note (public/app.js sellPage, SPOTS data; needs coordinates in the repo data). Makes the safe choice one tap.
 
+- QA (run 11): show the safety notes ("Keep it in SwapYard...", early/late time) only on pending and accepted trade cards, not Done or declined (public/app.js tradeRow). Seen repeated on every finished card in a headless 375px run.
+- QA (run 11): Arabic "Who brings what" lines scramble item names and units; try bdi or dir=auto around the item text (public/app.js bring-list). Not tested whether that fixes it.
+- QA (run 11): German stepper labels "Angenommen" and "Getroffen" touch at 375px (public/style.css trade stepper).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
