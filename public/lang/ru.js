@@ -1084,5 +1084,8 @@ export default {
 "Too far for me": "Слишком далеко для меня",
 "Different size please": "Нужен другой размер, пожалуйста",
 "A moderator will look at it soon.": "Модератор скоро его рассмотрит.",
-"A moderator has looked at it. Thank you.": "Модератор его рассмотрел. Спасибо."
+"A moderator has looked at it. Thank you.": "Модератор его рассмотрел. Спасибо.",
+"How to find us": "Как нас найти",
+"Agree the exact place in the chat. Never share a home address.": "Договоритесь о точном месте в чате. Никогда не сообщайте домашний адрес.",
+"Find one on the map": "Найти на карте"
 };

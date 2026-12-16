@@ -1084,5 +1084,8 @@ export default {
 "Too far for me": "Masyadong malayo para sa akin",
 "Different size please": "Ibang sukat po, please",
 "A moderator will look at it soon.": "Titingnan ito ng moderator sa lalong madaling panahon.",
-"A moderator has looked at it. Thank you.": "Tiningnan na ito ng moderator. Salamat."
+"A moderator has looked at it. Thank you.": "Tiningnan na ito ng moderator. Salamat.",
+"How to find us": "Paano kami mahahanap",
+"Agree the exact place in the chat. Never share a home address.": "Pagkasunduan ang eksaktong lugar sa chat. Huwag magbahagi ng address ng bahay.",
+"Find one on the map": "Hanapin sa mapa"
 };

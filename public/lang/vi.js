@@ -1084,5 +1084,8 @@ export default {
 "Too far for me": "Quá xa với tôi",
 "Different size please": "Xin đổi kích cỡ khác",
 "A moderator will look at it soon.": "Quản trị viên sẽ sớm xem xét.",
-"A moderator has looked at it. Thank you.": "Quản trị viên đã xem xét. Cảm ơn bạn."
+"A moderator has looked at it. Thank you.": "Quản trị viên đã xem xét. Cảm ơn bạn.",
+"How to find us": "Cách tìm nhau",
+"Agree the exact place in the chat. Never share a home address.": "Thống nhất địa điểm cụ thể trong chat. Không bao giờ chia sẻ địa chỉ nhà.",
+"Find one on the map": "Tìm trên bản đồ"
 };

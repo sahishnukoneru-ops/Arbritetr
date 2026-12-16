@@ -1084,5 +1084,8 @@ export default {
 "Too far for me": "저에게는 너무 멀어요",
 "Different size please": "다른 크기로 부탁해요",
 "A moderator will look at it soon.": "곧 운영자가 확인합니다.",
-"A moderator has looked at it. Thank you.": "운영자가 확인했습니다. 감사합니다."
+"A moderator has looked at it. Thank you.": "운영자가 확인했습니다. 감사합니다.",
+"How to find us": "만나는 방법",
+"Agree the exact place in the chat. Never share a home address.": "정확한 장소는 채팅에서 정하세요. 집 주소는 절대 공유하지 마세요.",
+"Find one on the map": "지도에서 찾기"
 };

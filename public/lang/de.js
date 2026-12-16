@@ -1084,5 +1084,8 @@ export default {
 "Too far for me": "Zu weit weg für mich",
 "Different size please": "Bitte eine andere Größe",
 "A moderator will look at it soon.": "Ein Moderator sieht es sich bald an.",
-"A moderator has looked at it. Thank you.": "Ein Moderator hat es geprüft. Danke."
+"A moderator has looked at it. Thank you.": "Ein Moderator hat es geprüft. Danke.",
+"How to find us": "So findet ihr euch",
+"Agree the exact place in the chat. Never share a home address.": "Vereinbart den genauen Ort im Chat. Gib nie deine Wohnadresse weiter.",
+"Find one on the map": "Auf der Karte suchen"
 };

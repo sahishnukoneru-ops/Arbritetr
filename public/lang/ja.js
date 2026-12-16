@@ -1084,5 +1084,8 @@ export default {
 "Too far for me": "遠すぎます",
 "Different size please": "別のサイズをお願いします",
 "A moderator will look at it soon.": "まもなく担当者が確認します。",
-"A moderator has looked at it. Thank you.": "担当者が確認しました。ありがとうございます。"
+"A moderator has looked at it. Thank you.": "担当者が確認しました。ありがとうございます。",
+"How to find us": "待ち合わせ場所",
+"Agree the exact place in the chat. Never share a home address.": "正確な場所はチャットで決めましょう。自宅の住所は絶対に教えないでください。",
+"Find one on the map": "地図で探す"
 };

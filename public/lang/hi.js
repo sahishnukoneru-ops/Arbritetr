@@ -1084,5 +1084,8 @@ export default {
 "Too far for me": "मेरे लिए बहुत दूर है",
 "Different size please": "कृपया दूसरा साइज़ दें",
 "A moderator will look at it soon.": "कोई मॉडरेटर जल्द ही इसे देखेगा।",
-"A moderator has looked at it. Thank you.": "मॉडरेटर ने इसे देख लिया है। धन्यवाद।"
+"A moderator has looked at it. Thank you.": "मॉडरेटर ने इसे देख लिया है। धन्यवाद।",
+"How to find us": "हमें कैसे ढूँढें",
+"Agree the exact place in the chat. Never share a home address.": "चैट में सही जगह तय करें। घर का पता कभी साझा न करें।",
+"Find one on the map": "नक्शे पर खोजें"
 };

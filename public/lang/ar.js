@@ -1084,5 +1084,8 @@ export default {
 "Too far for me": "بعيدة جدًا عني",
 "Different size please": "مقاس مختلف من فضلك",
 "A moderator will look at it soon.": "سيراجعه مشرف قريبًا.",
-"A moderator has looked at it. Thank you.": "راجعه مشرف. شكرًا لك."
+"A moderator has looked at it. Thank you.": "راجعه مشرف. شكرًا لك.",
+"How to find us": "كيف تجدنا",
+"Agree the exact place in the chat. Never share a home address.": "اتفقا على المكان بالضبط في الدردشة. لا تشارك عنوان منزلك أبدًا.",
+"Find one on the map": "ابحث في الخريطة"
 };

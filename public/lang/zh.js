@@ -1084,5 +1084,8 @@ export default {
 "Too far for me": "离我太远",
 "Different size please": "请换个尺寸",
 "A moderator will look at it soon.": "管理员很快会查看。",
-"A moderator has looked at it. Thank you.": "管理员已查看。谢谢。"
+"A moderator has looked at it. Thank you.": "管理员已查看。谢谢。",
+"How to find us": "如何找到我们",
+"Agree the exact place in the chat. Never share a home address.": "在聊天中约定具体地点。切勿分享家庭住址。",
+"Find one on the map": "在地图上查找"
 };
