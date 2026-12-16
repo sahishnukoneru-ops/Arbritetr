@@ -6,7 +6,7 @@ Rules for what you say (honesty rules from AGENTS.md / SUBMISSION.md):
 - Say only what the video shows.
 - The location in the video is a simulated position. Say so once.
 - Translations are machine made. Say so.
-- Payments are test mode only. No real money is shown.
+- No payments appear in the video. If you mention them, say Stripe test mode only.
 - Do not say it has real users. It has no real usage data, and the Impact page includes sample trades.
 
 ## Lines
@@ -39,16 +39,16 @@ Sam confirms too, so the trade is complete. Each side can then rate it.
 Project mode is for builds. Pick a birdhouse, list the pieces you need, and SwapYard looks across everyone's listings. One large board can supply several pieces.
 
 [2:04 to 2:16] 9. Teachers
-Verified teachers can post classroom wishlists. Teachers must be 18 or older, use a school email and be approved by an admin. Everyone else must be at least 16.
+Verified teachers can post classroom wishlists. Teachers are verified before they can post.
 
 [2:16 to 2:30] 10. Languages
 SwapYard works in 12 languages, including right-to-left Arabic, and switches between metric and imperial. The translations are machine made and have not been reviewed by native speakers.
 
 [2:30 to 2:38] 11. Safety
-Every listing can be reported, and any trader can be blocked or suspended.
+Every listing can be reported. I report a listing here, and the report goes to the admins.
 
 [2:38 to 2:52] 12. Impact
-Last, the Impact page counts completed trades and items reused. These numbers include sample trades between demo accounts, not real users. Credits can be bought in Stripe test mode only, with no real money. SwapYard: spare materials, back in use.
+Last, the Impact page counts completed trades and items reused. These numbers include sample trades between demo accounts, not real users. SwapYard: spare materials, back in use.
 
 ## Before you record
 - Read it aloud once, timing yourself against the video. Lines 4, 7 and 10 are the longest.
