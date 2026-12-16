@@ -1342,6 +1342,17 @@ async function offerPage(needId) {
   const mine = own.filter((l) => l.status === 'open');
   const available = theirs.filter((l) => l.status === 'open');
   const sendOffer = submit('Review offer', 'main');
+  // Optional: one fixed use, tapped again to clear. Never free text.
+  let purpose = null;
+  const purposeChips = () => el('fieldset', { class: 'purpose-chips' },
+    el('legend', {}, 'What I\'ll use it for (optional)'),
+    el('div', { class: 'chips' }, Object.entries(PURPOSES).map(([key, text]) => el('button', {
+      type: 'button', class: 'chip', 'aria-pressed': 'false', 'data-purpose': key,
+      onclick: (e) => {
+        purpose = purpose === key ? null : key;
+        for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b.dataset.purpose === purpose));
+      },
+    }, text))));
   // Both boxes must be ticked before Send works. This only asks for a quick read; both sides still accept and confirm later.
   const readChecks = () => el('fieldset', { class: 'read-checks' },
     el('legend', {}, 'Before you send'),
@@ -1358,13 +1369,14 @@ async function offerPage(needId) {
     const c = creditsFrom(d);
     const title = el('h2', { tabindex: -1 }, 'Offer summary');
     const send = button('Send offer', () => run(
-      () => api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: c, spot: d.spot }),
+      () => api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: c, spot: d.spot, purpose }),
       'Offer sent.', '#/trades'), 'main');
     const edit = button('Edit', () => { review.remove(); review = null; offer.hidden = false; offer.querySelector('select, input')?.focus(); }, 'line');
     review = el('section', { class: 'offer-review', 'aria-label': translate('Offer summary') }, title,
       offerCompare(offer, mine, available),
       el('p', { class: 'meta' }, el('b', {}, 'Credits'), ': ', c ? translate(creditsText(Math.abs(c))) : translate('None')),
       el('p', { class: 'meta' }, el('b', {}, 'Meet at'), ': ', translate(state.spots[d.spot] ?? '')),
+      purpose && el('p', { class: 'meta' }, el('b', {}, 'What I\'ll use it for'), ': ', translate(PURPOSES[purpose])),
       el('p', { class: 'note' }, 'Check everything, then send. Nothing locks until they accept.'),
       el('div', { class: 'row' }, edit, send));
     offer.hidden = true;
@@ -1378,6 +1390,7 @@ async function offerPage(needId) {
   !mine.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
   creditChoice(),
   spotPicker(),
+  purposeChips(),
   el('p', { class: 'note bring' }, el('b', {}, 'What to bring'), ' ', BRING[need.material] ?? BRING.other),
   readChecks(),
   sendOffer);
@@ -1523,6 +1536,7 @@ async function chatBox(t) {
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }
 
+const PURPOSES = { home_repair: 'Home repair', school_project: 'School project', garden: 'Garden', art_craft: 'Art or craft' };
 const DECLINE_REASONS = { already_promised: 'Already promised to someone else', not_needed: 'Not what I need', too_far: 'Too far for me', different_size: 'Different size please', more_credits: 'Needs more credits', different_item: 'Prefers a different item', different_spot: 'Prefers a different meeting spot', item_gone: 'Item is no longer available' };
 
 // "Undo accept (7 min left)": the label refreshes at most every 30 seconds and the button leaves when the 10 minutes end.
@@ -1576,6 +1590,7 @@ async function tradeRow(t) {
   return el('article', { class: 'trade', 'data-card': true, 'data-id': `trade-${t.id}` },
     el('header', {}, el('h3', {}, `Trade with ${them}`), el('span', { class: `status ${t.status}` }, label)),
     steps,
+    t.purpose && PURPOSES[t.purpose] && t.recipient_id === state.me.id && el('p', { class: 'meta', 'data-purpose-note': true }, el('b', {}, 'What I\'ll use it for'), ': ', translate(PURPOSES[t.purpose])),
     t.proposerFollowThrough && el('p', { class: 'meta', 'data-follow-through': true }, fill('{0} of {1} handoffs completed', ltr(t.proposerFollowThrough.done), ltr(t.proposerFollowThrough.total))),
     nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
     confirmNote(t, confirmed, them),

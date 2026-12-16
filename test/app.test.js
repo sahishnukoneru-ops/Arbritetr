@@ -1494,3 +1494,15 @@ test('member since comes from the real sign-up time, month and year only', async
   assert.deepEqual((await sam('/users/3/profile')).data.trader.memberSince, { year: 2026, month: 3 });
   assert.deepEqual(Object.keys((await sam('/users/3/profile')).data.trader.memberSince).sort(), ['month', 'year']);
 });
+
+test('offer purpose: a listed value is stored and shown, anything else is refused', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const ok = await sam('/trades', { ...swap, purpose: 'garden' });
+  assert.equal(ok.status, 200);
+  assert.equal((await riley('/trades')).data.find((x) => x.id === ok.data.id).purpose, 'garden');
+  for (const purpose of ['Garden', 'buy a car', '<b>x</b>', 5, '']) assert.equal((await sam('/trades', { ...swap, purpose })).status, 400, String(purpose));
+  const none = await sam('/trades', swap);
+  assert.equal((await sam('/trades')).data.find((x) => x.id === none.data.id).purpose, null);
+});
