@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-16 (third run, full team)
+- Shipped: month-old hint on cards, tab bar edge fade, Running late / Can't make it notices, Offer summary step. `npm test` 88/88 and i18n check (1051 keys, 0 problems) on Node 22.23.5.
+- Researcher 1: 4 ideas from general knowledge, 0 web searches. Researcher 2 (Chromium QA, 375px en/ar/de): no console errors or overflow; nits: German noun mismatch on closed page, Easy to carry chip not confirmed to filter with demo data; 3 ideas. Developer 1: hint and tab fade (checked in Chromium en/ar/de at 300px; screenshots not looked at). Developer 2: Running late presets (not viewed in a browser). Developer 3: offer summary (viewed at 375px en/ar; Send offer not clicked). Each used its own worktree; lead cherry-picked and merged i18n conflicts by union.
+- Not verified: real phone, German/other languages of new UI, machine translations.
+
 ## 2026-12-16 (second run, full team)
 - Shipped: closed-listing page, trade Run through checklist, data saver toggle. `npm test` 86/86 and i18n check (1039 keys, 0 problems) on Node 22.23.5.
 - Researcher 1: 4 ideas (1 web search on Vinted; rest general knowledge). Researcher 2 (Chromium QA, 375px en/ar/de, signed in, 5 pages): no console errors or overflow; Renew, German item page screenshot and other languages not checked; 3 ideas. Developer 1: closed-listing page. Developer 2: Run through card (not viewed in a browser). Developer 3: data saver (checked at 375px). Each worked in its own worktree; lead cherry-picked and merged the i18n conflicts by union.
