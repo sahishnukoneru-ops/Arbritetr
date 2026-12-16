@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-16 (eighth run, full team)
+- Built: owner "Pending pickup" hold (dev A: setHold, POST /api/listings/:id/hold, new offers refused while held, 7 phrases, 3 tests; not viewed in a browser, route not hit over HTTP); "How to find us" block on accepted trades (dev B, 3 phrases; not viewed). Dev C found category tiles and "Listed N days ago" already built and only removed stale idea lines. Researcher 1: 5 ideas from 7 searches (snippets only). Researcher 2 (Chromium QA): report not received before push. Lead merged A and B (i18n conflicts resolved by script). `npm test` 103/103, i18n check 1096 keys 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-16 (seventh run, full team)
 - Built: decline-reason presets swapped to the 4 requested (dev A, test added, not viewed); Home size-fit filter (dev B, viewed at 375px English only, Arabic/German/metric not checked); My reports status chip and hint plus exclusion-chip double-space fix (dev C, not viewed). Researcher 1: 3 new ideas from 2 searches (summaries only, 2 overlapped existing ideas). Researcher 2 (Chromium QA, en/ar/de 375px, as Sam): no console errors or overflow on Meet at summary, offers waiting, Saved by, tab bar; not checked: My reports with data, riley's views, .ics contents. Lead applied the patches and merged i18n by script. `npm test` 100/100, i18n check 1086 keys 0 problems, Node 22.23.5. Translations machine-written.
 

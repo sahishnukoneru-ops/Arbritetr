@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "Отмечено как ждущее самовывоза.",
 "Pending pickup: the owner has paused new offers on this item for now.": "Ждёт самовывоза: владелец временно приостановил новые предложения.",
 "This item is pending pickup. Try again if it reopens.": "Эта вещь ждёт самовывоза. Попробуйте снова, если объявление откроют.",
+"How to find us": "Как нас найти",
+"Agree the exact place in the chat. Never share a home address.": "Договоритесь о точном месте в чате. Никогда не сообщайте домашний адрес.",
+"Find one on the map": "Найти на карте"
 };

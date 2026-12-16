@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "تم وضع علامة بانتظار الاستلام.",
 "Pending pickup: the owner has paused new offers on this item for now.": "بانتظار الاستلام: أوقف المالك العروض الجديدة مؤقتًا.",
 "This item is pending pickup. Try again if it reopens.": "هذه القطعة بانتظار الاستلام. حاول مجددًا إذا أُعيد فتحها.",
+"How to find us": "كيف تجدنا",
+"Agree the exact place in the chat. Never share a home address.": "اتفقا على المكان بالضبط في الدردشة. لا تشارك عنوان منزلك أبدًا.",
+"Find one on the map": "ابحث في الخريطة"
 };

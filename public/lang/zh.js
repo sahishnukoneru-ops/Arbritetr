@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "已标记为待取。",
 "Pending pickup: the owner has paused new offers on this item for now.": "待取：物主暂时暂停了该物品的新报价。",
 "This item is pending pickup. Try again if it reopens.": "此物品正等待取走。如重新开放，请再试。",
+"How to find us": "如何找到我们",
+"Agree the exact place in the chat. Never share a home address.": "在聊天中约定具体地点。切勿分享家庭住址。",
+"Find one on the map": "在地图上查找"
 };

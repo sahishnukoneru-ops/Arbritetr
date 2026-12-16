@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "Als Abholung ausstehend markiert.",
 "Pending pickup: the owner has paused new offers on this item for now.": "Abholung ausstehend: Der Besitzer hat neue Angebote für diesen Gegenstand vorerst pausiert.",
 "This item is pending pickup. Try again if it reopens.": "Dieser Gegenstand wartet auf Abholung. Versuche es erneut, wenn er wieder geöffnet wird.",
+"How to find us": "So findet ihr euch",
+"Agree the exact place in the chat. Never share a home address.": "Vereinbart den genauen Ort im Chat. Gib nie deine Wohnadresse weiter.",
+"Find one on the map": "Auf der Karte suchen"
 };

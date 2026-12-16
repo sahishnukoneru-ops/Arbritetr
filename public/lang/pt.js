@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "Marcado como retirada pendente.",
 "Pending pickup: the owner has paused new offers on this item for now.": "Retirada pendente: o dono pausou novas ofertas por enquanto.",
 "This item is pending pickup. Try again if it reopens.": "Este item está com retirada pendente. Tente de novo se for reaberto.",
+"How to find us": "Como nos encontrar",
+"Agree the exact place in the chat. Never share a home address.": "Combinem o local exato no chat. Nunca compartilhe seu endereço.",
+"Find one on the map": "Procurar no mapa"
 };

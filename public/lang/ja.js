@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "受け取り待ちにしました。",
 "Pending pickup: the owner has paused new offers on this item for now.": "受け取り待ち：出品者が一時的に新しい申し出を停止しています。",
 "This item is pending pickup. Try again if it reopens.": "この品は受け取り待ちです。再開されたらもう一度お試しください。",
+"How to find us": "待ち合わせ場所",
+"Agree the exact place in the chat. Never share a home address.": "正確な場所はチャットで決めましょう。自宅の住所は絶対に教えないでください。",
+"Find one on the map": "地図で探す"
 };

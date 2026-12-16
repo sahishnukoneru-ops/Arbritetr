@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "Đã đánh dấu chờ nhận hàng.",
 "Pending pickup: the owner has paused new offers on this item for now.": "Chờ nhận hàng: chủ món đồ tạm dừng đề nghị mới.",
 "This item is pending pickup. Try again if it reopens.": "Món đồ này đang chờ nhận. Hãy thử lại nếu được mở lại.",
+"How to find us": "Cách tìm nhau",
+"Agree the exact place in the chat. Never share a home address.": "Thống nhất địa điểm cụ thể trong chat. Không bao giờ chia sẻ địa chỉ nhà.",
+"Find one on the map": "Tìm trên bản đồ"
 };

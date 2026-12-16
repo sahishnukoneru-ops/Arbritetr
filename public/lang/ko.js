@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "수령 대기 중으로 표시했습니다.",
 "Pending pickup: the owner has paused new offers on this item for now.": "수령 대기 중: 소유자가 새 제안을 잠시 중단했습니다.",
 "This item is pending pickup. Try again if it reopens.": "이 물품은 수령 대기 중입니다. 다시 열리면 시도해 주세요.",
+"How to find us": "만나는 방법",
+"Agree the exact place in the chat. Never share a home address.": "정확한 장소는 채팅에서 정하세요. 집 주소는 절대 공유하지 마세요.",
+"Find one on the map": "지도에서 찾기"
 };

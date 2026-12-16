@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "Namarkahan bilang naghihintay ng pickup.",
 "Pending pickup: the owner has paused new offers on this item for now.": "Naghihintay ng pickup: pansamantalang pinahinto ng may-ari ang mga bagong alok.",
 "This item is pending pickup. Try again if it reopens.": "Naghihintay ng pickup ang item na ito. Subukan muli kung mabuksan ito.",
+"How to find us": "Paano kami mahahanap",
+"Agree the exact place in the chat. Never share a home address.": "Pagkasunduan ang eksaktong lugar sa chat. Huwag magbahagi ng address ng bahay.",
+"Find one on the map": "Hanapin sa mapa"
 };

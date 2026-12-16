@@ -10,6 +10,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Trade card: "Leaving now, about 15 min" one-tap preset sent to the other side, shown 2 hours (public/app.js tradesPage, lib/trades.js). Ends vague waiting at the public spot.
+- Item page: static "Safe-swap checklist" of 3 warning signs (deposit asked, leave the app, private place) with Report links (public/app.js itemPage). No genuine trade needs these.
+- Wanted ad: "Close when matched" or auto-expire after 7/14 days (public/app.js wantedPage, lib/market.js). Stops messages to a met need.
+- Offer page: optional backup listing offered if the first is declined, one tap "Would this work instead?" (public/app.js offerPage, lib/trades.js).
+- Owner "Ready to collect" with 3 preset windows (weekday evenings, weekends, mornings) as a card chip (public/app.js minePage + listingCard, lib/market.js). Fewer time back-and-forths.
 - Accepted trade: one "How to find us" block with the chosen public spot and pickup note plus a plain maps link, never a home address (public/app.js tradesPage, lib/trades.js). Helps strangers find the handoff.
 - Offer page: optional "I plan to resell this" tick shown to the owner, text only, no amounts (public/app.js offerPage, lib/trades.js). Owners who want reuse decide with full information.
 - Away mode: "Pause my listings until {date}" (max 30 days) hides open listings from Home and shows "Away until {date}" on the trader page (lib/market.js, public/app.js minePage). Stops unanswered offers while a trader travels.
@@ -25,8 +30,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: private "Hide this trader" soft hide kept in localStorage with try/catch, Undo toast, not shown to them (public/app.js itemPage, traderPage, home). Cuts noise without Block.
 - Item page: "Usually trades in N days" from the median created-to-completed time, shown only with 5 or more completed trades, counts only (lib/market.js, public/app.js itemPage).
 - Home: "List / Gallery" view toggle (compact rows vs photo cards), remembered in localStorage with try/catch (public/app.js home, public/style.css). Lets a phone trader scan many listings fast.
-- Home: top row of category tiles with open-listing counts that set the category filter in one tap (public/app.js home). Quick entry for a new trader.
-- Cards and item page: "Listed 3 days ago" chip, softer "Older listing, ask if still available" after 30 days (public/app.js listingCard, itemPage). Shows freshness before a trader messages.
 - App-wide: friendly "Couldn't load" banner with Retry when a fetch fails or the phone is offline (public/app.js api helper, public/style.css). Traders do not think offers vanished on weak signal.
 - Chat: show preset quick messages in the reader's language, with a small "Sent in {language}" note (public/app.js chatBox, public/i18n.js). Two traders with different languages can read each other's presets.
 - Home: "Your next meetup" card for the soonest accepted trade with an agreed time (public/app.js home). A trader opening the app sees the handoff at once.
@@ -273,6 +276,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- "How to find us" block on accepted trades: spot name, advice to agree the exact place in chat, plain OpenStreetMap search link for the place type (no address sent), 3 phrases x 12 languages. `npm test` passes; not viewed in a browser. Note: the map link points to an outside site (link only, user-clicked).
 - (Dec 16) Owner "Pending pickup" one-tap hold: item page button flips it on/off, cards show a Pending pickup flag, new offers on a held item are refused (lib/market.js setHold, lib/trades.js propose; unit-tested, not viewed in a browser).
 - Run 7 (Dec 16): decline presets now Already promised / Not what I need / Too far / Different size please (old keys still valid); Home "Fits my size" at-least-long/wide filter with chips (`atLeast` in lib/market.js, test added); My reports rows with Received/Closed status chip and hint, German wrap fix; double-space fix in exclusion chip. Size filter viewed at 375px in English only; the other changes not viewed in a browser.
 - (Dec 16, sixth run) Tab bar padding and wrapping industry chips at 375px (public/style.css; viewed in Chromium en/ar/de, Arabic clip not reproducible logged out); "Meet at time, spot" line with Download again after Add to calendar, header credits wrapped in bdi (not viewed); "N offers waiting" on item page from 2 pending offers, count only (test added, not viewed).

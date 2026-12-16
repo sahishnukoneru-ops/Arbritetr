@@ -1092,4 +1092,7 @@ export default {
 "Marked as pending pickup.": "लेने के इंतज़ार में चिह्नित किया गया।",
 "Pending pickup: the owner has paused new offers on this item for now.": "लेने का इंतज़ार: मालिक ने फ़िलहाल नए प्रस्ताव रोक दिए हैं।",
 "This item is pending pickup. Try again if it reopens.": "यह वस्तु लेने के इंतज़ार में है। दोबारा खुले तो फिर कोशिश करें।",
+"How to find us": "हमें कैसे ढूँढें",
+"Agree the exact place in the chat. Never share a home address.": "चैट में सही जगह तय करें। घर का पता कभी साझा न करें।",
+"Find one on the map": "नक्शे पर खोजें"
 };

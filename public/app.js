@@ -1507,7 +1507,7 @@ async function tradeRow(t) {
     el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { class: 'row' }, textButton('Share trade status', () => shareTrade(t, proposer, net))),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { id: 'share-box' }),
-    t.status === 'accepted' && state.spots[t.spot] && copyRow(),
+    t.status === 'accepted' && state.spots[t.spot] && findUsCard(t, copyRow()),
     t.status === 'accepted' && runThroughCard(),
     t.status === 'accepted' && handoffCard(t, proposer, them, net),
     t.status === 'declined' && proposer && DECLINE_REASONS[t.decline_reason] && el('p', { class: 'note' }, translate('Declined: {0}').replace('{0}', translate(DECLINE_REASONS[t.decline_reason]))),
@@ -1566,6 +1566,16 @@ async function copyText(text, doneKey, box) {
 
 // Each side's item with size and weight, so both know what to carry. Items come from the trade; nothing is guessed.
 const RUNTHROUGH_KEY = 'swapyard-runthrough-seen';
+// Plain maps link for the kind of public spot the trade uses. It searches the place type, so no address or location is ever sent.
+function findUsCard(t, copy) {
+  const name = translate(state.spots[t.spot]);
+  return el('section', { class: 'find-us', 'aria-label': translate('How to find us') },
+    el('h4', {}, 'How to find us'),
+    el('p', {}, name),
+    el('p', { class: 'meta' }, 'Agree the exact place in the chat. Never share a home address.'),
+    el('div', { class: 'row' }, el('a', { class: 'btn line', href: `https://www.openstreetmap.org/search?query=${encodeURIComponent(name)}`, target: '_blank', rel: 'noopener noreferrer' }, translate('Find one on the map')), copy));
+}
+
 function runThroughCard() {
   let seen = false;
   try { seen = localStorage.getItem(RUNTHROUGH_KEY) === '1'; } catch { /* storage blocked: show the card */ }

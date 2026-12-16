@@ -619,3 +619,6 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .report-row { padding: var(--s-8) 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
 .report-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4) var(--s-12); }
 .report-row .meta { margin: var(--s-4) 0 0; }
+
+.find-us { margin-top: var(--s-8); padding: var(--s-8); border: 1px solid var(--line, currentColor); border-radius: 8px; }
+.find-us h4, .find-us p { margin: 0 0 var(--s-8); }
