@@ -13,12 +13,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer page: "Message to include" select with 3 presets stored with the offer (public/app.js offerPage, lib/trades.js). Faster, no free text for scams.
 - Trade card: both sides tick "Item matched its photos" before Confirm, kept as a record for reports (public/app.js tradesPage, lib/trades.js).
 - Sell page: required tick "These are photos of this exact item" with a hint that stock images are not allowed, saved as an "Own photos" chip (public/app.js sellPage, itemPage, lib/market.js). Answers the stock-photo scam pattern.
-- Report dialog: presets "Photos look like stock or copied images" and "Listing not as described" (public/app.js report dialog, i18n). Two-tap flag for fake listings.
-- Skeleton shimmer placeholders for listing cards while Home and search load, static under reduced motion, RTL-safe (public/style.css, public/app.js home). Feels faster on slow phones.
 - Sell page: "Measurements given" nudge for at least one dimension or weight before publish; item page shows the size line near the top (public/app.js sellPage, itemPage). Fewer size surprises on bulky materials.
 - Trade chat: "Move to another day" only fills the message box; add a real once-only reschedule the other side must accept (lib/trades.js, public/app.js chatBox).
 - Public spot picker: chip for police "safe exchange zone" or camera-covered spots from a fixed list in the repo (lib/market.js spots data, public/app.js sellPage, offerPage). Watched places suit first meetings.
-- Item page: "How to judge condition" help sheet with 4 plain levels opened from the condition chip, own wording (public/app.js itemPage, sellPage). Traders pick the same level.
 - Trade card: "Reschedule once" preset with 3 day choices the other side must accept (public/app.js tradesPage, lib/trades.js). Stops silent no-shows.
 - NOTE (run 3, Dec 16): the pre-offer question-box ideas below are blocked: no question box exists and chat opens only after accept; needs an owner decision. A "Can you do Saturday?" chip can go into QUICK_MESSAGES in the accepted-trade chat instead.
 - Trade card: "Leaving now, about 15 min" one-tap preset sent to the other side, shown 2 hours (public/app.js tradesPage, lib/trades.js). Ends vague waiting at the public spot.
@@ -295,6 +292,13 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - QA (run 11): show the safety notes ("Keep it in SwapYard...", early/late time) only on pending and accepted trade cards, not Done or declined (public/app.js tradeRow). Seen repeated on every finished card in a headless 375px run.
 - QA (run 11): Arabic "Who brings what" lines scramble item names and units; try bdi or dir=auto around the item text (public/app.js bring-list). Not tested whether that fixes it.
 - QA (run 11): German stepper labels "Angenommen" and "Getroffen" touch at 375px (public/style.css trade stepper).
+- Flag threshold: 3 different users reporting one open listing hides it as "Under review", admin one-tap restore (lib/safety.js, lib/market.js, public/app.js minePage). Stops scams waiting for a reviewer.
+- New-account offer cap: 3 new offers a day until the first completed trade (lib/trades.js, public/app.js offerPage). Cuts spray offers.
+- Reused-photo check: content hash of uploads, flag for admin when 2+ accounts use the same photo (lib/market.js, lib/safety.js). Catches stock photos.
+- Sell page: vague-title nudge under the title field (public/app.js sellPage). Better search.
+- Accept: "Decline the other offers as Already promised" one tap (public/app.js tradesPage, lib/trades.js). Clear answers for other proposers.
+- QA (run 12, ar): sticky "Manage your listing" button may cover the first title line on own item page at scroll 0, unconfirmed (public/app.js, public/style.css).
+- Item page: "Copy listing text" button (public/app.js itemPage). Easy sharing in group chats.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -307,6 +311,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 12: report dialog has two-tap presets for stock/copied photos and not-as-described; listing cards' loading skeletons now pulse (off under reduced motion); item-page condition chip opens a "How to judge condition" sheet (3 levels). Condition sheet viewed at 375px English only; others not viewed. Machine translations.
 - Wanted ad expiry line (Dec 16): "Ends today" / "Ends tomorrow", otherwise "Days left: N" (fixes German and Arabic plural grammar). 3 phrases x 12 languages. Not viewed in a browser.
 - Home size-fit chip (Dec 16): "Fits L x W unit or larger" replaces the two Min chips; the "pick a category" size hint hides once a size value is set. 1 phrase x 12 languages. Not viewed in a browser, Arabic/metric not checked.
 - Owner "They did not show - make it available again" (Dec 16): owner-only, 48 hours after accept (no meeting time is stored), refused once either side confirmed; releases holds, reopens listing, records cancel_reason no_show, tells the other side. Test added. Not viewed in a browser.

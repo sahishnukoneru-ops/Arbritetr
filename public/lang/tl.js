@@ -1153,4 +1153,12 @@ export default {
 "The 10 minutes to undo have passed. You can still cancel the trade.": "Lumipas na ang 10 minuto para bawiin. Maaari mo pa ring kanselahin ang trade.",
 "Only the owner of the listing can do this.": "Ang may-ari lang ng listing ang makakagawa nito.",
 "This is possible 48 hours after the trade was accepted.": "Posible ito 48 oras matapos tanggapin ang trade.",
+"Photos look like stock or copied images": "Mukhang stock o kinopya ang mga larawan",
+"Listing not as described": "Hindi tugma sa paglalarawan ang listing",
+"How to judge condition": "Paano husgahan ang kondisyon",
+"Never used, or used once with no marks. Still has its tags or wrapping if it came with any.": "Hindi pa nagagamit, o minsan lang nagamit na walang bakas. Nasa pa rin ang tag o balot kung mayroon.",
+"Used a little. Small scuffs are fine, but nothing that changes how it works.": "Kaunting gamit. Okay ang maliliit na gasgas, pero walang nakakaapekto sa gamit.",
+"Clear wear, marks or small dents. It still does its job, so look at every photo.": "Halatang gasgas, bakas o maliliit na lukot. Gumagana pa rin, kaya tingnan ang bawat larawan.",
+"Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Hindi sigurado? Humingi ng close-up na larawan sa may-ari bago mag-alok, at suriin ang gamit nang personal bago kumpirmahin.",
+"This listing": "Itong listing",
 };

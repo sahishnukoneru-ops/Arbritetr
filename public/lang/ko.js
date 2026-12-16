@@ -1153,4 +1153,12 @@ export default {
 "The 10 minutes to undo have passed. You can still cancel the trade.": "되돌릴 수 있는 10분이 지났습니다. 거래는 여전히 취소할 수 있습니다.",
 "Only the owner of the listing can do this.": "게시물 소유자만 할 수 있습니다.",
 "This is possible 48 hours after the trade was accepted.": "거래가 수락된 지 48시간 후에 가능합니다.",
+"Photos look like stock or copied images": "사진이 스톡 이미지이거나 복사한 것처럼 보임",
+"Listing not as described": "설명과 다른 게시물",
+"How to judge condition": "상태를 판단하는 방법",
+"Never used, or used once with no marks. Still has its tags or wrapping if it came with any.": "사용한 적이 없거나 한 번 써서 흔적이 없습니다. 태그나 포장이 있었다면 그대로 있습니다.",
+"Used a little. Small scuffs are fine, but nothing that changes how it works.": "조금 사용했습니다. 작은 흠집은 괜찮지만 사용에 영향을 주는 것은 없습니다.",
+"Clear wear, marks or small dents. It still does its job, so look at every photo.": "뚜렷한 마모, 흔적, 작은 찌그러짐이 있습니다. 여전히 쓸 수 있으니 모든 사진을 확인하세요.",
+"Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "확실하지 않다면 제안하기 전에 주인에게 근접 사진을 요청하고, 확정하기 전에 직접 물건을 확인하세요.",
+"This listing": "이 게시물",
 };

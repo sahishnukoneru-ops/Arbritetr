@@ -224,6 +224,8 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .skeleton:empty::before { content: ''; display: block; aspect-ratio: 1; background: var(--line); }
 .skeleton:empty::after { content: ''; display: block; height: 56px; margin: var(--s-12); background: linear-gradient(var(--line) 0 0) 0 0 / 80% 12px no-repeat, linear-gradient(var(--line) 0 0) 0 22px / 55% 12px no-repeat, linear-gradient(var(--line) 0 0) 0 44px / 40% 12px no-repeat; }
 .skeleton .art { background: var(--line); }
+@media (prefers-reduced-motion: no-preference) { .skeleton { animation: skeleton-pulse 1.4s ease-in-out infinite; } .skeleton:nth-child(2n) { animation-delay: .15s; } .skeleton:nth-child(3n) { animation-delay: .3s; } }
+@keyframes skeleton-pulse { 50% { opacity: .55; } }
 
 /* item page */
 .item { display: grid; gap: var(--s-24) var(--s-32); grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: 'photo main' 'details main'; grid-template-rows: auto 1fr; align-items: start; }
@@ -509,6 +511,11 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .trades-filter .chip[aria-pressed="true"] { background: var(--indigo-tint); border-color: var(--indigo); color: var(--indigo-dark); }
 /* condition guide */
 .condition-guide ul { margin: var(--s-8) 0 0; padding-inline-start: var(--s-24, 24px); font-size: var(--t-13); color: var(--muted); }
+.cond-help-btn { padding: 0; font: inherit; min-height: 32px; }
+.cond-levels { list-style: none; margin: var(--s-8) 0; padding: 0; display: grid; gap: var(--s-8); }
+.cond-levels li { padding: var(--s-8) var(--s-12, 12px); border: 1px solid var(--line, #ddd); border-radius: var(--r-card); }
+.cond-levels li.current { border-color: var(--accent, currentColor); }
+.cond-levels p { margin: 2px 0 0; }
 .condition-guide summary { cursor: pointer; }
 .safety-tip { font-size: var(--t-13); color: var(--muted); margin: var(--s-8) 0; }
 .swap-checklist { margin: var(--s-8) 0; font-size: var(--t-13); }

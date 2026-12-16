@@ -1153,4 +1153,12 @@ export default {
 "The 10 minutes to undo have passed. You can still cancel the trade.": "Pasaron los 10 minutos para deshacer. Aún puedes cancelar el intercambio.",
 "Only the owner of the listing can do this.": "Solo el dueño del anuncio puede hacer esto.",
 "This is possible 48 hours after the trade was accepted.": "Esto es posible 48 horas después de aceptar el intercambio.",
+"Photos look like stock or copied images": "Las fotos parecen de stock o copiadas",
+"Listing not as described": "El anuncio no es como se describe",
+"How to judge condition": "Cómo juzgar el estado",
+"Never used, or used once with no marks. Still has its tags or wrapping if it came with any.": "Nunca usado, o usado una vez sin marcas. Conserva sus etiquetas o envoltorio, si los tenía.",
+"Used a little. Small scuffs are fine, but nothing that changes how it works.": "Poco usado. Los pequeños roces están bien, pero nada que cambie su funcionamiento.",
+"Clear wear, marks or small dents. It still does its job, so look at every photo.": "Desgaste, marcas o pequeñas abolladuras visibles. Aún cumple su función, así que mira todas las fotos.",
+"Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "¿No estás seguro? Pide al dueño una foto de cerca antes de ofrecer y revisa el artículo en persona antes de confirmar.",
+"This listing": "Este anuncio",
 };

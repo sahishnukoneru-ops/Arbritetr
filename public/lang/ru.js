@@ -1153,4 +1153,12 @@ export default {
 "The 10 minutes to undo have passed. You can still cancel the trade.": "10 минут на отмену прошли. Обмен всё ещё можно отменить.",
 "Only the owner of the listing can do this.": "Это может сделать только владелец объявления.",
 "This is possible 48 hours after the trade was accepted.": "Это возможно через 48 часов после принятия обмена.",
+"Photos look like stock or copied images": "Фото похожи на стоковые или скопированные",
+"Listing not as described": "Объявление не соответствует описанию",
+"How to judge condition": "Как оценить состояние",
+"Never used, or used once with no marks. Still has its tags or wrapping if it came with any.": "Не использовалось или использовалось один раз без следов. Бирки и упаковка сохранены, если были.",
+"Used a little. Small scuffs are fine, but nothing that changes how it works.": "Немного использовалось. Мелкие царапины допустимы, но ничего, что влияет на работу.",
+"Clear wear, marks or small dents. It still does its job, so look at every photo.": "Заметный износ, следы или небольшие вмятины. Всё ещё выполняет свою задачу, так что посмотрите все фото.",
+"Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Не уверены? Перед предложением попросите владельца о фото крупным планом, а перед подтверждением осмотрите вещь лично.",
+"This listing": "Это объявление",
 };

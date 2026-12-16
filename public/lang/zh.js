@@ -1153,4 +1153,12 @@ export default {
 "The 10 minutes to undo have passed. You can still cancel the trade.": "10 分钟的撤销时间已过。你仍可取消交易。",
 "Only the owner of the listing can do this.": "只有物品所有者才能这样做。",
 "This is possible 48 hours after the trade was accepted.": "交易被接受 48 小时后才可以这样做。",
+"Photos look like stock or copied images": "照片看起来像图库图片或盗用的图片",
+"Listing not as described": "商品与描述不符",
+"How to judge condition": "如何判断物品状况",
+"Never used, or used once with no marks. Still has its tags or wrapping if it came with any.": "从未使用，或只用过一次且没有痕迹。如果原本有标签或包装，仍然保留。",
+"Used a little. Small scuffs are fine, but nothing that changes how it works.": "稍有使用。小刮痕没关系，但不影响使用。",
+"Clear wear, marks or small dents. It still does its job, so look at every photo.": "有明显磨损、痕迹或小凹痕。仍可使用，请仔细看每张照片。",
+"Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "不确定？出价前请向物主要一张近照，确认前当面检查物品。",
+"This listing": "本条信息",
 };

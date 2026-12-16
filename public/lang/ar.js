@@ -1153,4 +1153,12 @@ export default {
 "The 10 minutes to undo have passed. You can still cancel the trade.": "انقضت الدقائق العشر للتراجع. لا يزال بإمكانك إلغاء التبادل.",
 "Only the owner of the listing can do this.": "يمكن لصاحب الإعلان فقط القيام بذلك.",
 "This is possible 48 hours after the trade was accepted.": "يمكن ذلك بعد 48 ساعة من قبول التبادل.",
+"Photos look like stock or copied images": "الصور تبدو من مكتبة صور أو منسوخة",
+"Listing not as described": "الإعلان لا يطابق الوصف",
+"How to judge condition": "كيف تحكم على الحالة",
+"Never used, or used once with no marks. Still has its tags or wrapping if it came with any.": "لم يُستخدم أبدًا أو استُخدم مرة واحدة دون أي علامات. ما زالت عليه بطاقاته أو غلافه إن وُجدت.",
+"Used a little. Small scuffs are fine, but nothing that changes how it works.": "استُخدم قليلًا. الخدوش الصغيرة مقبولة لكن لا شيء يغيّر طريقة عمله.",
+"Clear wear, marks or small dents. It still does its job, so look at every photo.": "تآكل أو علامات أو انبعاجات صغيرة واضحة. ما زال يؤدي وظيفته، فانظر إلى كل الصور.",
+"Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "لست متأكدًا؟ اطلب من المالك صورة مقرّبة قبل أن تقدّم عرضك، وافحص الغرض بنفسك قبل أن تؤكد.",
+"This listing": "هذا الإعلان",
 };

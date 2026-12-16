@@ -1153,4 +1153,12 @@ export default {
 "The 10 minutes to undo have passed. You can still cancel the trade.": "取り消せる10分が過ぎました。取引はまだキャンセルできます。",
 "Only the owner of the listing can do this.": "これは出品者のみ行えます。",
 "This is possible 48 hours after the trade was accepted.": "取引の承諾から48時間後に可能です。",
+"Photos look like stock or copied images": "写真がストック画像や無断コピーのように見える",
+"Listing not as described": "説明と異なる出品",
+"How to judge condition": "状態の見分け方",
+"Never used, or used once with no marks. Still has its tags or wrapping if it came with any.": "未使用、または一度使っただけで跡がありません。タグや包装があれば残っています。",
+"Used a little. Small scuffs are fine, but nothing that changes how it works.": "少し使用しています。小さな擦り傷は問題ありませんが、使い方に影響するものはありません。",
+"Clear wear, marks or small dents. It still does its job, so look at every photo.": "はっきりした摩耗、跡、小さなへこみがあります。まだ使えるので、すべての写真を確認してください。",
+"Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "迷ったら、オファー前に持ち主へ接写写真を頼み、確定前に実物をその場で確認してください。",
+"This listing": "この出品",
 };

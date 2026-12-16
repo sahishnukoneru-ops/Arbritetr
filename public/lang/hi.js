@@ -1153,4 +1153,12 @@ export default {
 "The 10 minutes to undo have passed. You can still cancel the trade.": "पूर्ववत करने के 10 मिनट बीत चुके हैं। आप अब भी ट्रेड रद्द कर सकते हैं।",
 "Only the owner of the listing can do this.": "यह केवल लिस्टिंग का मालिक कर सकता है।",
 "This is possible 48 hours after the trade was accepted.": "यह ट्रेड स्वीकार होने के 48 घंटे बाद संभव है।",
+"Photos look like stock or copied images": "फ़ोटो स्टॉक या कॉपी की हुई लगती हैं",
+"Listing not as described": "लिस्टिंग विवरण के अनुसार नहीं है",
+"How to judge condition": "हालत कैसे परखें",
+"Never used, or used once with no marks. Still has its tags or wrapping if it came with any.": "कभी इस्तेमाल नहीं हुआ, या एक बार बिना निशान के इस्तेमाल हुआ। टैग या पैकिंग हो तो वह अब भी है।",
+"Used a little. Small scuffs are fine, but nothing that changes how it works.": "थोड़ा इस्तेमाल हुआ। छोटे खरोंच ठीक हैं, पर कुछ ऐसा नहीं जो काम को बदले।",
+"Clear wear, marks or small dents. It still does its job, so look at every photo.": "साफ घिसावट, निशान या छोटे गड्ढे। फिर भी काम करता है, इसलिए हर फोटो देखें।",
+"Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "पक्का नहीं? प्रस्ताव से पहले मालिक से क्लोज़-अप फोटो माँगें और पुष्टि से पहले सामान को खुद जाँचें।",
+"This listing": "यह लिस्टिंग",
 };

@@ -1153,4 +1153,12 @@ export default {
 "The 10 minutes to undo have passed. You can still cancel the trade.": "Đã hết 10 phút để hoàn tác. Bạn vẫn có thể hủy giao dịch.",
 "Only the owner of the listing can do this.": "Chỉ chủ tin mới có thể làm việc này.",
 "This is possible 48 hours after the trade was accepted.": "Chỉ có thể làm việc này 48 giờ sau khi giao dịch được chấp nhận.",
+"Photos look like stock or copied images": "Ảnh trông như ảnh mẫu hoặc ảnh sao chép",
+"Listing not as described": "Tin đăng không đúng như mô tả",
+"How to judge condition": "Cách đánh giá tình trạng",
+"Never used, or used once with no marks. Still has its tags or wrapping if it came with any.": "Chưa dùng, hoặc dùng một lần và không có vết. Vẫn còn nhãn hoặc bao bì nếu có.",
+"Used a little. Small scuffs are fine, but nothing that changes how it works.": "Đã dùng ít. Vết xước nhỏ thì được, nhưng không ảnh hưởng đến cách dùng.",
+"Clear wear, marks or small dents. It still does its job, so look at every photo.": "Có vết mòn, dấu hoặc móp nhỏ rõ ràng. Vẫn dùng được, nên hãy xem mọi ảnh.",
+"Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Chưa chắc? Hãy nhờ chủ đồ chụp ảnh cận cảnh trước khi đề nghị, và kiểm tra tận nơi trước khi xác nhận.",
+"This listing": "Tin này",
 };

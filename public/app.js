@@ -965,7 +965,7 @@ async function itemPage(id) {
           ownerSwaps > 0 && el('li', {}, '\u2713 ', translate('Has completed trades'))),
         optionsBox),
       el('div', { class: 'item-details' },
-        el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', ltr(size(item))), spec('Condition', cap(item.condition)),
+        el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', ltr(size(item))), spec('Condition', el('button', { type: 'button', class: 'text-btn cond-help-btn', 'aria-haspopup': 'dialog', onclick: () => conditionSheet(item.condition) }, cap(item.condition), ' ', el('span', { 'aria-hidden': 'true' }, '(?)'))),
           spec('Weight', [el('bdi', { dir: 'ltr' }, weightText(item.pounds)), ' ', '(estimate)'])),
         (item.clean_ready || item.damage_noted) && el('ul', { class: 'trader-checks owner-says', 'aria-label': translate('The owner says') },
           item.clean_ready ? el('li', {}, '\u2713 ', translate('Cleaned and ready to go')) : null,
@@ -989,7 +989,7 @@ async function itemPage(id) {
         !mine && all.length === 1 && el('p', { class: 'meta photo-hint' }, 'Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.'),
         el('div', { class: 'row' }, textButton('Share link', shareListing), state.me && !mine && saveBtn),
         state.me && !mine && el('div', { class: 'row' },
-          textButton('Report listing', () => reportDialog('listing', item.id, item.owner_id, item.owner, ['Prohibited item', 'Wrong category', 'Misleading photos'])),
+          textButton('Report listing', () => reportDialog('listing', item.id, item.owner_id, item.owner, ['Photos look like stock or copied images', 'Listing not as described', 'Prohibited item', 'Wrong category'])),
           textButton('Block trader', () => blockUser(item.owner_id, item.owner)))),
       offerBar),
     fromTrader.length > 0 && el('section', { class: 'more-from-trader' },
@@ -2114,6 +2114,19 @@ function reportDialog(kind, targetId, userId, name, presets, prefill = '', quote
   el('div', { class: 'row wide' }, submit('Send report'), button('Close', () => dialog.close(), 'line'))));
   dialog.showModal();
   if (prefill) { const box = dialog.querySelector('textarea'); box.value = `${translate(prefill)} `.slice(0, 500); box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+}
+
+// Help sheet opened from the condition on the item page: what each level means and how to check it.
+function conditionSheet(current) {
+  const dialog = $('dialog');
+  const rows = [['new', 'New', 'Never used, or used once with no marks. Still has its tags or wrapping if it came with any.'],
+    ['good', 'Good', 'Used a little. Small scuffs are fine, but nothing that changes how it works.'],
+    ['used', 'Used', 'Clear wear, marks or small dents. It still does its job, so look at every photo.']];
+  dialog.replaceChildren(el('h2', {}, 'How to judge condition'),
+    el('ul', { class: 'cond-levels' }, rows.map(([id, name, text]) => el('li', { class: id === current ? 'current' : '' }, el('strong', {}, name), id === current && el('small', {}, ' \u00b7 ', translate('This listing')), el('p', { class: 'meta' }, text)))),
+    el('p', { class: 'meta' }, 'Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.'),
+    el('div', { class: 'row wide' }, button('Close', () => dialog.close(), 'line')));
+  dialog.showModal();
 }
 
 function blockUser(userId, name) {
