@@ -1163,4 +1163,8 @@ export default {
 "This listing": "Tin này",
 "Show listings from anywhere": "Hiện tin đăng từ mọi nơi",
 "Member since {0}": "Thành viên từ {0}",
-};
+"How a swap works": "Cách một lần trao đổi diễn ra",
+"Send or accept an offer. Both sides must agree.": "Gửi hoặc chấp nhận đề nghị. Cả hai bên phải đồng ý.",
+"Meet at a public spot in daylight.": "Gặp nhau ở nơi công cộng vào ban ngày.",
+"Both confirm the handoff. Then rate each other.": "Cả hai xác nhận đã trao tay. Sau đó đánh giá nhau.",
+}

@@ -1553,6 +1553,7 @@ async function tradeRow(t) {
   const reached = { pending: 0, accepted: t.proposer_received || t.recipient_received ? 3 : 2, completed: 4 }[t.status];
   const steps = reached !== undefined && el('ol', { class: 'steps' }, ['Offer', 'Accepted', 'Met', 'Done'].map((name, i) =>
     el('li', { class: i < reached ? 'done' : i === reached ? 'now' : null, 'aria-current': i === reached ? 'step' : null }, name)));
+  const rated = Boolean(t.myRating);
   return el('article', { class: 'trade', 'data-card': true, 'data-id': `trade-${t.id}` },
     el('header', {}, el('h3', {}, `Trade with ${them}`), el('span', { class: `status ${t.status}` }, label)),
     steps,
@@ -1741,6 +1742,19 @@ function groupOf(t) {
   return 'Done';
 }
 
+// First-time help in the empty trades list. Dismissal is remembered in this browser only.
+const SWAP_HELP_KEY = 'swapyard-swap-help-hidden';
+function swapHelp() {
+  try { if (localStorage.getItem(SWAP_HELP_KEY)) return null; } catch { /* storage blocked: show it */ }
+  const box = el('section', { class: 'note swap-help' }, el('b', {}, 'How a swap works'),
+    el('ol', {}, ['Send or accept an offer. Both sides must agree.', 'Meet at a public spot in daylight.', 'Both confirm the handoff. Then rate each other.'].map((x) => el('li', {}, x))),
+    textButton('Got it', () => {
+      try { localStorage.setItem(SWAP_HELP_KEY, '1'); } catch { /* ignore */ }
+      box.remove();
+    }));
+  return box;
+}
+
 async function tradesPage() {
   if (!state.me) return needSignIn();
   const list = await api('/trades');
@@ -1764,7 +1778,7 @@ async function tradesPage() {
   };
   await draw();
   return [heading('Your trades', 'Both sides accept. Both sides confirm the handoff.'),
-    list.length ? [bar, body] : empty('No trades yet', 'Offers you send or receive show up here.', linkButton('Browse listings', '#/', 'main'))];
+    list.length ? [bar, body] : [swapHelp(), empty('No trades yet', 'Offers you send or receive show up here.', linkButton('Browse listings', '#/', 'main'))]];
 }
 
 /* ---------- project mode ---------- */
@@ -2117,7 +2131,7 @@ function reportDialog(kind, targetId, userId, name, presets, prefill = '', quote
       return;
     }
     dialog.close();
-  }, chips, quote && el('blockquote', { class: 'note', 'data-user': true, dir: 'auto' }, quote.slice(0, 300)), area('What happened?', 'reason', { required: true, maxlength: 500 }),
+  }, el('p', { class: 'note' }, 'Never pay or send codes up front.', ' ', el('a', { href: '#/safety', onclick: () => dialog.close() }, 'Safety rules')), chips, quote && el('blockquote', { class: 'note', 'data-user': true, dir: 'auto' }, quote.slice(0, 300)), area('What happened?', 'reason', { required: true, maxlength: 500 }),
   el('div', { class: 'row wide' }, submit('Send report'), button('Close', () => dialog.close(), 'line'))));
   dialog.showModal();
   if (prefill) { const box = dialog.querySelector('textarea'); box.value = `${translate(prefill)} `.slice(0, 500); box.focus(); box.setSelectionRange(box.value.length, box.value.length); }

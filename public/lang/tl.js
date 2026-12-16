@@ -1163,4 +1163,8 @@ export default {
 "This listing": "Itong listing",
 "Show listings from anywhere": "Ipakita ang mga listing mula saanman",
 "Member since {0}": "Miyembro mula {0}",
-};
+"How a swap works": "Paano gumagana ang palitan",
+"Send or accept an offer. Both sides must agree.": "Magpadala o tumanggap ng alok. Kailangang pumayag ang dalawang panig.",
+"Meet at a public spot in daylight.": "Magkita sa pampublikong lugar tuwing araw.",
+"Both confirm the handoff. Then rate each other.": "Kinukumpirma ng dalawa ang abutan. Pagkatapos, mag-rate sa isa't isa.",
+}

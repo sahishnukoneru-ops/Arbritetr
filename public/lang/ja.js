@@ -1163,4 +1163,8 @@ export default {
 "This listing": "この出品",
 "Show listings from anywhere": "どこからでもの出品を表示",
 "Member since {0}": "{0}から利用中",
-};
+"How a swap works": "交換の流れ",
+"Send or accept an offer. Both sides must agree.": "オファーを送るか承諾します。双方の合意が必要です。",
+"Meet at a public spot in daylight.": "昼間に公共の場所で会いましょう。",
+"Both confirm the handoff. Then rate each other.": "双方が受け渡しを確認します。その後、お互いを評価します。",
+}

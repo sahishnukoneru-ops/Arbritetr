@@ -1163,4 +1163,8 @@ export default {
 "This listing": "本条信息",
 "Show listings from anywhere": "显示所有地区的商品",
 "Member since {0}": "加入时间：{0}",
-};
+"How a swap works": "交换如何进行",
+"Send or accept an offer. Both sides must agree.": "发送或接受报价。双方都必须同意。",
+"Meet at a public spot in daylight.": "白天在公共场所见面。",
+"Both confirm the handoff. Then rate each other.": "双方都确认交接完成，然后互相评分。",
+}

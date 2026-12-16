@@ -1163,4 +1163,8 @@ export default {
 "This listing": "Diese Anzeige",
 "Show listings from anywhere": "Anzeigen von überall zeigen",
 "Member since {0}": "Mitglied seit {0}",
-};
+"How a swap works": "So funktioniert ein Tausch",
+"Send or accept an offer. Both sides must agree.": "Sende oder nimm ein Angebot an. Beide Seiten müssen zustimmen.",
+"Meet at a public spot in daylight.": "Triff dich tagsüber an einem öffentlichen Ort.",
+"Both confirm the handoff. Then rate each other.": "Beide bestätigen die Übergabe. Danach bewertet ihr euch gegenseitig.",
+}

@@ -1163,4 +1163,8 @@ export default {
 "This listing": "Это объявление",
 "Show listings from anywhere": "Показать объявления отовсюду",
 "Member since {0}": "Участник с {0}",
-};
+"How a swap works": "Как проходит обмен",
+"Send or accept an offer. Both sides must agree.": "Отправьте или примите предложение. Обе стороны должны согласиться.",
+"Meet at a public spot in daylight.": "Встречайтесь в общественном месте в светлое время суток.",
+"Both confirm the handoff. Then rate each other.": "Обе стороны подтверждают передачу. Потом оцените друг друга.",
+}

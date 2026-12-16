@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-16 (thirteenth run, full team)
+- Built: report dialog safety reminder with link to #/safety, no new text (lead, from dev B's idea; dev B's reason dropdown was discarded because agent/next already has reason presets); "How a swap works" dismissible strip on the empty trades page (dev A; viewed at 375px English, dismissal persists; Arabic/German not viewed). Dev A's "Next step" line and dev C's saved-item "Changed since you saved" tag duplicated features already on agent/next and were discarded. All three developer worktrees were again based on main, not agent/next, so the lead merged by hand. Researcher 1: 4 ideas from 3 searches (snippets only; eBay, Craigslist, Facebook Marketplace; OLX and Vinted returned nothing). Researcher 2 (Chromium QA) had not reported when this was pushed. `npm test` 119/119, i18n check 1167 keys 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-16 (twelfth run, full team)
 - Built: report presets "Photos look like stock or copied images" and "Listing not as described" (dev A, not viewed in a browser); skeleton card pulse in style.css, skeletons already existed (dev B, could not get a skeleton to render in Chromium, pulse and reduced-motion untested); "How to judge condition" sheet from the condition chip, 3 levels since data has 3 (dev C, English 375px screenshot viewed; Arabic/German text, Escape/focus, dark mode not checked). Researcher 1: 5 ideas from 3 searches (snippets only; eBay, Craigslist, OLX). Researcher 2 (Chromium QA, en/ar/de 375px as sam): no console errors or sideways scroll; possible sticky button overlapping title in ar (unconfirmed); not checked: size chip, hold label, safe-swap clicks, riley flows. Lead applied the three patches, merged keys by script. `npm test` 117/117, i18n check 1161 keys 0 problems, Node 22.23.5. Translations machine-written.
 

@@ -1163,4 +1163,8 @@ export default {
 "This listing": "هذا الإعلان",
 "Show listings from anywhere": "عرض الإعلانات من أي مكان",
 "Member since {0}": "عضو منذ {0}",
-};
+"How a swap works": "كيف تتم المبادلة",
+"Send or accept an offer. Both sides must agree.": "أرسل عرضًا أو اقبله. يجب أن يوافق الطرفان.",
+"Meet at a public spot in daylight.": "التقيا في مكان عام وخلال النهار.",
+"Both confirm the handoff. Then rate each other.": "يؤكد الطرفان التسليم. ثم يقيّم كل منكما الآخر.",
+}

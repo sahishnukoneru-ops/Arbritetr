@@ -1163,4 +1163,8 @@ export default {
 "This listing": "यह लिस्टिंग",
 "Show listings from anywhere": "कहीं से भी लिस्टिंग दिखाएँ",
 "Member since {0}": "{0} से सदस्य",
-};
+"How a swap works": "अदला-बदली कैसे होती है",
+"Send or accept an offer. Both sides must agree.": "ऑफ़र भेजें या स्वीकार करें। दोनों पक्षों का सहमत होना ज़रूरी है।",
+"Meet at a public spot in daylight.": "दिन में किसी सार्वजनिक जगह पर मिलें।",
+"Both confirm the handoff. Then rate each other.": "दोनों लेन-देन की पुष्टि करते हैं। फिर एक-दूसरे को रेटिंग देते हैं।",
+}

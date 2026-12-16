@@ -10,7 +10,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Trades page: dismissible "How a swap works" 3-step strip in the empty state (public/app.js tradesPage). Helps first-time traders.
 - Trade card: "Check the item before handing over" step with a one-tap "Item differs from listing" that opens the report form (public/app.js tradesPage).
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
 - Item page: "Report this listing" reason chooser with 4 fixed reasons (public/app.js itemPage, existing report flow).
@@ -22,8 +21,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer card: show proposer's "Completed X of Y handoffs" only from 3 trades, reusing followThrough (tradesPage).
 - Chat: pinned "Agreed so far" strip (spot, time, who brings what) at the top of accepted chats (chatBox).
 - Report dialog: "Never pay or send a code outside the app" reminder with link to #/safety (reportDialog).
-- Trades page: per-card "Next step" line (Waiting for them / Pick a spot / Confirm) (tradesPage).
-- Saved items: "Changed since you saved" tag for locked or removed items (minePage).
+- Report dialog: optional "Add a photo of the problem" for not-as-described reports (reportDialog, lib/safety.js; reuse photo size limits). Gives admins proof.
+- Trader page: "Usually replies within a few hours / a day" from 5+ answered offers, coarse buckets (traderPage, lib/market.js). Helps pick responsive traders.
+- Spots: "Staffed or camera-covered" tag on library, police and shop spots in the SPOTS list and "How to find us" block (public/app.js). Safer default meetups.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -36,6 +36,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 13: Report dialog shows "Never pay or send codes up front" with a link to #/safety (reused existing phrases, no new text; not viewed in a browser). Empty trades page shows a dismissible "How a swap works" strip (dev A viewed it at 375px English, dismissal persists; 4 phrases x 12 languages, machine-translated). Per-card "Next step" line and saved-item changed tag were already built (developer duplicates discarded).
 - Dec 16 (run 5): Browse empty state offers "Show listings from anywhere" when a distance filter hides everything; trader page shows "Member since Month Year" from the recorded sign-up time (test added). Tab-bar edge fade was already built, so that idea was dropped. Not viewed in a browser; machine translations unreviewed.
 - Already built before Dec 16 (found by developers, moved out of Ideas): sell page "Looks good?" checklist, "More from this trader" row, accessibility pass (focus rings, reduced motion, labels). Dec 16 fixes: spacing class for "More from this trader" now matches (`.more-from-trader`), focus ring on the toast Undo button. Not viewed in a browser.
 - Run 12: report dialog has two-tap presets for stock/copied photos and not-as-described; listing cards' loading skeletons now pulse (off under reduced motion); item-page condition chip opens a "How to judge condition" sheet (3 levels). Condition sheet viewed at 375px English only; others not viewed. Machine translations.
