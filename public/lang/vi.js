@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "Bên kia đang trên đường, khoảng 15 phút. Hãy đến địa điểm công cộng.",
 "Tell a friend": "Báo cho bạn bè",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Mình sẽ đổi {0} lấy {1} trên SwapYard. Bọn mình gặp ở nơi công cộng: {2}. Sau đó nhớ hỏi thăm mình nhé.",
-"Summary copied.": "Đã sao chép tóm tắt."
-
+"Summary copied.": "Đã sao chép tóm tắt.",
 "Close a listing": "Đóng một tin",
 "Closing removes it from Home and declines open offers with a note.": "Đóng tin sẽ gỡ khỏi Trang chủ và từ chối các đề nghị đang mở kèm ghi chú.",
 "Why is it closing?": "Vì sao đóng tin?",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "Tôi đổi ý",
 "Close this listing": "Đóng tin này",
 "Listing closed. Open offers were declined.": "Đã đóng tin. Các đề nghị đang mở đã bị từ chối.",
-"Item is no longer available": "Món đồ này không còn nữa"};
-
+"Item is no longer available": "Món đồ này không còn nữa",
 "What do these mean?": "Những mục này nghĩa là gì?",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "Giao dịch hoàn tất: các lần trao đổi mà cả hai bên đã chấp nhận và xác nhận bàn giao.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Bàn giao hoàn tất: số giao dịch đã chấp nhận của thành viên này kết thúc bằng bàn giao đã xác nhận.",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Thành viên mới: thành viên này có ít giao dịch hoàn tất. Hãy gặp ở nơi công cộng như mọi khi."
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Thành viên mới: thành viên này có ít giao dịch hoàn tất. Hãy gặp ở nơi công cộng như mọi khi.",
 };

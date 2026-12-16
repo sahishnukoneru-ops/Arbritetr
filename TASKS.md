@@ -273,6 +273,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Home: radius chips "Within 5 / 10 / 25 km" from device location, remembered in localStorage with try/catch (public/app.js home, lib/market.js). Shows items a trader can collect quickly.
 - Sell page: live "Ready to post" line listing what is missing (photo, size, condition, defects, pickup note) as tappable hints, never blocking (public/app.js sellPage). Fuller listings, fewer questions.
 
+- Trade card: "Backup person" note: other pending offers on an item show "Owner chose another offer, you are first backup" and return if the trade is cancelled (lib/trades.js, public/app.js tradesPage). Pending traders are not left waiting without word.
+- Trade card: "Pickup slot is one hour long" preset shown as a window on the card and in the .ics, with a gentle "Window has passed, suggest a new time" line after it (public/app.js tradesPage, public/ics.js, lib/trades.js). Gives the waiting trader a clear end.
+- Trader page: "Reliable pickups: N of N" from existing on-my-way and Met confirmations, counts only, shown from 3 trades (lib/market.js followThrough, public/app.js traderPage). Showing up is the top complaint on gifting sites.
+- Accepted trade: "Bring a friend welcome" tick for people who would rather meet in public with company (public/app.js tradesPage, lib/trades.js). Spots stay public.
+- Trade card: "Ready" check 2 hours before the meet (item ready, I know the spot) shown to the other side (public/app.js tradesPage, lib/trades.js). Cheap signal before travelling.
+- Seeded demo listings: translate names and descriptions per language or label "Sample (English)" (lib/db.js, public/app.js listingCard). Demo viewers in ar/de see mixed-language cards.
+- Add a Playwright smoke script (pages x 3 languages x 2 widths, overflow and console errors), skipped when Chromium is missing (test/qa-smoke.mjs). Catches layout regressions every run.
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -284,6 +292,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 16 (run 4): Tell a friend button on accepted trade cards (share or copy, item titles and public spot only, no agreed time since trades store none); Close a listing with 3 preset reasons on My listings, open offers declined with "Item is no longer available" (POST /api/listings/:id/remove, test added); trader page "What do these mean?" badge explainer dialog. `npm test` 108/108, i18n check 0 problems. Not viewed after merge: none of the three clicked in a browser; Arabic/German unchecked; machine translations unreviewed. Close section seen at 375px before a final CSS tweak.
 - "Leaving now, about 15 min" one-tap notice in the accepted-trade chat, with a note to the other side for 2 hours (public/app.js chatBox, 3 keys in 12 languages, test). `npm test` passes; not viewed in a browser, note does not show across different reader languages.
 - "Saved by N" count on the owner's own listing cards (lib/market.js listingsOf, public/app.js listingCard, test; reuses existing phrases). Only the owner gets the count, never who saved. Not viewed in a browser.
 - Wanted ads stay up 7, 14 or 30 days (default 30; `needs.days`, 400 on other values, test added, renew keeps own length). `npm test` passes; not viewed in a browser. 'Close when matched' not built.

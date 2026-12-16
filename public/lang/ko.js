@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "상대방이 이동 중이에요. 약 15분 걸려요. 공공장소로 가 주세요.",
 "Tell a friend": "친구에게 알리기",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "SwapYard에서 {0}을(를) {1}와(과) 교환합니다. 공공장소에서 만납니다: {2}. 끝난 뒤에 연락해 주세요.",
-"Summary copied.": "요약을 복사했습니다."
-
+"Summary copied.": "요약을 복사했습니다.",
 "Close a listing": "게시물 닫기",
 "Closing removes it from Home and declines open offers with a note.": "닫으면 홈에서 사라지고 진행 중인 제안은 메모와 함께 거절됩니다.",
 "Why is it closing?": "왜 닫나요?",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "마음이 바뀌었어요",
 "Close this listing": "이 게시물 닫기",
 "Listing closed. Open offers were declined.": "게시물을 닫았습니다. 진행 중인 제안은 거절되었습니다.",
-"Item is no longer available": "이 물건은 더 이상 이용할 수 없습니다"};
-
+"Item is no longer available": "이 물건은 더 이상 이용할 수 없습니다",
 "What do these mean?": "이게 무슨 뜻인가요?",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "완료된 교환: 양쪽이 수락하고 전달을 확인한 교환입니다.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "전달 완료: 이 회원이 수락한 교환 중 전달 확인으로 끝난 횟수입니다.",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "신규 회원: 이 회원은 아직 완료한 교환이 적습니다. 언제나처럼 공공장소에서 만나세요."
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "신규 회원: 이 회원은 아직 완료한 교환이 적습니다. 언제나처럼 공공장소에서 만나세요.",
 };

@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "对方已在路上，大约15分钟。请前往公共地点。",
 "Tell a friend": "告诉朋友",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "我在 SwapYard 上用 {0} 换 {1}。我们在公共场所见面：{2}。事后请跟我联系一下。",
-"Summary copied.": "摘要已复制。"
-
+"Summary copied.": "摘要已复制。",
 "Close a listing": "关闭商品",
 "Closing removes it from Home and declines open offers with a note.": "关闭后将从首页移除，并附说明拒绝未处理的报价。",
 "Why is it closing?": "为什么关闭？",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "我改变主意了",
 "Close this listing": "关闭此商品",
 "Listing closed. Open offers were declined.": "商品已关闭。未处理的报价已被拒绝。",
-"Item is no longer available": "该物品已不可用"};
-
+"Item is no longer available": "该物品已不可用",
 "What do these mean?": "这些是什么意思？",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "已完成交换：双方都接受并确认交接的交换。",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "已完成交接：该用户已接受的交换中，有多少以确认交接结束。",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "新会员：该用户目前完成的交换较少。请照常在公共场所见面。"
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "新会员：该用户目前完成的交换较少。请照常在公共场所见面。",
 };

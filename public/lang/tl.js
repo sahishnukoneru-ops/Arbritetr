@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "Papunta na sila, mga 15 minuto. Pumunta na sa pampublikong lugar.",
 "Tell a friend": "Sabihan ang kaibigan",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Magpapalit ako ng {0} para sa {1} sa SwapYard. Magkikita kami sa pampublikong lugar: {2}. Kumustahin mo ako pagkatapos.",
-"Summary copied.": "Nakopya ang buod."
-
+"Summary copied.": "Nakopya ang buod.",
 "Close a listing": "Isara ang isang listing",
 "Closing removes it from Home and declines open offers with a note.": "Aalisin ito sa Home at tatanggihan ang mga bukas na alok na may paliwanag.",
 "Why is it closing?": "Bakit isasara?",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "Nagbago ang isip ko",
 "Close this listing": "Isara ang listing na ito",
 "Listing closed. Open offers were declined.": "Naisara ang listing. Tinanggihan ang mga bukas na alok.",
-"Item is no longer available": "Hindi na available ang item"};
-
+"Item is no longer available": "Hindi na available ang item",
 "What do these mean?": "Ano ang ibig sabihin ng mga ito?",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "Mga natapos na palitan: mga palitan kung saan tinanggap at kinumpirma ng magkabilang panig ang abutan.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Mga natapos na abutan: ilan sa mga tinanggap na palitan ng miyembrong ito ang natapos sa kumpirmadong abutan.",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Bagong miyembro: kakaunti pa ang natapos na palitan ng miyembrong ito. Magkita sa pampublikong lugar, gaya ng dati."
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Bagong miyembro: kakaunti pa ang natapos na palitan ng miyembrong ito. Magkita sa pampublikong lugar, gaya ng dati.",
 };

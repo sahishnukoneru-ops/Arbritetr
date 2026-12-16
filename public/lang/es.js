@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "Van en camino, a unos 15 minutos. Ve al lugar público.",
 "Tell a friend": "Avisar a un amigo",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Voy a cambiar {0} por {1} en SwapYard. Quedamos en un lugar público: {2}. Pregúntame después cómo me fue.",
-"Summary copied.": "Resumen copiado."
-
+"Summary copied.": "Resumen copiado.",
 "Close a listing": "Cerrar un anuncio",
 "Closing removes it from Home and declines open offers with a note.": "Al cerrarlo sale de Inicio y se rechazan las ofertas abiertas con una nota.",
 "Why is it closing?": "¿Por qué se cierra?",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "Cambié de opinión",
 "Close this listing": "Cerrar este anuncio",
 "Listing closed. Open offers were declined.": "Anuncio cerrado. Se rechazaron las ofertas abiertas.",
-"Item is no longer available": "El artículo ya no está disponible"};
-
+"Item is no longer available": "El artículo ya no está disponible",
 "What do these mean?": "¿Qué significan?",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "Intercambios completados: trueques en los que ambas partes aceptaron y confirmaron la entrega.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Entregas completadas: cuántos de los intercambios aceptados de este usuario terminaron con una entrega confirmada.",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Miembro nuevo: este usuario tiene pocos intercambios completados. Reúnete en un lugar público, como siempre."
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Miembro nuevo: este usuario tiene pocos intercambios completados. Reúnete en un lugar público, como siempre.",
 };

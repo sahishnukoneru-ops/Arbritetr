@@ -388,3 +388,8 @@ Newest first.
 - Researcher 1: 6 ideas from 3 WebSearch queries (Vinted, Freecycle, Buy Nothing, Facebook Marketplace safety; snippets only, eBay/OLX/Craigslist not browsed). Researcher 2: Chromium QA at 375 and 1280px in en/ar/de on 5 pages: no sideways scroll, no console errors; only untranslated seed item names. Not checked: banner, Older note, undo countdown, .ics click, distance chips, other 9 languages.
 - Developer A: "Leaving now" chat notice. Developer B: "Saved by N" on own cards. Developer C: built nothing; the item-page question box does not exist (chat opens only after accept), so the idea is blocked on an owner decision and noted in TASKS.md.
 - Lead: applied patches with 3-way apply, `npm test` and i18n check run before push (see commit). Not checked: browser views of either feature, Arabic/German, real phone. Machine translations unreviewed.
+
+## 2026-12-16 (run 4, full team)
+- Researcher 1: 6 ideas from 2 WebSearch queries (Vinted/Depop badges, Freecycle/Buy Nothing pickup), snippets only. Researcher 2: Chromium QA of 9 pages in en/ar/de at 375 and 1280px: no overflow, no console errors, no new bugs; 3 ideas. Not checked: clicks (calendar, chips, undo, decline), dark mode, other 9 languages.
+- Developer 1: Tell a friend. Developer 2: Close a listing with reasons (first pick, Looks good checklist, was already built). Developer 3: badge explainer (first pick, More from this trader, was already built).
+- Lead: cherry-picked three commits, resolved translation conflicts by script and fixed the lang file endings. `npm test` 108/108, i18n check 1128 keys 0 problems on Node 22.23.5. Not checked: any of the three in a browser after merge, Arabic/German, real phone; machine translations unreviewed.

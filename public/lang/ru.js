@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "Второй участник уже в пути, около 15 минут. Идите в общественное место.",
 "Tell a friend": "Сообщить другу",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Я меняю {0} на {1} в SwapYard. Встречаемся в общественном месте: {2}. Пожалуйста, потом узнай, как всё прошло.",
-"Summary copied.": "Сводка скопирована."
-
+"Summary copied.": "Сводка скопирована.",
 "Close a listing": "Закрыть объявление",
 "Closing removes it from Home and declines open offers with a note.": "После закрытия оно пропадает с главной, а открытые предложения отклоняются с пояснением.",
 "Why is it closing?": "Почему закрываете?",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "Передумал",
 "Close this listing": "Закрыть это объявление",
 "Listing closed. Open offers were declined.": "Объявление закрыто. Открытые предложения отклонены.",
-"Item is no longer available": "Вещь больше недоступна"};
-
+"Item is no longer available": "Вещь больше недоступна",
 "What do these mean?": "Что это значит?",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "Завершённые обмены: обмены, где обе стороны согласились и подтвердили передачу.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Завершённые передачи: сколько принятых обменов этого участника закончились подтверждённой передачей.",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Новый участник: у этого участника пока мало завершённых обменов. Как всегда, встречайтесь в публичном месте."
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Новый участник: у этого участника пока мало завершённых обменов. Как всегда, встречайтесь в публичном месте.",
 };

@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "相手は向かっています。約15分です。公共の場所へ行ってください。",
 "Tell a friend": "友達に知らせる",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "SwapYard で {0} を {1} と交換します。公共の場所で会います：{2}。あとで連絡してください。",
-"Summary copied.": "概要をコピーしました。"
-
+"Summary copied.": "概要をコピーしました。",
 "Close a listing": "出品を閉じる",
 "Closing removes it from Home and declines open offers with a note.": "閉じるとホームから消え、未対応のオファーはメモ付きで辞退されます。",
 "Why is it closing?": "閉じる理由は？",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "気が変わった",
 "Close this listing": "この出品を閉じる",
 "Listing closed. Open offers were declined.": "出品を閉じました。未対応のオファーは辞退されました。",
-"Item is no longer available": "このアイテムは利用できなくなりました"};
-
+"Item is no longer available": "このアイテムは利用できなくなりました",
 "What do these mean?": "これらの意味は？",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "完了した交換：双方が承諾し、受け渡しを確認した交換です。",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "受け渡し完了：このメンバーが承諾した交換のうち、受け渡しが確認されたものの数です。",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "新規メンバー：このメンバーの完了した交換はまだ少数です。いつも通り、公共の場所で会ってください。"
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "新規メンバー：このメンバーの完了した交換はまだ少数です。いつも通り、公共の場所で会ってください。",
 };

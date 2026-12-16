@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "Die andere Person ist unterwegs, etwa 15 Minuten. Bitte geh zum öffentlichen Treffpunkt.",
 "Tell a friend": "Freund informieren",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Ich tausche {0} gegen {1} auf SwapYard. Wir treffen uns an einem öffentlichen Ort: {2}. Melde dich bitte danach bei mir.",
-"Summary copied.": "Zusammenfassung kopiert."
-
+"Summary copied.": "Zusammenfassung kopiert.",
 "Close a listing": "Anzeige schließen",
 "Closing removes it from Home and declines open offers with a note.": "Beim Schließen verschwindet sie von der Startseite und offene Angebote werden mit einer Notiz abgelehnt.",
 "Why is it closing?": "Warum wird sie geschlossen?",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "Ich habe es mir anders überlegt",
 "Close this listing": "Diese Anzeige schließen",
 "Listing closed. Open offers were declined.": "Anzeige geschlossen. Offene Angebote wurden abgelehnt.",
-"Item is no longer available": "Der Artikel ist nicht mehr verfügbar"};
-
+"Item is no longer available": "Der Artikel ist nicht mehr verfügbar",
 "What do these mean?": "Was bedeutet das?",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "Abgeschlossene Tausche: Tausche, bei denen beide Seiten die Übergabe akzeptiert und bestätigt haben.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Übergaben abgeschlossen: Wie viele der angenommenen Tausche dieses Mitglieds mit einer bestätigten Übergabe endeten.",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Neues Mitglied: Dieses Mitglied hat bisher wenige abgeschlossene Tausche. Trefft euch wie immer an einem öffentlichen Ort."
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Neues Mitglied: Dieses Mitglied hat bisher wenige abgeschlossene Tausche. Trefft euch wie immer an einem öffentlichen Ort.",
 };

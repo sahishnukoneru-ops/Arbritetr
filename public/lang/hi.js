@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "सामने वाला रास्ते में है, लगभग 15 मिनट। कृपया सार्वजनिक जगह पर पहुँचें।",
 "Tell a friend": "किसी दोस्त को बताएं",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "मैं SwapYard पर {0} के बदले {1} ले रहा/रही हूँ। हम सार्वजनिक जगह पर मिलेंगे: {2}। बाद में मुझसे हालचाल पूछ लेना।",
-"Summary copied.": "सारांश कॉपी हो गया।"
-
+"Summary copied.": "सारांश कॉपी हो गया।",
 "Close a listing": "लिस्टिंग बंद करें",
 "Closing removes it from Home and declines open offers with a note.": "बंद करने पर यह होम से हट जाती है और खुले प्रस्ताव नोट के साथ अस्वीकार हो जाते हैं।",
 "Why is it closing?": "यह क्यों बंद हो रही है?",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "मेरा मन बदल गया",
 "Close this listing": "यह लिस्टिंग बंद करें",
 "Listing closed. Open offers were declined.": "लिस्टिंग बंद हुई। खुले प्रस्ताव अस्वीकार कर दिए गए।",
-"Item is no longer available": "यह चीज़ अब उपलब्ध नहीं है"};
-
+"Item is no longer available": "यह चीज़ अब उपलब्ध नहीं है",
 "What do these mean?": "इनका क्या मतलब है?",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "पूरे हुए ट्रेड: ऐसे ट्रेड जिनमें दोनों पक्षों ने हैंडऑफ़ स्वीकार और पुष्टि किया।",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "पूरे हुए हैंडऑफ़: इस सदस्य के स्वीकार किए गए कितने ट्रेड पुष्टि किए गए हैंडऑफ़ पर खत्म हुए।",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "नया सदस्य: इस सदस्य के अभी कम ट्रेड पूरे हुए हैं। हमेशा की तरह सार्वजनिक जगह पर मिलें।"
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "नया सदस्य: इस सदस्य के अभी कम ट्रेड पूरे हुए हैं। हमेशा की तरह सार्वजनिक जगह पर मिलें।",
 };

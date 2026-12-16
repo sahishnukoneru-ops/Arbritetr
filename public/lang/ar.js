@@ -1113,8 +1113,7 @@ export default {
 "They are on their way, about 15 minutes. Please head to the public spot.": "الطرف الآخر في الطريق، حوالي 15 دقيقة. توجّه إلى المكان العام.",
 "Tell a friend": "أخبر صديقاً",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "سأبدّل {0} مقابل {1} على SwapYard. سنلتقي في مكان عام: {2}. يرجى الاطمئنان عليّ بعد ذلك.",
-"Summary copied.": "تم نسخ الملخص."
-
+"Summary copied.": "تم نسخ الملخص.",
 "Close a listing": "إغلاق إعلان",
 "Closing removes it from Home and declines open offers with a note.": "الإغلاق يزيله من الصفحة الرئيسية ويرفض العروض المفتوحة مع ملاحظة.",
 "Why is it closing?": "لماذا يُغلق؟",
@@ -1123,10 +1122,9 @@ export default {
 "Changed my mind": "غيرت رأيي",
 "Close this listing": "إغلاق هذا الإعلان",
 "Listing closed. Open offers were declined.": "تم إغلاق الإعلان. رُفضت العروض المفتوحة.",
-"Item is no longer available": "العنصر لم يعد متاحًا"};
-
+"Item is no longer available": "العنصر لم يعد متاحًا",
 "What do these mean?": "ماذا تعني هذه؟",
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "المبادلات المكتملة: مبادلات قبلها الطرفان وأكدا التسليم.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "التسليمات المكتملة: عدد المبادلات المقبولة لهذا العضو التي انتهت بتسليم مؤكد.",
-"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "عضو جديد: لدى هذا العضو مبادلات مكتملة قليلة حتى الآن. التقيا في مكان عام كالمعتاد."
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "عضو جديد: لدى هذا العضو مبادلات مكتملة قليلة حتى الآن. التقيا في مكان عام كالمعتاد.",
 };
