@@ -1124,3 +1124,9 @@ export default {
 "Close this listing": "إغلاق هذا الإعلان",
 "Listing closed. Open offers were declined.": "تم إغلاق الإعلان. رُفضت العروض المفتوحة.",
 "Item is no longer available": "العنصر لم يعد متاحًا"};
+
+"What do these mean?": "ماذا تعني هذه؟",
+"Completed trades: swaps where both sides accepted and confirmed the handoff.": "المبادلات المكتملة: مبادلات قبلها الطرفان وأكدا التسليم.",
+"Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "التسليمات المكتملة: عدد المبادلات المقبولة لهذا العضو التي انتهت بتسليم مؤكد.",
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "عضو جديد: لدى هذا العضو مبادلات مكتملة قليلة حتى الآن. التقيا في مكان عام كالمعتاد."
+};

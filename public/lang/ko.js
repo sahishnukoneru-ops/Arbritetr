@@ -1124,3 +1124,9 @@ export default {
 "Close this listing": "이 게시물 닫기",
 "Listing closed. Open offers were declined.": "게시물을 닫았습니다. 진행 중인 제안은 거절되었습니다.",
 "Item is no longer available": "이 물건은 더 이상 이용할 수 없습니다"};
+
+"What do these mean?": "이게 무슨 뜻인가요?",
+"Completed trades: swaps where both sides accepted and confirmed the handoff.": "완료된 교환: 양쪽이 수락하고 전달을 확인한 교환입니다.",
+"Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "전달 완료: 이 회원이 수락한 교환 중 전달 확인으로 끝난 횟수입니다.",
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "신규 회원: 이 회원은 아직 완료한 교환이 적습니다. 언제나처럼 공공장소에서 만나세요."
+};

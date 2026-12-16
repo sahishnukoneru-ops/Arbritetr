@@ -1124,3 +1124,9 @@ export default {
 "Close this listing": "关闭此商品",
 "Listing closed. Open offers were declined.": "商品已关闭。未处理的报价已被拒绝。",
 "Item is no longer available": "该物品已不可用"};
+
+"What do these mean?": "这些是什么意思？",
+"Completed trades: swaps where both sides accepted and confirmed the handoff.": "已完成交换：双方都接受并确认交接的交换。",
+"Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "已完成交接：该用户已接受的交换中，有多少以确认交接结束。",
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "新会员：该用户目前完成的交换较少。请照常在公共场所见面。"
+};

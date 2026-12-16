@@ -1124,3 +1124,9 @@ export default {
 "Close this listing": "Fermer cette annonce",
 "Listing closed. Open offers were declined.": "Annonce fermée. Les offres ouvertes ont été refusées.",
 "Item is no longer available": "L’objet n’est plus disponible"};
+
+"What do these mean?": "Que signifient-ils ?",
+"Completed trades: swaps where both sides accepted and confirmed the handoff.": "Échanges terminés : échanges où les deux parties ont accepté et confirmé la remise.",
+"Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Remises effectuées : nombre d'échanges acceptés de ce membre qui se sont terminés par une remise confirmée.",
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Nouveau membre : ce membre a peu d'échanges terminés. Retrouvez-vous dans un lieu public, comme toujours."
+};

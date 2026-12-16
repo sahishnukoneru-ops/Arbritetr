@@ -1124,3 +1124,9 @@ export default {
 "Close this listing": "Закрыть это объявление",
 "Listing closed. Open offers were declined.": "Объявление закрыто. Открытые предложения отклонены.",
 "Item is no longer available": "Вещь больше недоступна"};
+
+"What do these mean?": "Что это значит?",
+"Completed trades: swaps where both sides accepted and confirmed the handoff.": "Завершённые обмены: обмены, где обе стороны согласились и подтвердили передачу.",
+"Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Завершённые передачи: сколько принятых обменов этого участника закончились подтверждённой передачей.",
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Новый участник: у этого участника пока мало завершённых обменов. Как всегда, встречайтесь в публичном месте."
+};

@@ -2113,6 +2113,17 @@ function legalPage(which) {
 const recentSwapsText = (r) => r.last
   ? fill('Their recent swaps: {0}, last on {1}', ltr(r.count), new Date(r.last).toLocaleDateString(language(), { month: 'short', day: 'numeric' }))
   : fill('Their recent swaps: {0}', ltr(r.count));
+function badgeSheet(newMember, hasFollow) {
+  const dialog = $('dialog');
+  dialog.replaceChildren(el('h2', {}, 'What do these mean?'),
+    el('ul', { class: 'badge-help' }, [
+      'Completed trades: swaps where both sides accepted and confirmed the handoff.',
+      hasFollow && 'Handoffs completed: how many of this trader\'s accepted trades ended with a confirmed handoff.',
+      newMember && 'New member: this trader has few completed trades so far. Meet in a public spot, as always.',
+    ].filter(Boolean).map((t) => el('li', {}, t))),
+    el('div', { class: 'row wide' }, button('Close', () => dialog.close(), 'line')));
+  dialog.showModal();
+}
 async function traderPage(id) {
   if (!state.me) return needSignIn();
   const { trader, completed, newMember, rating, listings, active, away, meetsAt, recent, followThrough, tradedSoFar } = await api(`/users/${id}/profile`);
@@ -2127,6 +2138,7 @@ async function traderPage(id) {
     followThrough && el('p', { class: 'trader' }, fill('{0} of {1} handoffs completed', ltr(followThrough.done), ltr(followThrough.total))),
     tradedSoFar && el('p', { class: 'trader' }, fill('Traded so far: {0}', listOf(tradedSoFar.map((t) => el('span', {}, cap(t.material), ' ', ltr(t.count)))))),
     meetsAt?.length > 0 && el('p', { class: 'trader' }, fill('Usually meets at: {0}', meetsAt.map((k) => translate(state.spots[k] ?? '')).filter(Boolean).join(', '))),
+    textButton('What do these mean?', () => badgeSheet(newMember, !!followThrough)),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
 }

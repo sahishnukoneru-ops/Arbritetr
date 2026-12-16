@@ -1124,3 +1124,9 @@ export default {
 "Close this listing": "Đóng tin này",
 "Listing closed. Open offers were declined.": "Đã đóng tin. Các đề nghị đang mở đã bị từ chối.",
 "Item is no longer available": "Món đồ này không còn nữa"};
+
+"What do these mean?": "Những mục này nghĩa là gì?",
+"Completed trades: swaps where both sides accepted and confirmed the handoff.": "Giao dịch hoàn tất: các lần trao đổi mà cả hai bên đã chấp nhận và xác nhận bàn giao.",
+"Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Bàn giao hoàn tất: số giao dịch đã chấp nhận của thành viên này kết thúc bằng bàn giao đã xác nhận.",
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Thành viên mới: thành viên này có ít giao dịch hoàn tất. Hãy gặp ở nơi công cộng như mọi khi."
+};

@@ -1124,3 +1124,9 @@ export default {
 "Close this listing": "この出品を閉じる",
 "Listing closed. Open offers were declined.": "出品を閉じました。未対応のオファーは辞退されました。",
 "Item is no longer available": "このアイテムは利用できなくなりました"};
+
+"What do these mean?": "これらの意味は？",
+"Completed trades: swaps where both sides accepted and confirmed the handoff.": "完了した交換：双方が承諾し、受け渡しを確認した交換です。",
+"Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "受け渡し完了：このメンバーが承諾した交換のうち、受け渡しが確認されたものの数です。",
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "新規メンバー：このメンバーの完了した交換はまだ少数です。いつも通り、公共の場所で会ってください。"
+};

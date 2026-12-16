@@ -1124,3 +1124,9 @@ export default {
 "Close this listing": "Isara ang listing na ito",
 "Listing closed. Open offers were declined.": "Naisara ang listing. Tinanggihan ang mga bukas na alok.",
 "Item is no longer available": "Hindi na available ang item"};
+
+"What do these mean?": "Ano ang ibig sabihin ng mga ito?",
+"Completed trades: swaps where both sides accepted and confirmed the handoff.": "Mga natapos na palitan: mga palitan kung saan tinanggap at kinumpirma ng magkabilang panig ang abutan.",
+"Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Mga natapos na abutan: ilan sa mga tinanggap na palitan ng miyembrong ito ang natapos sa kumpirmadong abutan.",
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Bagong miyembro: kakaunti pa ang natapos na palitan ng miyembrong ito. Magkita sa pampublikong lugar, gaya ng dati."
+};

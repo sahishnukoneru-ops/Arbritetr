@@ -28,7 +28,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: "Urgency" tag (Collect within 24h / No rush) as a chip on cards and item page; listing leaves Home after the window (public/app.js sellPage, listingCard, lib/market.js). Tells a trader whether they can make it before offering.
 - Trade page: "Label the item" handoff line from 3 presets (e.g. "Bag marked with first name"), shown to both sides on the accepted card (public/app.js tradesPage, lib/trades.js). Helps strangers recognise the right bag at a public spot.
 - Offer page: read-only snapshot of the listing frozen at offer time (title, photos, size, condition, credits) (public/app.js offerPage, lib/trades.js). Stops "it changed after I offered" disputes.
-- Trader page: tap-to-open sheet explaining each badge (completed trades, follow-through, New member) (public/app.js traderPage). Traders trust signals they understand.
 - Chat: "Where exactly?" preset with 3 sub-location choices per public spot (public/app.js chatBox). Cuts "I am here, where are you?" at big places.
 - Trade page: after Done, "Pass it on" link to Sell page with category preselected (public/app.js tradesPage, sellPage). Keeps listings flowing.
 - Item page: private "Hide this trader" soft hide kept in localStorage with try/catch, Undo toast, not shown to them (public/app.js itemPage, traderPage, home). Cuts noise without Block.

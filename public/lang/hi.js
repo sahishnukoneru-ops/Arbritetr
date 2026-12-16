@@ -1124,3 +1124,9 @@ export default {
 "Close this listing": "यह लिस्टिंग बंद करें",
 "Listing closed. Open offers were declined.": "लिस्टिंग बंद हुई। खुले प्रस्ताव अस्वीकार कर दिए गए।",
 "Item is no longer available": "यह चीज़ अब उपलब्ध नहीं है"};
+
+"What do these mean?": "इनका क्या मतलब है?",
+"Completed trades: swaps where both sides accepted and confirmed the handoff.": "पूरे हुए ट्रेड: ऐसे ट्रेड जिनमें दोनों पक्षों ने हैंडऑफ़ स्वीकार और पुष्टि किया।",
+"Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "पूरे हुए हैंडऑफ़: इस सदस्य के स्वीकार किए गए कितने ट्रेड पुष्टि किए गए हैंडऑफ़ पर खत्म हुए।",
+"New member: this trader has few completed trades so far. Meet in a public spot, as always.": "नया सदस्य: इस सदस्य के अभी कम ट्रेड पूरे हुए हैं। हमेशा की तरह सार्वजनिक जगह पर मिलें।"
+};
