@@ -593,3 +593,17 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   .site-head nav.clip-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
   .site-head nav.clip-l.clip-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 }
+
+/* sell page checklist (dev1): state is also written as text, so it never relies on colour or the tick alone */
+.looks-good .lg-state { margin-inline-start: var(--s-8); font-weight: 400; font-size: var(--t-13); opacity: .8; }
+.looks-good-count { margin-block: 0 var(--s-8); }
+
+/* Accessibility pass (Dec 16): rings for controls that sit on photos or inside clipped boxes, and a search ring in forced-colors mode */
+.heart:focus-visible, .dismiss:focus-visible, .viewer-nav:focus-visible, .viewer-close:focus-visible { outline: 3px solid #fff; outline-offset: -4px; box-shadow: 0 0 0 2px var(--indigo) inset; }
+summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+.gallery button:focus-visible { outline-offset: -3px; }
+@media (forced-colors: active) { .search:focus-within { outline: 3px solid Highlight; } .heart:focus-visible, .dismiss:focus-visible { box-shadow: none; outline-color: Highlight; } }
+
+/* Saved items: closed (taken down or traded) listings are dimmed so they read as gone. */
+.listing.closed .art { opacity: .55; }
+.listing.closed .flag { background: var(--line, #ddd); color: inherit; }

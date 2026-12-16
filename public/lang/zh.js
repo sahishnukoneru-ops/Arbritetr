@@ -1051,4 +1051,8 @@ export default {
 "Offer summary": "报价摘要",
 "Edit": "编辑",
 "Check everything, then send. Nothing locks until they accept.": "请检查一切后再发送。对方接受之前不会锁定任何东西。",
+"done": "已完成",
+"not yet": "尚未",
+"{0} of {1} ready": "{1} 项中已完成 {0} 项",
+"Taken down or traded": "已下架或已交换",
 };

@@ -36,6 +36,8 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) 
   document.querySelector('.site-head')?.classList.remove('away');
   document.querySelector('.progress-bar')?.remove();
   bar = null;
+  // Finish any page-transition or entrance animation still on screen (view-transition pseudo-elements included).
+  try { document.getAnimations().forEach((a) => { if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish(); }); } catch { /* not supported */ }
 });
 export function jumpToTop() {
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true });

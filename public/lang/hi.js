@@ -1050,4 +1050,8 @@ export default {
 "Offer summary": "प्रस्ताव का सार",
 "Edit": "बदलें",
 "Check everything, then send. Nothing locks until they accept.": "सब कुछ जांचें, फिर भेजें। उनके स्वीकार करने तक कुछ भी लॉक नहीं होता।",
+"done": "हो गया",
+"not yet": "अभी नहीं",
+"{0} of {1} ready": "{1} में से {0} तैयार",
+"Taken down or traded": "हटाया गया या बदला जा चुका",
 };

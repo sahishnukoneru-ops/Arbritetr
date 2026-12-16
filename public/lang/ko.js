@@ -1050,4 +1050,8 @@ export default {
 "Offer summary": "제안 요약",
 "Edit": "수정",
 "Check everything, then send. Nothing locks until they accept.": "모두 확인한 뒤 보내세요. 상대가 수락하기 전에는 아무것도 잠기지 않습니다.",
+"done": "완료",
+"not yet": "아직 아님",
+"{0} of {1} ready": "{1}개 중 {0}개 준비됨",
+"Taken down or traded": "내려갔거나 교환됨",
 };

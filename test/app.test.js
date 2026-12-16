@@ -1012,6 +1012,20 @@ test('saved items are private, can be removed, and never leak coordinates', asyn
   assert.equal(guest.status, 401);
 });
 
+test('saved listings that closed stay in the list with their status and can be unsaved', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  const target = (await sam('/listings')).data.find((l) => l.owner_id !== 2);
+  await sam(`/listings/${target.id}/save`, { saved: true });
+  db.prepare("UPDATE listings SET status = 'traded' WHERE id = ?").run(target.id);
+  const list = (await sam('/saved')).data;
+  assert.deepEqual(list.map((l) => [l.id, l.status]), [[target.id, 'traded']]);
+  assert.ok(!/"lat"|"lng"/.test(JSON.stringify(list)));
+  assert.equal((await sam(`/listings/${target.id}/save`, { saved: true })).status, 404);
+  assert.equal((await sam(`/listings/${target.id}/save`, { saved: false })).status, 200);
+  assert.deepEqual((await sam('/saved')).data, []);
+});
+
 test('sample trades: demo only, labelled, counted as sample, added once', async () => {
   const { seedSamples, seedDemoTrades } = await import('../lib/db.js');
   const { impact } = await import('../lib/market.js');

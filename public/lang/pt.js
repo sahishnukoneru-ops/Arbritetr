@@ -1050,4 +1050,8 @@ export default {
 "Offer summary": "Resumo da oferta",
 "Edit": "Editar",
 "Check everything, then send. Nothing locks until they accept.": "Confira tudo e depois envie. Nada fica bloqueado até aceitarem.",
+"done": "feito",
+"not yet": "ainda não",
+"{0} of {1} ready": "{0} de {1} prontos",
+"Taken down or traded": "Removido ou trocado",
 };

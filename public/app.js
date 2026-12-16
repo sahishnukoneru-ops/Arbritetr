@@ -306,7 +306,8 @@ function listingCard(l, opts) {
   const held = l.photo && dataSaver();
   const mine = state.me && l.owner_id === state.me.id;
   const fresh = l.created && Date.now() - l.created < 86_400_000;
-  const flag = l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : fresh ? 'Just listed' : null;
+  const closed = l.status === 'removed' || l.status === 'traded';
+  const flag = closed ? 'Taken down or traded' : l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : fresh ? 'Just listed' : null;
   const picture = el('div', { class: 'art' }, held ? el('span', { class: 'nophoto', 'aria-hidden': 'true' }) : art(l), flag && el('span', { class: 'flag' }, flag),
     l.photo_count > 1 && el('span', { class: 'photo-count', title: translate('Photos') }, el('span', { class: 'sr' }, 'Photos'), ` ${l.photo_count}`),
     (l.photo_count === 1 || (!l.photo_count && l.photo)) && el('span', { class: 'photo-one' }, '1 photo'));
@@ -319,7 +320,8 @@ function listingCard(l, opts) {
         el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
         agoLine(l, { hint: true }),
       el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
-    state.me && !mine && l.status !== 'removed' ? heartButton(l) : null);
+    state.me && !mine ? heartButton(l) : null);
+  if (closed) card.classList.add('closed');
   if (held) {
     const show = el('button', { type: 'button', class: 'show-photo', 'aria-label': `${translate('Show photo')}: ${l.title}`, onclick: () => {
       picture.querySelector('.nophoto')?.replaceWith(art(l)); show.remove();
@@ -1044,16 +1046,21 @@ async function sellPage() {
   // "Looks good?" checklist: ticks live as the fields fill in.
   const checks = [['Photo added', (f) => uploader.photos.length > 0], ['Size filled in', (f) => Number(f.length?.value) > 0],
     ['Condition chosen', (f) => !!f.querySelector('[name=condition]:checked')], ['Meeting area noted', (f) => f.area?.value.trim().length > 0]];
-  const checklist = el('ul', { class: 'looks-good' }, checks.map(([text]) => el('li', {}, el('span', { 'aria-hidden': 'true' }), text)));
+  const checklist = el('ul', { class: 'looks-good' }, checks.map(([text]) => el('li', {}, el('span', { 'aria-hidden': 'true' }), text, ' ', el('span', { class: 'lg-state' }))));
+  const checkCount = el('p', { class: 'meta looks-good-count' });
   const tick = () => {
     const f = checklist.closest('form');
     if (!f) return;
+    let n = 0;
     checks.forEach(([text, test], i) => {
       const ok = test(f);
+      if (ok) n++;
       const li = checklist.children[i];
       li.classList.toggle('done', ok);
       li.firstChild.textContent = ok ? '✓ ' : '○ ';
+      li.lastChild.textContent = translate(ok ? 'done' : 'not yet');
     });
+    checkCount.textContent = translate('{0} of {1} ready').replace('{0}', n).replace('{1}', checks.length);
   };
   new MutationObserver(() => { tick(); tapeNote.hidden = uploader.photos.length !== 1; }).observe(uploader.node, { childList: true, subtree: true });
   setTimeout(() => { const f = checklist.closest('form'); f?.addEventListener('input', tick); f?.addEventListener('change', tick); tick(); });
@@ -1094,7 +1101,7 @@ async function sellPage() {
         field(units() === 'metric' ? 'Estimated weight (kg)' : 'Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),
         field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }))),
-    el('section', { class: 'sheet', 'aria-live': 'polite' }, el('h3', {}, 'Looks good?'), checklist),
+    el('section', { class: 'sheet', 'aria-live': 'polite' }, el('h3', {}, 'Looks good?'), checkCount, checklist),
     el('div', {}, submit('Publish listing', 'main')));
   restoreDraft(sheetForm);
   checkDup(sheetForm.querySelector('[name=title]')?.value || '');

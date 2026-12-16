@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-16
+- Full team run. Built: saved items keep closed listings with a "Taken down or traded" flag (dev 2b); sell checklist state words and count (dev 1); accessibility focus rings and reduced-motion finish (dev 3b). Dev 3 (More from this trader) and dev 2 (meeting spot chips) found those features already built and changed nothing; they were replaced by the saved-items and accessibility developers. Researcher 1 gave 4 ideas from one web search (not opened pages); researcher 2 checked home, item, wanted, mine and trader pages at 375px in en, ar, de: no sideways scroll or console errors, but the Just listed badge, sort buttons, photo viewer and share link were not seen working, and a possible overlap of the sticky offer bar in the Arabic item screenshot is unconfirmed. 5 ideas added to TASKS.md. `npm test` 89/89, i18n check 12 languages 0 problems, Node 22.23.5. Not checked: real phone, RTL for new UI, new translations are machine-written.
+
 ## 2026-12-16 (third run, full team)
 - Shipped: month-old hint on cards, tab bar edge fade, Running late / Can't make it notices, Offer summary step. `npm test` 88/88 and i18n check (1051 keys, 0 problems) on Node 22.23.5.
 - Researcher 1: 4 ideas from general knowledge, 0 web searches. Researcher 2 (Chromium QA, 375px en/ar/de): no console errors or overflow; nits: German noun mismatch on closed page, Easy to carry chip not confirmed to filter with demo data; 3 ideas. Developer 1: hint and tab fade (checked in Chromium en/ar/de at 300px; screenshots not looked at). Developer 2: Running late presets (not viewed in a browser). Developer 3: offer summary (viewed at 375px en/ar; Send offer not clicked). Each used its own worktree; lead cherry-picked and merged i18n conflicts by union.

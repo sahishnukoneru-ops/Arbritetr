@@ -1051,4 +1051,8 @@ export default {
 "Offer summary": "Buod ng alok",
 "Edit": "I-edit",
 "Check everything, then send. Nothing locks until they accept.": "Suriin ang lahat, saka ipadala. Walang nagla-lock hangga't hindi sila pumapayag.",
+"done": "tapos na",
+"not yet": "hindi pa",
+"{0} of {1} ready": "{0} sa {1} ang handa",
+"Taken down or traded": "Tinanggal o napalitan na",
 };

@@ -1051,4 +1051,8 @@ export default {
 "Offer summary": "オファーの概要",
 "Edit": "編集",
 "Check everything, then send. Nothing locks until they accept.": "内容を確認してから送信してください。相手が承諾するまで何もロックされません。",
+"done": "完了",
+"not yet": "まだ",
+"{0} of {1} ready": "{1} 項目中 {0} 項目が完了",
+"Taken down or traded": "掲載終了または交換済み",
 };

@@ -1050,4 +1050,8 @@ export default {
 "Offer summary": "Tóm tắt đề nghị",
 "Edit": "Sửa",
 "Check everything, then send. Nothing locks until they accept.": "Kiểm tra mọi thứ rồi gửi. Không có gì bị khóa cho đến khi họ chấp nhận.",
+"done": "xong",
+"not yet": "chưa",
+"{0} of {1} ready": "{0}/{1} đã sẵn sàng",
+"Taken down or traded": "Đã gỡ hoặc đã trao đổi",
 };

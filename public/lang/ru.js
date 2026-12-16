@@ -1052,4 +1052,8 @@ export default {
 "Offer summary": "Сводка предложения",
 "Edit": "Изменить",
 "Check everything, then send. Nothing locks until they accept.": "Проверьте всё и отправьте. Ничто не блокируется, пока они не согласятся.",
+"done": "готово",
+"not yet": "пока нет",
+"{0} of {1} ready": "готово {0} из {1}",
+"Taken down or traded": "Снято или обменяно",
 };

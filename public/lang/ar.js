@@ -1051,4 +1051,8 @@ export default {
 "Offer summary": "ملخص العرض",
 "Edit": "تعديل",
 "Check everything, then send. Nothing locks until they accept.": "راجع كل شيء ثم أرسل. لا يُقفل شيء حتى يقبلوا.",
+"done": "تم",
+"not yet": "ليس بعد",
+"{0} of {1} ready": "{0} من {1} جاهز",
+"Taken down or traded": "أُزيل أو تم تبادله",
 };

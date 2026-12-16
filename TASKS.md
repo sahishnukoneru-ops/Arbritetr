@@ -10,6 +10,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Home: "Near me" strip of the 3 nearest open listings above the fold when location is on, from existing distance data (public/app.js home). Gets a trader to pickups they can reach.
+- Sell and card: optional "Collect by" date shown as a chip with an "Ends soon" state; listing leaves Home after the date (public/app.js sellPage and listingCard, lib/market.js). Stops stale offers.
+- Item page: "Is it still here?" one-tap preset question to the owner (public/app.js itemPage). Cheap first contact.
+- Trade page: "Condition at handoff" picker (Same / Small differences / Different) before Met, opens the report dialog on Different (public/app.js tradesPage, lib/trades.js). Fewer disputes.
+- Item page: quick-reply lines "Can you do Saturday?" and "Can you add a size photo?" in the question box (public/app.js itemPage). Less typing on phones.
 - Item page: "Share listing" using navigator.share with copy-link fallback and toast, no tracking parameters (public/app.js itemPage). One-tap send to a friend or group chat.
 - Trade card: "Confirm within 48 hours" line after one side taps Met, with an in-app reminder to the other side, no auto-completion (public/app.js tradesPage, lib/trades.js). Half-confirmed handoffs get chased.
 - Saved items: "Taken down or traded" hint on saved listings that closed (public/app.js minePage). Stops messages about gone items.
@@ -238,6 +243,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Saved items: closed (traded or taken down) listings stay in the saver's Saved list with a "Taken down or traded" flag and can be unsaved (lib/market.js, public/app.js listingCard, test added). Not viewed in a browser.
+- Sell page checklist now shows a "done / not yet" word per row and an "n of 4 ready" count (not colour only). Seen at 375px in headless Chromium in English; Arabic, German and adding a photo not checked.
+- Accessibility (partial): focus rings for hearts, dismiss and viewer buttons on photos, summary, chips and thumbnails; reduced motion switched on mid-session finishes running animations (public/style.css, motion.js). Code-read only, not rendered.
 - Dec 16 (third run): "Listed over a month ago" hint on cards (agoLine hint option); bottom tab bar edge fade when tabs clip, RTL aware (navHint, style.css); trade chat "Running late" / "Can't make it" one-tap notices that only send a fixed message (test/trade-notices.test.js); Offer summary review step (Edit / Send offer) on the offer page. Checked in headless Chromium: fade at 300px in en/ar/de, offer summary at 375px en/ar (Send offer click not tried). Not checked: running-late buttons in a browser, signed-in tab bar at 375px, German/other languages of new UI, real phone; translations machine-written.
 - Closed-listing page (Dec 16): a removed or traded listing link shows "No longer available", up to 4 similar open listings and Post a wanted ad (lib/market.js returns a stub with no private data; 4 phrases in 12 languages). Test added. Checked in Chromium at 375px as text only (screenshot not viewed). Not checked: Arabic, German, clicking the button.
 - Trade "Run through" card (Dec 16): 3-line checklist on Accepted trades, dismissed with Got it (localStorage, try/catch, one global key). Not viewed in a browser. Not checked: RTL, German.
