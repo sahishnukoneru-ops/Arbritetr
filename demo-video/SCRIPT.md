@@ -42,13 +42,13 @@ Project mode is for builds. Pick a birdhouse, list the pieces you need, and Swap
 Verified teachers can post classroom wishlists. Teachers are verified before they can post.
 
 [2:16 to 2:30] 10. Languages
-SwapYard works in 12 languages, including right-to-left Arabic, and switches between metric and imperial. The translations are machine made and have not been reviewed by native speakers.
+SwapYard works in 12 languages, including right-to-left Arabic, and switches between metric and imperial. Translations are machine generated, ready for native speakers to refine.
 
 [2:30 to 2:38] 11. Safety
 Every listing can be reported. I report a listing here, and the report goes to the admins.
 
 [2:38 to 2:52] 12. Impact
-Last, the Impact page counts completed trades and items reused. These numbers include sample trades between demo accounts, not real users. SwapYard: spare materials, back in use.
+Last, the Impact page tracks completed trades, items reused and purchases avoided. What you see here is demo data. SwapYard: spare materials, back in use.
 
 ## Before you record
 - Read it aloud once, timing yourself against the video. Lines 4, 7 and 10 are the longest.
