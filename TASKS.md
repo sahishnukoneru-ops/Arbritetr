@@ -10,14 +10,20 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Browse: when location filter leaves 0 results, show a "Show wider area / clear distance" button next to the radius note (public/app.js home). Researcher saw an empty grid with sample listings that have no location.
-- Tab bar and footer nav: add a fade or arrow cue where it scrolls sideways (public/style.css). German and Arabic items are cut off at 375px with no sign they scroll.
 - Trades page: dismissible "How a swap works" 3-step strip in the empty state (public/app.js tradesPage). Helps first-time traders.
 - Trade card: "Check the item before handing over" step with a one-tap "Item differs from listing" that opens the report form (public/app.js tradesPage).
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
 - Item page: "Report this listing" reason chooser with 4 fixed reasons (public/app.js itemPage, existing report flow).
 - Saved items: "Changed since you saved" tag for locked or removed items (public/app.js minePage).
-- Trader page: "Member since" line from real data only (public/app.js traderPage).
+
+- Offer page: optional "When can you pick up?" chips (Today / This week / Weekend) sent with the offer and shown on the trade card (public/app.js, lib/trades.js). Helps the owner pick between offers.
+- Item page: owner "Pickup notes" with fixed ticks (stairs, bring a helper, vehicle, gloves) (sell page, itemPage, new column). Heavy materials fail on logistics.
+- Trades page: "Still keen?" one-tap nudge after 24h of no reply on a pending offer, fixed message, once per trade (tradesPage, lib/trades.js).
+- Offer card: show proposer's "Completed X of Y handoffs" only from 3 trades, reusing followThrough (tradesPage).
+- Chat: pinned "Agreed so far" strip (spot, time, who brings what) at the top of accepted chats (chatBox).
+- Report dialog: "Never pay or send a code outside the app" reminder with link to #/safety (reportDialog).
+- Trades page: per-card "Next step" line (Waiting for them / Pick a spot / Confirm) (tradesPage).
+- Saved items: "Changed since you saved" tag for locked or removed items (minePage).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -30,6 +36,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 16 (run 5): Browse empty state offers "Show listings from anywhere" when a distance filter hides everything; trader page shows "Member since Month Year" from the recorded sign-up time (test added). Tab-bar edge fade was already built, so that idea was dropped. Not viewed in a browser; machine translations unreviewed.
 - Already built before Dec 16 (found by developers, moved out of Ideas): sell page "Looks good?" checklist, "More from this trader" row, accessibility pass (focus rings, reduced motion, labels). Dec 16 fixes: spacing class for "More from this trader" now matches (`.more-from-trader`), focus ring on the toast Undo button. Not viewed in a browser.
 - Run 12: report dialog has two-tap presets for stock/copied photos and not-as-described; listing cards' loading skeletons now pulse (off under reduced motion); item-page condition chip opens a "How to judge condition" sheet (3 levels). Condition sheet viewed at 375px English only; others not viewed. Machine translations.
 - Wanted ad expiry line (Dec 16): "Ends today" / "Ends tomorrow", otherwise "Days left: N" (fixes German and Arabic plural grammar). 3 phrases x 12 languages. Not viewed in a browser.

@@ -1162,4 +1162,5 @@ export default {
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Hindi sigurado? Humingi ng close-up na larawan sa may-ari bago mag-alok, at suriin ang gamit nang personal bago kumpirmahin.",
 "This listing": "Itong listing",
 "Show listings from anywhere": "Ipakita ang mga listing mula saanman",
+"Member since {0}": "Miyembro mula {0}",
 };

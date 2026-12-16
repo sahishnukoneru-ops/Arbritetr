@@ -1162,4 +1162,5 @@ export default {
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "확실하지 않다면 제안하기 전에 주인에게 근접 사진을 요청하고, 확정하기 전에 직접 물건을 확인하세요.",
 "This listing": "이 게시물",
 "Show listings from anywhere": "모든 지역의 물품 보기",
+"Member since {0}": "{0}부터 회원",
 };

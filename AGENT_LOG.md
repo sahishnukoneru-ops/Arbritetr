@@ -405,3 +405,8 @@ Newest first.
 
 ## 2026-12-16
 - Run: lock set. Researcher 1 and 2 checked 375px in Arabic and German (no page-level overflow; nav row is cut off with no scroll cue; location filter can hide all no-location sample listings) and added 8 ideas to TASKS.md. Developers A, B and C found their tasks (sell checklist, More from this trader, accessibility pass) already built. B fixed the `.more-from-trader` margin class, C added a focus ring for the toast Undo button. `npm test` 118/118 on Node 22.23.5; i18n check 12 languages 0 problems. Not viewed in a browser by the lead; no new phrases. Small run: no larger feature built.
+
+## 2026-12-16 (run 5, full team)
+- Researcher 1: 6 ideas from WebSearch snippets (Vinted, Depop, eBay, Freecycle, Buy Nothing, TrashNothing); Craigslist and OLX not searched. Researcher 2: Chromium QA of 8 pages in en/ar/de at 375px: no overflow, no console errors; 3 ideas; no interactions clicked.
+- Developer 1: "Show listings from anywhere" on empty Browse (its browser check hung, never rendered). Developer 2: tab-bar edge shadow; dropped because main already has an edge fade. Developer 3: "Member since" (ported by hand because agent/next already had a created column); Saved-items tag not started.
+- Lead: cherry-picked, resolved conflicts by script, ported Member since, added one test. `npm test` and i18n check run before push. Not checked: either feature in a browser, Arabic/German, real phone; machine translations unreviewed.

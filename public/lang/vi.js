@@ -1162,4 +1162,5 @@ export default {
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Chưa chắc? Hãy nhờ chủ đồ chụp ảnh cận cảnh trước khi đề nghị, và kiểm tra tận nơi trước khi xác nhận.",
 "This listing": "Tin này",
 "Show listings from anywhere": "Hiện tin đăng từ mọi nơi",
+"Member since {0}": "Thành viên từ {0}",
 };

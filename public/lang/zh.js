@@ -1162,4 +1162,5 @@ export default {
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "不确定？出价前请向物主要一张近照，确认前当面检查物品。",
 "This listing": "本条信息",
 "Show listings from anywhere": "显示所有地区的商品",
+"Member since {0}": "加入时间：{0}",
 };

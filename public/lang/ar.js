@@ -1162,4 +1162,5 @@ export default {
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "لست متأكدًا؟ اطلب من المالك صورة مقرّبة قبل أن تقدّم عرضك، وافحص الغرض بنفسك قبل أن تؤكد.",
 "This listing": "هذا الإعلان",
 "Show listings from anywhere": "عرض الإعلانات من أي مكان",
+"Member since {0}": "عضو منذ {0}",
 };

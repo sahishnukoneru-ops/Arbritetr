@@ -1162,4 +1162,5 @@ export default {
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Un doute ? Demandez une photo de près au propriétaire avant d'offrir et vérifiez l'objet en personne avant de confirmer.",
 "This listing": "Cette annonce",
 "Show listings from anywhere": "Afficher les annonces de partout",
+"Member since {0}": "Membre depuis {0}",
 };

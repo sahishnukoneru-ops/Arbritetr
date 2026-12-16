@@ -1162,4 +1162,5 @@ export default {
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "पक्का नहीं? प्रस्ताव से पहले मालिक से क्लोज़-अप फोटो माँगें और पुष्टि से पहले सामान को खुद जाँचें।",
 "This listing": "यह लिस्टिंग",
 "Show listings from anywhere": "कहीं से भी लिस्टिंग दिखाएँ",
+"Member since {0}": "{0} से सदस्य",
 };

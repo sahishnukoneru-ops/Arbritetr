@@ -1449,3 +1449,11 @@ test('dark theme is the default and the light palette is kept under data-theme="
   assert.match(css, /:root\[data-theme="light"\] \{[^}]*--bg:\s*#f7f6fb/);
   assert.match(css, /\.btn-hot \{[^}]*color:\s*#1a1830/, 'text on the coral button stays dark');
 });
+
+test('member since comes from the real sign-up time, month and year only', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  db.prepare('UPDATE users SET created = ? WHERE id = 3').run(Date.UTC(2026, 2, 15, 13, 45));
+  assert.deepEqual((await sam('/users/3/profile')).data.trader.memberSince, { year: 2026, month: 3 });
+  assert.deepEqual(Object.keys((await sam('/users/3/profile')).data.trader.memberSince).sort(), ['month', 'year']);
+});

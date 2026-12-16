@@ -1162,4 +1162,5 @@ export default {
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Не уверены? Перед предложением попросите владельца о фото крупным планом, а перед подтверждением осмотрите вещь лично.",
 "This listing": "Это объявление",
 "Show listings from anywhere": "Показать объявления отовсюду",
+"Member since {0}": "Участник с {0}",
 };
