@@ -370,3 +370,4 @@ Newest first.
 - Researcher 1: 6 ideas from 2 WebSearch queries (Buy Nothing, Vinted/Depop safety), snippets only. Researcher 2: browser QA at 375px in en/ar/de; its report had not arrived when the lead pushed.
 - Developer 1: "In a trade" strip on cards and Arabic size-line wrap. Developer 2: "Couldn't load" banner with retry. Developer 3: 30-day "Older listing" note (the "Listed N days ago" line already existed).
 - Lead: applied the three patches with 3-way apply, merged translation conflicts by script. `npm test` 96/96 and i18n check 1073 keys 0 problems on Node 22.23.5. Not checked: real phone, Arabic/German views of the banner and note, locked-listing card in the real app. Machine translations unreviewed.
+- Researcher 2 later reported: no overflow or console errors on 7 pages in en/ar/de at 375px; 3 minor layout bugs/ideas added to TASKS.md. Not checked: calendar download click, distance chips, offer/counter/admin pages, other languages.

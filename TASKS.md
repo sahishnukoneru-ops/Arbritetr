@@ -10,6 +10,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- QA bug (Dec 16, 375px): Arabic bottom tab bar clips the last tab on the left, and German bottom bar cuts the last tab with no scroll hint (public/style.css, public/app.js). Consider 5 tabs plus "More".
+- QA bug: German industry chips ("Bildung und U...") are clipped at 375px; let chips grow to fit wrapped text (public/style.css).
+- Trade page: "Meet at HH:MM" summary under the accepted trade with a re-download link after Add to calendar (public/app.js tradesPage). Lets a trader confirm the saved time.
 - Sell page: "Urgency" tag (Collect within 24h / No rush) as a chip on cards and item page; listing leaves Home after the window (public/app.js sellPage, listingCard, lib/market.js). Tells a trader whether they can make it before offering.
 - Trade page: "Label the item" handoff line from 3 presets (e.g. "Bag marked with first name"), shown to both sides on the accepted card (public/app.js tradesPage, lib/trades.js). Helps strangers recognise the right bag at a public spot.
 - Offer page: read-only snapshot of the listing frozen at offer time (title, photos, size, condition, credits) (public/app.js offerPage, lib/trades.js). Stops "it changed after I offered" disputes.
