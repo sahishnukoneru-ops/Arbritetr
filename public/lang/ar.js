@@ -1040,4 +1040,11 @@ export default {
 "This listing has closed": "تم إغلاق هذا الإعلان",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "تمت مبادلته أو إزالته. إليك إعلانات مشابهة، أو اطلب ما تحتاجه.",
 "Listed over a month ago": "نُشر منذ أكثر من شهر",
+"Running late": "سأتأخر",
+"Can't make it": "لا أستطيع الحضور",
+"Sorry, I am running late. I will be there as soon as I can.": "آسف، سأتأخر. سأصل في أقرب وقت ممكن.",
+"Sorry, I can't make it. Can we pick a new time at the same public spot?": "آسف، لا أستطيع الحضور. هل نحدد وقتًا آخر في المكان العام نفسه؟",
+"Tell them:": "أخبرهم:",
+"Message sent. The trade stays open.": "تم إرسال الرسالة. تبقى الصفقة مفتوحة.",
+"This only sends a message. To call the trade off, use Cancel trade.": "هذا يرسل رسالة فقط. لإلغاء الصفقة استخدم إلغاء الصفقة.",
 };

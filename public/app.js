@@ -1263,6 +1263,8 @@ async function counterPage(tradeId) {
 /* ---------- trades ---------- */
 
 // Tap-to-fill openers about a public meetup. They never mention prices or money.
+// One-tap notices. The text is fixed, goes through the normal chat, and never changes the trade itself.
+const TRADE_NOTICES = [['Running late', 'Sorry, I am running late. I will be there as soon as I can.'], ["Can't make it", "Sorry, I can't make it. Can we pick a new time at the same public spot?"]];
 const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here", 'Could you send another photo of the item?'];
 // Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
 const offSite = (text) => flagOffApp(text) !== null;
@@ -1310,6 +1312,9 @@ async function chatBox(t) {
         box.dispatchEvent(new Event('input'));
         box.focus();
       }, 'line'))),
+    t.status === 'accepted' && el('div', { class: 'row presets trade-notices' }, el('span', { class: 'meta' }, 'Tell them:'),
+      TRADE_NOTICES.map(([label, msg]) => button(label, () => run(() => api(`/trades/${t.id}/messages`, { body: translate(msg) }), 'Message sent. The trade stays open.'), 'line')),
+      el('span', { class: 'meta' }, 'This only sends a message. To call the trade off, use Cancel trade.')),
     // Every listed spot is public, so tapping one only fills the box. The trader can still edit it before sending.
     t.status === 'accepted' && el('div', { class: 'row presets spot-ideas' }, el('span', { class: 'meta' }, 'Suggested meeting spots:'),
       Object.keys(state.spots).map((k) => button(state.spots[k], (e) => {

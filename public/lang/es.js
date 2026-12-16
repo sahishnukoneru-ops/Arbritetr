@@ -1039,4 +1039,11 @@ export default {
 "This listing has closed": "Este anuncio se cerró",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "Se intercambió o se retiró. Aquí hay otros parecidos, o pide lo que necesitas.",
 "Listed over a month ago": "Publicado hace más de un mes",
+"Running late": "Llego tarde",
+"Can't make it": "No puedo ir",
+"Sorry, I am running late. I will be there as soon as I can.": "Perdón, llego tarde. Estaré ahí en cuanto pueda.",
+"Sorry, I can't make it. Can we pick a new time at the same public spot?": "Perdón, no puedo ir. ¿Podemos elegir otra hora en el mismo lugar público?",
+"Tell them:": "Avísales:",
+"Message sent. The trade stays open.": "Mensaje enviado. El intercambio sigue abierto.",
+"This only sends a message. To call the trade off, use Cancel trade.": "Esto solo envía un mensaje. Para anular el intercambio, usa Cancelar intercambio.",
 };

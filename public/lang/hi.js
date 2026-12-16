@@ -1039,4 +1039,11 @@ export default {
 "This listing has closed": "यह लिस्टिंग बंद हो गई है",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "इसे बदला गया या हटा दिया गया। ये मिलती-जुलती खुली लिस्टिंग हैं, या अपनी ज़रूरत बताएँ।",
 "Listed over a month ago": "एक महीने से पहले सूचीबद्ध",
+"Running late": "मुझे देर होगी",
+"Can't make it": "मैं नहीं आ सकता",
+"Sorry, I am running late. I will be there as soon as I can.": "माफ़ कीजिए, मुझे देर हो रही है। मैं जल्दी से जल्दी पहुँचूँगा।",
+"Sorry, I can't make it. Can we pick a new time at the same public spot?": "माफ़ कीजिए, मैं नहीं आ सकता। क्या हम उसी सार्वजनिक जगह पर नया समय तय कर सकते हैं?",
+"Tell them:": "उन्हें बताएँ:",
+"Message sent. The trade stays open.": "संदेश भेज दिया। ट्रेड खुला रहता है।",
+"This only sends a message. To call the trade off, use Cancel trade.": "यह सिर्फ़ एक संदेश भेजता है। ट्रेड रद्द करने के लिए ट्रेड रद्द करें का उपयोग करें।",
 };

@@ -1040,4 +1040,11 @@ export default {
 "This listing has closed": "この出品は終了しました",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "交換済みか削除されました。似た出品を見るか、必要なものを募集しましょう。",
 "Listed over a month ago": "掲載から1か月以上",
+"Running late": "遅れます",
+"Can't make it": "行けません",
+"Sorry, I am running late. I will be there as soon as I can.": "すみません、遅れています。できるだけ早く行きます。",
+"Sorry, I can't make it. Can we pick a new time at the same public spot?": "すみません、行けなくなりました。同じ公共の場所で別の時間にできますか？",
+"Tell them:": "相手に伝える：",
+"Message sent. The trade stays open.": "メッセージを送りました。取引は続いています。",
+"This only sends a message. To call the trade off, use Cancel trade.": "これはメッセージを送るだけです。取引を取りやめるには「取引をキャンセル」を使ってください。",
 };

@@ -1041,4 +1041,11 @@ export default {
 "This listing has closed": "Это объявление закрыто",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "Его обменяли или удалили. Вот похожие открытые объявления, или попросите то, что вам нужно.",
 "Listed over a month ago": "Опубликовано более месяца назад",
+"Running late": "Опаздываю",
+"Can't make it": "Не смогу прийти",
+"Sorry, I am running late. I will be there as soon as I can.": "Извините, я опаздываю. Приду как можно скорее.",
+"Sorry, I can't make it. Can we pick a new time at the same public spot?": "Извините, я не смогу прийти. Можем выбрать другое время в том же общественном месте?",
+"Tell them:": "Сообщить:",
+"Message sent. The trade stays open.": "Сообщение отправлено. Обмен остаётся открытым.",
+"This only sends a message. To call the trade off, use Cancel trade.": "Это только отправляет сообщение. Чтобы отменить обмен, нажмите «Отменить обмен».",
 };

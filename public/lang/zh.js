@@ -1040,4 +1040,11 @@ export default {
 "This listing has closed": "此物品已下架",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "它已被交换或下架。这里有类似的开放物品，也可以发布你的需求。",
 "Listed over a month ago": "发布已超过一个月",
+"Running late": "我要迟到了",
+"Can't make it": "我去不了",
+"Sorry, I am running late. I will be there as soon as I can.": "抱歉，我要迟到了，我会尽快赶到。",
+"Sorry, I can't make it. Can we pick a new time at the same public spot?": "抱歉，我去不了。我们能在同一个公共地点另约时间吗？",
+"Tell them:": "告诉对方：",
+"Message sent. The trade stays open.": "消息已发送。交换仍然有效。",
+"This only sends a message. To call the trade off, use Cancel trade.": "这只会发送一条消息。要取消交换，请使用“取消交换”。",
 };

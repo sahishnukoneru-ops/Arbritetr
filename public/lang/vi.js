@@ -1039,4 +1039,11 @@ export default {
 "This listing has closed": "Tin đăng này đã đóng",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "Món này đã được trao đổi hoặc gỡ xuống. Đây là các tin tương tự, hoặc hãy đăng thứ bạn cần.",
 "Listed over a month ago": "Đăng cách đây hơn một tháng",
+"Running late": "Tôi sẽ đến muộn",
+"Can't make it": "Tôi không đến được",
+"Sorry, I am running late. I will be there as soon as I can.": "Xin lỗi, tôi đang đến muộn. Tôi sẽ đến sớm nhất có thể.",
+"Sorry, I can't make it. Can we pick a new time at the same public spot?": "Xin lỗi, tôi không đến được. Mình hẹn lại giờ khác ở cùng địa điểm công cộng được không?",
+"Tell them:": "Nhắn cho họ:",
+"Message sent. The trade stays open.": "Đã gửi tin nhắn. Giao dịch vẫn mở.",
+"This only sends a message. To call the trade off, use Cancel trade.": "Việc này chỉ gửi một tin nhắn. Để hủy giao dịch, hãy dùng Hủy giao dịch.",
 };

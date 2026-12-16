@@ -1039,4 +1039,11 @@ export default {
 "This listing has closed": "이 게시물은 마감되었습니다",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "교환되었거나 삭제되었습니다. 비슷한 게시물을 보거나 필요한 것을 요청해 보세요.",
 "Listed over a month ago": "등록한 지 한 달 넘음",
+"Running late": "늦어요",
+"Can't make it": "못 가요",
+"Sorry, I am running late. I will be there as soon as I can.": "죄송해요, 늦고 있어요. 최대한 빨리 갈게요.",
+"Sorry, I can't make it. Can we pick a new time at the same public spot?": "죄송해요, 갈 수 없게 됐어요. 같은 공공장소에서 다른 시간으로 정할 수 있을까요?",
+"Tell them:": "알리기:",
+"Message sent. The trade stays open.": "메시지를 보냈어요. 거래는 그대로 열려 있어요.",
+"This only sends a message. To call the trade off, use Cancel trade.": "메시지만 보냅니다. 거래를 취소하려면 거래 취소를 사용하세요.",
 };

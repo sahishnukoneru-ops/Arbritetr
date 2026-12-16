@@ -1040,4 +1040,11 @@ export default {
 "This listing has closed": "Sarado na ang listing na ito",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "Napalitan o inalis na ito. Narito ang mga katulad na bukas pa, o hilingin ang kailangan mo.",
 "Listed over a month ago": "Nakalista mahigit isang buwan na ang nakalipas",
+"Running late": "Male-late ako",
+"Can't make it": "Hindi ako makakarating",
+"Sorry, I am running late. I will be there as soon as I can.": "Pasensya na, male-late ako. Darating ako sa lalong madaling panahon.",
+"Sorry, I can't make it. Can we pick a new time at the same public spot?": "Pasensya na, hindi ako makakarating. Maaari ba tayong magtakda ng bagong oras sa parehong pampublikong lugar?",
+"Tell them:": "Sabihin sa kanila:",
+"Message sent. The trade stays open.": "Naipadala ang mensahe. Bukas pa rin ang trade.",
+"This only sends a message. To call the trade off, use Cancel trade.": "Mensahe lang ito. Para ikansela ang trade, gamitin ang Cancel trade.",
 };
