@@ -1107,5 +1107,8 @@ export default {
 "Asks you to leave SwapYard to chat or pay.": "Bittet dich, SwapYard zum Chatten oder Bezahlen zu verlassen.",
 "Asks to meet at a private place, not a public spot.": "Will sich an einem privaten Ort treffen, nicht an einem öffentlichen.",
 "Report this": "Das melden",
-"Asks to meet in a private place": "Will sich an einem privaten Ort treffen"
+"Asks to meet in a private place": "Will sich an einem privaten Ort treffen",
+"Leaving now, about 15 min": "Ich fahre jetzt los, ca. 15 Min.",
+"I am leaving now. I will be there in about 15 minutes.": "Ich fahre jetzt los. Ich bin in etwa 15 Minuten da.",
+"They are on their way, about 15 minutes. Please head to the public spot.": "Die andere Person ist unterwegs, etwa 15 Minuten. Bitte geh zum öffentlichen Treffpunkt."
 };

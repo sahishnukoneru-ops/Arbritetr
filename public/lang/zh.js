@@ -1107,5 +1107,8 @@ export default {
 "Asks you to leave SwapYard to chat or pay.": "要求你离开 SwapYard 去聊天或付款。",
 "Asks to meet at a private place, not a public spot.": "要求在私人场所见面,而不是公共场所。",
 "Report this": "举报此项",
-"Asks to meet in a private place": "要求在私人场所见面"
+"Asks to meet in a private place": "要求在私人场所见面",
+"Leaving now, about 15 min": "现在出发，约15分钟",
+"I am leaving now. I will be there in about 15 minutes.": "我现在出发，大约15分钟后到。",
+"They are on their way, about 15 minutes. Please head to the public spot.": "对方已在路上，大约15分钟。请前往公共地点。"
 };

@@ -10,6 +10,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Public spot picker: chip for police "safe exchange zone" or camera-covered spots from a fixed list in the repo (lib/market.js spots data, public/app.js sellPage, offerPage). Watched places suit first meetings.
+- Trade card: "Tell a friend" button copying a plain summary (item, public spot, time, no home address) via navigator.share with copy fallback (public/app.js tradesPage). Safety guides advise telling someone the plan.
+- Sell page: "Clean and ready" and "Any damage disclosed" ticks saved with the listing and shown on the item page (public/app.js sellPage, itemPage, lib/market.js). Fewer "not as described" disputes.
+- Item page: "How to judge condition" help sheet with 4 plain levels opened from the condition chip, own wording (public/app.js itemPage, sellPage). Traders pick the same level.
+- Trade card: "Reschedule once" preset with 3 day choices the other side must accept (public/app.js tradesPage, lib/trades.js). Stops silent no-shows.
+- NOTE (run 3, Dec 16): the pre-offer question-box ideas below are blocked: no question box exists and chat opens only after accept; needs an owner decision. A "Can you do Saturday?" chip can go into QUICK_MESSAGES in the accepted-trade chat instead.
 - Trade card: "Leaving now, about 15 min" one-tap preset sent to the other side, shown 2 hours (public/app.js tradesPage, lib/trades.js). Ends vague waiting at the public spot.
 - Offer page: optional backup listing offered if the first is declined, one tap "Would this work instead?" (public/app.js offerPage, lib/trades.js).
 - Owner "Ready to collect" with 3 preset windows (weekday evenings, weekends, mornings) as a card chip (public/app.js minePage + listingCard, lib/market.js). Fewer time back-and-forths.
@@ -279,6 +285,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- "Leaving now, about 15 min" one-tap notice in the accepted-trade chat, with a note to the other side for 2 hours (public/app.js chatBox, 3 keys in 12 languages, test). `npm test` passes; not viewed in a browser, note does not show across different reader languages.
+- "Saved by N" count on the owner's own listing cards (lib/market.js listingsOf, public/app.js listingCard, test; reuses existing phrases). Only the owner gets the count, never who saved. Not viewed in a browser.
 - Wanted ads stay up 7, 14 or 30 days (default 30; `needs.days`, 400 on other values, test added, renew keeps own length). `npm test` passes; not viewed in a browser. 'Close when matched' not built.
 - Item page Safe-swap checklist (3 warning signs, Report buttons open the existing report dialog with a reason; signed-in, not on own listing). Viewed at 375px in en and ar signed out only; Report buttons not clicked.
 - "How to find us" block on accepted trades: spot name, advice to agree the exact place in chat, plain OpenStreetMap search link for the place type (no address sent), 3 phrases x 12 languages. `npm test` passes; not viewed in a browser. Note: the map link points to an outside site (link only, user-clicked).

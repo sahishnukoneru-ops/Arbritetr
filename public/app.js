@@ -354,7 +354,8 @@ function listingCard(l, opts) {
         el('p', { class: 'meta size-line' }, ltr(size(l).split(' × ').map((d, i) => [i ? ' × ' : '', el('span', { class: 'dim' }, d)])), ' · ', cap(l.condition)),
         el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
         agoLine(l, { hint: true }),
-      closed ? el('p', { class: 'wants meta' }, 'No longer available') : l.status === 'locked' ? el('p', { class: 'wants meta' }, 'In a trade') : el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
+      closed ? el('p', { class: 'wants meta' }, 'No longer available') : l.status === 'locked' ? el('p', { class: 'wants meta' }, 'In a trade') : el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants)),
+      mine && l.savedBy >= 1 && !closed && el('p', { class: 'meta' }, fill(l.savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(l.savedBy)))),
     state.me && !mine ? heartButton(l) : null);
   if (closed) card.classList.add('closed');
   if (held) {
@@ -1371,7 +1372,11 @@ async function counterPage(tradeId) {
 
 // Tap-to-fill openers about a public meetup. They never mention prices or money.
 // One-tap notices. The text is fixed, goes through the normal chat, and never changes the trade itself.
-const TRADE_NOTICES = [['Running late', 'Sorry, I am running late. I will be there as soon as I can.'], ["Can't make it", "Sorry, I can't make it. Can we pick a new time at the same public spot?"]];
+const LEAVING_MSG = 'I am leaving now. I will be there in about 15 minutes.';
+const LEAVING_HOURS = 2;
+// True when this message is the leaving-now notice and is still fresh (under 2 hours old).
+const leavingFresh = (m, now = Date.now()) => m.body === LEAVING_MSG && now - Number(m.created) < LEAVING_HOURS * 36e5 && now >= Number(m.created) - 6e4;
+const TRADE_NOTICES = [['Leaving now, about 15 min', LEAVING_MSG], ['Running late', 'Sorry, I am running late. I will be there as soon as I can.'], ["Can't make it", "Sorry, I can't make it. Can we pick a new time at the same public spot?"]];
 const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here", 'Could you send another photo of the item?'];
 // Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
 const offSite = (text) => flagOffApp(text) !== null;
@@ -1398,7 +1403,9 @@ async function chatBox(t) {
   const late = el('p', { class: 'note', role: 'status', hidden: !list.some((m) => oddHour(m.body)) }, ODD_HOUR_NOTE);
   input.addEventListener('input', () => { late.hidden = !(oddHour(input.value) || list.some((m) => oddHour(m.body))); });
   input.addEventListener('input', () => { warn.hidden = !(offSite(input.value) || list.some((m) => m.sender_id !== state.me.id && offSite(m.body))); });
+  const leaving = t.status === 'accepted' && list.findLast((m) => m.sender_id !== state.me.id && (leavingFresh(m) || leavingFresh({ ...m, body: m.body === translate(LEAVING_MSG) ? LEAVING_MSG : m.body })));
   return el('div', { class: 'chat-wrap' },
+    leaving && el('p', { class: 'note', role: 'status' }, 'They are on their way, about 15 minutes. Please head to the public spot.'),
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
       ? list.flatMap((m) => {
         const mine = m.sender_id === state.me.id;

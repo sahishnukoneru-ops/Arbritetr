@@ -1107,5 +1107,8 @@ export default {
 "Asks you to leave SwapYard to chat or pay.": "Pinapaalis ka sa SwapYard para mag-chat o magbayad.",
 "Asks to meet at a private place, not a public spot.": "Gustong makipagkita sa pribadong lugar, hindi sa pampublikong lugar.",
 "Report this": "I-report ito",
-"Asks to meet in a private place": "Gustong makipagkita sa pribadong lugar"
+"Asks to meet in a private place": "Gustong makipagkita sa pribadong lugar",
+"Leaving now, about 15 min": "Paalis na, mga 15 min",
+"I am leaving now. I will be there in about 15 minutes.": "Paalis na ako ngayon. Mga 15 minuto bago ako dumating.",
+"They are on their way, about 15 minutes. Please head to the public spot.": "Papunta na sila, mga 15 minuto. Pumunta na sa pampublikong lugar."
 };

@@ -1107,5 +1107,8 @@ export default {
 "Asks you to leave SwapYard to chat or pay.": "يطلب منك مغادرة SwapYard للمحادثة أو الدفع.",
 "Asks to meet at a private place, not a public spot.": "يطلب اللقاء في مكان خاص وليس في مكان عام.",
 "Report this": "أبلغ عن هذا",
-"Asks to meet in a private place": "يطلب اللقاء في مكان خاص"
+"Asks to meet in a private place": "يطلب اللقاء في مكان خاص",
+"Leaving now, about 15 min": "أنا في الطريق، حوالي 15 دقيقة",
+"I am leaving now. I will be there in about 15 minutes.": "أنا في الطريق الآن. سأصل خلال حوالي 15 دقيقة.",
+"They are on their way, about 15 minutes. Please head to the public spot.": "الطرف الآخر في الطريق، حوالي 15 دقيقة. توجّه إلى المكان العام."
 };

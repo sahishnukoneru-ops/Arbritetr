@@ -1107,5 +1107,8 @@ export default {
 "Asks you to leave SwapYard to chat or pay.": "Yêu cầu bạn rời SwapYard để trò chuyện hoặc thanh toán.",
 "Asks to meet at a private place, not a public spot.": "Yêu cầu gặp ở nơi riêng tư, không phải nơi công cộng.",
 "Report this": "Báo cáo mục này",
-"Asks to meet in a private place": "Yêu cầu gặp ở nơi riêng tư"
+"Asks to meet in a private place": "Yêu cầu gặp ở nơi riêng tư",
+"Leaving now, about 15 min": "Đang đi, khoảng 15 phút",
+"I am leaving now. I will be there in about 15 minutes.": "Mình đang đi đây. Khoảng 15 phút nữa mình đến.",
+"They are on their way, about 15 minutes. Please head to the public spot.": "Bên kia đang trên đường, khoảng 15 phút. Hãy đến địa điểm công cộng."
 };

@@ -1107,5 +1107,8 @@ export default {
 "Asks you to leave SwapYard to chat or pay.": "チャットや支払いのために SwapYard の外へ移るよう求められる。",
 "Asks to meet at a private place, not a public spot.": "公共の場所ではなく、私的な場所での待ち合わせを求められる。",
 "Report this": "これを報告",
-"Asks to meet in a private place": "私的な場所での待ち合わせを求められる"
+"Asks to meet in a private place": "私的な場所での待ち合わせを求められる",
+"Leaving now, about 15 min": "今から出ます、約15分",
+"I am leaving now. I will be there in about 15 minutes.": "今から出ます。15分ほどで着きます。",
+"They are on their way, about 15 minutes. Please head to the public spot.": "相手は向かっています。約15分です。公共の場所へ行ってください。"
 };

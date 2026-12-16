@@ -383,3 +383,8 @@ Newest first.
 - Developer 1: "In a trade" strip on cards and Arabic size-line wrap. Developer 2: "Couldn't load" banner with retry. Developer 3: 30-day "Older listing" note (the "Listed N days ago" line already existed).
 - Lead: applied the three patches with 3-way apply, merged translation conflicts by script. `npm test` 96/96 and i18n check 1073 keys 0 problems on Node 22.23.5. Not checked: real phone, Arabic/German views of the banner and note, locked-listing card in the real app. Machine translations unreviewed.
 - Researcher 2 later reported: no overflow or console errors on 7 pages in en/ar/de at 375px; 3 minor layout bugs/ideas added to TASKS.md. Not checked: calendar download click, distance chips, offer/counter/admin pages, other languages.
+
+## 2026-12-16 (run 3, full team)
+- Researcher 1: 6 ideas from 3 WebSearch queries (Vinted, Freecycle, Buy Nothing, Facebook Marketplace safety; snippets only, eBay/OLX/Craigslist not browsed). Researcher 2: Chromium QA at 375 and 1280px in en/ar/de on 5 pages: no sideways scroll, no console errors; only untranslated seed item names. Not checked: banner, Older note, undo countdown, .ics click, distance chips, other 9 languages.
+- Developer A: "Leaving now" chat notice. Developer B: "Saved by N" on own cards. Developer C: built nothing; the item-page question box does not exist (chat opens only after accept), so the idea is blocked on an owner decision and noted in TASKS.md.
+- Lead: applied patches with 3-way apply, `npm test` and i18n check run before push (see commit). Not checked: browser views of either feature, Arabic/German, real phone. Machine translations unreviewed.
