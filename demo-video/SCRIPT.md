@@ -48,7 +48,7 @@ SwapYard works in 12 languages, including right-to-left Arabic, and switches bet
 Every listing can be reported. I report a listing here, and the report goes to the admins.
 
 [2:38 to 2:52] 12. Impact
-Last, the Impact page tracks completed trades, items reused and purchases avoided. What you see here is demo data. SwapYard: spare materials, back in use.
+Last, the Impact page tracks completed trades, items reused and purchases avoided. What you see here is demo data. Next, we'd pilot SwapYard with one school shop class and measure real trades. SwapYard: spare materials, back in use.
 
 ## Before you record
 - Read it aloud once, timing yourself against the video. Lines 4, 7 and 10 are the longest.
