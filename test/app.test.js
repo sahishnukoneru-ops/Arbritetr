@@ -1439,3 +1439,13 @@ test('the server-written no-show chat note is translatable (the page must not ma
   assert.ok(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')).includes(note));
   assert.match(page, /'data-user': system \? null : true/);
 });
+
+test('dark theme is the default and the light palette is kept under data-theme="light"', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../public/style.css', import.meta.url), 'utf8');
+  const root = /^:root \{[^}]*\}/m.exec(css)?.[0] ?? '';
+  assert.match(root, /--bg:\s*#0a0a0f/);
+  assert.match(root, /color-scheme:\s*dark/);
+  assert.match(css, /:root\[data-theme="light"\] \{[^}]*--bg:\s*#f7f6fb/);
+  assert.match(css, /\.btn-hot \{[^}]*color:\s*#1a1830/, 'text on the coral button stays dark');
+});
