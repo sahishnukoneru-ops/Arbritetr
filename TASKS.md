@@ -10,7 +10,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Owner "Pending pickup" one-tap hold with flip-back; Home cards show a muted tag and offers pause until reopened (public/app.js minePage + listingCard, lib/market.js). Merge with the "Mark as pending" idea if present. Stops duplicate requests.
 - Accepted trade: one "How to find us" block with the chosen public spot and pickup note plus a plain maps link, never a home address (public/app.js tradesPage, lib/trades.js). Helps strangers find the handoff.
 - Offer page: optional "I plan to resell this" tick shown to the owner, text only, no amounts (public/app.js offerPage, lib/trades.js). Owners who want reuse decide with full information.
 - Away mode: "Pause my listings until {date}" (max 30 days) hides open listings from Home and shows "Away until {date}" on the trader page (lib/market.js, public/app.js minePage). Stops unanswered offers while a trader travels.
@@ -274,6 +273,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- (Dec 16) Owner "Pending pickup" one-tap hold: item page button flips it on/off, cards show a Pending pickup flag, new offers on a held item are refused (lib/market.js setHold, lib/trades.js propose; unit-tested, not viewed in a browser).
 - Run 7 (Dec 16): decline presets now Already promised / Not what I need / Too far / Different size please (old keys still valid); Home "Fits my size" at-least-long/wide filter with chips (`atLeast` in lib/market.js, test added); My reports rows with Received/Closed status chip and hint, German wrap fix; double-space fix in exclusion chip. Size filter viewed at 375px in English only; the other changes not viewed in a browser.
 - (Dec 16, sixth run) Tab bar padding and wrapping industry chips at 375px (public/style.css; viewed in Chromium en/ar/de, Arabic clip not reproducible logged out); "Meet at time, spot" line with Download again after Add to calendar, header credits wrapped in bdi (not viewed); "N offers waiting" on item page from 2 pending offers, count only (test added, not viewed).
 - Cards of listings that are in a trade now say "In a trade" instead of "Open to offers"; Arabic size line breaks only at the multiplication sign (public/app.js listingCard, style.css). `npm test` passes. A static RTL mock was viewed; the real card with a locked listing was not.

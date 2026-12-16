@@ -1084,5 +1084,12 @@ export default {
 "Too far for me": "离我太远",
 "Different size please": "请换个尺寸",
 "A moderator will look at it soon.": "管理员很快会查看。",
-"A moderator has looked at it. Thank you.": "管理员已查看。谢谢。"
+"A moderator has looked at it. Thank you.": "管理员已查看。谢谢。",
+"Pending pickup": "待取",
+"Reopen listing": "重新开放",
+"Mark as pending pickup": "标记为待取",
+"Listing reopened.": "已重新开放。",
+"Marked as pending pickup.": "已标记为待取。",
+"Pending pickup: the owner has paused new offers on this item for now.": "待取：物主暂时暂停了该物品的新报价。",
+"This item is pending pickup. Try again if it reopens.": "此物品正等待取走。如重新开放，请再试。",
 };

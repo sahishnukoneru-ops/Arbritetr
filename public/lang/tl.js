@@ -1084,5 +1084,12 @@ export default {
 "Too far for me": "Masyadong malayo para sa akin",
 "Different size please": "Ibang sukat po, please",
 "A moderator will look at it soon.": "Titingnan ito ng moderator sa lalong madaling panahon.",
-"A moderator has looked at it. Thank you.": "Tiningnan na ito ng moderator. Salamat."
+"A moderator has looked at it. Thank you.": "Tiningnan na ito ng moderator. Salamat.",
+"Pending pickup": "Naghihintay ng pickup",
+"Reopen listing": "Buksan muli ang listing",
+"Mark as pending pickup": "Markahan bilang naghihintay ng pickup",
+"Listing reopened.": "Muling binuksan ang listing.",
+"Marked as pending pickup.": "Namarkahan bilang naghihintay ng pickup.",
+"Pending pickup: the owner has paused new offers on this item for now.": "Naghihintay ng pickup: pansamantalang pinahinto ng may-ari ang mga bagong alok.",
+"This item is pending pickup. Try again if it reopens.": "Naghihintay ng pickup ang item na ito. Subukan muli kung mabuksan ito.",
 };

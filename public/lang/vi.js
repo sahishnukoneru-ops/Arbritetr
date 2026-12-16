@@ -1084,5 +1084,12 @@ export default {
 "Too far for me": "Quá xa với tôi",
 "Different size please": "Xin đổi kích cỡ khác",
 "A moderator will look at it soon.": "Quản trị viên sẽ sớm xem xét.",
-"A moderator has looked at it. Thank you.": "Quản trị viên đã xem xét. Cảm ơn bạn."
+"A moderator has looked at it. Thank you.": "Quản trị viên đã xem xét. Cảm ơn bạn.",
+"Pending pickup": "Chờ nhận hàng",
+"Reopen listing": "Mở lại tin",
+"Mark as pending pickup": "Đánh dấu chờ nhận hàng",
+"Listing reopened.": "Đã mở lại tin.",
+"Marked as pending pickup.": "Đã đánh dấu chờ nhận hàng.",
+"Pending pickup: the owner has paused new offers on this item for now.": "Chờ nhận hàng: chủ món đồ tạm dừng đề nghị mới.",
+"This item is pending pickup. Try again if it reopens.": "Món đồ này đang chờ nhận. Hãy thử lại nếu được mở lại.",
 };

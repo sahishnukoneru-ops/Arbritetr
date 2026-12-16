@@ -1084,5 +1084,12 @@ export default {
 "Too far for me": "저에게는 너무 멀어요",
 "Different size please": "다른 크기로 부탁해요",
 "A moderator will look at it soon.": "곧 운영자가 확인합니다.",
-"A moderator has looked at it. Thank you.": "운영자가 확인했습니다. 감사합니다."
+"A moderator has looked at it. Thank you.": "운영자가 확인했습니다. 감사합니다.",
+"Pending pickup": "수령 대기 중",
+"Reopen listing": "게시글 다시 열기",
+"Mark as pending pickup": "수령 대기 중으로 표시",
+"Listing reopened.": "게시글을 다시 열었습니다.",
+"Marked as pending pickup.": "수령 대기 중으로 표시했습니다.",
+"Pending pickup: the owner has paused new offers on this item for now.": "수령 대기 중: 소유자가 새 제안을 잠시 중단했습니다.",
+"This item is pending pickup. Try again if it reopens.": "이 물품은 수령 대기 중입니다. 다시 열리면 시도해 주세요.",
 };

@@ -342,7 +342,7 @@ function listingCard(l, opts) {
   const mine = state.me && l.owner_id === state.me.id;
   const fresh = opts?.fresh?.has(l.id);
   const closed = l.status === 'removed' || l.status === 'traded';
-  const flag = closed ? 'Taken down or traded' : l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : fresh ? 'Just listed' : null;
+  const flag = closed ? 'Taken down or traded' : l.status === 'locked' ? 'In a trade' : l.hold && l.status === 'open' ? 'Pending pickup' : mine ? 'Yours' : fresh ? 'Just listed' : null;
   const picture = el('div', { class: 'art' }, held ? el('span', { class: 'nophoto', 'aria-hidden': 'true' }) : art(l), flag && el('span', { class: 'flag' }, flag),
     l.photo_count > 1 && el('span', { class: 'photo-count', title: translate('Photos') }, el('span', { class: 'sr' }, 'Photos'), ` ${l.photo_count}`),
     (l.photo_count === 1 || (!l.photo_count && l.photo)) && el('span', { class: 'photo-one' }, '1 photo'));
@@ -880,9 +880,12 @@ async function itemPage(id) {
     options = [el('p', {}, 'Sign in to offer a trade.'), linkButton('Sign in or join', '#/signin', 'main')];
   } else if (mine) {
     options = [el('p', {}, 'This is your listing.'), linkButton('See your offers', '#/trades', 'ink'),
+      item.status === 'open' && button(item.hold ? 'Reopen listing' : 'Mark as pending pickup', () => run(() => api(`/listings/${item.id}/hold`, { hold: !item.hold }), item.hold ? 'Listing reopened.' : 'Marked as pending pickup.'), 'line'),
       item.status === 'open' && button('Take listing down', () => run(() => api(`/listings/${item.id}/remove`, {}), 'Listing removed.', '#/mine'), 'line')];
   } else if (item.status !== 'open') {
     options = [el('p', { class: 'note' }, 'This item is locked in another trade right now.')];
+  } else if (item.hold) {
+    options = [el('p', { class: 'note' }, 'Pending pickup: the owner has paused new offers on this item for now.')];
   } else {
     const own = (await api(`/users/${state.me.id}/listings`)).filter((l) => l.status === 'open')
       .map((l) => ({ ...l, match: l.material === item.wants_material }))

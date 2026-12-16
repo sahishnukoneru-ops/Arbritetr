@@ -1084,5 +1084,12 @@ export default {
 "Too far for me": "بعيدة جدًا عني",
 "Different size please": "مقاس مختلف من فضلك",
 "A moderator will look at it soon.": "سيراجعه مشرف قريبًا.",
-"A moderator has looked at it. Thank you.": "راجعه مشرف. شكرًا لك."
+"A moderator has looked at it. Thank you.": "راجعه مشرف. شكرًا لك.",
+"Pending pickup": "بانتظار الاستلام",
+"Reopen listing": "إعادة فتح الإعلان",
+"Mark as pending pickup": "وضع علامة بانتظار الاستلام",
+"Listing reopened.": "أُعيد فتح الإعلان.",
+"Marked as pending pickup.": "تم وضع علامة بانتظار الاستلام.",
+"Pending pickup: the owner has paused new offers on this item for now.": "بانتظار الاستلام: أوقف المالك العروض الجديدة مؤقتًا.",
+"This item is pending pickup. Try again if it reopens.": "هذه القطعة بانتظار الاستلام. حاول مجددًا إذا أُعيد فتحها.",
 };

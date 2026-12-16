@@ -1084,5 +1084,12 @@ export default {
 "Too far for me": "मेरे लिए बहुत दूर है",
 "Different size please": "कृपया दूसरा साइज़ दें",
 "A moderator will look at it soon.": "कोई मॉडरेटर जल्द ही इसे देखेगा।",
-"A moderator has looked at it. Thank you.": "मॉडरेटर ने इसे देख लिया है। धन्यवाद।"
+"A moderator has looked at it. Thank you.": "मॉडरेटर ने इसे देख लिया है। धन्यवाद।",
+"Pending pickup": "लेने का इंतज़ार",
+"Reopen listing": "लिस्टिंग फिर खोलें",
+"Mark as pending pickup": "लेने के इंतज़ार में चिह्नित करें",
+"Listing reopened.": "लिस्टिंग फिर खोली गई।",
+"Marked as pending pickup.": "लेने के इंतज़ार में चिह्नित किया गया।",
+"Pending pickup: the owner has paused new offers on this item for now.": "लेने का इंतज़ार: मालिक ने फ़िलहाल नए प्रस्ताव रोक दिए हैं।",
+"This item is pending pickup. Try again if it reopens.": "यह वस्तु लेने के इंतज़ार में है। दोबारा खुले तो फिर कोशिश करें।",
 };

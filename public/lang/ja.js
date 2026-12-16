@@ -1084,5 +1084,12 @@ export default {
 "Too far for me": "遠すぎます",
 "Different size please": "別のサイズをお願いします",
 "A moderator will look at it soon.": "まもなく担当者が確認します。",
-"A moderator has looked at it. Thank you.": "担当者が確認しました。ありがとうございます。"
+"A moderator has looked at it. Thank you.": "担当者が確認しました。ありがとうございます。",
+"Pending pickup": "受け取り待ち",
+"Reopen listing": "掲載を再開",
+"Mark as pending pickup": "受け取り待ちにする",
+"Listing reopened.": "掲載を再開しました。",
+"Marked as pending pickup.": "受け取り待ちにしました。",
+"Pending pickup: the owner has paused new offers on this item for now.": "受け取り待ち：出品者が一時的に新しい申し出を停止しています。",
+"This item is pending pickup. Try again if it reopens.": "この品は受け取り待ちです。再開されたらもう一度お試しください。",
 };

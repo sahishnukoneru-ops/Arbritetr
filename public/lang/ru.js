@@ -1084,5 +1084,12 @@ export default {
 "Too far for me": "Слишком далеко для меня",
 "Different size please": "Нужен другой размер, пожалуйста",
 "A moderator will look at it soon.": "Модератор скоро его рассмотрит.",
-"A moderator has looked at it. Thank you.": "Модератор его рассмотрел. Спасибо."
+"A moderator has looked at it. Thank you.": "Модератор его рассмотрел. Спасибо.",
+"Pending pickup": "Ждёт самовывоза",
+"Reopen listing": "Открыть объявление снова",
+"Mark as pending pickup": "Отметить как ждущее самовывоза",
+"Listing reopened.": "Объявление снова открыто.",
+"Marked as pending pickup.": "Отмечено как ждущее самовывоза.",
+"Pending pickup: the owner has paused new offers on this item for now.": "Ждёт самовывоза: владелец временно приостановил новые предложения.",
+"This item is pending pickup. Try again if it reopens.": "Эта вещь ждёт самовывоза. Попробуйте снова, если объявление откроют.",
 };

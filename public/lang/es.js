@@ -1084,5 +1084,12 @@ export default {
 "Too far for me": "Demasiado lejos para mí",
 "Different size please": "Otro tamaño, por favor",
 "A moderator will look at it soon.": "Un moderador lo revisará pronto.",
-"A moderator has looked at it. Thank you.": "Un moderador lo ha revisado. Gracias."
+"A moderator has looked at it. Thank you.": "Un moderador lo ha revisado. Gracias.",
+"Pending pickup": "Pendiente de recogida",
+"Reopen listing": "Reabrir anuncio",
+"Mark as pending pickup": "Marcar como pendiente de recogida",
+"Listing reopened.": "Anuncio reabierto.",
+"Marked as pending pickup.": "Marcado como pendiente de recogida.",
+"Pending pickup: the owner has paused new offers on this item for now.": "Pendiente de recogida: el dueño ha pausado las nuevas ofertas por ahora.",
+"This item is pending pickup. Try again if it reopens.": "Este artículo está pendiente de recogida. Inténtalo de nuevo si se reabre.",
 };
