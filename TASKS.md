@@ -10,6 +10,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Wanted ad card: show "Ends tomorrow" / "Ends today" when 1 day or less remains, and fix the German "Läuft in 30 Tage ab" and Arabic "30 أيام" grammar of the expiry line (public/app.js wantedPage, lang files).
+- Home filters: a chip showing the size filter ("Fits 40 x 10 in or larger") and hide the "Pick a category to filter by size" hint once a size field has a value (public/app.js home).
+- Offer page: "Message to include" select with 3 presets stored with the offer (public/app.js offerPage, lib/trades.js). Faster, no free text for scams.
+- Trade card: both sides tick "Item matched its photos" before Confirm, kept as a record for reports (public/app.js tradesPage, lib/trades.js).
 - Trade card, owner side: "They did not show - make it available again" one tap after the agreed time; cancels that trade, reopens the listing, keeps the no-show on record (lib/trades.js, public/app.js tradesPage). Frees stuck listings.
 - Sell page: required tick "These are photos of this exact item" with a hint that stock images are not allowed, saved as an "Own photos" chip (public/app.js sellPage, itemPage, lib/market.js). Answers the stock-photo scam pattern.
 - Report dialog: presets "Photos look like stock or copied images" and "Listing not as described" (public/app.js report dialog, i18n). Two-tap flag for fake listings.
