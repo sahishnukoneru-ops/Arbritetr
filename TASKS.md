@@ -10,6 +10,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- QA bug (Dec 16 headless check, ar/de at 375px): listing cards for "In a trade" listings still show the "Open to offers" strip (public/app.js listingCard). Show "In a trade" or hide the strip.
+- QA bug: Arabic size line wraps at the multiplication sign and leaves a lone dot; wrap each dimension in a nowrap span or the size part in bdi (public/app.js listingCard). Also the Arabic header credits chip reads "5 · Amy credits" in odd order; use a bdi and a translated template.
+- Item page: private "Hide this trader" soft hide kept in localStorage with try/catch, Undo toast, not shown to them (public/app.js itemPage, traderPage, home). Cuts noise without Block.
+- Item page: "Usually trades in N days" from the median created-to-completed time, shown only with 5 or more completed trades, counts only (lib/market.js, public/app.js itemPage).
 - Home: "List / Gallery" view toggle (compact rows vs photo cards), remembered in localStorage with try/catch (public/app.js home, public/style.css). Lets a phone trader scan many listings fast.
 - Home: top row of category tiles with open-listing counts that set the category filter in one tap (public/app.js home). Quick entry for a new trader.
 - Cards and item page: "Listed 3 days ago" chip, softer "Older listing, ask if still available" after 30 days (public/app.js listingCard, itemPage). Shows freshness before a trader messages.
