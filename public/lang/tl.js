@@ -1034,4 +1034,6 @@ export default {
 "Check the item before you hand anything over.": "Suriin ang gamit bago mag-abot ng kahit ano.",
 "Both of you confirm in the app.": "Pareho kayong magkumpirma sa app.",
 "Got it": "Sige",
+"Show photo": "Ipakita ang larawan",
+"Data saver: show photos only when tapped": "Data saver: ipakita ang mga larawan kapag tinapik lang",
 };

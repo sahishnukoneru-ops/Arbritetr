@@ -580,3 +580,9 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .runthrough ol { margin: 0 0 var(--s-12); padding-inline-start: 1.4em; }
 @keyframes rt-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .runthrough { animation: none; } }
+/* Data saver */
+.show-photo { position: absolute; top: 0; inset-inline: 0; aspect-ratio: 1; display: grid; place-items: center; border: 0; background: transparent; padding: 0; cursor: pointer; font: 500 var(--t-13) var(--font); color: var(--indigo-dark); }
+.show-photo span { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: var(--s-8) var(--s-12); min-height: 36px; display: inline-flex; align-items: center; }
+.show-photo:focus-visible { outline: 3px solid var(--indigo); outline-offset: -3px; }
+.saver-toggle { display: flex; align-items: center; gap: var(--s-8); min-height: 44px; font-size: var(--t-13); cursor: pointer; }
+.saver-toggle input { width: 20px; height: 20px; }

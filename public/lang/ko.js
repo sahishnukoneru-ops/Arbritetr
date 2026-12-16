@@ -1033,4 +1033,6 @@ export default {
 "Check the item before you hand anything over.": "무엇이든 건네기 전에 물건을 확인하세요.",
 "Both of you confirm in the app.": "두 사람 모두 앱에서 확인하세요.",
 "Got it": "확인",
+"Show photo": "사진 보기",
+"Data saver: show photos only when tapped": "데이터 절약: 탭할 때만 사진 표시",
 };

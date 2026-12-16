@@ -1034,4 +1034,6 @@ export default {
 "Check the item before you hand anything over.": "何かを渡す前に品物を確認しましょう。",
 "Both of you confirm in the app.": "お二人ともアプリで確認しましょう。",
 "Got it": "了解",
+"Show photo": "写真を表示",
+"Data saver: show photos only when tapped": "データセーバー：タップしたときだけ写真を表示",
 };

@@ -1034,4 +1034,6 @@ export default {
 "Check the item before you hand anything over.": "交出任何东西之前先检查物品。",
 "Both of you confirm in the app.": "双方都在应用中确认。",
 "Got it": "知道了",
+"Show photo": "显示照片",
+"Data saver: show photos only when tapped": "省流量模式：轻触后才显示照片",
 };

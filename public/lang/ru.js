@@ -1035,4 +1035,6 @@ export default {
 "Check the item before you hand anything over.": "Проверьте вещь, прежде чем что-либо передавать.",
 "Both of you confirm in the app.": "Оба подтверждаете в приложении.",
 "Got it": "Понятно",
+"Show photo": "Показать фото",
+"Data saver: show photos only when tapped": "Экономия трафика: фото только по нажатию",
 };

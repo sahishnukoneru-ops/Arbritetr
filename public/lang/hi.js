@@ -1033,4 +1033,6 @@ export default {
 "Check the item before you hand anything over.": "कुछ भी देने से पहले सामान जाँच लें।",
 "Both of you confirm in the app.": "आप दोनों ऐप में पुष्टि करें।",
 "Got it": "समझ गया",
+"Show photo": "फ़ोटो दिखाएँ",
+"Data saver: show photos only when tapped": "डेटा सेवर: फ़ोटो केवल टैप करने पर दिखाएँ",
 };

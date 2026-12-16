@@ -1033,4 +1033,6 @@ export default {
 "Check the item before you hand anything over.": "Kiểm tra món đồ trước khi trao bất cứ thứ gì.",
 "Both of you confirm in the app.": "Cả hai cùng xác nhận trong ứng dụng.",
 "Got it": "Đã hiểu",
+"Show photo": "Hiện ảnh",
+"Data saver: show photos only when tapped": "Tiết kiệm dữ liệu: chỉ hiện ảnh khi chạm",
 };

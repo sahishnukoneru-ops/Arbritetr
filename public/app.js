@@ -272,11 +272,26 @@ function notInterested(l, card, onUndo) {
   } }, '×');
 }
 
+// Data saver: card photos load only on tap. On by default when the browser asks for saved data.
+const SAVER_KEY = 'swapyard.datasaver';
+function dataSaver() {
+  try { const v = localStorage.getItem(SAVER_KEY); if (v === '1' || v === '0') return v === '1'; } catch { /* storage unavailable */ }
+  return navigator.connection?.saveData === true;
+}
+function setDataSaver(on) { try { localStorage.setItem(SAVER_KEY, on ? '1' : '0'); } catch { /* not remembered */ } }
+function saverToggle(onChange) {
+  const box = el('input', { type: 'checkbox', id: 'data-saver' });
+  box.checked = dataSaver();
+  box.addEventListener('change', () => { setDataSaver(box.checked); onChange(); });
+  return el('label', { class: 'saver-toggle', for: 'data-saver' }, box, el('span', {}, 'Data saver: show photos only when tapped'));
+}
+
 function listingCard(l, opts) {
+  const held = l.photo && dataSaver();
   const mine = state.me && l.owner_id === state.me.id;
   const fresh = l.created && Date.now() - l.created < 86_400_000;
   const flag = l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : fresh ? 'Just listed' : null;
-  const picture = el('div', { class: 'art' }, art(l), flag && el('span', { class: 'flag' }, flag),
+  const picture = el('div', { class: 'art' }, held ? el('span', { class: 'nophoto', 'aria-hidden': 'true' }) : art(l), flag && el('span', { class: 'flag' }, flag),
     l.photo_count > 1 && el('span', { class: 'photo-count', title: translate('Photos') }, el('span', { class: 'sr' }, 'Photos'), ` ${l.photo_count}`),
     (l.photo_count === 1 || (!l.photo_count && l.photo)) && el('span', { class: 'photo-one' }, '1 photo'));
   const card = el('article', { class: 'listing', 'data-card': true, 'data-id': `listing-${l.id}` },
@@ -289,6 +304,12 @@ function listingCard(l, opts) {
         agoLine(l),
       el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
     state.me && !mine && l.status !== 'removed' ? heartButton(l) : null);
+  if (held) {
+    const show = el('button', { type: 'button', class: 'show-photo', 'aria-label': `${translate('Show photo')}: ${l.title}`, onclick: () => {
+      picture.querySelector('.nophoto')?.replaceWith(art(l)); show.remove();
+    } }, el('span', {}, 'Show photo'));
+    card.append(show);
+  }
   if (opts && opts.onUndo && !mine) card.append(notInterested(l, card, opts.onUndo));
   return card;
 }
@@ -586,7 +607,7 @@ async function homePage() {
     pickRow,
     tiles,
     nearPrompt(),
-    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), recentBox, quickSort, chips, results, hiddenBox)),
+    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), recentBox, saverToggle(() => load(false)), quickSort, chips, results, hiddenBox)),
   ];
 }
 

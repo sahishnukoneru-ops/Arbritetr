@@ -1034,4 +1034,6 @@ export default {
 "Check the item before you hand anything over.": "Vérifiez l’objet avant de remettre quoi que ce soit.",
 "Both of you confirm in the app.": "Vous confirmez tous les deux dans l’appli.",
 "Got it": "Compris",
+"Show photo": "Afficher la photo",
+"Data saver: show photos only when tapped": "Économiseur de données : photos affichées au toucher seulement",
 };
