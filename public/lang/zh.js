@@ -1110,5 +1110,8 @@ export default {
 "Asks to meet in a private place": "要求在私人场所见面",
 "Leaving now, about 15 min": "现在出发，约15分钟",
 "I am leaving now. I will be there in about 15 minutes.": "我现在出发，大约15分钟后到。",
-"They are on their way, about 15 minutes. Please head to the public spot.": "对方已在路上，大约15分钟。请前往公共地点。"
+"They are on their way, about 15 minutes. Please head to the public spot.": "对方已在路上，大约15分钟。请前往公共地点。",
+"Tell a friend": "告诉朋友",
+"I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "我在 SwapYard 上用 {0} 换 {1}。我们在公共场所见面：{2}。事后请跟我联系一下。",
+"Summary copied.": "摘要已复制。"
 };

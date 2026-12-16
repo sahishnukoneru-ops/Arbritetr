@@ -1110,5 +1110,8 @@ export default {
 "Asks to meet in a private place": "يطلب اللقاء في مكان خاص",
 "Leaving now, about 15 min": "أنا في الطريق، حوالي 15 دقيقة",
 "I am leaving now. I will be there in about 15 minutes.": "أنا في الطريق الآن. سأصل خلال حوالي 15 دقيقة.",
-"They are on their way, about 15 minutes. Please head to the public spot.": "الطرف الآخر في الطريق، حوالي 15 دقيقة. توجّه إلى المكان العام."
+"They are on their way, about 15 minutes. Please head to the public spot.": "الطرف الآخر في الطريق، حوالي 15 دقيقة. توجّه إلى المكان العام.",
+"Tell a friend": "أخبر صديقاً",
+"I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "سأبدّل {0} مقابل {1} على SwapYard. سنلتقي في مكان عام: {2}. يرجى الاطمئنان عليّ بعد ذلك.",
+"Summary copied.": "تم نسخ الملخص."
 };

@@ -1110,5 +1110,8 @@ export default {
 "Asks to meet in a private place": "Gustong makipagkita sa pribadong lugar",
 "Leaving now, about 15 min": "Paalis na, mga 15 min",
 "I am leaving now. I will be there in about 15 minutes.": "Paalis na ako ngayon. Mga 15 minuto bago ako dumating.",
-"They are on their way, about 15 minutes. Please head to the public spot.": "Papunta na sila, mga 15 minuto. Pumunta na sa pampublikong lugar."
+"They are on their way, about 15 minutes. Please head to the public spot.": "Papunta na sila, mga 15 minuto. Pumunta na sa pampublikong lugar.",
+"Tell a friend": "Sabihan ang kaibigan",
+"I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Magpapalit ako ng {0} para sa {1} sa SwapYard. Magkikita kami sa pampublikong lugar: {2}. Kumustahin mo ako pagkatapos.",
+"Summary copied.": "Nakopya ang buod."
 };

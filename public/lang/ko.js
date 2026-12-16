@@ -1110,5 +1110,8 @@ export default {
 "Asks to meet in a private place": "사적인 장소에서 만나자고 함",
 "Leaving now, about 15 min": "지금 출발, 약 15분",
 "I am leaving now. I will be there in about 15 minutes.": "지금 출발합니다. 약 15분 후에 도착해요.",
-"They are on their way, about 15 minutes. Please head to the public spot.": "상대방이 이동 중이에요. 약 15분 걸려요. 공공장소로 가 주세요."
+"They are on their way, about 15 minutes. Please head to the public spot.": "상대방이 이동 중이에요. 약 15분 걸려요. 공공장소로 가 주세요.",
+"Tell a friend": "친구에게 알리기",
+"I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "SwapYard에서 {0}을(를) {1}와(과) 교환합니다. 공공장소에서 만납니다: {2}. 끝난 뒤에 연락해 주세요.",
+"Summary copied.": "요약을 복사했습니다."
 };

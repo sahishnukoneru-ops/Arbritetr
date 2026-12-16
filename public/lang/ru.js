@@ -1110,5 +1110,8 @@ export default {
 "Asks to meet in a private place": "Просят встретиться в частном месте",
 "Leaving now, about 15 min": "Выезжаю, минут 15",
 "I am leaving now. I will be there in about 15 minutes.": "Выезжаю сейчас. Буду примерно через 15 минут.",
-"They are on their way, about 15 minutes. Please head to the public spot.": "Второй участник уже в пути, около 15 минут. Идите в общественное место."
+"They are on their way, about 15 minutes. Please head to the public spot.": "Второй участник уже в пути, около 15 минут. Идите в общественное место.",
+"Tell a friend": "Сообщить другу",
+"I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Я меняю {0} на {1} в SwapYard. Встречаемся в общественном месте: {2}. Пожалуйста, потом узнай, как всё прошло.",
+"Summary copied.": "Сводка скопирована."
 };

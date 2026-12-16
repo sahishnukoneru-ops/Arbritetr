@@ -1110,5 +1110,8 @@ export default {
 "Asks to meet in a private place": "Pede para se encontrar em um local privado",
 "Leaving now, about 15 min": "Saindo agora, cerca de 15 min",
 "I am leaving now. I will be there in about 15 minutes.": "Estou saindo agora. Chego em cerca de 15 minutos.",
-"They are on their way, about 15 minutes. Please head to the public spot.": "A outra pessoa está a caminho, cerca de 15 minutos. Vá ao local público."
+"They are on their way, about 15 minutes. Please head to the public spot.": "A outra pessoa está a caminho, cerca de 15 minutos. Vá ao local público.",
+"Tell a friend": "Avisar um amigo",
+"I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Vou trocar {0} por {1} no SwapYard. Vamos nos encontrar em um local público: {2}. Pergunte como foi depois.",
+"Summary copied.": "Resumo copiado."
 };

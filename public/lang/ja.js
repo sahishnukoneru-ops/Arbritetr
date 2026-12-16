@@ -1110,5 +1110,8 @@ export default {
 "Asks to meet in a private place": "私的な場所での待ち合わせを求められる",
 "Leaving now, about 15 min": "今から出ます、約15分",
 "I am leaving now. I will be there in about 15 minutes.": "今から出ます。15分ほどで着きます。",
-"They are on their way, about 15 minutes. Please head to the public spot.": "相手は向かっています。約15分です。公共の場所へ行ってください。"
+"They are on their way, about 15 minutes. Please head to the public spot.": "相手は向かっています。約15分です。公共の場所へ行ってください。",
+"Tell a friend": "友達に知らせる",
+"I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "SwapYard で {0} を {1} と交換します。公共の場所で会います：{2}。あとで連絡してください。",
+"Summary copied.": "概要をコピーしました。"
 };

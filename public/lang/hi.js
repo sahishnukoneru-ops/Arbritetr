@@ -1110,5 +1110,8 @@ export default {
 "Asks to meet in a private place": "निजी जगह पर मिलने को कहता है",
 "Leaving now, about 15 min": "अभी निकल रहा हूँ, लगभग 15 मिनट",
 "I am leaving now. I will be there in about 15 minutes.": "मैं अभी निकल रहा हूँ। लगभग 15 मिनट में पहुँचूँगा।",
-"They are on their way, about 15 minutes. Please head to the public spot.": "सामने वाला रास्ते में है, लगभग 15 मिनट। कृपया सार्वजनिक जगह पर पहुँचें।"
+"They are on their way, about 15 minutes. Please head to the public spot.": "सामने वाला रास्ते में है, लगभग 15 मिनट। कृपया सार्वजनिक जगह पर पहुँचें।",
+"Tell a friend": "किसी दोस्त को बताएं",
+"I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "मैं SwapYard पर {0} के बदले {1} ले रहा/रही हूँ। हम सार्वजनिक जगह पर मिलेंगे: {2}। बाद में मुझसे हालचाल पूछ लेना।",
+"Summary copied.": "सारांश कॉपी हो गया।"
 };

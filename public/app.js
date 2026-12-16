@@ -1523,6 +1523,7 @@ async function tradeRow(t) {
     el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { class: 'row' }, textButton('Share trade status', () => shareTrade(t, proposer, net))),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { id: 'share-box' }),
+    t.status === 'accepted' && state.spots[t.spot] && tellFriendRow(t, proposer),
     t.status === 'accepted' && state.spots[t.spot] && findUsCard(t, copyRow()),
     t.status === 'accepted' && runThroughCard(),
     t.status === 'accepted' && handoffCard(t, proposer, them, net),
@@ -1563,6 +1564,22 @@ async function tradeRow(t) {
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
     el('details', { class: 'more' }, el('summary', {}, 'More'),
       el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id, themId, them)), textButton('Block trader', () => blockUser(themId, them)))));
+}
+
+// A plain note for a friend: items and public spot only. No address, no email, no name.
+function tellFriendRow(t, proposer) {
+  const box = el('div');
+  const tell = async () => {
+    const give = (proposer ? t.giveTitle : t.wantTitle) || translate('nothing');
+    const get = (proposer ? t.wantTitle : t.giveTitle) || translate('nothing');
+    const parts = [give, get, translate(state.spots[t.spot])];
+    const text = translate('I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.').replace(/\{(\d)\}/g, (_, i) => parts[i]);
+    if (navigator.share) {
+      try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; /* otherwise fall back to copying */ }
+    }
+    await copyText(text, 'Summary copied.', box);
+  };
+  return el('div', { class: 'row' }, textButton('Tell a friend', tell), box);
 }
 
 // Copy text to the clipboard. With no clipboard access, show it in a read-only box to copy by hand.
