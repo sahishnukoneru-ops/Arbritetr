@@ -1047,4 +1047,8 @@ export default {
 "Tell them:": "أخبرهم:",
 "Message sent. The trade stays open.": "تم إرسال الرسالة. تبقى الصفقة مفتوحة.",
 "This only sends a message. To call the trade off, use Cancel trade.": "هذا يرسل رسالة فقط. لإلغاء الصفقة استخدم إلغاء الصفقة.",
+"Review offer": "مراجعة العرض",
+"Offer summary": "ملخص العرض",
+"Edit": "تعديل",
+"Check everything, then send. Nothing locks until they accept.": "راجع كل شيء ثم أرسل. لا يُقفل شيء حتى يقبلوا.",
 };

@@ -1204,7 +1204,7 @@ async function offerPage(needId) {
   const fitting = new Set(need.matches.map((m) => m.id));
   const mine = own.filter((l) => l.status === 'open');
   const available = theirs.filter((l) => l.status === 'open');
-  const sendOffer = submit('Send offer', 'main');
+  const sendOffer = submit('Review offer', 'main');
   // Both boxes must be ticked before Send works. This only asks for a quick read; both sides still accept and confirm later.
   const readChecks = () => el('fieldset', { class: 'read-checks' },
     el('legend', {}, 'Before you send'),
@@ -1214,9 +1214,27 @@ async function offerPage(needId) {
         sendOffer.disabled = !boxes.every((b) => b.checked);
       } }), el('span', {}, text))));
   sendOffer.disabled = true;
-  const offer = form('offer sheet', (d) => run(
-    () => api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: creditsFrom(d), spot: d.spot }),
-    'Offer sent.', '#/trades'),
+  // Step two: the form hides and a read-only summary shows both items, credits and the public spot. Edit goes back, Send submits.
+  let review = null;
+  const showReview = (d) => {
+    review?.remove();
+    const c = creditsFrom(d);
+    const title = el('h2', { tabindex: -1 }, 'Offer summary');
+    const send = button('Send offer', () => run(
+      () => api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: c, spot: d.spot }),
+      'Offer sent.', '#/trades'), 'main');
+    const edit = button('Edit', () => { review.remove(); review = null; offer.hidden = false; offer.querySelector('select, input')?.focus(); }, 'line');
+    review = el('section', { class: 'offer-review', 'aria-label': translate('Offer summary') }, title,
+      offerCompare(offer, mine, available),
+      el('p', { class: 'meta' }, el('b', {}, 'Credits'), ': ', c ? translate(creditsText(Math.abs(c))) : translate('None')),
+      el('p', { class: 'meta' }, el('b', {}, 'Meet at'), ': ', translate(state.spots[d.spot] ?? '')),
+      el('p', { class: 'note' }, 'Check everything, then send. Nothing locks until they accept.'),
+      el('div', { class: 'row' }, edit, send));
+    offer.hidden = true;
+    offer.after(review);
+    title.focus();
+  };
+  const offer = form('offer sheet', (d) => showReview(d),
   el('div', { class: 'swap-columns' },
     picker('You give', mine, 'give', mine.find((l) => fitting.has(l.id))?.id, 'Choose an item'),
     picker('You get', available, 'want', '', 'No item, credits instead')),

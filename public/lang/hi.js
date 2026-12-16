@@ -1046,4 +1046,8 @@ export default {
 "Tell them:": "उन्हें बताएँ:",
 "Message sent. The trade stays open.": "संदेश भेज दिया। ट्रेड खुला रहता है।",
 "This only sends a message. To call the trade off, use Cancel trade.": "यह सिर्फ़ एक संदेश भेजता है। ट्रेड रद्द करने के लिए ट्रेड रद्द करें का उपयोग करें।",
+"Review offer": "प्रस्ताव जांचें",
+"Offer summary": "प्रस्ताव का सार",
+"Edit": "बदलें",
+"Check everything, then send. Nothing locks until they accept.": "सब कुछ जांचें, फिर भेजें। उनके स्वीकार करने तक कुछ भी लॉक नहीं होता।",
 };

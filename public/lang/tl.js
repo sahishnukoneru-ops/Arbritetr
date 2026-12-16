@@ -1047,4 +1047,8 @@ export default {
 "Tell them:": "Sabihin sa kanila:",
 "Message sent. The trade stays open.": "Naipadala ang mensahe. Bukas pa rin ang trade.",
 "This only sends a message. To call the trade off, use Cancel trade.": "Mensahe lang ito. Para ikansela ang trade, gamitin ang Cancel trade.",
+"Review offer": "Suriin ang alok",
+"Offer summary": "Buod ng alok",
+"Edit": "I-edit",
+"Check everything, then send. Nothing locks until they accept.": "Suriin ang lahat, saka ipadala. Walang nagla-lock hangga't hindi sila pumapayag.",
 };

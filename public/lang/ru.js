@@ -1048,4 +1048,8 @@ export default {
 "Tell them:": "Сообщить:",
 "Message sent. The trade stays open.": "Сообщение отправлено. Обмен остаётся открытым.",
 "This only sends a message. To call the trade off, use Cancel trade.": "Это только отправляет сообщение. Чтобы отменить обмен, нажмите «Отменить обмен».",
+"Review offer": "Проверить предложение",
+"Offer summary": "Сводка предложения",
+"Edit": "Изменить",
+"Check everything, then send. Nothing locks until they accept.": "Проверьте всё и отправьте. Ничто не блокируется, пока они не согласятся.",
 };

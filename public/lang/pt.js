@@ -1046,4 +1046,8 @@ export default {
 "Tell them:": "Avise:",
 "Message sent. The trade stays open.": "Mensagem enviada. A troca continua aberta.",
 "This only sends a message. To call the trade off, use Cancel trade.": "Isso só envia uma mensagem. Para cancelar a troca, use Cancelar troca.",
+"Review offer": "Revisar oferta",
+"Offer summary": "Resumo da oferta",
+"Edit": "Editar",
+"Check everything, then send. Nothing locks until they accept.": "Confira tudo e depois envie. Nada fica bloqueado até aceitarem.",
 };

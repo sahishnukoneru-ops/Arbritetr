@@ -1047,4 +1047,8 @@ export default {
 "Tell them:": "Sag Bescheid:",
 "Message sent. The trade stays open.": "Nachricht gesendet. Der Tausch bleibt offen.",
 "This only sends a message. To call the trade off, use Cancel trade.": "Das sendet nur eine Nachricht. Um den Tausch abzusagen, nutze Tausch abbrechen.",
+"Review offer": "Angebot prüfen",
+"Offer summary": "Zusammenfassung des Angebots",
+"Edit": "Bearbeiten",
+"Check everything, then send. Nothing locks until they accept.": "Alles prüfen, dann senden. Nichts wird gesperrt, bis die andere Person zustimmt.",
 };

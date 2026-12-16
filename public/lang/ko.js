@@ -1046,4 +1046,8 @@ export default {
 "Tell them:": "알리기:",
 "Message sent. The trade stays open.": "메시지를 보냈어요. 거래는 그대로 열려 있어요.",
 "This only sends a message. To call the trade off, use Cancel trade.": "메시지만 보냅니다. 거래를 취소하려면 거래 취소를 사용하세요.",
+"Review offer": "제안 검토",
+"Offer summary": "제안 요약",
+"Edit": "수정",
+"Check everything, then send. Nothing locks until they accept.": "모두 확인한 뒤 보내세요. 상대가 수락하기 전에는 아무것도 잠기지 않습니다.",
 };

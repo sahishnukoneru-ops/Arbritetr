@@ -1047,4 +1047,8 @@ export default {
 "Tell them:": "相手に伝える：",
 "Message sent. The trade stays open.": "メッセージを送りました。取引は続いています。",
 "This only sends a message. To call the trade off, use Cancel trade.": "これはメッセージを送るだけです。取引を取りやめるには「取引をキャンセル」を使ってください。",
+"Review offer": "オファーを確認",
+"Offer summary": "オファーの概要",
+"Edit": "編集",
+"Check everything, then send. Nothing locks until they accept.": "内容を確認してから送信してください。相手が承諾するまで何もロックされません。",
 };

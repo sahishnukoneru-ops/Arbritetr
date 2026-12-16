@@ -1047,4 +1047,8 @@ export default {
 "Tell them:": "告诉对方：",
 "Message sent. The trade stays open.": "消息已发送。交换仍然有效。",
 "This only sends a message. To call the trade off, use Cancel trade.": "这只会发送一条消息。要取消交换，请使用“取消交换”。",
+"Review offer": "检查报价",
+"Offer summary": "报价摘要",
+"Edit": "编辑",
+"Check everything, then send. Nothing locks until they accept.": "请检查一切后再发送。对方接受之前不会锁定任何东西。",
 };

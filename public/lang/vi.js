@@ -1046,4 +1046,8 @@ export default {
 "Tell them:": "Nhắn cho họ:",
 "Message sent. The trade stays open.": "Đã gửi tin nhắn. Giao dịch vẫn mở.",
 "This only sends a message. To call the trade off, use Cancel trade.": "Việc này chỉ gửi một tin nhắn. Để hủy giao dịch, hãy dùng Hủy giao dịch.",
+"Review offer": "Xem lại đề nghị",
+"Offer summary": "Tóm tắt đề nghị",
+"Edit": "Sửa",
+"Check everything, then send. Nothing locks until they accept.": "Kiểm tra mọi thứ rồi gửi. Không có gì bị khóa cho đến khi họ chấp nhận.",
 };
