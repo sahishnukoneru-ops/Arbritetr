@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-16 (fifth run, full team)
+- Built: Just listed badge limited to 3 newest under 48h per grid (dev A); "Saved by N people" count (dev B); "My reports" Received/Closed list (dev C). Researcher 1: 4 ideas from 2 web searches (result summaries only, no pages opened). Researcher 2 (Chromium QA, 375px en/ar/de): no console errors or overflow; nits: double space in German "Ohne  oak" chip, search text stays after leaving Home; not viewed: 48-hour line (no accepted demo trade), Saved tab highlight, new UI of this run. 3 ideas added. Lead merged the three patches (i18n files merged by script). `npm test` 95/95, i18n check 12 languages 0 problems, Node 22.23.5. Not checked: browser rendering of this run's new UI, RTL, real phone; translations are machine-written.
+
 ## 2026-12-16 (fourth run, full team)
 - Built: home search "-word" exclusion with chips (dev B); Saved tab highlight and a "confirm within 48 hours" line on trade cards, nothing auto-completes (dev C). Dev A found its two items already built or needing owner sign-off (item-page question box, no pre-offer chat) and changed nothing. Researcher 1 gave 5 ideas from 2 web searches (summaries only, no pages opened); researcher 2 (headless Chromium QA at 375px in en, ar, de) reported after the push: no console errors, sideways scroll or RTL breakage; only 2 screenshots were viewed, the rest was DOM checks; it checked the older features (sort, badge, viewer, share, saved, recent searches, sell checklist), not this run's new UI. Note: Just listed badge is on 24 of 26 demo cards. 2 ideas added. Lead merged the three diffs (i18n lines merged by script). `npm test` 91/91, i18n check 12 languages 0 problems, Node 22.23.5. Not checked: browser rendering of any of the new UI, RTL, real phone; new translations are machine-written. Dev worktrees were again based on main, so the lead applied the patches by hand.
 

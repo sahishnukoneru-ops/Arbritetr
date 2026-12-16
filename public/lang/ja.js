@@ -1059,4 +1059,13 @@ export default {
 "More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "48時間以上たちました。{0}さんにメッセージを送るか、問題があればこの交換を報告してください。",
 "You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "あなたは確認済みです。{0}さんも48時間以内に確認できます。自動では完了しません。",
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0}さんが確認しました。受け取ったら48時間以内に確認してください。自動では完了しません。",
+"Saved by {0} person": "{0}人が保存",
+"Saved by {0} people": "{0}人が保存",
+"My reports": "自分の通報",
+"Received": "受付済み",
+"Closed": "対応完了",
+"Report about a listing": "出品についての通報",
+"Report about a wanted ad": "探しています投稿についての通報",
+"Report about a person": "ユーザーについての通報",
+"Report about a trade": "交換についての通報"
 };

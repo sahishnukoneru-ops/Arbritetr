@@ -1059,4 +1059,13 @@ export default {
 "More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "Lampas na sa 48 oras. Mag-message kay {0}, o i-report ang trade kung may nangyaring mali.",
 "You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "Nakumpirma mo na. May 48 oras si {0} para kumpirmahin din. Walang awtomatikong makukumpleto.",
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "Nakumpirma na ni {0}. Kumpirmahin sa loob ng 48 oras kapag natanggap mo na ang iyong bahagi. Walang awtomatikong makukumpleto.",
+"Saved by {0} person": "Na-save ng {0} tao",
+"Saved by {0} people": "Na-save ng {0} tao",
+"My reports": "Aking mga report",
+"Received": "Natanggap",
+"Closed": "Sarado",
+"Report about a listing": "Report tungkol sa isang listing",
+"Report about a wanted ad": "Report tungkol sa isang hinahanap",
+"Report about a person": "Report tungkol sa isang tao",
+"Report about a trade": "Report tungkol sa isang palitan"
 };

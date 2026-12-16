@@ -1058,4 +1058,13 @@ export default {
 "More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "48시간이 넘게 지났습니다. {0}님에게 메시지를 보내거나, 문제가 있었다면 이 교환을 신고하세요.",
 "You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "확인했습니다. {0}님도 48시간 안에 확인할 수 있습니다. 저절로 완료되지 않습니다.",
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0}님이 확인했습니다. 내 몫을 받으면 48시간 안에 확인해 주세요. 저절로 완료되지 않습니다.",
+"Saved by {0} person": "{0}명이 저장함",
+"Saved by {0} people": "{0}명이 저장함",
+"My reports": "내 신고",
+"Received": "접수됨",
+"Closed": "처리 완료",
+"Report about a listing": "게시물 신고",
+"Report about a wanted ad": "구함 글 신고",
+"Report about a person": "사용자 신고",
+"Report about a trade": "교환 신고"
 };

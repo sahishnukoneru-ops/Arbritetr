@@ -1060,4 +1060,13 @@ export default {
 "More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "Прошло больше 48 часов. Напишите {0} или сообщите об обмене, если что-то пошло не так.",
 "You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "Вы подтвердили. У {0} есть 48 часов, чтобы тоже подтвердить. Ничто не завершается само.",
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} подтвердил(а). Подтвердите в течение 48 часов, когда получите свою часть. Ничто не завершается само.",
+"Saved by {0} person": "Сохранил(а) {0} человек",
+"Saved by {0} people": "Сохранили {0} человек",
+"My reports": "Мои жалобы",
+"Received": "Получена",
+"Closed": "Закрыта",
+"Report about a listing": "Жалоба на объявление",
+"Report about a wanted ad": "Жалоба на объявление о поиске",
+"Report about a person": "Жалоба на человека",
+"Report about a trade": "Жалоба на обмен"
 };

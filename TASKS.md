@@ -10,11 +10,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Home: "Just listed" badge only for listings under 48 hours old and a small share of the visible grid (public/app.js listingCard). In the demo 24 of 26 cards carry it, so it stops saying what is new.
-- Item page: "Saved by N people" plain count from the existing saved table (lib/market.js, public/app.js itemPage). Shows a listing is wanted.
 - Chat: show preset quick messages in the reader's language, with a small "Sent in {language}" note (public/app.js chatBox, public/i18n.js). Two traders with different languages can read each other's presets.
 - Home: "Your next meetup" card for the soonest accepted trade with an agreed time (public/app.js home). A trader opening the app sees the handoff at once.
-- Safety: "My reports" status list showing Received or Closed (lib/safety.js, GET /api/reports/mine in lib/app.js, public/app.js minePage). Reporters learn the report was seen.
 - Home: tappable distance chips (5/10/25/50 km or mi) when location is on (public/app.js home). One-tap pickup range on a phone.
 - Item page: public "N offers waiting" count, no names, on listings with 2 or more pending offers (lib/market.js, public/app.js itemPage). Shows whether a listing is busy; both sides must still accept and confirm.
 - Own listings: "Mark as taken / traded elsewhere" one-tap close with 3 preset reasons; listing leaves Home and open offers get an in-app decline note (lib/market.js, public/app.js minePage). Stops messages about gone items.
@@ -241,6 +238,15 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: show the Easy to carry weight limit as a unit-aware title on the chip (public/app.js, ~line 481).
 - Fix: German "Angebot ist geschlossen" vs "Ähnliche offene Anzeigen" use different nouns (public/lang/de.js).
 
+- My listings: private "Listing strength" meter (photos, size, condition, pickup note) with one tap to fix the weakest item (public/app.js minePage). Owners fix gaps before offers stall.
+- Offers: server rejects a new offer on an item already in an accepted trade and the Offer button becomes "In a trade, save for later" (lib/market.js, public/app.js itemPage). One pickup per person.
+- Trade chat: "Need a new day" quick message that flags the trade card "New time needed" for both sides (public/app.js tradesPage, lib/trades.js). Stops waiting at the spot.
+- Sell/chat: plain "Why was this refused?" line with the rule and a Report link when the banned-items or off-app check blocks something (lib/security.js reason code, public/app.js). Builds trust.
+
+- Home search: clear the search box when leaving Home, and fix the double space in the German "Ohne  oak" exclusion chip (public/app.js near the `without` chip). Found by QA.
+- Demo: seed one accepted trade for the demo account so Run through, Undo accept and the 48-hour line can be checked and shown (lib/db.js seedDemoSam).
+- Closed-listing page: show similar open items of the same material, plus a next step (public/app.js, lib/market.js). A dead link still leads somewhere.
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -252,6 +258,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- "Just listed" badge now limited to the 3 newest listings under 48 hours in each grid (public/fresh.js, public/app.js). Unit test only; not viewed in a browser.
+- Item page "Saved by N people" count, no names (lib/market.js, public/app.js, 2 phrases in 12 languages). Test added; not viewed in a browser.
+- "My reports" list (Received / Closed only) under My listings: GET /api/reports/mine (lib/safety.js, lib/app.js, public/app.js, 7 phrases in 12 languages). Test added; not viewed in a browser.
 - Home search "-word" exclusion with removable "Without {0}" chips (lib/market.js splitQuery, public/app.js, 1 phrase x 12 languages, test). Not viewed in a browser; client and server split logic are duplicated, chip removal untested.
 - "Saved" tab gets its own highlight (public/app.js drawShell). Not viewed in a browser; same-page click path untested.
 - Trade card "confirm within 48 hours" line after the first Met/confirm (lib/db.js first_received_at, lib/trades.js confirmDueAt, public/app.js confirmNote, 3 phrases x 12 languages, test). Nothing auto-completes. Not viewed in a browser or RTL; earlier half-confirmed trades show no line.

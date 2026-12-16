@@ -1058,4 +1058,13 @@ export default {
 "More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "Passaram mais de 48 horas. Escreve para {0} ou denuncia a troca se algo correu mal.",
 "You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "Você confirmou. {0} tem 48 horas para confirmar também. Nada se conclui sozinho.",
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} confirmou. Confirme em até 48 horas quando tiver a sua parte. Nada se conclui sozinho.",
+"Saved by {0} person": "Salvo por {0} pessoa",
+"Saved by {0} people": "Salvo por {0} pessoas",
+"My reports": "Minhas denúncias",
+"Received": "Recebida",
+"Closed": "Encerrada",
+"Report about a listing": "Denúncia sobre um anúncio",
+"Report about a wanted ad": "Denúncia sobre um pedido",
+"Report about a person": "Denúncia sobre uma pessoa",
+"Report about a trade": "Denúncia sobre uma troca"
 };

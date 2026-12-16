@@ -1059,4 +1059,13 @@ export default {
 "More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "已超过 48 小时。请联系 {0}，如果出了问题请举报这次交换。",
 "You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "你已确认。{0} 也有 48 小时来确认。不会自动完成。",
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} 已确认。拿到你的部分后，请在 48 小时内确认。不会自动完成。",
+"Saved by {0} person": "{0} 人已收藏",
+"Saved by {0} people": "{0} 人已收藏",
+"My reports": "我的举报",
+"Received": "已收到",
+"Closed": "已关闭",
+"Report about a listing": "对某个商品的举报",
+"Report about a wanted ad": "对某个求购帖的举报",
+"Report about a person": "对某人的举报",
+"Report about a trade": "对某笔交换的举报"
 };

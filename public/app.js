@@ -2,6 +2,7 @@ import { $, el, button, submit, linkButton, textButton, field, area, select, for
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 import { flagOffApp } from './offsite.js';
+import { freshIds } from './fresh.js';
 
 const state = { where: null, radius: String(Math.round(50 * 1.609344 * 10) / 10), me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
 
@@ -310,7 +311,7 @@ function saverToggle(onChange) {
 function listingCard(l, opts) {
   const held = l.photo && dataSaver();
   const mine = state.me && l.owner_id === state.me.id;
-  const fresh = l.created && Date.now() - l.created < 86_400_000;
+  const fresh = opts?.fresh?.has(l.id);
   const closed = l.status === 'removed' || l.status === 'traded';
   const flag = closed ? 'Taken down or traded' : l.status === 'locked' ? 'In a trade' : mine ? 'Yours' : fresh ? 'Just listed' : null;
   const picture = el('div', { class: 'art' }, held ? el('span', { class: 'nophoto', 'aria-hidden': 'true' }) : art(l), flag && el('span', { class: 'flag' }, flag),
@@ -346,7 +347,7 @@ function recentIds() {
 function recordRecent(id) {
   try { localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recentIds().filter((x) => String(x) !== String(id))].slice(0, 6))); } catch { /* storage unavailable */ }
 }
-const grid = (list, fallback, opts) => (list.length ? el('div', { class: 'grid' }, list.map((l) => listingCard(l, opts))) : fallback);
+const grid = (list, fallback, opts) => (list.length ? (() => { const fresh = freshIds(list); return el('div', { class: 'grid' }, list.map((l) => listingCard(l, { ...opts, fresh }))); })() : fallback);
 const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-label': 'Loading listings' },
   Array.from({ length: 6 }, () => el('article', { class: 'listing skeleton', 'aria-hidden': true })));
 
@@ -721,7 +722,7 @@ async function itemPage(id) {
     empty('This listing has closed', 'It was traded or taken down. Here are similar open ones, or ask for what you need.', linkButton('Post a wanted ad', '#/wanted', 'main')),
     data.similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, 'Similar open listings'), grid(data.similar)),
     linkButton('Browse', '#/', 'line')];
-  const { item, similar, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts } = data;
+  const { item, similar, savedBy, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts } = data;
   recordRecent(item.id);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
@@ -898,6 +899,7 @@ async function itemPage(id) {
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
         agoLine(item, { listed: true }),
+        savedBy >= 1 && el('p', { class: 'meta' }, fill(savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(savedBy))),
         ownerFacts?.recent && el('p', { class: 'trader' }, recentSwapsText(ownerFacts.recent)),
         (ownerVerified || ownerSwaps > 0) && el('ul', { class: 'trader-checks', 'aria-label': translate('Trader checklist') },
           ownerVerified && el('li', {}, '\u2713 ', translate('Email verified')),
@@ -1131,11 +1133,14 @@ async function sellPage() {
   ];
 }
 
+const REPORT_KIND = { listing: 'Report about a listing', need: 'Report about a wanted ad', user: 'Report about a person', trade: 'Report about a trade' };
+
 async function minePage() {
   if (!state.me) return needSignIn();
   const list = await api(`/users/${state.me.id}/listings`);
   const blocked = await api('/blocked');
   const saved = await api('/saved');
+  const reports = await api('/reports/mine');
   if (state.toSaved) { state.toSaved = false; setTimeout(() => document.getElementById('saved-items')?.scrollIntoView({ block: 'start' }), 450); }
   const away = !!state.me.away;
   const awayBox = el('section', { class: 'away-box' }, el('h2', {}, 'Away mode'),
@@ -1145,6 +1150,8 @@ async function minePage() {
   return [heading('Your listings'), awayBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
     el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
       grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')))),
+    reports.length > 0 && el('section', {}, el('h2', {}, 'My reports'),
+      reports.map((r) => el('p', { class: 'row' }, REPORT_KIND[r.kind] ?? 'Report', ' ', el('span', { class: 'meta' }, day(r.created), ' · ', r.status)))),
     blocked.length > 0 && el('section', {}, el('h2', {}, 'Blocked people'),
       blocked.map((b) => el('p', { class: 'row' }, typed(b.name), ' ', textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${noDot(b.name)} is unblocked.`))))),
     el('section', {}, el('h2', {}, 'Delete my account'),

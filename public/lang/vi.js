@@ -1058,4 +1058,13 @@ export default {
 "More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "Đã quá 48 giờ. Hãy nhắn cho {0}, hoặc báo cáo giao dịch nếu có sự cố.",
 "You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "Bạn đã xác nhận. {0} có 48 giờ để xác nhận. Không có gì tự hoàn tất.",
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} đã xác nhận. Hãy xác nhận trong 48 giờ khi bạn đã nhận phần của mình. Không có gì tự hoàn tất.",
+"Saved by {0} person": "{0} người đã lưu",
+"Saved by {0} people": "{0} người đã lưu",
+"My reports": "Báo cáo của tôi",
+"Received": "Đã nhận",
+"Closed": "Đã đóng",
+"Report about a listing": "Báo cáo về một tin đăng",
+"Report about a wanted ad": "Báo cáo về một tin cần tìm",
+"Report about a person": "Báo cáo về một người",
+"Report about a trade": "Báo cáo về một giao dịch"
 };

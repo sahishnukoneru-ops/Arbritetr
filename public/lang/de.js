@@ -1059,4 +1059,13 @@ export default {
 "More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "Es sind mehr als 48 Stunden vergangen. Schreibe {0} oder melde den Tausch, wenn etwas schiefgelaufen ist.",
 "You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "Du hast bestätigt. {0} hat 48 Stunden, um auch zu bestätigen. Nichts wird von allein abgeschlossen.",
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} hat bestätigt. Bestätige innerhalb von 48 Stunden, sobald du deinen Teil hast. Nichts wird von allein abgeschlossen.",
+"Saved by {0} person": "Von {0} Person gespeichert",
+"Saved by {0} people": "Von {0} Personen gespeichert",
+"My reports": "Meine Meldungen",
+"Received": "Eingegangen",
+"Closed": "Abgeschlossen",
+"Report about a listing": "Meldung zu einem Inserat",
+"Report about a wanted ad": "Meldung zu einem Gesuch",
+"Report about a person": "Meldung zu einer Person",
+"Report about a trade": "Meldung zu einem Tausch"
 };

@@ -1058,4 +1058,13 @@ export default {
 "More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "48 घंटे से ज़्यादा बीत चुके हैं। {0} को संदेश भेजें, या कुछ गड़बड़ हुई हो तो इस ट्रेड की रिपोर्ट करें।",
 "You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "आपने पुष्टि कर दी है। {0} के पास भी पुष्टि के लिए 48 घंटे हैं। कुछ भी अपने आप पूरा नहीं होता।",
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} ने पुष्टि कर दी है। अपना हिस्सा मिलते ही 48 घंटे के भीतर पुष्टि करें। कुछ भी अपने आप पूरा नहीं होता।",
+"Saved by {0} person": "{0} व्यक्ति ने सहेजा",
+"Saved by {0} people": "{0} लोगों ने सहेजा",
+"My reports": "मेरी रिपोर्ट",
+"Received": "प्राप्त",
+"Closed": "बंद",
+"Report about a listing": "किसी लिस्टिंग की रिपोर्ट",
+"Report about a wanted ad": "किसी चाहिए-विज्ञापन की रिपोर्ट",
+"Report about a person": "किसी व्यक्ति की रिपोर्ट",
+"Report about a trade": "किसी लेन-देन की रिपोर्ट"
 };
