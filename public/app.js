@@ -1209,7 +1209,16 @@ async function minePage() {
     el('p', {}, 'Hide your open listings from Home while you are away. Trades you already started carry on.'),
     away && el('p', { class: 'meta' }, el('strong', {}, 'Away mode is on')),
     button(away ? 'Turn off away mode' : 'Turn on away mode', () => run(() => api('/away', { away: !away }), away ? 'Away mode is off' : 'Away mode is on'), 'line'));
-  return [heading('Your listings'), awayBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
+  const closable = list.filter((l) => l.status === 'open');
+  const closeBox = closable.length > 0 && el('section', { class: 'close-box' }, el('h2', {}, 'Close a listing'),
+    el('p', { class: 'meta' }, 'Closing removes it from Home and declines open offers with a note.'),
+    closable.map((l) => {
+      const why = el('select', { 'aria-label': translate('Why is it closing?') },
+        [['taken', 'Someone here took it'], ['elsewhere', 'Traded elsewhere'], ['changed_mind', 'Changed my mind']].map(([v, t]) => el('option', { value: v }, t)));
+      return el('div', { class: 'close-row' }, el('strong', {}, l.title), why,
+        button('Close this listing', () => run(() => api(`/listings/${l.id}/remove`, { reason: why.value }), 'Listing closed. Open offers were declined.'), 'line'));
+    }));
+  return [heading('Your listings'), awayBox, closeBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
     el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
       grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')))),
     reports.length > 0 && el('section', {}, el('h2', {}, 'My reports'),
@@ -1463,7 +1472,7 @@ async function chatBox(t) {
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }
 
-const DECLINE_REASONS = { already_promised: 'Already promised to someone else', not_needed: 'Not what I need', too_far: 'Too far for me', different_size: 'Different size please', more_credits: 'Needs more credits', different_item: 'Prefers a different item', different_spot: 'Prefers a different meeting spot' };
+const DECLINE_REASONS = { already_promised: 'Already promised to someone else', not_needed: 'Not what I need', too_far: 'Too far for me', different_size: 'Different size please', more_credits: 'Needs more credits', different_item: 'Prefers a different item', different_spot: 'Prefers a different meeting spot', item_gone: 'Item is no longer available' };
 
 // "Undo accept (7 min left)": the label refreshes at most every 30 seconds and the button leaves when the 10 minutes end.
 // The timer stops by itself once the button is off the page (route change or redraw). The server still decides.

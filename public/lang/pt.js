@@ -1114,4 +1114,13 @@ export default {
 "Tell a friend": "Avisar um amigo",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Vou trocar {0} por {1} no SwapYard. Vamos nos encontrar em um local público: {2}. Pergunte como foi depois.",
 "Summary copied.": "Resumo copiado."
-};
+
+"Close a listing": "Fechar um anúncio",
+"Closing removes it from Home and declines open offers with a note.": "Fechar tira o anúncio do Início e recusa as ofertas abertas com uma nota.",
+"Why is it closing?": "Por que está fechando?",
+"Someone here took it": "Alguém daqui levou",
+"Traded elsewhere": "Trocado em outro lugar",
+"Changed my mind": "Mudei de ideia",
+"Close this listing": "Fechar este anúncio",
+"Listing closed. Open offers were declined.": "Anúncio fechado. As ofertas abertas foram recusadas.",
+"Item is no longer available": "O item não está mais disponível"};

@@ -1114,4 +1114,13 @@ export default {
 "Tell a friend": "أخبر صديقاً",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "سأبدّل {0} مقابل {1} على SwapYard. سنلتقي في مكان عام: {2}. يرجى الاطمئنان عليّ بعد ذلك.",
 "Summary copied.": "تم نسخ الملخص."
-};
+
+"Close a listing": "إغلاق إعلان",
+"Closing removes it from Home and declines open offers with a note.": "الإغلاق يزيله من الصفحة الرئيسية ويرفض العروض المفتوحة مع ملاحظة.",
+"Why is it closing?": "لماذا يُغلق؟",
+"Someone here took it": "أخذه شخص من هنا",
+"Traded elsewhere": "تمت المبادلة في مكان آخر",
+"Changed my mind": "غيرت رأيي",
+"Close this listing": "إغلاق هذا الإعلان",
+"Listing closed. Open offers were declined.": "تم إغلاق الإعلان. رُفضت العروض المفتوحة.",
+"Item is no longer available": "العنصر لم يعد متاحًا"};

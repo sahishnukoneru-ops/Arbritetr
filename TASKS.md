@@ -36,7 +36,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Home: "List / Gallery" view toggle (compact rows vs photo cards), remembered in localStorage with try/catch (public/app.js home, public/style.css). Lets a phone trader scan many listings fast.
 - Chat: show preset quick messages in the reader's language, with a small "Sent in {language}" note (public/app.js chatBox, public/i18n.js). Two traders with different languages can read each other's presets.
 - Home: "Your next meetup" card for the soonest accepted trade with an agreed time (public/app.js home). A trader opening the app sees the handoff at once.
-- Own listings: "Mark as taken / traded elsewhere" one-tap close with 3 preset reasons; listing leaves Home and open offers get an in-app decline note (lib/market.js, public/app.js minePage). Stops messages about gone items.
+
 - Item page: "New here, no trades yet" / "N completed trades" line from existing counts, computed server side (lib/market.js, public/app.js itemPage). Tells a trader how far to trust a first offer.
 - Offer page: "You can still withdraw for N hours" line from pending-state data (public/app.js offerPage, tradesPage). Both sides still accept and confirm.
 - Home: "Near me" strip of the 3 nearest open listings above the fold when location is on, from existing distance data (public/app.js home). Gets a trader to pickups they can reach.

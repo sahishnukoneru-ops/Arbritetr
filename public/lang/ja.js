@@ -1114,4 +1114,13 @@ export default {
 "Tell a friend": "友達に知らせる",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "SwapYard で {0} を {1} と交換します。公共の場所で会います：{2}。あとで連絡してください。",
 "Summary copied.": "概要をコピーしました。"
-};
+
+"Close a listing": "出品を閉じる",
+"Closing removes it from Home and declines open offers with a note.": "閉じるとホームから消え、未対応のオファーはメモ付きで辞退されます。",
+"Why is it closing?": "閉じる理由は？",
+"Someone here took it": "ここで誰かが受け取った",
+"Traded elsewhere": "ほかで交換した",
+"Changed my mind": "気が変わった",
+"Close this listing": "この出品を閉じる",
+"Listing closed. Open offers were declined.": "出品を閉じました。未対応のオファーは辞退されました。",
+"Item is no longer available": "このアイテムは利用できなくなりました"};

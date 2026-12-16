@@ -1114,4 +1114,13 @@ export default {
 "Tell a friend": "Báo cho bạn bè",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Mình sẽ đổi {0} lấy {1} trên SwapYard. Bọn mình gặp ở nơi công cộng: {2}. Sau đó nhớ hỏi thăm mình nhé.",
 "Summary copied.": "Đã sao chép tóm tắt."
-};
+
+"Close a listing": "Đóng một tin",
+"Closing removes it from Home and declines open offers with a note.": "Đóng tin sẽ gỡ khỏi Trang chủ và từ chối các đề nghị đang mở kèm ghi chú.",
+"Why is it closing?": "Vì sao đóng tin?",
+"Someone here took it": "Có người ở đây đã lấy",
+"Traded elsewhere": "Đã trao đổi ở nơi khác",
+"Changed my mind": "Tôi đổi ý",
+"Close this listing": "Đóng tin này",
+"Listing closed. Open offers were declined.": "Đã đóng tin. Các đề nghị đang mở đã bị từ chối.",
+"Item is no longer available": "Món đồ này không còn nữa"};

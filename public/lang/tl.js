@@ -1114,4 +1114,13 @@ export default {
 "Tell a friend": "Sabihan ang kaibigan",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Magpapalit ako ng {0} para sa {1} sa SwapYard. Magkikita kami sa pampublikong lugar: {2}. Kumustahin mo ako pagkatapos.",
 "Summary copied.": "Nakopya ang buod."
-};
+
+"Close a listing": "Isara ang isang listing",
+"Closing removes it from Home and declines open offers with a note.": "Aalisin ito sa Home at tatanggihan ang mga bukas na alok na may paliwanag.",
+"Why is it closing?": "Bakit isasara?",
+"Someone here took it": "May kumuha rito",
+"Traded elsewhere": "Napalitan sa ibang lugar",
+"Changed my mind": "Nagbago ang isip ko",
+"Close this listing": "Isara ang listing na ito",
+"Listing closed. Open offers were declined.": "Naisara ang listing. Tinanggihan ang mga bukas na alok.",
+"Item is no longer available": "Hindi na available ang item"};

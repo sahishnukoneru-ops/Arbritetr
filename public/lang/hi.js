@@ -1114,4 +1114,13 @@ export default {
 "Tell a friend": "किसी दोस्त को बताएं",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "मैं SwapYard पर {0} के बदले {1} ले रहा/रही हूँ। हम सार्वजनिक जगह पर मिलेंगे: {2}। बाद में मुझसे हालचाल पूछ लेना।",
 "Summary copied.": "सारांश कॉपी हो गया।"
-};
+
+"Close a listing": "लिस्टिंग बंद करें",
+"Closing removes it from Home and declines open offers with a note.": "बंद करने पर यह होम से हट जाती है और खुले प्रस्ताव नोट के साथ अस्वीकार हो जाते हैं।",
+"Why is it closing?": "यह क्यों बंद हो रही है?",
+"Someone here took it": "यहीं किसी ने ले लिया",
+"Traded elsewhere": "कहीं और बदल लिया",
+"Changed my mind": "मेरा मन बदल गया",
+"Close this listing": "यह लिस्टिंग बंद करें",
+"Listing closed. Open offers were declined.": "लिस्टिंग बंद हुई। खुले प्रस्ताव अस्वीकार कर दिए गए।",
+"Item is no longer available": "यह चीज़ अब उपलब्ध नहीं है"};

@@ -1114,4 +1114,13 @@ export default {
 "Tell a friend": "告诉朋友",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "我在 SwapYard 上用 {0} 换 {1}。我们在公共场所见面：{2}。事后请跟我联系一下。",
 "Summary copied.": "摘要已复制。"
-};
+
+"Close a listing": "关闭商品",
+"Closing removes it from Home and declines open offers with a note.": "关闭后将从首页移除，并附说明拒绝未处理的报价。",
+"Why is it closing?": "为什么关闭？",
+"Someone here took it": "这里有人拿走了",
+"Traded elsewhere": "在别处交换了",
+"Changed my mind": "我改变主意了",
+"Close this listing": "关闭此商品",
+"Listing closed. Open offers were declined.": "商品已关闭。未处理的报价已被拒绝。",
+"Item is no longer available": "该物品已不可用"};

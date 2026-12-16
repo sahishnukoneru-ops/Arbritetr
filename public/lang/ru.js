@@ -1114,4 +1114,13 @@ export default {
 "Tell a friend": "Сообщить другу",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "Я меняю {0} на {1} в SwapYard. Встречаемся в общественном месте: {2}. Пожалуйста, потом узнай, как всё прошло.",
 "Summary copied.": "Сводка скопирована."
-};
+
+"Close a listing": "Закрыть объявление",
+"Closing removes it from Home and declines open offers with a note.": "После закрытия оно пропадает с главной, а открытые предложения отклоняются с пояснением.",
+"Why is it closing?": "Почему закрываете?",
+"Someone here took it": "Кто-то здесь забрал",
+"Traded elsewhere": "Обменял в другом месте",
+"Changed my mind": "Передумал",
+"Close this listing": "Закрыть это объявление",
+"Listing closed. Open offers were declined.": "Объявление закрыто. Открытые предложения отклонены.",
+"Item is no longer available": "Вещь больше недоступна"};

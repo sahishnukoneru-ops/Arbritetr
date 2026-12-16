@@ -1330,3 +1330,18 @@ test('calendar file escapes text, folds lines and rejects bad times', async () =
   assert.equal(buildIcs({ id: 1, local: '2026-02-31T10:00', summary: 's' }), null);
   assert.equal(buildIcs({ id: 1, local: '', summary: 's' }), null);
 });
+
+test('closing a listing with a reason declines open offers with a note; bad reasons are refused', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await riley('/listings/2/remove', { reason: 'bogus' })).status, 400);
+  assert.equal((await sam('/listings/2/remove', { reason: 'taken' })).status, 404, 'only the owner can close');
+  assert.equal((await riley('/listings/2/remove', { reason: 'elsewhere' })).status, 200);
+  const trades = (await sam('/trades')).data;
+  const t1 = (Array.isArray(trades) ? trades : trades.trades).find((x) => x.id === id);
+  assert.equal(t1.status, 'declined');
+  assert.equal(t1.decline_reason, 'item_gone');
+  assert.ok(!(await sam('/listings')).data.some((l) => l.id === 2), 'closed listing leaves Home');
+});

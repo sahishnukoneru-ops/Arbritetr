@@ -1114,4 +1114,13 @@ export default {
 "Tell a friend": "친구에게 알리기",
 "I am swapping {0} for {1} on SwapYard. We meet at a public spot: {2}. Please check in with me afterwards.": "SwapYard에서 {0}을(를) {1}와(과) 교환합니다. 공공장소에서 만납니다: {2}. 끝난 뒤에 연락해 주세요.",
 "Summary copied.": "요약을 복사했습니다."
-};
+
+"Close a listing": "게시물 닫기",
+"Closing removes it from Home and declines open offers with a note.": "닫으면 홈에서 사라지고 진행 중인 제안은 메모와 함께 거절됩니다.",
+"Why is it closing?": "왜 닫나요?",
+"Someone here took it": "여기서 누군가 가져갔어요",
+"Traded elsewhere": "다른 곳에서 교환했어요",
+"Changed my mind": "마음이 바뀌었어요",
+"Close this listing": "이 게시물 닫기",
+"Listing closed. Open offers were declined.": "게시물을 닫았습니다. 진행 중인 제안은 거절되었습니다.",
+"Item is no longer available": "이 물건은 더 이상 이용할 수 없습니다"};
