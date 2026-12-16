@@ -1161,4 +1161,5 @@ export default {
 "Clear wear, marks or small dents. It still does its job, so look at every photo.": "Заметный износ, следы или небольшие вмятины. Всё ещё выполняет свою задачу, так что посмотрите все фото.",
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Не уверены? Перед предложением попросите владельца о фото крупным планом, а перед подтверждением осмотрите вещь лично.",
 "This listing": "Это объявление",
+"Show listings from anywhere": "Показать объявления отовсюду",
 };

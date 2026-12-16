@@ -1161,4 +1161,5 @@ export default {
 "Clear wear, marks or small dents. It still does its job, so look at every photo.": "Halatang gasgas, bakas o maliliit na lukot. Gumagana pa rin, kaya tingnan ang bawat larawan.",
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Hindi sigurado? Humingi ng close-up na larawan sa may-ari bago mag-alok, at suriin ang gamit nang personal bago kumpirmahin.",
 "This listing": "Itong listing",
+"Show listings from anywhere": "Ipakita ang mga listing mula saanman",
 };

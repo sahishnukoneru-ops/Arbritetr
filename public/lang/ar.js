@@ -1161,4 +1161,5 @@ export default {
 "Clear wear, marks or small dents. It still does its job, so look at every photo.": "تآكل أو علامات أو انبعاجات صغيرة واضحة. ما زال يؤدي وظيفته، فانظر إلى كل الصور.",
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "لست متأكدًا؟ اطلب من المالك صورة مقرّبة قبل أن تقدّم عرضك، وافحص الغرض بنفسك قبل أن تؤكد.",
 "This listing": "هذا الإعلان",
+"Show listings from anywhere": "عرض الإعلانات من أي مكان",
 };

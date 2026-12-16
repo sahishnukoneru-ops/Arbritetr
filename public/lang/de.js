@@ -1161,4 +1161,5 @@ export default {
 "Clear wear, marks or small dents. It still does its job, so look at every photo.": "Deutliche Gebrauchsspuren, Markierungen oder kleine Dellen. Es erfüllt noch seinen Zweck, sieh dir also alle Fotos an.",
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Unsicher? Bitte den Besitzer vor dem Angebot um ein Nahfoto und prüfe den Artikel vor der Bestätigung persönlich.",
 "This listing": "Diese Anzeige",
+"Show listings from anywhere": "Anzeigen von überall zeigen",
 };

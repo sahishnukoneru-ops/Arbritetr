@@ -1161,4 +1161,5 @@ export default {
 "Clear wear, marks or small dents. It still does its job, so look at every photo.": "Có vết mòn, dấu hoặc móp nhỏ rõ ràng. Vẫn dùng được, nên hãy xem mọi ảnh.",
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "Chưa chắc? Hãy nhờ chủ đồ chụp ảnh cận cảnh trước khi đề nghị, và kiểm tra tận nơi trước khi xác nhận.",
 "This listing": "Tin này",
+"Show listings from anywhere": "Hiện tin đăng từ mọi nơi",
 };

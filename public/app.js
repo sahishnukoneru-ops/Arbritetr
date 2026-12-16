@@ -466,7 +466,14 @@ async function homePage() {
       await show(
         el('p', { class: 'meta count', role: 'status' }, `${list.length} ${list.length === 1 ? 'result' : 'results'}`, state.filter.q && [' ', el('span', {}, 'for'), ' ', typed(`"${state.filter.q}"`)]),
         grid(list, empty('Nothing matches that yet', 'No listing fits your search and filters right now.',
-          linkButton('Post a wanted ad', '#/wanted', 'line')), { onUndo: () => load(false) }));
+          el('div', { class: 'row' },
+            state.where && state.radius !== 'any' && button('Show listings from anywhere', () => {
+              state.radius = 'any';
+              const pick = document.querySelector('form.filters [name=radius]');
+              if (pick) pick.value = 'any';
+              load();
+            }, 'line'),
+            linkButton('Post a wanted ad', '#/wanted', 'line'))), { onUndo: () => load(false) }));
     } catch (e) {
       clearTimeout(slow);
       if (ticket !== latest) return;

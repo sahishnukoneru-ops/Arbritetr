@@ -1161,4 +1161,5 @@ export default {
 "Clear wear, marks or small dents. It still does its job, so look at every photo.": "뚜렷한 마모, 흔적, 작은 찌그러짐이 있습니다. 여전히 쓸 수 있으니 모든 사진을 확인하세요.",
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "확실하지 않다면 제안하기 전에 주인에게 근접 사진을 요청하고, 확정하기 전에 직접 물건을 확인하세요.",
 "This listing": "이 게시물",
+"Show listings from anywhere": "모든 지역의 물품 보기",
 };

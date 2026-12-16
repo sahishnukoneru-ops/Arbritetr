@@ -1161,4 +1161,5 @@ export default {
 "Clear wear, marks or small dents. It still does its job, so look at every photo.": "有明显磨损、痕迹或小凹痕。仍可使用，请仔细看每张照片。",
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "不确定？出价前请向物主要一张近照，确认前当面检查物品。",
 "This listing": "本条信息",
+"Show listings from anywhere": "显示所有地区的商品",
 };

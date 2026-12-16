@@ -1161,4 +1161,5 @@ export default {
 "Clear wear, marks or small dents. It still does its job, so look at every photo.": "はっきりした摩耗、跡、小さなへこみがあります。まだ使えるので、すべての写真を確認してください。",
 "Not sure? Ask the owner for a close-up photo before you offer, and check the item in person before you confirm.": "迷ったら、オファー前に持ち主へ接写写真を頼み、確定前に実物をその場で確認してください。",
 "This listing": "この出品",
+"Show listings from anywhere": "どこからでもの出品を表示",
 };
