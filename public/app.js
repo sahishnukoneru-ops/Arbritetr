@@ -1232,9 +1232,9 @@ async function minePage() {
   const ageRows = list.filter((l) => l.status === 'open').map((l) => {
     const days = Math.floor((now - (l.refreshed ?? l.created)) / DAY);
     const canRefresh = now - l.created > 30 * DAY && !(l.refreshed && now - l.refreshed < 7 * DAY);
-    const when = days < 1 ? translate('Listed today') : days === 1 ? translate('Listed yesterday') : fill('Listed {0} days ago', days);
+    const when = days < 1 ? translate('Listed today') : days === 1 ? translate('Listed yesterday') : fill('Listed {0} days ago', ltr(days));
     return (days > 30 || canRefresh) && el('p', { class: 'row' }, el('a', { href: `#/item/${l.id}`, 'data-user': true }, l.title), ' ',
-      el('span', { class: 'meta' }, days > 30 ? `${translate('Older listing')}. ${when}` : when), ' ',
+      el('span', { class: 'meta' }, days > 30 ? [translate('Older listing'), '. ', ...[when].flat()] : when), ' ',
       canRefresh && textButton('Still available', () => run(() => api(`/listings/${l.id}/refresh`, {}), 'Listing refreshed.')));
   }).filter(Boolean);
   const reports = await api('/reports/mine');
