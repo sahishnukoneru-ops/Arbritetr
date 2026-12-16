@@ -1070,5 +1070,7 @@ export default {
 "Report about a trade": "Report tungkol sa isang palitan",
 "Add to calendar": "Idagdag sa kalendaryo",
 "Meeting time": "Oras ng pagkikita",
-"SwapYard meetup": "Pagkikita sa SwapYard"
+"SwapYard meetup": "Pagkikita sa SwapYard",
+"Older listing, ask if still available": "Lumang listing, magtanong kung available pa",
+"Couldn’t load. Check your connection and try again.": "Hindi ma-load. Tingnan ang koneksyon mo at subukan muli."
 };

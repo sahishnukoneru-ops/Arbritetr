@@ -1069,5 +1069,7 @@ export default {
 "Report about a trade": "Denuncia sobre un trueque",
 "Add to calendar": "Añadir al calendario",
 "Meeting time": "Hora de la cita",
-"SwapYard meetup": "Encuentro de SwapYard"
+"SwapYard meetup": "Encuentro de SwapYard",
+"Older listing, ask if still available": "Anuncio antiguo, pregunta si sigue disponible",
+"Couldn’t load. Check your connection and try again.": "No se pudo cargar. Revisa tu conexión e inténtalo de nuevo."
 };

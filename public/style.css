@@ -607,3 +607,10 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 /* Saved items: closed (taken down or traded) listings are dimmed so they read as gone. */
 .listing.closed .art { opacity: .55; }
 .listing.closed .flag { background: var(--line, #ddd); color: inherit; }
+
+.listing > a .size-line .dim { white-space: nowrap; }
+/* Couldn't-load banner */
+#load-banner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--s-8) var(--s-12); margin: 0; padding: var(--s-8) var(--pad); background: var(--warning-tint); color: var(--warning); border-bottom: 1px solid var(--warning); font-size: var(--t-13); font-weight: 600; text-align: center; animation: offline-in 250ms var(--ease-out); }
+#load-banner[hidden] { display: none; }
+#load-banner button { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { #load-banner { animation: none; } }

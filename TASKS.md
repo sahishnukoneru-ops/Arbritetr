@@ -10,8 +10,13 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- QA bug (Dec 16 headless check, ar/de at 375px): listing cards for "In a trade" listings still show the "Open to offers" strip (public/app.js listingCard). Show "In a trade" or hide the strip.
-- QA bug: Arabic size line wraps at the multiplication sign and leaves a lone dot; wrap each dimension in a nowrap span or the size part in bdi (public/app.js listingCard). Also the Arabic header credits chip reads "5 · Amy credits" in odd order; use a bdi and a translated template.
+- Sell page: "Urgency" tag (Collect within 24h / No rush) as a chip on cards and item page; listing leaves Home after the window (public/app.js sellPage, listingCard, lib/market.js). Tells a trader whether they can make it before offering.
+- Trade page: "Label the item" handoff line from 3 presets (e.g. "Bag marked with first name"), shown to both sides on the accepted card (public/app.js tradesPage, lib/trades.js). Helps strangers recognise the right bag at a public spot.
+- Offer page: read-only snapshot of the listing frozen at offer time (title, photos, size, condition, credits) (public/app.js offerPage, lib/trades.js). Stops "it changed after I offered" disputes.
+- Trader page: tap-to-open sheet explaining each badge (completed trades, follow-through, New member) (public/app.js traderPage). Traders trust signals they understand.
+- Chat: "Where exactly?" preset with 3 sub-location choices per public spot (public/app.js chatBox). Cuts "I am here, where are you?" at big places.
+- Trade page: after Done, "Pass it on" link to Sell page with category preselected (public/app.js tradesPage, sellPage). Keeps listings flowing.
+- Arabic header credits chip reads "5 · Amy credits" in odd order; use a bdi and a translated template (public/app.js header).
 - Item page: private "Hide this trader" soft hide kept in localStorage with try/catch, Undo toast, not shown to them (public/app.js itemPage, traderPage, home). Cuts noise without Block.
 - Item page: "Usually trades in N days" from the median created-to-completed time, shown only with 5 or more completed trades, counts only (lib/market.js, public/app.js itemPage).
 - Home: "List / Gallery" view toggle (compact rows vs photo cards), remembered in localStorage with try/catch (public/app.js home, public/style.css). Lets a phone trader scan many listings fast.
@@ -264,6 +269,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Cards of listings that are in a trade now say "In a trade" instead of "Open to offers"; Arabic size line breaks only at the multiplication sign (public/app.js listingCard, style.css). `npm test` passes. A static RTL mock was viewed; the real card with a locked listing was not.
+- App-wide "Couldn't load, try again" banner with a Try again button for network failures (public/app.js api, style.css, 1 phrase in 12 languages). Offline case checked in headless Chromium at 375px; not checked in Arabic/German, reduced motion, or 5xx errors. Translations machine-written.
+- Item page "Older listing, ask if still available" note after 30 days (1 phrase in 12 languages; the "Listed N days ago" line already existed). Checked in headless Chromium by faking an old `created` date; not seen visually.
 - "Add to calendar" (Dec 16): accepted trades get a time picker and button in the chat that downloads an .ics (public/ics.js, public/app.js chatBox) with the public spot as location, built in the browser, no outside calls. 3 phrases in 12 languages. `npm test` passes incl. a test of escaping, folding and bad dates. Not viewed in a browser, no real calendar import tried; time is floating (no timezone).
 - Distance chips (Dec 16): 5/10/25/50 km or mi buttons on Home when location is on, sharing the Distance select (public/app.js). Also fixed the select: metric options were mile values labelled km. Checked by the developer in headless Chromium at 375px (English, Arabic) before merging; not re-viewed after merging, German, filtering results and real device location not checked.
 - "Just listed" badge now limited to the 3 newest listings under 48 hours in each grid (public/fresh.js, public/app.js). Unit test only; not viewed in a browser.

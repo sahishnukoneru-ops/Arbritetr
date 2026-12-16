@@ -365,3 +365,8 @@ Newest first.
 - Team: researcher 1 gave 4 new ideas (from general knowledge, no web search done); researcher 2 (browser QA of newest features at 375px in en/ar/de) had not reported when the lead pushed. Developer 1 built "New here, no trades yet", but its worktree started from main and agent/next already had a "New member" badge, so it was dropped. Developers 2 and 3 built the chips and calendar; lead merged by hand (worktrees branched from main) and added the translations and the ics.js route.
 - Not verified: merged result not viewed in a browser; calendar download and chips after the merge.
 - Researcher 2 later reported: no overflow or console errors on 10 pages in en/ar/de at 375px; bugs and 2 ideas added to TASKS.md (in-trade cards still show the open strip, Arabic size line wrap). Not checked: desktop width, other languages, calendar download, photos, completed trades.
+
+## 2026-12-16 (run 2, full team)
+- Researcher 1: 6 ideas from 2 WebSearch queries (Buy Nothing, Vinted/Depop safety), snippets only. Researcher 2: browser QA at 375px in en/ar/de; its report had not arrived when the lead pushed.
+- Developer 1: "In a trade" strip on cards and Arabic size-line wrap. Developer 2: "Couldn't load" banner with retry. Developer 3: 30-day "Older listing" note (the "Listed N days ago" line already existed).
+- Lead: applied the three patches with 3-way apply, merged translation conflicts by script. `npm test` 96/96 and i18n check 1073 keys 0 problems on Node 22.23.5. Not checked: real phone, Arabic/German views of the banner and note, locked-listing card in the real app. Machine translations unreviewed.

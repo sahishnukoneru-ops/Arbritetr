@@ -1070,5 +1070,7 @@ export default {
 "Report about a trade": "بلاغ عن صفقة",
 "Add to calendar": "أضف إلى التقويم",
 "Meeting time": "موعد اللقاء",
-"SwapYard meetup": "لقاء SwapYard"
+"SwapYard meetup": "لقاء SwapYard",
+"Older listing, ask if still available": "إعلان قديم، اسأل إن كان لا يزال متاحًا",
+"Couldn’t load. Check your connection and try again.": "تعذّر التحميل. تحقّق من اتصالك وحاول مجددًا."
 };

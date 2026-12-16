@@ -1069,5 +1069,7 @@ export default {
 "Report about a trade": "교환 신고",
 "Add to calendar": "캘린더에 추가",
 "Meeting time": "만남 시간",
-"SwapYard meetup": "SwapYard 만남"
+"SwapYard meetup": "SwapYard 만남",
+"Older listing, ask if still available": "오래된 게시글이에요. 아직 있는지 물어보세요",
+"Couldn’t load. Check your connection and try again.": "불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요."
 };

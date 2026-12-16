@@ -1070,5 +1070,7 @@ export default {
 "Report about a trade": "对某笔交换的举报",
 "Add to calendar": "添加到日历",
 "Meeting time": "见面时间",
-"SwapYard meetup": "SwapYard 见面"
+"SwapYard meetup": "SwapYard 见面",
+"Older listing, ask if still available": "较早的发布，请先问问是否还在",
+"Couldn’t load. Check your connection and try again.": "无法加载。请检查网络连接后重试。"
 };

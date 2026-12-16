@@ -1071,5 +1071,7 @@ export default {
 "Report about a trade": "Жалоба на обмен",
 "Add to calendar": "Добавить в календарь",
 "Meeting time": "Время встречи",
-"SwapYard meetup": "Встреча SwapYard"
+"SwapYard meetup": "Встреча SwapYard",
+"Older listing, ask if still available": "Старое объявление, уточните, актуально ли оно",
+"Couldn’t load. Check your connection and try again.": "Не удалось загрузить. Проверьте подключение и попробуйте снова."
 };

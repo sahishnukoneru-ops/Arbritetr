@@ -1070,5 +1070,7 @@ export default {
 "Report about a trade": "交換についての通報",
 "Add to calendar": "カレンダーに追加",
 "Meeting time": "待ち合わせ時間",
-"SwapYard meetup": "SwapYard の待ち合わせ"
+"SwapYard meetup": "SwapYard の待ち合わせ",
+"Older listing, ask if still available": "古い出品です。まだあるか確認してください",
+"Couldn’t load. Check your connection and try again.": "読み込めませんでした。接続を確認して、もう一度お試しください。"
 };

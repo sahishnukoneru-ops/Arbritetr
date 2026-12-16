@@ -1069,5 +1069,7 @@ export default {
 "Report about a trade": "Báo cáo về một giao dịch",
 "Add to calendar": "Thêm vào lịch",
 "Meeting time": "Giờ gặp",
-"SwapYard meetup": "Buổi gặp SwapYard"
+"SwapYard meetup": "Buổi gặp SwapYard",
+"Older listing, ask if still available": "Tin đăng cũ, hãy hỏi xem còn không",
+"Couldn’t load. Check your connection and try again.": "Không tải được. Hãy kiểm tra kết nối và thử lại."
 };

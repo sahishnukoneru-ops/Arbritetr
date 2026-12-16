@@ -35,13 +35,34 @@ function stored(body) {
 }
 const searchQuery = (filter) => new URLSearchParams(Object.entries(stored(filter)).filter(([, v]) => v));
 
+// Friendly banner when a request cannot get through (offline, server unreachable). Retry redraws the page.
+const LOAD_FAILED = 'Couldn’t load. Check your connection and try again.';
+function loadBanner(on) {
+  let bar = $('load-banner');
+  if (!bar && !on) return;
+  if (!bar) {
+    bar = el('div', { id: 'load-banner', role: 'status', 'aria-live': 'polite', hidden: true },
+      el('span', {}), button('Try again', () => { bar.hidden = true; render(false); }, 'line'));
+    $('main').before(bar);
+  }
+  if (on) bar.firstChild.textContent = translate(LOAD_FAILED);
+  bar.hidden = !on;
+}
+
 // body is typed in the chosen units unless asStored says it already holds inches and pounds.
 async function api(path, body, asStored = false) {
   const headers = state.where ? { 'x-where': `${state.where.lat},${state.where.lng}` } : {};
-  const res = await fetch(`/api${path}`, body
-    ? { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(asStored ? body : stored(body)) }
-    : { headers });
-  const data = await res.json();
+  let res, data;
+  try {
+    res = await fetch(`/api${path}`, body
+      ? { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(asStored ? body : stored(body)) }
+      : { headers });
+    data = await res.json();
+  } catch {
+    loadBanner(true);
+    throw Object.assign(new Error(translate(LOAD_FAILED)), { status: 0 });
+  }
+  loadBanner(false);
   if (!res.ok) throw Object.assign(new Error(data.error), { status: res.status });
   return data;
 }
@@ -330,10 +351,10 @@ function listingCard(l, opts) {
       picture,
       el('div', { class: 'card-body' },
         el('h3', {}, typed(l.title)),
-        el('p', { class: 'meta size-line' }, ltr(size(l)), ' · ', cap(l.condition)),
+        el('p', { class: 'meta size-line' }, ltr(size(l).split(' × ').map((d, i) => [i ? ' × ' : '', el('span', { class: 'dim' }, d)])), ' · ', cap(l.condition)),
         el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
         agoLine(l, { hint: true }),
-      closed ? el('p', { class: 'wants meta' }, 'No longer available') : el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
+      closed ? el('p', { class: 'wants meta' }, 'No longer available') : l.status === 'locked' ? el('p', { class: 'wants meta' }, 'In a trade') : el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
     state.me && !mine ? heartButton(l) : null);
   if (closed) card.classList.add('closed');
   if (held) {
@@ -917,6 +938,7 @@ async function itemPage(id) {
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
         agoLine(item, { listed: true }),
+        Date.now() - Number(item.created) > 30 * 864e5 && el('p', { class: 'meta ago ago-old' }, 'Older listing, ask if still available'),
         savedBy >= 1 && el('p', { class: 'meta' }, fill(savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(savedBy))),
         ownerFacts?.recent && el('p', { class: 'trader' }, recentSwapsText(ownerFacts.recent)),
         (ownerVerified || ownerSwaps > 0) && el('ul', { class: 'trader-checks', 'aria-label': translate('Trader checklist') },

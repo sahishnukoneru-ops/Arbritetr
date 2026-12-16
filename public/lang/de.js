@@ -1070,5 +1070,7 @@ export default {
 "Report about a trade": "Meldung zu einem Tausch",
 "Add to calendar": "Zum Kalender hinzufügen",
 "Meeting time": "Treffzeit",
-"SwapYard meetup": "SwapYard-Treffen"
+"SwapYard meetup": "SwapYard-Treffen",
+"Older listing, ask if still available": "Ältere Anzeige, frag nach, ob es noch verfügbar ist",
+"Couldn’t load. Check your connection and try again.": "Laden fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
 };

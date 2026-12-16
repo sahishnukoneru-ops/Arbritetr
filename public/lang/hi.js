@@ -1069,5 +1069,7 @@ export default {
 "Report about a trade": "किसी लेन-देन की रिपोर्ट",
 "Add to calendar": "कैलेंडर में जोड़ें",
 "Meeting time": "मिलने का समय",
-"SwapYard meetup": "SwapYard मुलाकात"
+"SwapYard meetup": "SwapYard मुलाकात",
+"Older listing, ask if still available": "पुरानी लिस्टिंग, पूछ लें कि अभी उपलब्ध है या नहीं",
+"Couldn’t load. Check your connection and try again.": "लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।"
 };
