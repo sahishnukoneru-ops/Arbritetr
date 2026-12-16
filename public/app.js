@@ -761,7 +761,7 @@ async function itemPage(id) {
     empty('This listing has closed', 'It was traded or taken down. Here are similar open ones, or ask for what you need.', linkButton('Post a wanted ad', '#/wanted', 'main')),
     data.similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, 'Similar open listings'), grid(data.similar)),
     linkButton('Browse', '#/', 'line')];
-  const { item, similar, savedBy, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts } = data;
+  const { item, similar, savedBy, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts, offersWaiting } = data;
   recordRecent(item.id);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
@@ -940,6 +940,7 @@ async function itemPage(id) {
         agoLine(item, { listed: true }),
         Date.now() - Number(item.created) > 30 * 864e5 && el('p', { class: 'meta ago ago-old' }, 'Older listing, ask if still available'),
         savedBy >= 1 && el('p', { class: 'meta' }, fill(savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(savedBy))),
+        offersWaiting >= 2 && el('p', { class: 'meta' }, fill('{0} offers waiting', ltr(offersWaiting))),
         ownerFacts?.recent && el('p', { class: 'trader' }, recentSwapsText(ownerFacts.recent)),
         (ownerVerified || ownerSwaps > 0) && el('ul', { class: 'trader-checks', 'aria-label': translate('Trader checklist') },
           ownerVerified && el('li', {}, '\u2713 ', translate('Email verified')),
@@ -1407,15 +1408,28 @@ async function chatBox(t) {
         box.dispatchEvent(new Event('input'));
         box.focus();
       }, 'line'))),
-    t.status === 'accepted' && form('calendar-add row', (d) => {
-      const text = buildIcs({ id: t.id, local: d.when, summary: translate('SwapYard meetup'), location: translate(state.spots[t.spot] ?? ''),
-        description: translate('Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.') });
-      if (!text) return;
-      const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
-      const a = el('a', { href: url, download: `swapyard-trade-${t.id}.ics` });
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }, el('input', { type: 'datetime-local', name: 'when', required: true, 'aria-label': 'Meeting time' }), submit('Add to calendar', 'line')),
+    t.status === 'accepted' && (() => {
+      // After the first download, a summary shows the time and spot, with a link to download the same file again.
+      const summary = el('p', { class: 'meta meet-summary', role: 'status', hidden: true });
+      let saved = null;
+      const save = () => {
+        const url = URL.createObjectURL(new Blob([saved], { type: 'text/calendar;charset=utf-8' }));
+        const a = el('a', { href: url, download: `swapyard-trade-${t.id}.ics` });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      return el('div', { class: 'calendar-wrap' }, form('calendar-add row', (d) => {
+        const text = buildIcs({ id: t.id, local: d.when, summary: translate('SwapYard meetup'), location: translate(state.spots[t.spot] ?? ''),
+          description: translate('Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.') });
+        if (!text) return;
+        saved = text;
+        const at = new Date(d.when).toLocaleString(language(), { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        summary.replaceChildren(...fill('Meet at {0}, {1}', ltr(at), translate(state.spots[t.spot] ?? '')), ' ',
+          textButton('Download again', save));
+        summary.hidden = false;
+        save();
+      }, el('input', { type: 'datetime-local', name: 'when', required: true, 'aria-label': 'Meeting time' }), submit('Add to calendar', 'line')), summary);
+    })(),
     warn, late,
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }
@@ -2106,7 +2120,7 @@ function drawShell(route) {
     el('div', { class: 'row account' },
       el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },
         LANGS.map(([c, name]) => el('option', { value: c, selected: c === language() }, name))),
-      me ? [el('a', { class: 'credits', href: '#/wallet' }, coinIcon(), typed(me.first_name), ' · ', `${me.credits} credits`), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
+      me ? [el('a', { class: 'credits', href: '#/wallet' }, coinIcon(), typed(me.first_name), ' · ', el('bdi', {}, `${me.credits} credits`)), textButton('Sign out', () => run(() => api('/logout', {}), 'Signed out.', '#/'))]
         : linkButton('Sign in', '#/signin', 'line'),
       linkButton('List an item', '#/sell', 'hot')));
   paintSavedCount();

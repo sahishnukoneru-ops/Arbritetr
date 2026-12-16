@@ -1061,6 +1061,7 @@ export default {
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0}さんが確認しました。受け取ったら48時間以内に確認してください。自動では完了しません。",
 "Saved by {0} person": "{0}人が保存",
 "Saved by {0} people": "{0}人が保存",
+"{0} offers waiting": "{0}件のオファー待ち",
 "My reports": "自分の通報",
 "Received": "受付済み",
 "Closed": "対応完了",
@@ -1072,5 +1073,7 @@ export default {
 "Meeting time": "待ち合わせ時間",
 "SwapYard meetup": "SwapYard の待ち合わせ",
 "Older listing, ask if still available": "古い出品です。まだあるか確認してください",
-"Couldn’t load. Check your connection and try again.": "読み込めませんでした。接続を確認して、もう一度お試しください。"
+"Couldn’t load. Check your connection and try again.": "読み込めませんでした。接続を確認して、もう一度お試しください。",
+"Meet at {0}, {1}": "待ち合わせ {0}、{1}",
+"Download again": "もう一度ダウンロード"
 };

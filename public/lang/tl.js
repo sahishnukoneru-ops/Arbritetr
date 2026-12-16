@@ -1061,6 +1061,7 @@ export default {
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "Nakumpirma na ni {0}. Kumpirmahin sa loob ng 48 oras kapag natanggap mo na ang iyong bahagi. Walang awtomatikong makukumpleto.",
 "Saved by {0} person": "Na-save ng {0} tao",
 "Saved by {0} people": "Na-save ng {0} tao",
+"{0} offers waiting": "{0} alok ang naghihintay",
 "My reports": "Aking mga report",
 "Received": "Natanggap",
 "Closed": "Sarado",
@@ -1072,5 +1073,7 @@ export default {
 "Meeting time": "Oras ng pagkikita",
 "SwapYard meetup": "Pagkikita sa SwapYard",
 "Older listing, ask if still available": "Lumang listing, magtanong kung available pa",
-"Couldn’t load. Check your connection and try again.": "Hindi ma-load. Tingnan ang koneksyon mo at subukan muli."
+"Couldn’t load. Check your connection and try again.": "Hindi ma-load. Tingnan ang koneksyon mo at subukan muli.",
+"Meet at {0}, {1}": "Magkita {0}, {1}",
+"Download again": "I-download muli"
 };

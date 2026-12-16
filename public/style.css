@@ -347,7 +347,6 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   .site-head nav a { flex: 1 0 auto; min-width: 76px; font-size: var(--t-13); display: grid; place-content: center; height: var(--tabbar); padding: var(--s-4); text-align: center; line-height: 1.2; white-space: normal; border-bottom: 0; border-top: 3px solid transparent; }
   .site-head nav a[aria-current] { background: var(--indigo-tint); }
   /* right-to-left: keep the last tab off the screen edge so its label is not cramped */
-  [dir="rtl"] .site-head nav a { padding-inline: var(--s-8); }
   [dir="rtl"] .site-head nav { scroll-padding-inline: var(--s-16); }
   .site-head nav .nav-line { top: -3px; bottom: auto; } /* motion.css underline sits on the tab's top edge */
   /* language, sign in and list-an-item share one compact row under the logo */
@@ -422,7 +421,8 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   .match { flex-basis: 140px; }
   .item-main .offer [type="submit"] { position: static; box-shadow: none; }
   .site-head nav { overflow-x: auto; justify-content: flex-start; }
-  .site-head nav a { flex: 1 0 auto; min-width: 72px; }
+  /* tabs size to their label (German, Arabic): a long word widens the tab and the bar scrolls with its edge fade, never squeezes the text */
+  .site-head nav a { flex: 1 0 auto; min-width: 72px; padding-inline: var(--s-12); }
 }
 
 .pieces .piece.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); align-items: end; }
@@ -447,7 +447,8 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 /* shop by industry */
 .industry-pick { margin-top: var(--s-24); }
 .industry-pick h2 { font-size: var(--t-20); margin-bottom: var(--s-8); }
-.industry-pick .chips { display: flex; gap: var(--s-8); overflow-x: auto; padding-bottom: var(--s-8); }
+.industry-pick .chips { display: flex; flex-wrap: wrap; gap: var(--s-8); padding-bottom: var(--s-8); }
+.industry-pick .chips .chip { flex: 0 1 auto; max-width: 100%; height: auto; text-align: center; overflow-wrap: anywhere; }
 .industry-pick .items { flex-wrap: wrap; overflow: visible; max-height: 220px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-12); }
 
 .credits { text-decoration: none; color: inherit; }

@@ -1060,6 +1060,7 @@ export default {
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} confirmou. Confirme em até 48 horas quando tiver a sua parte. Nada se conclui sozinho.",
 "Saved by {0} person": "Salvo por {0} pessoa",
 "Saved by {0} people": "Salvo por {0} pessoas",
+"{0} offers waiting": "{0} ofertas aguardando",
 "My reports": "Minhas denúncias",
 "Received": "Recebida",
 "Closed": "Encerrada",
@@ -1071,5 +1072,7 @@ export default {
 "Meeting time": "Horário do encontro",
 "SwapYard meetup": "Encontro SwapYard",
 "Older listing, ask if still available": "Anúncio antigo, pergunte se ainda está disponível",
-"Couldn’t load. Check your connection and try again.": "Não foi possível carregar. Verifique sua conexão e tente de novo."
+"Couldn’t load. Check your connection and try again.": "Não foi possível carregar. Verifique sua conexão e tente de novo.",
+"Meet at {0}, {1}": "Encontro {0}, {1}",
+"Download again": "Baixar de novo"
 };

@@ -1060,6 +1060,7 @@ export default {
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} đã xác nhận. Hãy xác nhận trong 48 giờ khi bạn đã nhận phần của mình. Không có gì tự hoàn tất.",
 "Saved by {0} person": "{0} người đã lưu",
 "Saved by {0} people": "{0} người đã lưu",
+"{0} offers waiting": "{0} đề nghị đang chờ",
 "My reports": "Báo cáo của tôi",
 "Received": "Đã nhận",
 "Closed": "Đã đóng",
@@ -1071,5 +1072,7 @@ export default {
 "Meeting time": "Giờ gặp",
 "SwapYard meetup": "Buổi gặp SwapYard",
 "Older listing, ask if still available": "Tin đăng cũ, hãy hỏi xem còn không",
-"Couldn’t load. Check your connection and try again.": "Không tải được. Hãy kiểm tra kết nối và thử lại."
+"Couldn’t load. Check your connection and try again.": "Không tải được. Hãy kiểm tra kết nối và thử lại.",
+"Meet at {0}, {1}": "Gặp lúc {0}, {1}",
+"Download again": "Tải lại"
 };

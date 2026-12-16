@@ -1060,6 +1060,7 @@ export default {
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} ने पुष्टि कर दी है। अपना हिस्सा मिलते ही 48 घंटे के भीतर पुष्टि करें। कुछ भी अपने आप पूरा नहीं होता।",
 "Saved by {0} person": "{0} व्यक्ति ने सहेजा",
 "Saved by {0} people": "{0} लोगों ने सहेजा",
+"{0} offers waiting": "{0} ऑफ़र प्रतीक्षा में",
 "My reports": "मेरी रिपोर्ट",
 "Received": "प्राप्त",
 "Closed": "बंद",
@@ -1071,5 +1072,7 @@ export default {
 "Meeting time": "मिलने का समय",
 "SwapYard meetup": "SwapYard मुलाकात",
 "Older listing, ask if still available": "पुरानी लिस्टिंग, पूछ लें कि अभी उपलब्ध है या नहीं",
-"Couldn’t load. Check your connection and try again.": "लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।"
+"Couldn’t load. Check your connection and try again.": "लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
+"Meet at {0}, {1}": "मिलने का समय {0}, {1}",
+"Download again": "फिर से डाउनलोड करें"
 };

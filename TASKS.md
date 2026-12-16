@@ -10,16 +10,20 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- QA bug (Dec 16, 375px): Arabic bottom tab bar clips the last tab on the left, and German bottom bar cuts the last tab with no scroll hint (public/style.css, public/app.js). Consider 5 tabs plus "More".
-- QA bug: German industry chips ("Bildung und U...") are clipped at 375px; let chips grow to fit wrapped text (public/style.css).
-- Trade page: "Meet at HH:MM" summary under the accepted trade with a re-download link after Add to calendar (public/app.js tradesPage). Lets a trader confirm the saved time.
+- Away mode: "Pause my listings until {date}" (max 30 days) hides open listings from Home and shows "Away until {date}" on the trader page (lib/market.js, public/app.js minePage). Stops unanswered offers while a trader travels.
+- Decline with a reason: owner picks 1 of 4 presets (Already promised, Not what I need, Too far, Different size please), shown on the closed trade card (lib/trades.js, public/app.js tradesPage).
+- Trade card: "I will collect it myself" tick per side; if unticked, calm note to check the other trader's name at the public spot (public/app.js tradesPage, lib/trades.js). Targets middleman scams.
+- Home: size-fit filter, at least this long/wide, for listings with a size (public/app.js home, lib/market.js).
+- Own listings: small "Saved by N" count on each card (public/app.js minePage, lib/market.js). Shows which listings get attention.
+- My reports: coloured status chip with a one-line "what happens next" hint; fixes the German row wrap (public/app.js, public/style.css).
+- Trade card: "Remind me" .ics for the 48-hour confirm deadline (public/ics.js, public/app.js confirmNote).
+- Bug nits: double space in "Without  oak" search chip (en, de, ar); Saved items heading sits under the sticky header after the tab jump (public/app.js home, minePage).
 - Sell page: "Urgency" tag (Collect within 24h / No rush) as a chip on cards and item page; listing leaves Home after the window (public/app.js sellPage, listingCard, lib/market.js). Tells a trader whether they can make it before offering.
 - Trade page: "Label the item" handoff line from 3 presets (e.g. "Bag marked with first name"), shown to both sides on the accepted card (public/app.js tradesPage, lib/trades.js). Helps strangers recognise the right bag at a public spot.
 - Offer page: read-only snapshot of the listing frozen at offer time (title, photos, size, condition, credits) (public/app.js offerPage, lib/trades.js). Stops "it changed after I offered" disputes.
 - Trader page: tap-to-open sheet explaining each badge (completed trades, follow-through, New member) (public/app.js traderPage). Traders trust signals they understand.
 - Chat: "Where exactly?" preset with 3 sub-location choices per public spot (public/app.js chatBox). Cuts "I am here, where are you?" at big places.
 - Trade page: after Done, "Pass it on" link to Sell page with category preselected (public/app.js tradesPage, sellPage). Keeps listings flowing.
-- Arabic header credits chip reads "5 · Amy credits" in odd order; use a bdi and a translated template (public/app.js header).
 - Item page: private "Hide this trader" soft hide kept in localStorage with try/catch, Undo toast, not shown to them (public/app.js itemPage, traderPage, home). Cuts noise without Block.
 - Item page: "Usually trades in N days" from the median created-to-completed time, shown only with 5 or more completed trades, counts only (lib/market.js, public/app.js itemPage).
 - Home: "List / Gallery" view toggle (compact rows vs photo cards), remembered in localStorage with try/catch (public/app.js home, public/style.css). Lets a phone trader scan many listings fast.
@@ -28,7 +32,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - App-wide: friendly "Couldn't load" banner with Retry when a fetch fails or the phone is offline (public/app.js api helper, public/style.css). Traders do not think offers vanished on weak signal.
 - Chat: show preset quick messages in the reader's language, with a small "Sent in {language}" note (public/app.js chatBox, public/i18n.js). Two traders with different languages can read each other's presets.
 - Home: "Your next meetup" card for the soonest accepted trade with an agreed time (public/app.js home). A trader opening the app sees the handoff at once.
-- Item page: public "N offers waiting" count, no names, on listings with 2 or more pending offers (lib/market.js, public/app.js itemPage). Shows whether a listing is busy; both sides must still accept and confirm.
 - Own listings: "Mark as taken / traded elsewhere" one-tap close with 3 preset reasons; listing leaves Home and open offers get an in-app decline note (lib/market.js, public/app.js minePage). Stops messages about gone items.
 - Item page: "New here, no trades yet" / "N completed trades" line from existing counts, computed server side (lib/market.js, public/app.js itemPage). Tells a trader how far to trust a first offer.
 - Offer page: "You can still withdraw for N hours" line from pending-state data (public/app.js offerPage, tradesPage). Both sides still accept and confirm.
@@ -272,6 +275,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- (Dec 16, sixth run) Tab bar padding and wrapping industry chips at 375px (public/style.css; viewed in Chromium en/ar/de, Arabic clip not reproducible logged out); "Meet at time, spot" line with Download again after Add to calendar, header credits wrapped in bdi (not viewed); "N offers waiting" on item page from 2 pending offers, count only (test added, not viewed).
 - Cards of listings that are in a trade now say "In a trade" instead of "Open to offers"; Arabic size line breaks only at the multiplication sign (public/app.js listingCard, style.css). `npm test` passes. A static RTL mock was viewed; the real card with a locked listing was not.
 - App-wide "Couldn't load, try again" banner with a Try again button for network failures (public/app.js api, style.css, 1 phrase in 12 languages). Offline case checked in headless Chromium at 375px; not checked in Arabic/German, reduced motion, or 5xx errors. Translations machine-written.
 - Item page "Older listing, ask if still available" note after 30 days (1 phrase in 12 languages; the "Listed N days ago" line already existed). Checked in headless Chromium by faking an old `created` date; not seen visually.

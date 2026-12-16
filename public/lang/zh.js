@@ -1061,6 +1061,7 @@ export default {
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} 已确认。拿到你的部分后，请在 48 小时内确认。不会自动完成。",
 "Saved by {0} person": "{0} 人已收藏",
 "Saved by {0} people": "{0} 人已收藏",
+"{0} offers waiting": "{0} 个报价等待中",
 "My reports": "我的举报",
 "Received": "已收到",
 "Closed": "已关闭",
@@ -1072,5 +1073,7 @@ export default {
 "Meeting time": "见面时间",
 "SwapYard meetup": "SwapYard 见面",
 "Older listing, ask if still available": "较早的发布，请先问问是否还在",
-"Couldn’t load. Check your connection and try again.": "无法加载。请检查网络连接后重试。"
+"Couldn’t load. Check your connection and try again.": "无法加载。请检查网络连接后重试。",
+"Meet at {0}, {1}": "见面时间 {0},地点 {1}",
+"Download again": "再次下载"
 };

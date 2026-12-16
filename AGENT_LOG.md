@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-16 (sixth run, full team)
+- Built: tab bar padding and wrapping industry chips (dev A, viewed in Chromium at 375px en/ar/de; could not reproduce the Arabic clip logged out, logged-in tab bar not checked); "Meet at time, spot" summary with Download again and credits chip in bdi (dev B, not viewed in a browser); "N offers waiting" count on item page (dev C, test added, not viewed; dev C found the trust line already built). Researcher 1: 5 ideas from 4 web searches (snippets only). Researcher 2 (Chromium QA at 375px en/ar/de, as Sam): no console errors or sideways scroll; nits logged (double space in exclusion chip, German My reports row wrap, Saved heading under sticky header); not checked: Arabic Saved tab highlight, Just listed badge visually, real phone. 8 ideas added. Lead applied the three patches (worktrees based on agent/next this time), merged keys.json by script. `npm test` 97/97, i18n check 1076 keys 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-16 (fifth run, full team)
 - Built: Just listed badge limited to 3 newest under 48h per grid (dev A); "Saved by N people" count (dev B); "My reports" Received/Closed list (dev C). Researcher 1: 4 ideas from 2 web searches (result summaries only, no pages opened). Researcher 2 (Chromium QA, 375px en/ar/de): no console errors or overflow; nits: double space in German "Ohne  oak" chip, search text stays after leaving Home; not viewed: 48-hour line (no accepted demo trade), Saved tab highlight, new UI of this run. 3 ideas added. Lead merged the three patches (i18n files merged by script). `npm test` 95/95, i18n check 12 languages 0 problems, Node 22.23.5. Not checked: browser rendering of this run's new UI, RTL, real phone; translations are machine-written.
 

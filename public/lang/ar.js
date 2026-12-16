@@ -1061,6 +1061,7 @@ export default {
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "أكد {0}. أكد خلال 48 ساعة عندما تستلم نصيبك. لا يكتمل شيء من تلقاء نفسه.",
 "Saved by {0} person": "حفظه {0} شخص",
 "Saved by {0} people": "حفظه {0} أشخاص",
+"{0} offers waiting": "{0} عروض بانتظار الرد",
 "My reports": "بلاغاتي",
 "Received": "تم الاستلام",
 "Closed": "مغلق",
@@ -1072,5 +1073,7 @@ export default {
 "Meeting time": "موعد اللقاء",
 "SwapYard meetup": "لقاء SwapYard",
 "Older listing, ask if still available": "إعلان قديم، اسأل إن كان لا يزال متاحًا",
-"Couldn’t load. Check your connection and try again.": "تعذّر التحميل. تحقّق من اتصالك وحاول مجددًا."
+"Couldn’t load. Check your connection and try again.": "تعذّر التحميل. تحقّق من اتصالك وحاول مجددًا.",
+"Meet at {0}, {1}": "الموعد {0}، {1}",
+"Download again": "تنزيل مرة أخرى"
 };

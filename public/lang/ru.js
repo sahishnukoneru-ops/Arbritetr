@@ -1062,6 +1062,7 @@ export default {
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} подтвердил(а). Подтвердите в течение 48 часов, когда получите свою часть. Ничто не завершается само.",
 "Saved by {0} person": "Сохранил(а) {0} человек",
 "Saved by {0} people": "Сохранили {0} человек",
+"{0} offers waiting": "{0} предложений ждут ответа",
 "My reports": "Мои жалобы",
 "Received": "Получена",
 "Closed": "Закрыта",
@@ -1073,5 +1074,7 @@ export default {
 "Meeting time": "Время встречи",
 "SwapYard meetup": "Встреча SwapYard",
 "Older listing, ask if still available": "Старое объявление, уточните, актуально ли оно",
-"Couldn’t load. Check your connection and try again.": "Не удалось загрузить. Проверьте подключение и попробуйте снова."
+"Couldn’t load. Check your connection and try again.": "Не удалось загрузить. Проверьте подключение и попробуйте снова.",
+"Meet at {0}, {1}": "Встреча {0}, {1}",
+"Download again": "Скачать ещё раз"
 };

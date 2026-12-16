@@ -1060,6 +1060,7 @@ export default {
 "{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0}님이 확인했습니다. 내 몫을 받으면 48시간 안에 확인해 주세요. 저절로 완료되지 않습니다.",
 "Saved by {0} person": "{0}명이 저장함",
 "Saved by {0} people": "{0}명이 저장함",
+"{0} offers waiting": "대기 중인 제안 {0}건",
 "My reports": "내 신고",
 "Received": "접수됨",
 "Closed": "처리 완료",
@@ -1071,5 +1072,7 @@ export default {
 "Meeting time": "만남 시간",
 "SwapYard meetup": "SwapYard 만남",
 "Older listing, ask if still available": "오래된 게시글이에요. 아직 있는지 물어보세요",
-"Couldn’t load. Check your connection and try again.": "불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요."
+"Couldn’t load. Check your connection and try again.": "불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
+"Meet at {0}, {1}": "만남 {0}, {1}",
+"Download again": "다시 다운로드"
 };
