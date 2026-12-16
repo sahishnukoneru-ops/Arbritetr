@@ -1127,4 +1127,12 @@ export default {
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "완료된 교환: 양쪽이 수락하고 전달을 확인한 교환입니다.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "전달 완료: 이 회원이 수락한 교환 중 전달 확인으로 끝난 횟수입니다.",
 "New member: this trader has few completed trades so far. Meet in a public spot, as always.": "신규 회원: 이 회원은 아직 완료한 교환이 적습니다. 언제나처럼 공공장소에서 만나세요.",
+"Usually trades within a day": "보통 하루 안에 교환해요",
+"Usually trades in {0} days": "보통 {0}일 안에 교환해요",
+"Tell traders": "거래 상대에게 알리기",
+"Cleaned and ready to go": "청소를 마쳤고 바로 가져갈 수 있어요",
+"Any damage is shown in the photos or description": "손상된 부분은 사진이나 설명에 나와 있어요",
+"The owner says": "주인이 알리는 내용",
+"Move to another day:": "다른 날로 변경:",
+"Can we move our meetup to {0}, at the same public spot?": "만남을 {0}(으)로 옮길 수 있을까요? 같은 공공장소에서요.",
 };

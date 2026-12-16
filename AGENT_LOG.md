@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-16 (tenth run, full team)
+- Built: sell-page "Cleaned and ready"/"Damage shown" ticks and item-page list (dev B; viewed at 375px English, Arabic/German not checked); "Usually trades in N days" from 5 completed trades (dev A; test, not viewed); "Move to another day" chat buttons that only fill the message box (dev C; not viewed). Researcher 1: 6 ideas from 2 searches (snippets only; eBay, FB Marketplace, Craigslist, OLX not searched). Researcher 2 (Chromium QA) had not reported when the lead pushed; no QA result for this run. Lead applied the three patches and merged i18n by script. `npm test` 110/110, i18n check 1136 keys 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-16 (ninth run, full team)
 - Built: wanted ads "Stays up for" 7/14/30 days with per-ad expiry and test (dev B; not viewed in a browser; "close when matched" not built); item page Safe-swap checklist with Report buttons (dev C; en and ar viewed at 375px signed out, Report buttons not clicked). Dev A found the "Couldn't load" banner already built and changed nothing. Researcher 1: 4 ideas from 2 searches (snippets only; eBay, OLX, Craigslist not searched). Researcher 2 (Chromium QA, en/ar/de 375px): no console errors or sideways scroll on Home, My listings, Trades, item page; found the "Pick a category to filter by size." hint contradicting the visible size fields (added to Ideas); not checked: filtering with sizes, hold flag on other users' pages, Meet at on the offer form. Lead merged patches B and C (i18n merged by script). `npm test` 104/104, i18n check 12 languages 0 problems, Node 22.23.5. Translations machine-written.
 

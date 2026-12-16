@@ -1127,4 +1127,12 @@ export default {
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "Завершённые обмены: обмены, где обе стороны согласились и подтвердили передачу.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Завершённые передачи: сколько принятых обменов этого участника закончились подтверждённой передачей.",
 "New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Новый участник: у этого участника пока мало завершённых обменов. Как всегда, встречайтесь в публичном месте.",
+"Usually trades within a day": "Обычно обменивается в течение дня",
+"Usually trades in {0} days": "Обычно обменивается за {0} дн.",
+"Tell traders": "Сообщите участникам обмена",
+"Cleaned and ready to go": "Очищено и готово к передаче",
+"Any damage is shown in the photos or description": "Все повреждения показаны на фото или в описании",
+"The owner says": "Владелец сообщает",
+"Move to another day:": "Перенести на другой день:",
+"Can we move our meetup to {0}, at the same public spot?": "Можем перенести встречу на {0}, в том же общественном месте?",
 };

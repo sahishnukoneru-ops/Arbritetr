@@ -1127,4 +1127,12 @@ export default {
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "पूरे हुए ट्रेड: ऐसे ट्रेड जिनमें दोनों पक्षों ने हैंडऑफ़ स्वीकार और पुष्टि किया।",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "पूरे हुए हैंडऑफ़: इस सदस्य के स्वीकार किए गए कितने ट्रेड पुष्टि किए गए हैंडऑफ़ पर खत्म हुए।",
 "New member: this trader has few completed trades so far. Meet in a public spot, as always.": "नया सदस्य: इस सदस्य के अभी कम ट्रेड पूरे हुए हैं। हमेशा की तरह सार्वजनिक जगह पर मिलें।",
+"Usually trades within a day": "आमतौर पर एक दिन के भीतर अदला-बदली करते हैं",
+"Usually trades in {0} days": "आमतौर पर {0} दिनों में अदला-बदली करते हैं",
+"Tell traders": "ट्रेडर्स को बताएं",
+"Cleaned and ready to go": "साफ़ किया हुआ और ले जाने के लिए तैयार",
+"Any damage is shown in the photos or description": "कोई भी नुकसान तस्वीरों या विवरण में दिखाया गया है",
+"The owner says": "मालिक के अनुसार",
+"Move to another day:": "दूसरे दिन पर ले जाएं:",
+"Can we move our meetup to {0}, at the same public spot?": "क्या हम अपनी मुलाकात {0} पर कर सकते हैं, उसी सार्वजनिक जगह पर?",
 };

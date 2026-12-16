@@ -126,6 +126,7 @@ const listOf = (nodes) => {
   } catch { return nodes.flatMap((n, i) => [i ? ', ' : '', n]); }
 };
 // Translates a phrase such as "Wants your {0}" and puts the nodes in where {0}, {1} are.
+const usualDaysText = (n) => (n <= 1 ? translate('Usually trades within a day') : fill('Usually trades in {0} days', ltr(n)));
 const fill = (phrase, ...parts) => translate(phrase).split(/(\{\d\})/).map((p) => (/^\{\d\}$/.test(p) ? parts[Number(p[1])] : p));
 const lbl = (t) => (units() === 'metric' ? t.replace('(in', '(cm') : t);
 const creditsText = (n) => `${n} ${n === 1 ? 'credit' : 'credits'}`;
@@ -770,7 +771,7 @@ async function itemPage(id) {
     empty('This listing has closed', 'It was traded or taken down. Here are similar open ones, or ask for what you need.', linkButton('Post a wanted ad', '#/wanted', 'main')),
     data.similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, 'Similar open listings'), grid(data.similar)),
     linkButton('Browse', '#/', 'line')];
-  const { item, similar, savedBy, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts, offersWaiting } = data;
+  const { item, similar, savedBy, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts, ownerUsualDays, offersWaiting } = data;
   recordRecent(item.id);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
@@ -954,6 +955,7 @@ async function itemPage(id) {
         savedBy >= 1 && el('p', { class: 'meta' }, fill(savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(savedBy))),
         offersWaiting >= 2 && el('p', { class: 'meta' }, fill('{0} offers waiting', ltr(offersWaiting))),
         ownerFacts?.recent && el('p', { class: 'trader' }, recentSwapsText(ownerFacts.recent)),
+        ownerUsualDays && el('p', { class: 'trader' }, usualDaysText(ownerUsualDays)),
         (ownerVerified || ownerSwaps > 0) && el('ul', { class: 'trader-checks', 'aria-label': translate('Trader checklist') },
           ownerVerified && el('li', {}, '\u2713 ', translate('Email verified')),
           ownerSwaps > 0 && el('li', {}, '\u2713 ', translate('Has completed trades'))),
@@ -961,6 +963,9 @@ async function itemPage(id) {
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', ltr(size(item))), spec('Condition', cap(item.condition)),
           spec('Weight', [el('bdi', { dir: 'ltr' }, weightText(item.pounds)), ' ', '(estimate)'])),
+        (item.clean_ready || item.damage_noted) && el('ul', { class: 'trader-checks owner-says', 'aria-label': translate('The owner says') },
+          item.clean_ready ? el('li', {}, '\u2713 ', translate('Cleaned and ready to go')) : null,
+          item.damage_noted ? el('li', {}, '\u2713 ', translate('Any damage is shown in the photos or description')) : null),
         el('details', { class: 'condition-guide' }, el('summary', {}, 'Condition guide'),
           el('ul', {},
             el('li', {}, 'New: unused, still in its original state.'),
@@ -1068,7 +1073,7 @@ function restoreDraft(f) {
       if (typeof v !== 'string') continue;
       const named = [...f.elements].filter((x) => x.name === k && x.type !== 'file');
       for (const x of named) {
-        if (x.type === 'radio') x.checked = x.value === v;
+        if (x.type === 'radio' || x.type === 'checkbox') x.checked = x.value === v;
         else if (!x.matches('select') || [...x.options].some((o) => o.value === v)) x.value = v;
         if (x.closest('details')) x.closest('details').open = true;
       }
@@ -1171,6 +1176,9 @@ async function sellPage() {
         width, thickness,
         choices('Condition', 'condition', [['new', 'New'], ['good', 'Good'], ['used', 'Used']], 'good'),
         conditionHelp,
+        el('fieldset', { class: 'read-checks wide' }, el('legend', {}, 'Tell traders'),
+          [['cleanReady', 'Cleaned and ready to go'], ['damageNoted', 'Any damage is shown in the photos or description']].map(([name, text]) =>
+            el('label', { class: 'check' }, el('input', { type: 'checkbox', name, value: '1' }), el('span', {}, text)))),
         area('Description', 'description', { maxlength: 400 }),
         pickupChips(),
         select('Wanted material (for matching)', 'wantsMaterial', [['', 'Open to offers'], ...materialOptions()]),
@@ -1438,6 +1446,17 @@ async function chatBox(t) {
     t.status === 'accepted' && el('div', { class: 'row presets trade-notices' }, el('span', { class: 'meta' }, 'Tell them:'),
       TRADE_NOTICES.map(([label, msg]) => button(label, () => run(() => api(`/trades/${t.id}/messages`, { body: translate(msg) }), 'Message sent. The trade stays open.'), 'line')),
       el('span', { class: 'meta' }, 'This only sends a message. To call the trade off, use Cancel trade.')),
+    // Three day choices fill the box with a plain request to move the meetup. The trader still edits and sends it, and the other side replies in chat.
+    t.status === 'accepted' && el('div', { class: 'row presets day-ideas' }, el('span', { class: 'meta' }, 'Move to another day:'),
+      [1, 2, 3].map((n) => {
+        const label = new Date(Date.now() + n * 864e5).toLocaleDateString(language(), { weekday: 'long', month: 'short', day: 'numeric' });
+        return button(label, (e) => {
+          const box = e.target.closest('.chat-wrap').querySelector('input[name=body]');
+          box.value = translate('Can we move our meetup to {0}, at the same public spot?').replace('{0}', label);
+          box.dispatchEvent(new Event('input'));
+          box.focus();
+        }, 'line');
+      })),
     // Every listed spot is public, so tapping one only fills the box. The trader can still edit it before sending.
     t.status === 'accepted' && el('div', { class: 'row presets spot-ideas' }, el('span', { class: 'meta' }, 'Suggested meeting spots:'),
       Object.keys(state.spots).map((k) => button(state.spots[k], (e) => {
@@ -2126,7 +2145,7 @@ function badgeSheet(newMember, hasFollow) {
 }
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, newMember, rating, listings, active, away, meetsAt, recent, followThrough, tradedSoFar } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, listings, active, away, meetsAt, recent, usualDays, followThrough, tradedSoFar } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
@@ -2135,6 +2154,7 @@ async function traderPage(id) {
       rating && [' · ', fill('{0} of 5 stars ({1})', ltr(rating.average), ltr(rating.count))]),
     active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
     recent && el('p', { class: 'trader' }, recentSwapsText(recent)),
+    usualDays && el('p', { class: 'trader' }, usualDaysText(usualDays)),
     followThrough && el('p', { class: 'trader' }, fill('{0} of {1} handoffs completed', ltr(followThrough.done), ltr(followThrough.total))),
     tradedSoFar && el('p', { class: 'trader' }, fill('Traded so far: {0}', listOf(tradedSoFar.map((t) => el('span', {}, cap(t.material), ' ', ltr(t.count)))))),
     meetsAt?.length > 0 && el('p', { class: 'trader' }, fill('Usually meets at: {0}', meetsAt.map((k) => translate(state.spots[k] ?? '')).filter(Boolean).join(', '))),

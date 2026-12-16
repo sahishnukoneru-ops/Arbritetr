@@ -10,9 +10,13 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Trade card, owner side: "They did not show - make it available again" one tap after the agreed time; cancels that trade, reopens the listing, keeps the no-show on record (lib/trades.js, public/app.js tradesPage). Frees stuck listings.
+- Sell page: required tick "These are photos of this exact item" with a hint that stock images are not allowed, saved as an "Own photos" chip (public/app.js sellPage, itemPage, lib/market.js). Answers the stock-photo scam pattern.
+- Report dialog: presets "Photos look like stock or copied images" and "Listing not as described" (public/app.js report dialog, i18n). Two-tap flag for fake listings.
+- Skeleton shimmer placeholders for listing cards while Home and search load, static under reduced motion, RTL-safe (public/style.css, public/app.js home). Feels faster on slow phones.
+- Sell page: "Measurements given" nudge for at least one dimension or weight before publish; item page shows the size line near the top (public/app.js sellPage, itemPage). Fewer size surprises on bulky materials.
+- Trade chat: "Move to another day" only fills the message box; add a real once-only reschedule the other side must accept (lib/trades.js, public/app.js chatBox).
 - Public spot picker: chip for police "safe exchange zone" or camera-covered spots from a fixed list in the repo (lib/market.js spots data, public/app.js sellPage, offerPage). Watched places suit first meetings.
-- Trade card: "Tell a friend" button copying a plain summary (item, public spot, time, no home address) via navigator.share with copy fallback (public/app.js tradesPage). Safety guides advise telling someone the plan.
-- Sell page: "Clean and ready" and "Any damage disclosed" ticks saved with the listing and shown on the item page (public/app.js sellPage, itemPage, lib/market.js). Fewer "not as described" disputes.
 - Item page: "How to judge condition" help sheet with 4 plain levels opened from the condition chip, own wording (public/app.js itemPage, sellPage). Traders pick the same level.
 - Trade card: "Reschedule once" preset with 3 day choices the other side must accept (public/app.js tradesPage, lib/trades.js). Stops silent no-shows.
 - NOTE (run 3, Dec 16): the pre-offer question-box ideas below are blocked: no question box exists and chat opens only after accept; needs an owner decision. A "Can you do Saturday?" chip can go into QUICK_MESSAGES in the accepted-trade chat instead.
@@ -31,7 +35,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Chat: "Where exactly?" preset with 3 sub-location choices per public spot (public/app.js chatBox). Cuts "I am here, where are you?" at big places.
 - Trade page: after Done, "Pass it on" link to Sell page with category preselected (public/app.js tradesPage, sellPage). Keeps listings flowing.
 - Item page: private "Hide this trader" soft hide kept in localStorage with try/catch, Undo toast, not shown to them (public/app.js itemPage, traderPage, home). Cuts noise without Block.
-- Item page: "Usually trades in N days" from the median created-to-completed time, shown only with 5 or more completed trades, counts only (lib/market.js, public/app.js itemPage).
 - Home: "List / Gallery" view toggle (compact rows vs photo cards), remembered in localStorage with try/catch (public/app.js home, public/style.css). Lets a phone trader scan many listings fast.
 - Chat: show preset quick messages in the reader's language, with a small "Sent in {language}" note (public/app.js chatBox, public/i18n.js). Two traders with different languages can read each other's presets.
 - Home: "Your next meetup" card for the soonest accepted trade with an agreed time (public/app.js home). A trader opening the app sees the handoff at once.
@@ -292,6 +295,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 16 (run 10): sell page ticks "Cleaned and ready" / "Damage shown" with "The owner says" list on the item page (new columns, test; seen at 375px English only). "Usually trades in N days" on trader and item pages, shown from 5 completed trades (test; not viewed in a browser). "Move to another day" date buttons that fill the chat box in accepted trades (not viewed; real reschedule not built).
+
 - Dec 16 (run 4): Tell a friend button on accepted trade cards (share or copy, item titles and public spot only, no agreed time since trades store none); Close a listing with 3 preset reasons on My listings, open offers declined with "Item is no longer available" (POST /api/listings/:id/remove, test added); trader page "What do these mean?" badge explainer dialog. `npm test` 108/108, i18n check 0 problems. Not viewed after merge: none of the three clicked in a browser; Arabic/German unchecked; machine translations unreviewed. Close section seen at 375px before a final CSS tweak.
 - "Leaving now, about 15 min" one-tap notice in the accepted-trade chat, with a note to the other side for 2 hours (public/app.js chatBox, 3 keys in 12 languages, test). `npm test` passes; not viewed in a browser, note does not show across different reader languages.
 - "Saved by N" count on the owner's own listing cards (lib/market.js listingsOf, public/app.js listingCard, test; reuses existing phrases). Only the owner gets the count, never who saved. Not viewed in a browser.

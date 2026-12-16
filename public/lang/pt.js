@@ -1127,4 +1127,12 @@ export default {
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "Trocas concluídas: trocas em que os dois lados aceitaram e confirmaram a entrega.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Entregas concluídas: quantas das trocas aceitas deste membro terminaram com uma entrega confirmada.",
 "New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Membro novo: este membro tem poucas trocas concluídas. Encontre-se em um local público, como sempre.",
+"Usually trades within a day": "Costuma trocar em menos de um dia",
+"Usually trades in {0} days": "Costuma trocar em {0} dias",
+"Tell traders": "Avise os outros",
+"Cleaned and ready to go": "Limpo e pronto para levar",
+"Any damage is shown in the photos or description": "Qualquer dano aparece nas fotos ou na descrição",
+"The owner says": "O dono informa",
+"Move to another day:": "Mudar para outro dia:",
+"Can we move our meetup to {0}, at the same public spot?": "Podemos mudar nosso encontro para {0}, no mesmo local público?",
 };

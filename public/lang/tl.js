@@ -1127,4 +1127,12 @@ export default {
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "Mga natapos na palitan: mga palitan kung saan tinanggap at kinumpirma ng magkabilang panig ang abutan.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Mga natapos na abutan: ilan sa mga tinanggap na palitan ng miyembrong ito ang natapos sa kumpirmadong abutan.",
 "New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Bagong miyembro: kakaunti pa ang natapos na palitan ng miyembrong ito. Magkita sa pampublikong lugar, gaya ng dati.",
+"Usually trades within a day": "Karaniwang nakikipagpalit sa loob ng isang araw",
+"Usually trades in {0} days": "Karaniwang nakikipagpalit sa loob ng {0} araw",
+"Tell traders": "Sabihin sa mga mag-trade",
+"Cleaned and ready to go": "Malinis at handa nang kunin",
+"Any damage is shown in the photos or description": "Ang anumang sira ay makikita sa mga larawan o paglalarawan",
+"The owner says": "Sinasabi ng may-ari",
+"Move to another day:": "Ilipat sa ibang araw:",
+"Can we move our meetup to {0}, at the same public spot?": "Pwede ba nating ilipat ang ating pagkikita sa {0}, sa parehong pampublikong lugar?",
 };

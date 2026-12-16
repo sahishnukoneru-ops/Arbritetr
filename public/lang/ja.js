@@ -1127,4 +1127,12 @@ export default {
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "完了した交換：双方が承諾し、受け渡しを確認した交換です。",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "受け渡し完了：このメンバーが承諾した交換のうち、受け渡しが確認されたものの数です。",
 "New member: this trader has few completed trades so far. Meet in a public spot, as always.": "新規メンバー：このメンバーの完了した交換はまだ少数です。いつも通り、公共の場所で会ってください。",
+"Usually trades within a day": "たいてい1日以内に交換します",
+"Usually trades in {0} days": "たいてい {0} 日で交換します",
+"Tell traders": "取引相手へのお知らせ",
+"Cleaned and ready to go": "清掃済みで、すぐ渡せます",
+"Any damage is shown in the photos or description": "傷みがあれば写真または説明に記載しています",
+"The owner says": "出品者からの申告",
+"Move to another day:": "別の日に変更:",
+"Can we move our meetup to {0}, at the same public spot?": "待ち合わせを{0}に変更できますか?場所は同じ公共の場所です。",
 };

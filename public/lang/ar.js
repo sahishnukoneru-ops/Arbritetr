@@ -1127,4 +1127,12 @@ export default {
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "المبادلات المكتملة: مبادلات قبلها الطرفان وأكدا التسليم.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "التسليمات المكتملة: عدد المبادلات المقبولة لهذا العضو التي انتهت بتسليم مؤكد.",
 "New member: this trader has few completed trades so far. Meet in a public spot, as always.": "عضو جديد: لدى هذا العضو مبادلات مكتملة قليلة حتى الآن. التقيا في مكان عام كالمعتاد.",
+"Usually trades within a day": "عادةً يُتمّ التبادل خلال يوم",
+"Usually trades in {0} days": "عادةً يُتمّ التبادل خلال {0} أيام",
+"Tell traders": "أخبر المتبادلين",
+"Cleaned and ready to go": "نظيف وجاهز للاستلام",
+"Any damage is shown in the photos or description": "أي ضرر موضح في الصور أو الوصف",
+"The owner says": "يذكر المالك",
+"Move to another day:": "النقل إلى يوم آخر:",
+"Can we move our meetup to {0}, at the same public spot?": "هل يمكننا نقل لقائنا إلى {0}، في نفس المكان العام؟",
 };

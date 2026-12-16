@@ -1127,4 +1127,12 @@ export default {
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "已完成交换：双方都接受并确认交接的交换。",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "已完成交接：该用户已接受的交换中，有多少以确认交接结束。",
 "New member: this trader has few completed trades so far. Meet in a public spot, as always.": "新会员：该用户目前完成的交换较少。请照常在公共场所见面。",
+"Usually trades within a day": "通常一天内完成交换",
+"Usually trades in {0} days": "通常在 {0} 天内完成交换",
+"Tell traders": "告诉交易者",
+"Cleaned and ready to go": "已清洁，可随时带走",
+"Any damage is shown in the photos or description": "所有损坏都已在照片或描述中说明",
+"The owner says": "物主说明",
+"Move to another day:": "改到另一天:",
+"Can we move our meetup to {0}, at the same public spot?": "我们能把见面改到{0},仍在同一个公共地点吗?",
 };

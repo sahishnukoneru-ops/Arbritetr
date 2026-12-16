@@ -1127,4 +1127,12 @@ export default {
 "Completed trades: swaps where both sides accepted and confirmed the handoff.": "Giao dịch hoàn tất: các lần trao đổi mà cả hai bên đã chấp nhận và xác nhận bàn giao.",
 "Handoffs completed: how many of this trader's accepted trades ended with a confirmed handoff.": "Bàn giao hoàn tất: số giao dịch đã chấp nhận của thành viên này kết thúc bằng bàn giao đã xác nhận.",
 "New member: this trader has few completed trades so far. Meet in a public spot, as always.": "Thành viên mới: thành viên này có ít giao dịch hoàn tất. Hãy gặp ở nơi công cộng như mọi khi.",
+"Usually trades within a day": "Thường trao đổi trong vòng một ngày",
+"Usually trades in {0} days": "Thường trao đổi trong {0} ngày",
+"Tell traders": "Cho người trao đổi biết",
+"Cleaned and ready to go": "Đã làm sạch và sẵn sàng giao",
+"Any damage is shown in the photos or description": "Mọi hư hỏng đều được nêu trong ảnh hoặc mô tả",
+"The owner says": "Chủ đồ cho biết",
+"Move to another day:": "Chuyển sang ngày khác:",
+"Can we move our meetup to {0}, at the same public spot?": "Chúng ta có thể dời buổi gặp sang {0}, tại cùng địa điểm công cộng không?",
 };
