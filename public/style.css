@@ -667,3 +667,9 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 /* Trade-card actions: long labels wrap inside the card; no-show actions sit apart from the normal ones. */
 .trade-noshow { margin-top: var(--s-12); padding-top: var(--s-12); border-top: 1px dashed var(--line); }
 .trade-noshow .btn { max-width: 100%; height: auto; padding-top: var(--s-8); padding-bottom: var(--s-8); white-space: normal; text-align: center; overflow-wrap: anywhere; }
+[dir="rtl"] .viewer-nav { transform: translateY(-50%) scaleX(-1); }
+
+/* report dialog: what happens next */
+.next-steps { list-style: none; counter-reset: step; margin: var(--s-12) 0 var(--s-16); padding: 0; display: grid; gap: var(--s-8); }
+.next-steps li { counter-increment: step; display: flex; gap: var(--s-12); align-items: flex-start; font-size: var(--t-15); }
+.next-steps li::before { content: counter(step); flex: none; width: 24px; height: 24px; border-radius: var(--r-pill); background: var(--indigo-tint); color: var(--brand-dark); font-weight: 700; font-size: var(--t-13); display: grid; place-items: center; }

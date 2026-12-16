@@ -2143,15 +2143,17 @@ function reportDialog(kind, targetId, userId, name, presets, prefill = '', quote
   }, r)));
   dialog.replaceChildren(el('h2', {}, 'Report'), form('fields', async (d) => {
     await run(() => api('/reports', { kind, targetId, reason: quote ? `${d.reason}\n"${quote}"`.slice(0, 500) : d.reason }), 'Report sent to the admins.');
+    const steps = [el('p', { class: 'lede' }, 'What happens next'),
+      el('ol', { class: 'next-steps' }, ['An admin reads your report.', 'They can hide the listing or suspend the account.', 'The other person is not told who reported.'].map((t) => el('li', {}, t)))];
     if (userId && userId !== state.me?.id) {
-      dialog.replaceChildren(el('h2', {}, 'Report sent'),
+      dialog.replaceChildren(el('h2', {}, 'Report sent'), ...steps,
         el('p', {}, 'Thank you. Do you also want to stop seeing this trader?'),
         el('div', { class: 'row wide' },
           button('Block this trader', () => { dialog.close(); blockUser(userId, name || translate('this trader')); }),
           button('Close', () => dialog.close(), 'line')));
       return;
     }
-    dialog.close();
+    dialog.replaceChildren(el('h2', {}, 'Report sent'), ...steps, el('div', { class: 'row wide' }, button('Close', () => dialog.close(), 'line')));
   }, el('p', { class: 'note' }, 'Never pay or send codes up front.', ' ', el('a', { href: '#/safety', onclick: () => dialog.close() }, 'Safety rules')), chips, quote && el('blockquote', { class: 'note', 'data-user': true, dir: 'auto' }, quote.slice(0, 300)), area('What happened?', 'reason', { required: true, maxlength: 500 }),
   el('div', { class: 'row wide' }, submit('Send report'), button('Close', () => dialog.close(), 'line'))));
   dialog.showModal();
