@@ -1036,4 +1036,7 @@ export default {
 "Got it": "Compris",
 "Show photo": "Afficher la photo",
 "Data saver: show photos only when tapped": "Économiseur de données : photos affichées au toucher seulement",
+"No longer available": "Plus disponible",
+"This listing has closed": "Cette annonce est fermée",
+"It was traded or taken down. Here are similar open ones, or ask for what you need.": "Elle a été échangée ou retirée. Voici des annonces similaires, ou demandez ce qu'il vous faut.",
 };

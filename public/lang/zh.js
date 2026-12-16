@@ -1036,4 +1036,7 @@ export default {
 "Got it": "知道了",
 "Show photo": "显示照片",
 "Data saver: show photos only when tapped": "省流量模式：轻触后才显示照片",
+"No longer available": "已不可用",
+"This listing has closed": "此物品已下架",
+"It was traded or taken down. Here are similar open ones, or ask for what you need.": "它已被交换或下架。这里有类似的开放物品，也可以发布你的需求。",
 };

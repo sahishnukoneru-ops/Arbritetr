@@ -1036,4 +1036,7 @@ export default {
 "Got it": "Verstanden",
 "Show photo": "Foto anzeigen",
 "Data saver: show photos only when tapped": "Datensparmodus: Fotos nur nach Antippen zeigen",
+"No longer available": "Nicht mehr verfügbar",
+"This listing has closed": "Dieses Angebot ist geschlossen",
+"It was traded or taken down. Here are similar open ones, or ask for what you need.": "Es wurde getauscht oder entfernt. Hier sind ähnliche offene Angebote, oder suche, was du brauchst.",
 };

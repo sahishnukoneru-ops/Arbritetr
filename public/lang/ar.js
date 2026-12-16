@@ -1036,4 +1036,7 @@ export default {
 "Got it": "حسنًا",
 "Show photo": "إظهار الصورة",
 "Data saver: show photos only when tapped": "توفير البيانات: إظهار الصور عند النقر فقط",
+"No longer available": "لم يعد متاحًا",
+"This listing has closed": "تم إغلاق هذا الإعلان",
+"It was traded or taken down. Here are similar open ones, or ask for what you need.": "تمت مبادلته أو إزالته. إليك إعلانات مشابهة، أو اطلب ما تحتاجه.",
 };

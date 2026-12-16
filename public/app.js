@@ -686,7 +686,12 @@ const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.tit
 /* ---------- item page ---------- */
 
 async function itemPage(id) {
-  const { item, similar, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts } = await api(`/listings/${id}`);
+  const data = await api(`/listings/${id}`).catch((e) => { if (e.status === 404) return { closed: true, similar: [] }; throw e; });
+  if (data.closed) return [heading('No longer available'),
+    empty('This listing has closed', 'It was traded or taken down. Here are similar open ones, or ask for what you need.', linkButton('Post a wanted ad', '#/wanted', 'main')),
+    data.similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, 'Similar open listings'), grid(data.similar)),
+    linkButton('Browse', '#/', 'line')];
+  const { item, similar, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts } = data;
   recordRecent(item.id);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;

@@ -1035,4 +1035,7 @@ export default {
 "Got it": "Đã hiểu",
 "Show photo": "Hiện ảnh",
 "Data saver: show photos only when tapped": "Tiết kiệm dữ liệu: chỉ hiện ảnh khi chạm",
+"No longer available": "Không còn nữa",
+"This listing has closed": "Tin đăng này đã đóng",
+"It was traded or taken down. Here are similar open ones, or ask for what you need.": "Món này đã được trao đổi hoặc gỡ xuống. Đây là các tin tương tự, hoặc hãy đăng thứ bạn cần.",
 };

@@ -1037,4 +1037,7 @@ export default {
 "Got it": "Понятно",
 "Show photo": "Показать фото",
 "Data saver: show photos only when tapped": "Экономия трафика: фото только по нажатию",
+"No longer available": "Больше недоступно",
+"This listing has closed": "Это объявление закрыто",
+"It was traded or taken down. Here are similar open ones, or ask for what you need.": "Его обменяли или удалили. Вот похожие открытые объявления, или попросите то, что вам нужно.",
 };

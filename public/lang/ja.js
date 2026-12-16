@@ -1036,4 +1036,7 @@ export default {
 "Got it": "了解",
 "Show photo": "写真を表示",
 "Data saver: show photos only when tapped": "データセーバー：タップしたときだけ写真を表示",
+"No longer available": "掲載は終了しました",
+"This listing has closed": "この出品は終了しました",
+"It was traded or taken down. Here are similar open ones, or ask for what you need.": "交換済みか削除されました。似た出品を見るか、必要なものを募集しましょう。",
 };

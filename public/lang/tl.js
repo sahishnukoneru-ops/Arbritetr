@@ -1036,4 +1036,7 @@ export default {
 "Got it": "Sige",
 "Show photo": "Ipakita ang larawan",
 "Data saver: show photos only when tapped": "Data saver: ipakita ang mga larawan kapag tinapik lang",
+"No longer available": "Hindi na available",
+"This listing has closed": "Sarado na ang listing na ito",
+"It was traded or taken down. Here are similar open ones, or ask for what you need.": "Napalitan o inalis na ito. Narito ang mga katulad na bukas pa, o hilingin ang kailangan mo.",
 };

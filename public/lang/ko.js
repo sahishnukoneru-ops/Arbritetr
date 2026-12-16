@@ -1035,4 +1035,7 @@ export default {
 "Got it": "확인",
 "Show photo": "사진 보기",
 "Data saver: show photos only when tapped": "데이터 절약: 탭할 때만 사진 표시",
+"No longer available": "더 이상 이용할 수 없음",
+"This listing has closed": "이 게시물은 마감되었습니다",
+"It was traded or taken down. Here are similar open ones, or ask for what you need.": "교환되었거나 삭제되었습니다. 비슷한 게시물을 보거나 필요한 것을 요청해 보세요.",
 };
