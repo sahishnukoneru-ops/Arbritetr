@@ -1284,6 +1284,23 @@ test('wanted ads expire after 30 days, vanish for others, and Still looking? ren
   assert.equal((await sam('/needs')).data.find((n) => n.id === id).expired, false);
 });
 
+test('wanted ads close with one of three reasons, owner only, bad reasons refused', async (t) => {
+  const { db, as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  await sam('/needs', { material: 'rope', length: 10, note: 'Close me' });
+  const id = db.prepare('SELECT MAX(id) AS id FROM needs').get().id;
+  assert.equal((await sam(`/needs/${id}/close`, { reason: 'bogus' })).status, 400);
+  assert.equal((await riley(`/needs/${id}/close`, { reason: 'found_here' })).status, 404, 'only the owner can close');
+  assert.equal(db.prepare('SELECT active FROM needs WHERE id = ?').get(id).active, 1);
+  assert.equal((await sam(`/needs/${id}/close`, { reason: 'found_elsewhere' })).status, 200);
+  const row = db.prepare('SELECT active, close_reason FROM needs WHERE id = ?').get(id);
+  assert.equal(row.active, 0);
+  assert.equal(row.close_reason, 'found_elsewhere');
+  assert.ok(!(await sam('/needs')).data.some((n) => n.id === id));
+  assert.equal((await sam(`/needs/${id}/close`, { reason: 'not_needed' })).status, 404, 'already closed');
+});
+
 test('wanted ads can stay up for 7, 14 or 30 days and expire on their own clock', async (t) => {
   const { db, as } = await start(t);
   const sam = await as('sam@demo.test');

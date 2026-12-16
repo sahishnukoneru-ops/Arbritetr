@@ -1301,7 +1301,9 @@ async function wantedPage() {
         el('p', { class: 'meta' }, n.matches.length ? 'Listings that fit:' : 'No listing fits yet.'),
         n.matches.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title))),
         button(n.expired ? 'Renew' : 'Still looking?', () => run(() => api(`/needs/${n.id}/renew`, {}), 'Ad renewed.'), 'line'),
-        textButton('Close this ad', () => run(() => api(`/needs/${n.id}/close`, {}))),
+        (() => { const why = el('select', { 'aria-label': translate('Why is it closing?') },
+          [['found_here', 'Found here'], ['found_elsewhere', 'Found elsewhere'], ['not_needed', 'No longer needed']].map(([v, t]) => el('option', { value: v }, t)));
+          return el('div', { class: 'close-row' }, why, button('Mark as found', () => run(() => api(`/needs/${n.id}/close`, { reason: why.value }), 'Wanted ad closed.'), 'line')); })(),
       ] : [
         (() => { const fits = n.matches.filter((m) => m.owner_id === state.me.id); return fits.length
           ? [el('p', { class: 'meta' }, 'Your listings that fit:'), fits.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title)))]
