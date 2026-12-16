@@ -86,6 +86,11 @@ const needSignIn = () => [heading('Your account'), empty('Sign in first', 'Brows
 // Text typed by people is wrapped like this, so the translator never touches it.
 // A name like "Riley C." already ends in a dot; drop it where a sentence adds its own full stop.
 const noDot = (name) => String(name ?? '').replace(/\.+$/, '');
+// "pine -oak": the same split as splitQuery in lib/market.js. Words starting with "-" are excluded.
+const splitQ = (q) => {
+  const words = String(q ?? '').trim().split(/\s+/).filter(Boolean);
+  return { include: words.filter((w) => w[0] !== '-').join(' '), exclude: words.filter((w) => w[0] === '-' && /[a-z0-9]/i.test(w)) };
+};
 const typed = (text) => el('bdi', { 'data-user': true, dir: 'auto' }, text);
 // Isolated pieces inside a sentence: a typed name keeps its own direction, numbers and sizes always read left to right.
 const who = (text) => el('bdi', { 'data-user': true, dir: 'auto' }, text);
@@ -553,16 +558,23 @@ async function homePage() {
     const x = state.filter;
     const dim = (word, v) => v && [word, ` ${v} ${lengthUnit()}`];
     const names = {
-      q: x.q && [typed(`"${x.q}"`)], industry: x.industry && [industryList.find((i) => i.id === x.industry)?.name ?? ''], item: x.item && [byItem.get(x.item)?.name ?? ''], material: x.material && [cap(x.material)], condition: x.condition && [cap(x.condition)],
+      q: splitQ(x.q).include && [typed(`"${splitQ(x.q).include}"`)], industry: x.industry && [industryList.find((i) => i.id === x.industry)?.name ?? ''], item: x.item && [byItem.get(x.item)?.name ?? ''], material: x.material && [cap(x.material)], condition: x.condition && [cap(x.condition)],
       sort: x.sort && ['Fewest credits first'], length: dim('Length', x.length), width: dim('Width', x.width), thickness: dim('Thickness', x.thickness),
     };
     const plain = (parts) => parts.map((p) => (typeof p === 'string' ? translate(p) : p.textContent)).join('');
     const active = Object.entries(names).filter(([, parts]) => parts);
-    const clearAll = (active.length > 0 || freeOnly || photoOnly || carryOnly || walking) && el('button', {
+    const without = splitQ(x.q).exclude.map((w) => {
+      const parts = fill('Without {0}', typed(w.replace(/^-+/, '')));
+      return el('button', {
+        type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
+        onclick: () => { state.filter.q = String(state.filter.q).split(/\s+/).filter((t) => t !== w).join(' '); syncControls(); drawChips(); load(); },
+      }, parts, el('span', { 'aria-hidden': true }, ' \u00d7'));
+    });
+    const clearAll = (active.length > 0 || without.length > 0 || freeOnly || photoOnly || carryOnly || walking) && el('button', {
       type: 'button', class: 'chip clear-all',
       onclick: () => { state.filter = {}; freeOnly = false; photoOnly = false; carryOnly = false; walking = false; conds.clear(); syncControls(); drawIndustry(); load(); },
     }, 'Clear all filters');
-    chips.replaceChildren(...active.map(([key, parts]) => el('button', {
+    chips.replaceChildren(...without, ...active.map(([key, parts]) => el('button', {
       type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
       onclick: () => { delete state.filter[key]; if (key === 'industry') delete state.filter.item; syncControls(); drawIndustry(); load(); },
     }, parts, el('span', { 'aria-hidden': true }, ' \u00d7'))), ...(clearAll ? [clearAll] : []));
@@ -1405,6 +1417,7 @@ async function tradeRow(t) {
     el('header', {}, el('h3', {}, `Trade with ${them}`), el('span', { class: `status ${t.status}` }, label)),
     steps,
     nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
+    confirmNote(t, confirmed, them),
     el('div', { class: 'swap' },
       el('div', {}, el('p', { class: 'meta' }, 'You give'), side(proposer ? t.giveTitle : t.wantTitle, proposer ? t.giveLook : t.wantLook, net)),
       el('div', {}, el('p', { class: 'meta' }, 'You get'), side(proposer ? t.wantTitle : t.giveTitle, proposer ? t.wantLook : t.giveLook, -net))),
@@ -1528,6 +1541,17 @@ async function shareTrade(t, proposer, net) {
     field.focus();
     field.select();
   }
+}
+
+// After one side taps confirm, a plain 48-hour note for both. Nothing completes or cancels by itself.
+function confirmNote(t, confirmed, name) {
+  if (t.status !== 'accepted' || !t.confirmDueAt) return null;
+  const them = String(name).replace(/\.+$/, '');
+  const late = Date.now() > t.confirmDueAt;
+  const text = late ? 'More than 48 hours have passed. Message {0}, or report the trade if something went wrong.'
+    : confirmed ? 'You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.'
+      : '{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.';
+  return el('p', { class: 'meta confirm-note', role: 'status' }, translate(text).replace('{0}', them));
 }
 
 // One plain line saying whose move it is, from the existing status. It changes no rules.
@@ -2014,12 +2038,14 @@ async function fillSuggestions() {
 }
 
 function drawShell(route) {
-  const link = (key, text) => el('a', { href: `#/${key}`, 'aria-current': route === key ? 'page' : null }, text);
+  if (route !== 'mine') state.onSaved = false;
+  const onSaved = state.onSaved === true;
+  const link = (key, text) => el('a', { href: `#/${key}`, ...(key === 'mine' && { onclick: (e) => { state.onSaved = false; if (location.hash === '#/mine') { const n = e.currentTarget.closest('nav'); n.querySelector('a[aria-current]')?.removeAttribute('aria-current'); e.currentTarget.setAttribute('aria-current', 'page'); } } }), 'aria-current': route === key && !(key === 'mine' && onSaved) ? 'page' : null }, text);
   const me = state.me;
   $('head').replaceChildren(
     el('a', { href: '#/', class: 'wordmark' }, el('span', { class: 'logo', 'aria-hidden': true }, signpost()), 'SwapYard'),
     searchBar(),
-    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'), me && el('a', { href: '#/mine', class: 'saved-link', onclick: () => { if (location.hash === '#/mine' && document.getElementById('saved-items')) document.getElementById('saved-items').scrollIntoView({ block: 'start' }); else state.toSaved = true; } }, `${translate('Saved')} (0)`),
+    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'), me && el('a', { href: '#/mine', class: 'saved-link', 'aria-current': onSaved ? 'page' : null, onclick: (e) => { state.onSaved = true; if (location.hash === '#/mine') { const n = e.currentTarget.closest('nav'); n.querySelector('a[aria-current]')?.removeAttribute('aria-current'); e.currentTarget.setAttribute('aria-current', 'page'); } if (location.hash === '#/mine' && document.getElementById('saved-items')) document.getElementById('saved-items').scrollIntoView({ block: 'start' }); else state.toSaved = true; } }, `${translate('Saved')} (0)`),
       link('impact', 'Impact'), me?.role === 'admin' && link('admin', 'Admin')),
     el('div', { class: 'row account' },
       el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },

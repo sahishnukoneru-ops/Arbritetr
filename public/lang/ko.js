@@ -1054,4 +1054,8 @@ export default {
 "not yet": "아직 아님",
 "{0} of {1} ready": "{1}개 중 {0}개 준비됨",
 "Taken down or traded": "내려갔거나 교환됨",
+"Without {0}": "{0} 제외",
+"More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "48시간이 넘게 지났습니다. {0}님에게 메시지를 보내거나, 문제가 있었다면 이 교환을 신고하세요.",
+"You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "확인했습니다. {0}님도 48시간 안에 확인할 수 있습니다. 저절로 완료되지 않습니다.",
+"{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0}님이 확인했습니다. 내 몫을 받으면 48시간 안에 확인해 주세요. 저절로 완료되지 않습니다.",
 };

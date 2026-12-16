@@ -1055,4 +1055,8 @@ export default {
 "not yet": "hindi pa",
 "{0} of {1} ready": "{0} sa {1} ang handa",
 "Taken down or traded": "Tinanggal o napalitan na",
+"Without {0}": "Walang {0}",
+"More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "Lampas na sa 48 oras. Mag-message kay {0}, o i-report ang trade kung may nangyaring mali.",
+"You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "Nakumpirma mo na. May 48 oras si {0} para kumpirmahin din. Walang awtomatikong makukumpleto.",
+"{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "Nakumpirma na ni {0}. Kumpirmahin sa loob ng 48 oras kapag natanggap mo na ang iyong bahagi. Walang awtomatikong makukumpleto.",
 };

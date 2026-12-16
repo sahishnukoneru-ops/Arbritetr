@@ -1055,4 +1055,8 @@ export default {
 "not yet": "ليس بعد",
 "{0} of {1} ready": "{0} من {1} جاهز",
 "Taken down or traded": "أُزيل أو تم تبادله",
+"Without {0}": "بدون {0}",
+"More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "مرّت أكثر من 48 ساعة. راسل {0} أو أبلغ عن الصفقة إذا حدث خطأ.",
+"You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "لقد أكدت. أمام {0} 48 ساعة ليؤكد أيضًا. لا يكتمل شيء من تلقاء نفسه.",
+"{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "أكد {0}. أكد خلال 48 ساعة عندما تستلم نصيبك. لا يكتمل شيء من تلقاء نفسه.",
 };

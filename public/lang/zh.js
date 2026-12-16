@@ -1055,4 +1055,8 @@ export default {
 "not yet": "尚未",
 "{0} of {1} ready": "{1} 项中已完成 {0} 项",
 "Taken down or traded": "已下架或已交换",
+"Without {0}": "不含 {0}",
+"More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "已超过 48 小时。请联系 {0}，如果出了问题请举报这次交换。",
+"You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "你已确认。{0} 也有 48 小时来确认。不会自动完成。",
+"{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} 已确认。拿到你的部分后，请在 48 小时内确认。不会自动完成。",
 };

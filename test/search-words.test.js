@@ -25,3 +25,14 @@ test('typed word matches the start of a word; phrases and empty queries', () => 
   assert.deepEqual(searchGroups('   '), []);
   assert.equal(searchGroups(undefined).length, 0);
 });
+
+test('"-word" excludes with the same start-of-word rule', async () => {
+  const { splitQuery } = await import('../lib/market.js');
+  assert.deepEqual(splitQuery('pine -oak'), { include: 'pine', exclude: ['oak'] });
+  assert.deepEqual(splitQuery('-oak -Oak  - well-known'), { include: 'well-known', exclude: ['oak'] });
+  assert.deepEqual(splitQuery(undefined), { include: '', exclude: [] });
+  const bad = searchGroups('oak')[0];
+  assert.ok(bad('oak board'));
+  assert.ok(!bad('soak tub'));
+  assert.ok(bad('hardwood board') === false);
+});

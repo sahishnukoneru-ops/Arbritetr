@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-16 (fourth run, full team)
+- Built: home search "-word" exclusion with chips (dev B); Saved tab highlight and a "confirm within 48 hours" line on trade cards, nothing auto-completes (dev C). Dev A found its two items already built or needing owner sign-off (item-page question box, no pre-offer chat) and changed nothing. Researcher 1 gave 5 ideas from 2 web searches (summaries only, no pages opened); researcher 2 (headless Chromium QA) had not reported when the lead pushed, so no QA result this run. Lead merged the three diffs (i18n lines merged by script). `npm test` 91/91, i18n check 12 languages 0 problems, Node 22.23.5. Not checked: browser rendering of any of the new UI, RTL, real phone; new translations are machine-written. Dev worktrees were again based on main, so the lead applied the patches by hand.
+
 ## 2026-12-16
 - Fixed two bugs found by researcher 2 (closed saved card strip, Saved link on My listings). `npm test` 89/89 and i18n check pass on Node 22.23.5. Not viewed in a browser after the change.
 - Team: researcher 1 (no web search used, 4 ideas added), researcher 2 (headless Chromium QA in ar and de at 375px; found the 2 bugs, 2 more notes), developers A, B, C built an item-page question box, recent-search chips and arrival presets, but their worktrees were based on `main`, not `agent/next`, and agent/next already had Still available?, recent searches and On my way / I have arrived. All three were discarded as duplicates (nothing merged). Lead fixed the two bugs. Next run: base developer worktrees on agent/next.

@@ -10,18 +10,20 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Chat: show preset quick messages in the reader's language, with a small "Sent in {language}" note (public/app.js chatBox, public/i18n.js). Two traders with different languages can read each other's presets.
+- Home: "Your next meetup" card for the soonest accepted trade with an agreed time (public/app.js home). A trader opening the app sees the handoff at once.
+- Safety: "My reports" status list showing Received or Closed (lib/safety.js, GET /api/reports/mine in lib/app.js, public/app.js minePage). Reporters learn the report was seen.
+- Home: tappable distance chips (5/10/25/50 km or mi) when location is on (public/app.js home). One-tap pickup range on a phone.
+- Item page: public "N offers waiting" count, no names, on listings with 2 or more pending offers (lib/market.js, public/app.js itemPage). Shows whether a listing is busy; both sides must still accept and confirm.
 - Own listings: "Mark as taken / traded elsewhere" one-tap close with 3 preset reasons; listing leaves Home and open offers get an in-app decline note (lib/market.js, public/app.js minePage). Stops messages about gone items.
 - Item page: "New here, no trades yet" / "N completed trades" line from existing counts, computed server side (lib/market.js, public/app.js itemPage). Tells a trader how far to trust a first offer.
 - Offer page: "You can still withdraw for N hours" line from pending-state data (public/app.js offerPage, tradesPage). Both sides still accept and confirm.
-- Home search: "-word" exclude terms with a removable chip, same start-of-word rule as searchGroups (lib/market.js, public/app.js home). Cuts noise quickly.
-- Tab bar: give "Saved" its own highlighted state instead of "My listings" (public/app.js nav, style.css). Shows the right place.
 - Home: "Near me" strip of the 3 nearest open listings above the fold when location is on, from existing distance data (public/app.js home). Gets a trader to pickups they can reach.
 - Sell and card: optional "Collect by" date shown as a chip with an "Ends soon" state; listing leaves Home after the date (public/app.js sellPage and listingCard, lib/market.js). Stops stale offers.
 - Item page: "Is it still here?" one-tap preset question to the owner (public/app.js itemPage). Cheap first contact.
 - Trade page: "Condition at handoff" picker (Same / Small differences / Different) before Met, opens the report dialog on Different (public/app.js tradesPage, lib/trades.js). Fewer disputes.
 - Item page: quick-reply lines "Can you do Saturday?" and "Can you add a size photo?" in the question box (public/app.js itemPage). Less typing on phones.
 - Item page: "Share listing" using navigator.share with copy-link fallback and toast, no tracking parameters (public/app.js itemPage). One-tap send to a friend or group chat.
-- Trade card: "Confirm within 48 hours" line after one side taps Met, with an in-app reminder to the other side, no auto-completion (public/app.js tradesPage, lib/trades.js). Half-confirmed handoffs get chased.
 - Saved items: "Taken down or traded" hint on saved listings that closed (public/app.js minePage). Stops messages about gone items.
 - Trades card: "Picked up by someone else" quick action to close a dead offer cleanly (public/app.js tradesPage, lib/trades.js).
 - Saved lists: private named lists on saved items (lib/market.js, public/app.js minePage).
@@ -248,6 +250,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Home search "-word" exclusion with removable "Without {0}" chips (lib/market.js splitQuery, public/app.js, 1 phrase x 12 languages, test). Not viewed in a browser; client and server split logic are duplicated, chip removal untested.
+- "Saved" tab gets its own highlight (public/app.js drawShell). Not viewed in a browser; same-page click path untested.
+- Trade card "confirm within 48 hours" line after the first Met/confirm (lib/db.js first_received_at, lib/trades.js confirmDueAt, public/app.js confirmNote, 3 phrases x 12 languages, test). Nothing auto-completes. Not viewed in a browser or RTL; earlier half-confirmed trades show no line.
 - Saved closed cards say "No longer available" instead of the "Open for offers" strip; header Saved link now scrolls to Saved items when already on My listings (public/app.js, no new text). `npm test` 89/89, i18n check passes. Not viewed in a browser after the change; found by the QA researcher in headless Chromium (ar, de, 375px).
 - Saved items: closed (traded or taken down) listings stay in the saver's Saved list with a "Taken down or traded" flag and can be unsaved (lib/market.js, public/app.js listingCard, test added). Not viewed in a browser.
 - Sell page checklist now shows a "done / not yet" word per row and an "n of 4 ready" count (not colour only). Seen at 375px in headless Chromium in English; Arabic, German and adding a photo not checked.

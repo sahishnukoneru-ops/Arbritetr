@@ -1056,4 +1056,8 @@ export default {
 "not yet": "пока нет",
 "{0} of {1} ready": "готово {0} из {1}",
 "Taken down or traded": "Снято или обменяно",
+"Without {0}": "Без {0}",
+"More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "Прошло больше 48 часов. Напишите {0} или сообщите об обмене, если что-то пошло не так.",
+"You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "Вы подтвердили. У {0} есть 48 часов, чтобы тоже подтвердить. Ничто не завершается само.",
+"{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} подтвердил(а). Подтвердите в течение 48 часов, когда получите свою часть. Ничто не завершается само.",
 };

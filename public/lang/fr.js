@@ -1055,4 +1055,8 @@ export default {
 "not yet": "pas encore",
 "{0} of {1} ready": "{0} sur {1} prêts",
 "Taken down or traded": "Retiré ou échangé",
+"Without {0}": "Sans {0}",
+"More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "Plus de 48 heures se sont écoulées. Écris à {0} ou signale l'échange si quelque chose s'est mal passé.",
+"You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "Tu as confirmé. {0} a 48 heures pour confirmer aussi. Rien ne se termine tout seul.",
+"{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} a confirmé. Confirme sous 48 heures quand tu as ta part. Rien ne se termine tout seul.",
 };

@@ -1055,4 +1055,8 @@ export default {
 "not yet": "noch nicht",
 "{0} of {1} ready": "{0} von {1} fertig",
 "Taken down or traded": "Entfernt oder getauscht",
+"Without {0}": "Ohne {0}",
+"More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "Es sind mehr als 48 Stunden vergangen. Schreibe {0} oder melde den Tausch, wenn etwas schiefgelaufen ist.",
+"You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "Du hast bestätigt. {0} hat 48 Stunden, um auch zu bestätigen. Nichts wird von allein abgeschlossen.",
+"{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0} hat bestätigt. Bestätige innerhalb von 48 Stunden, sobald du deinen Teil hast. Nichts wird von allein abgeschlossen.",
 };

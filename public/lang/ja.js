@@ -1055,4 +1055,8 @@ export default {
 "not yet": "まだ",
 "{0} of {1} ready": "{1} 項目中 {0} 項目が完了",
 "Taken down or traded": "掲載終了または交換済み",
+"Without {0}": "{0} なし",
+"More than 48 hours have passed. Message {0}, or report the trade if something went wrong.": "48時間以上たちました。{0}さんにメッセージを送るか、問題があればこの交換を報告してください。",
+"You confirmed. {0} has 48 hours to confirm too. Nothing completes by itself.": "あなたは確認済みです。{0}さんも48時間以内に確認できます。自動では完了しません。",
+"{0} confirmed. Please confirm within 48 hours once you have your side. Nothing completes by itself.": "{0}さんが確認しました。受け取ったら48時間以内に確認してください。自動では完了しません。",
 };
