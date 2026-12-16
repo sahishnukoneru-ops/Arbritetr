@@ -10,10 +10,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
-- Closed-listing page: a dead shared link shows "no longer available", similar open listings and a Post a wanted ad button (public/app.js itemPage, lib/market.js).
+- Item page: "Share listing" using navigator.share with copy-link fallback and toast, no tracking parameters (public/app.js itemPage). One-tap send to a friend or group chat.
+- Trade card: "Confirm within 48 hours" line after one side taps Met, with an in-app reminder to the other side, no auto-completion (public/app.js tradesPage, lib/trades.js). Half-confirmed handoffs get chased.
+- Offer page: "Offer summary" review step listing both items, credits and the public spot with Edit and Send (public/app.js offerPage). Catches wrong item picks.
+- Saved items: "Taken down or traded" hint on saved listings that closed (public/app.js minePage). Stops messages about gone items.
+- Bottom tab bar: edge fade or chevron when tabs are clipped, for long Arabic and German labels (public/style.css).
+- Trades card: "Picked up by someone else" quick action to close a dead offer cleanly (public/app.js tradesPage, lib/trades.js).
+- Listing card and item page: "Listed over a month ago" muted hint using created (public/app.js listingCard, itemPage).
 - Saved lists: private named lists on saved items (lib/market.js, public/app.js minePage).
-- Data saver toggle: load photos only on tap, auto on when saveData is set (public/app.js listingCard, style.css).
-- Trade card: one-time "Run through" 3-line checklist when a trade turns Accepted, dismissal in localStorage with try/catch (public/app.js tradesPage).
 - Sell page: "Opening hours of the spot" preset shown on the trade card (public/app.js, lib/market.js, lib/trades.js). Closed spots cause no-shows.
 - Sell page: "What's included" tick row (all parts, manual, fixings) saved with the listing and shown on the item page (public/app.js, lib/market.js). Fewer "not as described" disputes.
 - Trade card: "Running late" and "Can't make it" one-tap presets that notify the other side (public/app.js tradesPage, lib/trades.js). Missed pickups are the top complaint on free-swap groups.
@@ -232,6 +236,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Closed-listing page (Dec 16): a removed or traded listing link shows "No longer available", up to 4 similar open listings and Post a wanted ad (lib/market.js returns a stub with no private data; 4 phrases in 12 languages). Test added. Checked in Chromium at 375px as text only (screenshot not viewed). Not checked: Arabic, German, clicking the button.
+- Trade "Run through" card (Dec 16): 3-line checklist on Accepted trades, dismissed with Got it (localStorage, try/catch, one global key). Not viewed in a browser. Not checked: RTL, German.
+- Data saver (Dec 16): Browse toggle, photos on cards load on tap, auto-on with saveData; preference in localStorage. Checked in Chromium at 375px (images 22 to 0, Enter loads one, preference persists). Not checked: placeholder look, Arabic, saveData auto path.
 - Safety rules page (#/safety, Dec 16): restates existing rules, linked from footer and item-page safety tip; 8 phrases in 12 languages. `npm test` and i18n check pass; not viewed in a browser (the `legal-part` list spacing is unchecked).
 - "Easy to carry" home chip (10 kg or less, client-side like the other chips; 1 phrase in 12 languages). Checked in headless Chromium at 375px (renders, toggles, count drops with edited weights). Not checked: Arabic, German, combined filters. Note: weights left blank get a server estimate, so estimated weights count too.
 - German stepper no longer breaks "Angenommen" mid-word at 375px (style.css, seen in headless Chromium). Traded-so-far list now uses Intl.ListFormat per language (English now reads "a, b, and c") and size rows keep numbers whole. Not checked: Arabic rendering of the list (demo data has no trade history), Arabic cards in a screenshot.

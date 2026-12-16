@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-16 (second run, full team)
+- Shipped: closed-listing page, trade Run through checklist, data saver toggle. `npm test` 86/86 and i18n check (1039 keys, 0 problems) on Node 22.23.5.
+- Researcher 1: 4 ideas (1 web search on Vinted; rest general knowledge). Researcher 2 (Chromium QA, 375px en/ar/de, signed in, 5 pages): no console errors or overflow; Renew, German item page screenshot and other languages not checked; 3 ideas. Developer 1: closed-listing page. Developer 2: Run through card (not viewed in a browser). Developer 3: data saver (checked at 375px). Each worked in its own worktree; lead cherry-picked and merged the i18n conflicts by union.
+- Not verified: Arabic and German of the new UI, real phone, machine translations.
+
 ## 2026-12-16
 - Shipped: Safety rules page, "Easy to carry" chip, German stepper fix, Arabic/locale list and size-row fix. `npm test` and i18n check run before push on Node 22.23.5.
 - Team: researcher 1 (ideas from general knowledge, no web search; 3 new ideas kept, 2 were duplicates); researcher 2 (headless Chromium bug check at 375px in en/ar/de: no console errors, no sideways scroll, no new bugs; 3 ideas added; not checked: Renew click, unit toggle, Arabic search, other languages); developer 1 Safety page (not viewed in a browser); developer 2 CSS and bidi fixes (German checked in Chromium; Arabic list unseen); developer 3 Easy to carry chip (checked at 375px). Lead reviewed the diffs and fixed a spacing nit.
