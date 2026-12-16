@@ -1066,5 +1066,8 @@ export default {
 "Report about a listing": "किसी लिस्टिंग की रिपोर्ट",
 "Report about a wanted ad": "किसी चाहिए-विज्ञापन की रिपोर्ट",
 "Report about a person": "किसी व्यक्ति की रिपोर्ट",
-"Report about a trade": "किसी लेन-देन की रिपोर्ट"
+"Report about a trade": "किसी लेन-देन की रिपोर्ट",
+"Add to calendar": "कैलेंडर में जोड़ें",
+"Meeting time": "मिलने का समय",
+"SwapYard meetup": "SwapYard मुलाकात"
 };

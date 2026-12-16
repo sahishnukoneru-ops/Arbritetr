@@ -359,3 +359,8 @@ Newest first.
 - Researcher 1: 6 ideas from 2 WebSearch queries (Buy Nothing/Trash Nothing pickup advice, Vinted "not as described"); other sites not searched, snippets only. Researcher 2: Chromium QA at 375px in en/ar/de: no overflow or console errors; found multi-word search returning nothing, "board" matching inside "Cardboard", untranslated report prefill (all added to Ideas, not fixed). Not checked: decline/undo clicks, reduced motion, real phone.
 - Developer A: trader "Traded so far" counts (lib/market.js, app.js, test, 1 key). Developer B: thumbnails in "Who brings what" (app.js, style.css). Developer C: empty category tiles disabled and condition chips in URL hash (app.js, style.css).
 - Lead: applied the three patches with 3-way apply (no conflicts), `npm test` 82/82, i18n check 1015 keys 0 problems on Node 22.23.5. Machine translations unreviewed; none of the three features checked in Arabic/German or on a real phone.
+
+## 2026-12-16
+- Built: Add to calendar .ics download in trade chat; tappable distance chips on Home (plus fix of km/mile values in the Distance select). `npm test` 96/96 on Node 22.23.5; i18n check 12 languages 0 problems.
+- Team: researcher 1 gave 4 new ideas (from general knowledge, no web search done); researcher 2 (browser QA of newest features at 375px in en/ar/de) had not reported when the lead pushed. Developer 1 built "New here, no trades yet", but its worktree started from main and agent/next already had a "New member" badge, so it was dropped. Developers 2 and 3 built the chips and calendar; lead merged by hand (worktrees branched from main) and added the translations and the ics.js route.
+- Not verified: merged result not viewed in a browser; calendar download and chips after the merge.

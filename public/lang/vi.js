@@ -1066,5 +1066,8 @@ export default {
 "Report about a listing": "Báo cáo về một tin đăng",
 "Report about a wanted ad": "Báo cáo về một tin cần tìm",
 "Report about a person": "Báo cáo về một người",
-"Report about a trade": "Báo cáo về một giao dịch"
+"Report about a trade": "Báo cáo về một giao dịch",
+"Add to calendar": "Thêm vào lịch",
+"Meeting time": "Giờ gặp",
+"SwapYard meetup": "Buổi gặp SwapYard"
 };

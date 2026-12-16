@@ -1067,5 +1067,8 @@ export default {
 "Report about a listing": "Report tungkol sa isang listing",
 "Report about a wanted ad": "Report tungkol sa isang hinahanap",
 "Report about a person": "Report tungkol sa isang tao",
-"Report about a trade": "Report tungkol sa isang palitan"
+"Report about a trade": "Report tungkol sa isang palitan",
+"Add to calendar": "Idagdag sa kalendaryo",
+"Meeting time": "Oras ng pagkikita",
+"SwapYard meetup": "Pagkikita sa SwapYard"
 };

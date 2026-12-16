@@ -1067,5 +1067,8 @@ export default {
 "Report about a listing": "对某个商品的举报",
 "Report about a wanted ad": "对某个求购帖的举报",
 "Report about a person": "对某人的举报",
-"Report about a trade": "对某笔交换的举报"
+"Report about a trade": "对某笔交换的举报",
+"Add to calendar": "添加到日历",
+"Meeting time": "见面时间",
+"SwapYard meetup": "SwapYard 见面"
 };

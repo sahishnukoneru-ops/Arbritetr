@@ -1067,5 +1067,8 @@ export default {
 "Report about a listing": "بلاغ عن إعلان",
 "Report about a wanted ad": "بلاغ عن طلب",
 "Report about a person": "بلاغ عن شخص",
-"Report about a trade": "بلاغ عن صفقة"
+"Report about a trade": "بلاغ عن صفقة",
+"Add to calendar": "أضف إلى التقويم",
+"Meeting time": "موعد اللقاء",
+"SwapYard meetup": "لقاء SwapYard"
 };

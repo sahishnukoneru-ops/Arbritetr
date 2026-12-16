@@ -1068,5 +1068,8 @@ export default {
 "Report about a listing": "Жалоба на объявление",
 "Report about a wanted ad": "Жалоба на объявление о поиске",
 "Report about a person": "Жалоба на человека",
-"Report about a trade": "Жалоба на обмен"
+"Report about a trade": "Жалоба на обмен",
+"Add to calendar": "Добавить в календарь",
+"Meeting time": "Время встречи",
+"SwapYard meetup": "Встреча SwapYard"
 };

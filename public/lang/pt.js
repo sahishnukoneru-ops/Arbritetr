@@ -1066,5 +1066,8 @@ export default {
 "Report about a listing": "Denúncia sobre um anúncio",
 "Report about a wanted ad": "Denúncia sobre um pedido",
 "Report about a person": "Denúncia sobre uma pessoa",
-"Report about a trade": "Denúncia sobre uma troca"
+"Report about a trade": "Denúncia sobre uma troca",
+"Add to calendar": "Adicionar ao calendário",
+"Meeting time": "Horário do encontro",
+"SwapYard meetup": "Encontro SwapYard"
 };

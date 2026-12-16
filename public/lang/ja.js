@@ -1067,5 +1067,8 @@ export default {
 "Report about a listing": "出品についての通報",
 "Report about a wanted ad": "探しています投稿についての通報",
 "Report about a person": "ユーザーについての通報",
-"Report about a trade": "交換についての通報"
+"Report about a trade": "交換についての通報",
+"Add to calendar": "カレンダーに追加",
+"Meeting time": "待ち合わせ時間",
+"SwapYard meetup": "SwapYard の待ち合わせ"
 };

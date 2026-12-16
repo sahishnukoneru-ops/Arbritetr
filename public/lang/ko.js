@@ -1066,5 +1066,8 @@ export default {
 "Report about a listing": "게시물 신고",
 "Report about a wanted ad": "구함 글 신고",
 "Report about a person": "사용자 신고",
-"Report about a trade": "교환 신고"
+"Report about a trade": "교환 신고",
+"Add to calendar": "캘린더에 추가",
+"Meeting time": "만남 시간",
+"SwapYard meetup": "SwapYard 만남"
 };

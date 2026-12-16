@@ -166,9 +166,16 @@ function stopLocation() {
 
 // Walking distance for the quick chip: 2 km, or 1 mile.
 const walkKm = () => (units() === 'metric' ? '2' : '1.6');
-const radiusOptions = () => (units() === 'metric'
-  ? [['16.1', '10 km'], ['40.2', '25 km'], ['80.5', '50 km'], ['161', '100 km'], ['any', 'Anywhere']]
-  : [['16.1', '10 mi'], ['40.2', '25 mi'], ['80.5', '50 mi'], ['161', '100 mi'], ['any', 'Anywhere']]);
+// Distances are stored in km. Metric shows 5/10/25/50 km, imperial shows the same counts in miles.
+const RADIUS_STEPS = [5, 10, 25, 50, 100];
+const radiusValue = (n) => String(units() === 'metric' ? n : Math.round(n * 1.609344 * 10) / 10);
+const radiusOptions = () => [...RADIUS_STEPS.map((n) => [radiusValue(n), `${n} ${units() === 'metric' ? 'km' : 'mi'}`]), ['any', 'Anywhere']];
+// Keeps a saved radius on the nearest listed step after the unit setting changes.
+const snapRadius = (r) => {
+  if (r === 'any' || radiusOptions().some(([v]) => v === r)) return r;
+  const n = Number(r);
+  return RADIUS_STEPS.map(radiusValue).reduce((best, v) => (Math.abs(v - n) < Math.abs(best - n) ? v : best));
+};
 
 // Sell page: the item's place comes from the device, with nothing to type. Only a spot about 1 km wide is saved.
 function locationChoice() {
@@ -489,7 +496,14 @@ async function homePage() {
   const f = state.filter;
   const condition = select('Condition', 'condition', [['', 'Any'], ['new', 'New'], ['good', 'Good'], ['used', 'Used']], f.condition);
   const sort = select('Sort by', 'sort', [['', 'Newest'], ['credits', 'Fewest credits'], ...(state.where ? [['near', 'Nearest']] : [])], f.sort);
+  if (state.where) state.radius = snapRadius(state.radius);
   const radius = state.where ? select('Distance', 'radius', radiusOptions(), state.radius) : null;
+  // One-tap pickup range. Shares state.radius with the Distance select above.
+  const quickRange = state.where && el('div', { class: 'quick-sort quick-range', role: 'group', 'aria-label': 'Distance' },
+    radiusOptions().slice(0, 4).map(([value, text]) => el('button', {
+      type: 'button', class: 'sort-btn', dir: 'ltr', 'data-radius': value, 'aria-pressed': String(state.radius === value),
+      onclick: () => { state.radius = value; syncControls(); load(); },
+    }, text)));
   const quickSort = el('div', { class: 'quick-sort', role: 'group', 'aria-label': 'Sort by' },
     [['', 'Newest'], ['credits', 'Fewest credits'], ...(state.where ? [['near', 'Nearest']] : [])].map(([value, text]) => el('button', {
       type: 'button', class: 'sort-btn', 'data-sort': value,
@@ -532,6 +546,7 @@ async function homePage() {
       const data = Object.fromEntries(new FormData(filters));
       if (data.radius) { state.radius = data.radius; delete data.radius; }
       Object.assign(state.filter, data);
+      if (quickRange) for (const b of quickRange.children) b.setAttribute('aria-pressed', String(state.radius === b.dataset.radius));
       load();
     }, 250);
   });
@@ -549,6 +564,8 @@ async function homePage() {
     walkChip.setAttribute('aria-pressed', String(walking));
     for (const b of condChips) b.setAttribute('aria-pressed', String(conds.has(b.dataset.cond)));
     for (const b of quickSort.children) if (b.dataset.sort !== undefined) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
+    if (radius) radius.querySelector('select').value = state.radius;
+    if (quickRange) for (const b of quickRange.children) b.setAttribute('aria-pressed', String(state.radius === b.dataset.radius));
     sizeBox.replaceChildren(...(state.filter.material ? sizeFields : [sizeHint]));
     for (const t of tiles.children) t.setAttribute('aria-pressed', String((state.filter.material ?? '') === t.dataset.material));
     dimEmpty();
@@ -639,7 +656,7 @@ async function homePage() {
     pickRow,
     tiles,
     nearPrompt(),
-    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), recentBox, saverToggle(() => load(false)), quickSort, chips, results, hiddenBox)),
+    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), recentBox, saverToggle(() => load(false)), quickSort, quickRange, chips, results, hiddenBox)),
   ];
 }
 

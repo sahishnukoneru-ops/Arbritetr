@@ -10,9 +10,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Home: "List / Gallery" view toggle (compact rows vs photo cards), remembered in localStorage with try/catch (public/app.js home, public/style.css). Lets a phone trader scan many listings fast.
+- Home: top row of category tiles with open-listing counts that set the category filter in one tap (public/app.js home). Quick entry for a new trader.
+- Cards and item page: "Listed 3 days ago" chip, softer "Older listing, ask if still available" after 30 days (public/app.js listingCard, itemPage). Shows freshness before a trader messages.
+- App-wide: friendly "Couldn't load" banner with Retry when a fetch fails or the phone is offline (public/app.js api helper, public/style.css). Traders do not think offers vanished on weak signal.
 - Chat: show preset quick messages in the reader's language, with a small "Sent in {language}" note (public/app.js chatBox, public/i18n.js). Two traders with different languages can read each other's presets.
 - Home: "Your next meetup" card for the soonest accepted trade with an agreed time (public/app.js home). A trader opening the app sees the handoff at once.
-- Home: tappable distance chips (5/10/25/50 km or mi) when location is on (public/app.js home). One-tap pickup range on a phone.
 - Item page: public "N offers waiting" count, no names, on listings with 2 or more pending offers (lib/market.js, public/app.js itemPage). Shows whether a listing is busy; both sides must still accept and confirm.
 - Own listings: "Mark as taken / traded elsewhere" one-tap close with 3 preset reasons; listing leaves Home and open offers get an in-app decline note (lib/market.js, public/app.js minePage). Stops messages about gone items.
 - Item page: "New here, no trades yet" / "N completed trades" line from existing counts, computed server side (lib/market.js, public/app.js itemPage). Tells a trader how far to trust a first offer.
@@ -34,7 +37,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Join the waitlist" on a listing that is in a trade, private queue, owner sees a count only, first in line gets an in-app note if the trade falls through (public/app.js itemPage, lib/market.js). Keeps interest alive.
 - Item page: "Wrong category? Suggest a fix" presets through the existing report endpoint (public/app.js itemPage). Cleaner search.
 - Display unit toggle cm/in and kg/lb remembered in localStorage with try/catch (public/app.js size helpers).
-- Trade chat: "Add to calendar" .ics download with the public spot as location (public/app.js chatBox).
 - Gratitude note after a completed trade: one optional thank-you line shown on the trade card and trader page (public/app.js tradesPage, lib/trades.js). Builds trust.
 - Late-change chip in chat when the meeting spot or time changes within 2 hours of the meetup: "Check it is still public" (public/app.js chat, offsite.js). Last-minute location changes are a known scam sign.
 - Home: "Recent searches" chips under the search box, last 5, Clear link, localStorage with try/catch (public/app.js home).
@@ -258,6 +260,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- "Add to calendar" (Dec 16): accepted trades get a time picker and button in the chat that downloads an .ics (public/ics.js, public/app.js chatBox) with the public spot as location, built in the browser, no outside calls. 3 phrases in 12 languages. `npm test` passes incl. a test of escaping, folding and bad dates. Not viewed in a browser, no real calendar import tried; time is floating (no timezone).
+- Distance chips (Dec 16): 5/10/25/50 km or mi buttons on Home when location is on, sharing the Distance select (public/app.js). Also fixed the select: metric options were mile values labelled km. Checked by the developer in headless Chromium at 375px (English, Arabic) before merging; not re-viewed after merging, German, filtering results and real device location not checked.
 - "Just listed" badge now limited to the 3 newest listings under 48 hours in each grid (public/fresh.js, public/app.js). Unit test only; not viewed in a browser.
 - Item page "Saved by N people" count, no names (lib/market.js, public/app.js, 2 phrases in 12 languages). Test added; not viewed in a browser.
 - "My reports" list (Received / Closed only) under My listings: GET /api/reports/mine (lib/safety.js, lib/app.js, public/app.js, 7 phrases in 12 languages). Test added; not viewed in a browser.
