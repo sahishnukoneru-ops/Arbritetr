@@ -1042,6 +1042,26 @@ test('saved listings that closed stay in the list with their status and can be u
   assert.deepEqual((await sam('/saved')).data, []);
 });
 
+test('owner can refresh an open listing older than 30 days, once per 7 days', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const own = (await sam('/users/2/listings')).data.find((l) => l.status === 'open');
+  assert.ok(own, 'sam has an open listing');
+  const DAY = 86_400_000;
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 400, 'too new');
+  db.prepare('UPDATE listings SET created = ? WHERE id = ?').run(Date.now() - 40 * DAY, own.id);
+  assert.equal((await riley(`/listings/${own.id}/refresh`, {})).status, 404, 'not the owner');
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 200);
+  const after = (await sam('/users/2/listings')).data.find((l) => l.id === own.id);
+  assert.ok(after.refreshed > Date.now() - 60_000);
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 400, 'too early');
+  db.prepare('UPDATE listings SET refreshed = ? WHERE id = ?').run(Date.now() - 8 * DAY, own.id);
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 200, 'a week later');
+  await sam(`/listings/${own.id}/remove`, {});
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 409, 'removed');
+});
+
 test('sample trades: demo only, labelled, counted as sample, added once', async () => {
   const { seedSamples, seedDemoTrades } = await import('../lib/db.js');
   const { impact } = await import('../lib/market.js');

@@ -1168,4 +1168,13 @@ export default {
 "Meet at a public spot in daylight.": "Встречайтесь в общественном месте в светлое время суток.",
 "Both confirm the handoff. Then rate each other.": "Обе стороны подтверждают передачу. Потом оцените друг друга.",
 "Usually staffed or camera-covered": "Обычно есть персонал или камеры",
+"Still available": "Ещё доступно",
+"Listing refreshed.": "Объявление обновлено.",
+"Older listing": "Старое объявление",
+"Listed today": "Размещено сегодня",
+"Listed yesterday": "Размещено вчера",
+"Listed {0} days ago": "Размещено {0} дн. назад",
+"Only listings older than 30 days can be refreshed.": "Обновлять можно только объявления старше 30 дней.",
+"You can refresh a listing once every 7 days.": "Объявление можно обновлять раз в 7 дней.",
+"Only open listings can be refreshed.": "Обновлять можно только открытые объявления.",
 }

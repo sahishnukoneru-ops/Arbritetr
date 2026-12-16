@@ -1168,4 +1168,13 @@ export default {
 "Meet at a public spot in daylight.": "昼間に公共の場所で会いましょう。",
 "Both confirm the handoff. Then rate each other.": "双方が受け渡しを確認します。その後、お互いを評価します。",
 "Usually staffed or camera-covered": "通常は職員がいるか、カメラが設置されています",
+"Still available": "まだあります",
+"Listing refreshed.": "掲載を更新しました。",
+"Older listing": "古い掲載",
+"Listed today": "今日掲載",
+"Listed yesterday": "昨日掲載",
+"Listed {0} days ago": "{0}日前に掲載",
+"Only listings older than 30 days can be refreshed.": "30日以上前の掲載のみ更新できます。",
+"You can refresh a listing once every 7 days.": "掲載の更新は7日に1回までです。",
+"Only open listings can be refreshed.": "公開中の掲載のみ更新できます。",
 }

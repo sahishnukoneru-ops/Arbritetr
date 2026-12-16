@@ -968,7 +968,7 @@ async function itemPage(id) {
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
         agoLine(item, { listed: true }),
-        Date.now() - Number(item.created) > 30 * 864e5 && el('p', { class: 'meta ago ago-old' }, 'Older listing, ask if still available'),
+        Date.now() - Number(item.refreshed ?? item.created) > 30 * 864e5 && el('p', { class: 'meta ago ago-old' }, 'Older listing, ask if still available'),
         savedBy >= 1 && el('p', { class: 'meta' }, fill(savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(savedBy))),
         offersWaiting >= 2 && el('p', { class: 'meta' }, fill('{0} offers waiting', ltr(offersWaiting))),
         ownerFacts?.recent && el('p', { class: 'trader' }, recentSwapsText(ownerFacts.recent)),
@@ -1227,6 +1227,16 @@ async function minePage() {
   const list = await api(`/users/${state.me.id}/listings`);
   const blocked = await api('/blocked');
   const saved = await api('/saved');
+  // "Still available": listings older than 30 days can be refreshed once every 7 days. The server checks the same rules.
+  const DAY = 86_400_000, now = Date.now();
+  const ageRows = list.filter((l) => l.status === 'open').map((l) => {
+    const days = Math.floor((now - (l.refreshed ?? l.created)) / DAY);
+    const canRefresh = now - l.created > 30 * DAY && !(l.refreshed && now - l.refreshed < 7 * DAY);
+    const when = days < 1 ? translate('Listed today') : days === 1 ? translate('Listed yesterday') : fill('Listed {0} days ago', days);
+    return (days > 30 || canRefresh) && el('p', { class: 'row' }, el('a', { href: `#/item/${l.id}`, 'data-user': true }, l.title), ' ',
+      el('span', { class: 'meta' }, days > 30 ? `${translate('Older listing')}. ${when}` : when), ' ',
+      canRefresh && textButton('Still available', () => run(() => api(`/listings/${l.id}/refresh`, {}), 'Listing refreshed.')));
+  }).filter(Boolean);
   const reports = await api('/reports/mine');
   if (state.toSaved) { state.toSaved = false; setTimeout(() => document.getElementById('saved-items')?.scrollIntoView({ block: 'start' }), 450); }
   const away = !!state.me.away;
@@ -1244,6 +1254,7 @@ async function minePage() {
         button('Close this listing', () => run(() => api(`/listings/${l.id}/remove`, { reason: why.value }), 'Listing closed. Open offers were declined.'), 'line'));
     }));
   return [heading('Your listings'), awayBox, closeBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
+    ageRows.length > 0 && el('section', {}, ageRows),
     el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
       grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')))),
     reports.length > 0 && el('section', {}, el('h2', {}, 'My reports'),

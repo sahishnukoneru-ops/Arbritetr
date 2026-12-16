@@ -416,3 +416,8 @@ Newest first.
 - Researcher 1: 6 ideas from WebSearch snippets (Vinted, Depop, eBay, Freecycle, Buy Nothing, TrashNothing); Craigslist and OLX not searched. Researcher 2: Chromium QA of 8 pages in en/ar/de at 375px: no overflow, no console errors; 3 ideas; no interactions clicked.
 - Developer 1: "Show listings from anywhere" on empty Browse (its browser check hung, never rendered). Developer 2: tab-bar edge shadow; dropped because main already has an edge fade. Developer 3: "Member since" (ported by hand because agent/next already had a created column); Saved-items tag not started.
 - Lead: cherry-picked, resolved conflicts by script, ported Member since, added one test. `npm test` and i18n check run before push. Not checked: either feature in a browser, Arabic/German, real phone; machine translations unreviewed.
+
+## 2026-12-16 (run 15, full team)
+- Researcher 1: 6 ideas from 6 WebSearch queries (Vinted, eBay, Facebook Marketplace, Depop, Craigslist, OLX; summaries only, pages not opened). Researcher 2: Chromium QA of 16 routes x en/ar/de at 375px: no overflow, no console errors; 3 ideas from Buy Nothing; one unconfirmed header oddity noted in TASKS.md. Not checked: clicks on Close/Tell a friend/Leaving now, size chip, Arabic report dialog.
+- Developer A: no-show row layout and wrap (the confirm already existed). Developer B: "Still available" refresh. Developer C: report reason chooser; discarded because agent/next already has report presets (its branch was based on old main).
+- Lead: ported A and B by hand onto agent/next (worktrees were based on old main, patches conflicted). `npm test` 122/122, i18n check 12 languages 0 problems on Node 22.23.5. Not viewed in a browser after merge; machine translations unreviewed.

@@ -1168,4 +1168,13 @@ export default {
 "Meet at a public spot in daylight.": "التقيا في مكان عام وخلال النهار.",
 "Both confirm the handoff. Then rate each other.": "يؤكد الطرفان التسليم. ثم يقيّم كل منكما الآخر.",
 "Usually staffed or camera-covered": "غالبًا فيه موظفون أو كاميرات",
+"Still available": "ما زال متاحًا",
+"Listing refreshed.": "تم تحديث الإعلان.",
+"Older listing": "إعلان قديم",
+"Listed today": "نُشر اليوم",
+"Listed yesterday": "نُشر أمس",
+"Listed {0} days ago": "نُشر منذ {0} أيام",
+"Only listings older than 30 days can be refreshed.": "يمكن تحديث الإعلانات التي مضى عليها أكثر من 30 يومًا فقط.",
+"You can refresh a listing once every 7 days.": "يمكنك تحديث الإعلان مرة واحدة كل 7 أيام.",
+"Only open listings can be refreshed.": "يمكن تحديث الإعلانات المفتوحة فقط.",
 }

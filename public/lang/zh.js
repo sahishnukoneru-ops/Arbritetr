@@ -1168,4 +1168,13 @@ export default {
 "Meet at a public spot in daylight.": "白天在公共场所见面。",
 "Both confirm the handoff. Then rate each other.": "双方都确认交接完成，然后互相评分。",
 "Usually staffed or camera-covered": "通常有工作人员或监控摄像头",
+"Still available": "仍可交换",
+"Listing refreshed.": "已刷新商品。",
+"Older listing": "较旧的商品",
+"Listed today": "今天发布",
+"Listed yesterday": "昨天发布",
+"Listed {0} days ago": "{0} 天前发布",
+"Only listings older than 30 days can be refreshed.": "只有发布超过 30 天的商品才能刷新。",
+"You can refresh a listing once every 7 days.": "每个商品每 7 天只能刷新一次。",
+"Only open listings can be refreshed.": "只有开放中的商品才能刷新。",
 }

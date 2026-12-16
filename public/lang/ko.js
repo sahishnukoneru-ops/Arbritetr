@@ -1168,4 +1168,13 @@ export default {
 "Meet at a public spot in daylight.": "낮에 공공장소에서 만나세요.",
 "Both confirm the handoff. Then rate each other.": "양쪽 모두 전달을 확인해요. 그다음 서로 평가해요.",
 "Usually staffed or camera-covered": "보통 직원이 있거나 카메라가 설치되어 있습니다",
+"Still available": "아직 있어요",
+"Listing refreshed.": "게시물을 새로 고쳤어요.",
+"Older listing": "오래된 게시물",
+"Listed today": "오늘 등록",
+"Listed yesterday": "어제 등록",
+"Listed {0} days ago": "{0}일 전 등록",
+"Only listings older than 30 days can be refreshed.": "30일이 지난 게시물만 새로 고칠 수 있어요.",
+"You can refresh a listing once every 7 days.": "게시물은 7일에 한 번만 새로 고칠 수 있어요.",
+"Only open listings can be refreshed.": "공개 중인 게시물만 새로 고칠 수 있어요.",
 }

@@ -25,12 +25,21 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 - Offer card: "Seen by owner" chip on a pending offer once the owner opened trades; seen or not only, no times (lib/trades.js, public/app.js tradesPage). Stops duplicate offers and chasing.
 - Offer page: optional "What I'll use it for" chips (Home repair, School project, Garden, Art or craft), fixed list checked server side (public/app.js, lib/trades.js). Owners pick between offers without free text.
-- My listings: owner "Still available" one-tap refresh on listings older than 30 days, once per 7 days (lib/market.js, minePage). Keeps stale listings honest.
 - Home: "Save this search" chip in localStorage (max 5, try/catch) with "N new since you looked" from `created` (public/app.js home). No tracking.
 - Rating step: optional fixed tags (As described, On time, Easy to deal with, Item differed) shown on trader page from 3 ratings (lib/trades.js, traderPage).
-- BUG (QA run 14): "They did not show - make it available again" button overflows its card at 375px (3px en, 11px de); let trade-card action buttons wrap and cap at max-width 100% (public/style.css, tradesPage ~line 1605).
-- No-show action: one-line confirm before "They did not show" and visual separation from the report-no-show button (public/app.js tradesPage). Hard to undo.
 - Check: home size hint "Pick a category to filter by size." stays visible after setting the "at least" fit fields (public/app.js home); and whether "Take listing down" removes without a confirm.
+
+- Trader page/item page: "As described" and "On time" yes/no after a finished trade, counts shown from 5 trades (public/app.js rating step, traderPage; lib/trades.js). More useful than one star average.
+- Trader page: tick up to 3 of a trader's open listings and send one bundle offer (public/app.js traderPage, lib/trades.js). Saves trips for heavy materials; both sides still accept.
+- Chat: show quick-message chips by trade state, pre-accept vs accepted (public/app.js chatBox). Less clutter on a phone.
+- Trades page: "Quiet for 3 days" label with a one-tap cancel reason "No reply" that releases holds (public/app.js tradesPage, lib/trades.js). Stale trades lock listings.
+- Report dialog: after sending, a 3-step "What happens next" line (public/app.js reportDialog). Reporters see that reports matter.
+- Item page: "Matches your wanted ad: title" line for signed-in users (public/app.js itemPage, existing matches data). Act on a match without going back to Wanted.
+- Chat: "I can't make it" one-tap polite cancel note with reschedule or release-hold (public/app.js chatBox). Fewer no-shows.
+- Offer page: optional "Why I'd like this" preset note shown on the owner's offer card (public/app.js offer form, lib/trades.js; money filter applies).
+- Wanted page: "Mark as found" closing a wanted ad with reason found here / elsewhere (public/app.js wantedPage, lib/market.js).
+- Check: item-page header showed guest links while body was signed in in one QA run (public/app.js drawShell vs session fetch); unconfirmed, may be screenshot timing.
+- Trader page "Usually replies within..." needs a stored accept/decline time on trades first (lib/trades.js schema change).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -43,6 +52,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 15: trade-card no-show actions sit in their own row with a dashed divider, buttons wrap inside the card (public/style.css, tradesPage; the confirm already existed). My listings: "Still available" refresh for open listings older than 30 days, once per 7 days (POST /api/listings/:id/refresh, new `refreshed` column, bumps the Browse order, test added, 9 phrases x 12 languages machine-translated). Item-page "Older listing" note now counts from the refresh. Not viewed in a browser after merge (developer B saw the older version at 375px English); not checked: Arabic, German, the no-show layout.
 - Run 14: offer cards you received show "X of Y handoffs completed" for the proposer from 3 closed trades (counts only, test added; not viewed in a browser). Spot tag "Usually staffed or camera-covered" on library, police and store spots in the Meet at picker and How to find us (1 phrase x 12 languages, machine-translated; not viewed). Card meta separators use a non-breaking space so a wrapped line does not start with the dot (not viewed in Arabic/German; the meta lines are nowrap, so this mostly affects the sign-in hint). Fresh demo databases now give demo users spread-out sign-up dates so "Member since" shows (existing demo databases keep old dates; test added).
 - Run 13: Report dialog shows "Never pay or send codes up front" with a link to #/safety (reused existing phrases, no new text; not viewed in a browser). Empty trades page shows a dismissible "How a swap works" strip (dev A viewed it at 375px English, dismissal persists; 4 phrases x 12 languages, machine-translated). Per-card "Next step" line and saved-item changed tag were already built (developer duplicates discarded).
 - Dec 16 (run 5): Browse empty state offers "Show listings from anywhere" when a distance filter hides everything; trader page shows "Member since Month Year" from the recorded sign-up time (test added). Tab-bar edge fade was already built, so that idea was dropped. Not viewed in a browser; machine translations unreviewed.

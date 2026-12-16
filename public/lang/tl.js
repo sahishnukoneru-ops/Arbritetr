@@ -1168,4 +1168,13 @@ export default {
 "Meet at a public spot in daylight.": "Magkita sa pampublikong lugar tuwing araw.",
 "Both confirm the handoff. Then rate each other.": "Kinukumpirma ng dalawa ang abutan. Pagkatapos, mag-rate sa isa't isa.",
 "Usually staffed or camera-covered": "Karaniwang may tauhan o kamera",
+"Still available": "Available pa",
+"Listing refreshed.": "Na-refresh ang listing.",
+"Older listing": "Lumang listing",
+"Listed today": "Inilista ngayon",
+"Listed yesterday": "Inilista kahapon",
+"Listed {0} days ago": "Inilista {0} araw na ang nakalipas",
+"Only listings older than 30 days can be refreshed.": "Mga listing lang na higit 30 araw ang puwedeng i-refresh.",
+"You can refresh a listing once every 7 days.": "Isang beses lang kada 7 araw puwedeng i-refresh ang listing.",
+"Only open listings can be refreshed.": "Mga bukas na listing lang ang puwedeng i-refresh.",
 }

@@ -1168,4 +1168,13 @@ export default {
 "Meet at a public spot in daylight.": "Gặp nhau ở nơi công cộng vào ban ngày.",
 "Both confirm the handoff. Then rate each other.": "Cả hai xác nhận đã trao tay. Sau đó đánh giá nhau.",
 "Usually staffed or camera-covered": "Thường có nhân viên hoặc camera",
+"Still available": "Vẫn còn",
+"Listing refreshed.": "Đã làm mới tin đăng.",
+"Older listing": "Tin đăng cũ",
+"Listed today": "Đăng hôm nay",
+"Listed yesterday": "Đăng hôm qua",
+"Listed {0} days ago": "Đăng {0} ngày trước",
+"Only listings older than 30 days can be refreshed.": "Chỉ làm mới được tin đăng cũ hơn 30 ngày.",
+"You can refresh a listing once every 7 days.": "Bạn chỉ làm mới một tin đăng 7 ngày một lần.",
+"Only open listings can be refreshed.": "Chỉ làm mới được tin đang mở.",
 }

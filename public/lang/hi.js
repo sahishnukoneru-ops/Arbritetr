@@ -1168,4 +1168,13 @@ export default {
 "Meet at a public spot in daylight.": "दिन में किसी सार्वजनिक जगह पर मिलें।",
 "Both confirm the handoff. Then rate each other.": "दोनों लेन-देन की पुष्टि करते हैं। फिर एक-दूसरे को रेटिंग देते हैं।",
 "Usually staffed or camera-covered": "आमतौर पर स्टाफ़ या कैमरे होते हैं",
+"Still available": "अभी भी उपलब्ध है",
+"Listing refreshed.": "लिस्टिंग ताज़ा की गई।",
+"Older listing": "पुरानी लिस्टिंग",
+"Listed today": "आज डाली गई",
+"Listed yesterday": "कल डाली गई",
+"Listed {0} days ago": "{0} दिन पहले डाली गई",
+"Only listings older than 30 days can be refreshed.": "सिर्फ़ 30 दिन से पुरानी लिस्टिंग ताज़ा की जा सकती है।",
+"You can refresh a listing once every 7 days.": "आप किसी लिस्टिंग को 7 दिन में एक बार ताज़ा कर सकते हैं।",
+"Only open listings can be refreshed.": "सिर्फ़ खुली लिस्टिंग ताज़ा की जा सकती है।",
 }
