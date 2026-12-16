@@ -24,6 +24,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Report dialog: optional "Add a photo of the problem" for not-as-described reports (reportDialog, lib/safety.js; reuse photo size limits). Gives admins proof.
 - Trader page: "Usually replies within a few hours / a day" from 5+ answered offers, coarse buckets (traderPage, lib/market.js). Helps pick responsive traders.
 - Spots: "Staffed or camera-covered" tag on library, police and shop spots in the SPOTS list and "How to find us" block (public/app.js). Safer default meetups.
+- Demo data: seed spread-out `created` dates for demo users (seedDemoSam in lib/db.js) so "Member since" shows on demo traders and in the video.
+- Card meta line: stop a wrapped line starting with the "·" separator in Arabic and German (non-breaking space before it, text-wrap balance; public/style.css, listingCard in public/app.js).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
