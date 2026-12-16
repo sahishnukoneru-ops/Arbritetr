@@ -10,6 +10,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Home: "Just listed" badge only for listings under 48 hours old and a small share of the visible grid (public/app.js listingCard). In the demo 24 of 26 cards carry it, so it stops saying what is new.
+- Item page: "Saved by N people" plain count from the existing saved table (lib/market.js, public/app.js itemPage). Shows a listing is wanted.
 - Chat: show preset quick messages in the reader's language, with a small "Sent in {language}" note (public/app.js chatBox, public/i18n.js). Two traders with different languages can read each other's presets.
 - Home: "Your next meetup" card for the soonest accepted trade with an agreed time (public/app.js home). A trader opening the app sees the handoff at once.
 - Safety: "My reports" status list showing Received or Closed (lib/safety.js, GET /api/reports/mine in lib/app.js, public/app.js minePage). Reporters learn the report was seen.
