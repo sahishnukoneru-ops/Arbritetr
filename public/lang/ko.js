@@ -1074,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "오래된 게시글이에요. 아직 있는지 물어보세요",
 "Couldn’t load. Check your connection and try again.": "불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
 "Meet at {0}, {1}": "만남 {0}, {1}",
-"Download again": "다시 다운로드"
+"Download again": "다시 다운로드",
+"At least this long (in)": "이 길이 이상 (in)",
+"At least this wide (in)": "이 너비 이상 (in)",
+"Min length": "최소 길이",
+"Min width": "최소 너비",
+"Already promised to someone else": "이미 다른 분과 약속했어요",
+"Not what I need": "제가 필요한 게 아니에요",
+"Too far for me": "저에게는 너무 멀어요",
+"Different size please": "다른 크기로 부탁해요",
+"A moderator will look at it soon.": "곧 운영자가 확인합니다.",
+"A moderator has looked at it. Thank you.": "운영자가 확인했습니다. 감사합니다."
 };

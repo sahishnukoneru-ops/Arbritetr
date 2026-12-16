@@ -1074,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "Tin đăng cũ, hãy hỏi xem còn không",
 "Couldn’t load. Check your connection and try again.": "Không tải được. Hãy kiểm tra kết nối và thử lại.",
 "Meet at {0}, {1}": "Gặp lúc {0}, {1}",
-"Download again": "Tải lại"
+"Download again": "Tải lại",
+"At least this long (in)": "Dài ít nhất (in)",
+"At least this wide (in)": "Rộng ít nhất (in)",
+"Min length": "Dài tối thiểu",
+"Min width": "Rộng tối thiểu",
+"Already promised to someone else": "Đã hứa với người khác",
+"Not what I need": "Không phải thứ tôi cần",
+"Too far for me": "Quá xa với tôi",
+"Different size please": "Xin đổi kích cỡ khác",
+"A moderator will look at it soon.": "Quản trị viên sẽ sớm xem xét.",
+"A moderator has looked at it. Thank you.": "Quản trị viên đã xem xét. Cảm ơn bạn."
 };

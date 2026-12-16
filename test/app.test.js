@@ -146,6 +146,22 @@ test('money talk and banned items are refused', async (t) => {
   assert.equal((await sam('/listings', { ...item, title: 'Old battery pack' })).status, 400);
 });
 
+test('decline presets: only the four listed keys are stored, shown to the proposer, never from the proposer', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  for (const reason of ['already_promised', 'not_needed', 'too_far', 'different_size']) {
+    const { data: { id } } = await sam('/trades', swap);
+    assert.equal((await riley(`/trades/${id}/decline`, { reason })).status, 200);
+    assert.equal((await sam('/trades')).data.find((x) => x.id === id).decline_reason, reason);
+  }
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await riley(`/trades/${id}/decline`, { reason: 'Too far for me' })).status, 400);
+  assert.equal((await riley(`/trades/${id}/decline`, { reason: '<b>x</b>' })).status, 400);
+  assert.equal((await sam(`/trades/${id}/withdraw`, { reason: 'too_far' })).status, 200);
+  assert.equal((await sam('/trades')).data.find((x) => x.id === id).decline_reason ?? null, null);
+});
+
 test('outsiders, blocked users and cross-site form posts are refused', async (t) => {
   const { as, client } = await start(t);
   const sam = await as('sam@demo.test');

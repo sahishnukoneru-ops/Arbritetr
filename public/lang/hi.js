@@ -1074,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "पुरानी लिस्टिंग, पूछ लें कि अभी उपलब्ध है या नहीं",
 "Couldn’t load. Check your connection and try again.": "लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
 "Meet at {0}, {1}": "मिलने का समय {0}, {1}",
-"Download again": "फिर से डाउनलोड करें"
+"Download again": "फिर से डाउनलोड करें",
+"At least this long (in)": "कम से कम इतना लंबा (in)",
+"At least this wide (in)": "कम से कम इतना चौड़ा (in)",
+"Min length": "न्यूनतम लंबाई",
+"Min width": "न्यूनतम चौड़ाई",
+"Already promised to someone else": "पहले ही किसी और से वादा किया है",
+"Not what I need": "मुझे यह नहीं चाहिए",
+"Too far for me": "मेरे लिए बहुत दूर है",
+"Different size please": "कृपया दूसरा साइज़ दें",
+"A moderator will look at it soon.": "कोई मॉडरेटर जल्द ही इसे देखेगा।",
+"A moderator has looked at it. Thank you.": "मॉडरेटर ने इसे देख लिया है। धन्यवाद।"
 };

@@ -41,7 +41,7 @@ export default {
 "I ask for": "Hinihingi ko",
 "Sign in to offer a trade.": "Mag-sign in para mag-alok ng trade.",
 "This is your listing.": "Ito ang listing mo.",
-"See your offers": "Tingnan ang mga alok mo",
+"See your offers": "Tingnan ang iyong mga alok",
 "Take listing down": "Alisin ang listing",
 "Listing removed.": "Naalis na ang listing.",
 "This item is locked in another trade right now.": "Naka-lock ang gamit na ito sa ibang trade ngayon.",
@@ -852,7 +852,6 @@ export default {
 "Asks for money": "Humihingi ng pera",
 "Common reasons": "Karaniwang dahilan",
 "Offer sent": "Naipadala ang alok",
-"See your offers": "Tingnan ang iyong mga alok",
 "Recently viewed": "Kamakailang tiningnan",
 "Skip to content": "Lumaktaw sa nilalaman",
 "Trader checklist": "Checklist ng trader",
@@ -1075,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "Lumang listing, magtanong kung available pa",
 "Couldn’t load. Check your connection and try again.": "Hindi ma-load. Tingnan ang koneksyon mo at subukan muli.",
 "Meet at {0}, {1}": "Magkita {0}, {1}",
-"Download again": "I-download muli"
+"Download again": "I-download muli",
+"At least this long (in)": "Hindi bababa sa haba na ito (in)",
+"At least this wide (in)": "Hindi bababa sa lapad na ito (in)",
+"Min length": "Pinakamababang haba",
+"Min width": "Pinakamababang lapad",
+"Already promised to someone else": "Pangako na sa iba",
+"Not what I need": "Hindi ito ang kailangan ko",
+"Too far for me": "Masyadong malayo para sa akin",
+"Different size please": "Ibang sukat po, please",
+"A moderator will look at it soon.": "Titingnan ito ng moderator sa lalong madaling panahon.",
+"A moderator has looked at it. Thank you.": "Tiningnan na ito ng moderator. Salamat."
 };

@@ -41,7 +41,7 @@ export default {
 "I ask for": "お願いする",
 "Sign in to offer a trade.": "交換を申し込むにはログインしてください。",
 "This is your listing.": "これはあなたの出品です。",
-"See your offers": "オファーを見る",
+"See your offers": "自分のオファーを見る",
 "Take listing down": "出品を取り下げる",
 "Listing removed.": "出品を取り下げました。",
 "This item is locked in another trade right now.": "このアイテムは今、別の交換で確保されています。",
@@ -852,7 +852,6 @@ export default {
 "Asks for money": "お金を要求される",
 "Common reasons": "よくある理由",
 "Offer sent": "オファーを送信済み",
-"See your offers": "自分のオファーを見る",
 "Recently viewed": "最近見た商品",
 "Skip to content": "コンテンツへスキップ",
 "Trader checklist": "トレーダーチェックリスト",
@@ -1075,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "古い出品です。まだあるか確認してください",
 "Couldn’t load. Check your connection and try again.": "読み込めませんでした。接続を確認して、もう一度お試しください。",
 "Meet at {0}, {1}": "待ち合わせ {0}、{1}",
-"Download again": "もう一度ダウンロード"
+"Download again": "もう一度ダウンロード",
+"At least this long (in)": "この長さ以上 (in)",
+"At least this wide (in)": "この幅以上 (in)",
+"Min length": "最小の長さ",
+"Min width": "最小の幅",
+"Already promised to someone else": "すでに他の人と約束しています",
+"Not what I need": "必要なものと違います",
+"Too far for me": "遠すぎます",
+"Different size please": "別のサイズをお願いします",
+"A moderator will look at it soon.": "まもなく担当者が確認します。",
+"A moderator has looked at it. Thank you.": "担当者が確認しました。ありがとうございます。"
 };

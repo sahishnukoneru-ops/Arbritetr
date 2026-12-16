@@ -837,7 +837,7 @@ export default {
 "Nothing here": "Rien ici",
 "Trades in this group show up here.": "Les échanges de ce groupe apparaissent ici.",
 "Free to take": "Gratuit à emporter",
-"Condition guide": "Guide de l'état",
+"Condition guide": "Guide de l’état",
 "New: unused, still in its original state.": "Neuf : jamais utilisé, dans son état d'origine.",
 "Good: used a little, no damage that affects use.": "Bon : peu utilisé, aucun dommage gênant l'usage.",
 "Used: clear wear or marks, still usable. Check the photos.": "Usagé : usure ou marques visibles, encore utilisable. Regardez les photos.",
@@ -852,7 +852,6 @@ export default {
 "Asks for money": "Demande de l'argent",
 "Common reasons": "Motifs courants",
 "Offer sent": "Offre envoyée",
-"Condition guide": "Guide de l’état",
 "Recently viewed": "Vus récemment",
 "Skip to content": "Aller au contenu",
 "Trader checklist": "Fiche du troqueur",
@@ -1075,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "Annonce ancienne, demande si c’est toujours disponible",
 "Couldn’t load. Check your connection and try again.": "Chargement impossible. Vérifie ta connexion et réessaie.",
 "Meet at {0}, {1}": "Rendez-vous {0}, {1}",
-"Download again": "Télécharger à nouveau"
+"Download again": "Télécharger à nouveau",
+"At least this long (in)": "Au moins aussi long (in)",
+"At least this wide (in)": "Au moins aussi large (in)",
+"Min length": "Longueur min.",
+"Min width": "Largeur min.",
+"Already promised to someone else": "Déjà promis à quelqu’un d’autre",
+"Not what I need": "Ce n’est pas ce qu’il me faut",
+"Too far for me": "Trop loin pour moi",
+"Different size please": "Une autre taille, s’il vous plaît",
+"A moderator will look at it soon.": "Un modérateur va bientôt l’examiner.",
+"A moderator has looked at it. Thank you.": "Un modérateur l’a examiné. Merci."
 };

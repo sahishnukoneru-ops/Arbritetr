@@ -1074,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "Anúncio antigo, pergunte se ainda está disponível",
 "Couldn’t load. Check your connection and try again.": "Não foi possível carregar. Verifique sua conexão e tente de novo.",
 "Meet at {0}, {1}": "Encontro {0}, {1}",
-"Download again": "Baixar de novo"
+"Download again": "Baixar de novo",
+"At least this long (in)": "Pelo menos deste comprimento (in)",
+"At least this wide (in)": "Pelo menos desta largura (in)",
+"Min length": "Comprimento mín.",
+"Min width": "Largura mín.",
+"Already promised to someone else": "Já prometido a outra pessoa",
+"Not what I need": "Não é o que preciso",
+"Too far for me": "Longe demais para mim",
+"Different size please": "Outro tamanho, por favor",
+"A moderator will look at it soon.": "Um moderador vai analisar em breve.",
+"A moderator has looked at it. Thank you.": "Um moderador analisou. Obrigado."
 };

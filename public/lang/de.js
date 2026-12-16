@@ -837,7 +837,7 @@ export default {
 "Nothing here": "Hier ist nichts",
 "Trades in this group show up here.": "Tausche dieser Gruppe erscheinen hier.",
 "Free to take": "Zum Mitnehmen gratis",
-"Condition guide": "Zustandsratgeber",
+"Condition guide": "Zustandsführer",
 "New: unused, still in its original state.": "Neu: unbenutzt, noch im Originalzustand.",
 "Good: used a little, no damage that affects use.": "Gut: wenig benutzt, keine Schäden, die die Nutzung beeinträchtigen.",
 "Used: clear wear or marks, still usable. Check the photos.": "Gebraucht: deutliche Gebrauchsspuren, noch nutzbar. Sieh dir die Fotos an.",
@@ -852,7 +852,6 @@ export default {
 "Asks for money": "Verlangt Geld",
 "Common reasons": "Häufige Gründe",
 "Offer sent": "Angebot gesendet",
-"Condition guide": "Zustandsführer",
 "Recently viewed": "Zuletzt angesehen",
 "Skip to content": "Zum Inhalt springen",
 "Trader checklist": "Tauschpartner-Check",
@@ -1075,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "Ältere Anzeige, frag nach, ob es noch verfügbar ist",
 "Couldn’t load. Check your connection and try again.": "Laden fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.",
 "Meet at {0}, {1}": "Treffen {0}, {1}",
-"Download again": "Erneut herunterladen"
+"Download again": "Erneut herunterladen",
+"At least this long (in)": "Mindestens so lang (in)",
+"At least this wide (in)": "Mindestens so breit (in)",
+"Min length": "Mindestlänge",
+"Min width": "Mindestbreite",
+"Already promised to someone else": "Schon jemand anderem versprochen",
+"Not what I need": "Nicht das, was ich brauche",
+"Too far for me": "Zu weit weg für mich",
+"Different size please": "Bitte eine andere Größe",
+"A moderator will look at it soon.": "Ein Moderator sieht es sich bald an.",
+"A moderator has looked at it. Thank you.": "Ein Moderator hat es geprüft. Danke."
 };

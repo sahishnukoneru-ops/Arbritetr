@@ -837,7 +837,7 @@ export default {
 "Nothing here": "这里没有内容",
 "Trades in this group show up here.": "此分组的交易会显示在这里。",
 "Free to take": "免费领取",
-"Condition guide": "成色指南",
+"Condition guide": "成色说明",
 "New: unused, still in its original state.": "全新：未使用，保持原样。",
 "Good: used a little, no damage that affects use.": "良好：轻微使用，没有影响使用的损坏。",
 "Used: clear wear or marks, still usable. Check the photos.": "二手：有明显磨损或痕迹，仍可使用。请查看照片。",
@@ -852,7 +852,6 @@ export default {
 "Asks for money": "要求付钱",
 "Common reasons": "常见原因",
 "Offer sent": "已发送报价",
-"Condition guide": "成色说明",
 "Recently viewed": "最近浏览",
 "Skip to content": "跳到内容",
 "Trader checklist": "交易者清单",
@@ -1075,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "较早的发布，请先问问是否还在",
 "Couldn’t load. Check your connection and try again.": "无法加载。请检查网络连接后重试。",
 "Meet at {0}, {1}": "见面时间 {0},地点 {1}",
-"Download again": "再次下载"
+"Download again": "再次下载",
+"At least this long (in)": "长度至少 (in)",
+"At least this wide (in)": "宽度至少 (in)",
+"Min length": "最小长度",
+"Min width": "最小宽度",
+"Already promised to someone else": "已答应了别人",
+"Not what I need": "不是我需要的",
+"Too far for me": "离我太远",
+"Different size please": "请换个尺寸",
+"A moderator will look at it soon.": "管理员很快会查看。",
+"A moderator has looked at it. Thank you.": "管理员已查看。谢谢。"
 };

@@ -22,7 +22,7 @@ function chooseUnits(next) {
 chooseUnits(read('units') ?? regionUnits());
 
 // Typed sizes and weights go to the server in inches and pounds.
-const SIZE_FIELDS = ['length', 'width', 'thickness'];
+const SIZE_FIELDS = ['length', 'width', 'thickness', 'min_length', 'min_width'];
 function stored(body) {
   if (!body || typeof body !== 'object') return body;
   const out = Array.isArray(body) ? [] : { ...body };
@@ -383,6 +383,7 @@ const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-la
 /* ---------- home ---------- */
 
 const SIZE_KEYS = ['length', 'width', 'thickness'];
+const FIT_KEYS = ['min_length', 'min_width'];
 
 // Industries and their items, loaded once.
 let industries = null;
@@ -556,9 +557,14 @@ async function homePage() {
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
     field(lbl('Thickness (in)'), 'thickness', { type: 'number', step: 'any', min: 0.01, value: f.thickness }),
   ];
+  // Works without a category: only listings at least this big, whatever they are made of.
+  const fitFields = [
+    field(lbl('At least this long (in)'), 'min_length', { type: 'number', step: 'any', min: 0.1, value: f.min_length }),
+    field(lbl('At least this wide (in)'), 'min_width', { type: 'number', step: 'any', min: 0.1, value: f.min_width }),
+  ];
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
-  const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox,
+  const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox, el('div', { class: 'size-fields fields wide' }, ...fitFields),
     textButton('Clear all', () => { state.filter = {}; freeOnly = false; photoOnly = false; carryOnly = false; walking = false; conds.clear(); keepConds(); syncControls(); drawIndustry(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
@@ -577,6 +583,7 @@ async function homePage() {
     clearTimeout(timer);
     if (!state.filter.material) for (const k of SIZE_KEYS) delete state.filter[k];
     for (const [i, k] of SIZE_KEYS.entries()) sizeFields[i].querySelector('input').value = state.filter[k] ?? '';
+    for (const [i, k] of FIT_KEYS.entries()) fitFields[i].querySelector('input').value = state.filter[k] ?? '';
     condition.querySelector('select').value = state.filter.condition ?? '';
     sort.querySelector('select').value = state.filter.sort ?? '';
     freeChip.setAttribute('aria-pressed', String(freeOnly));
@@ -600,6 +607,7 @@ async function homePage() {
     const names = {
       q: splitQ(x.q).include && [typed(`"${splitQ(x.q).include}"`)], industry: x.industry && [industryList.find((i) => i.id === x.industry)?.name ?? ''], item: x.item && [byItem.get(x.item)?.name ?? ''], material: x.material && [cap(x.material)], condition: x.condition && [cap(x.condition)],
       sort: x.sort && ['Fewest credits first'], length: dim('Length', x.length), width: dim('Width', x.width), thickness: dim('Thickness', x.thickness),
+      min_length: dim('Min length', x.min_length), min_width: dim('Min width', x.min_width),
     };
     const plain = (parts) => parts.map((p) => (typeof p === 'string' ? translate(p) : p.textContent)).join('');
     const active = Object.entries(names).filter(([, parts]) => parts);
@@ -608,7 +616,7 @@ async function homePage() {
       return el('button', {
         type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
         onclick: () => { state.filter.q = String(state.filter.q).split(/\s+/).filter((t) => t !== w).join(' '); syncControls(); drawChips(); load(); },
-      }, parts, el('span', { 'aria-hidden': true }, ' \u00d7'));
+      }, el('span', {}, parts), el('span', { 'aria-hidden': true }, '\u00d7'));
     });
     const clearAll = (active.length > 0 || without.length > 0 || freeOnly || photoOnly || carryOnly || walking) && el('button', {
       type: 'button', class: 'chip clear-all',
@@ -1192,7 +1200,9 @@ async function minePage() {
     el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
       grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')))),
     reports.length > 0 && el('section', {}, el('h2', {}, 'My reports'),
-      reports.map((r) => el('p', { class: 'row' }, REPORT_KIND[r.kind] ?? 'Report', ' ', el('span', { class: 'meta' }, day(r.created), ' · ', r.status)))),
+      reports.map((r) => el('div', { class: 'report-row' },
+        el('div', { class: 'report-top' }, el('span', {}, REPORT_KIND[r.kind] ?? 'Report'), el('span', { class: `status ${r.status === 'Received' ? 'pending' : 'completed'}` }, r.status)),
+        el('p', { class: 'meta' }, day(r.created), ' · ', r.status === 'Received' ? 'A moderator will look at it soon.' : 'A moderator has looked at it. Thank you.')))),
     blocked.length > 0 && el('section', {}, el('h2', {}, 'Blocked people'),
       blocked.map((b) => el('p', { class: 'row' }, typed(b.name), ' ', textButton('Unblock', () => run(() => api(`/users/${b.id}/unblock`, {}), `${noDot(b.name)} is unblocked.`))))),
     el('section', {}, el('h2', {}, 'Delete my account'),
@@ -1434,7 +1444,7 @@ async function chatBox(t) {
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }
 
-const DECLINE_REASONS = { more_credits: 'Needs more credits', different_item: 'Prefers a different item', different_spot: 'Prefers a different meeting spot' };
+const DECLINE_REASONS = { already_promised: 'Already promised to someone else', not_needed: 'Not what I need', too_far: 'Too far for me', different_size: 'Different size please', more_credits: 'Needs more credits', different_item: 'Prefers a different item', different_spot: 'Prefers a different meeting spot' };
 
 // "Undo accept (7 min left)": the label refreshes at most every 30 seconds and the button leaves when the 10 minutes end.
 // The timer stops by itself once the button is off the page (route change or redraw). The server still decides.
@@ -1503,7 +1513,7 @@ async function tradeRow(t) {
       !t.wish_id && linkButton('Counter', `#/counter/${t.id}`, 'line'), button('Decline', (e) => {
         const row = e.currentTarget.closest('.row');
         row.replaceChildren(el('p', { class: 'meta' }, 'Why are you declining?'),
-          ...Object.entries(DECLINE_REASONS).map(([code, text]) => button(text, () => act2('decline', { reason: code }), 'line')),
+          ...Object.entries(DECLINE_REASONS).slice(0, 4).map(([code, text]) => button(text, () => act2('decline', { reason: code }), 'line')),
           button('Decline without a reason', () => act('decline'), 'line'));
       }, 'line')),
     t.status === 'pending' && proposer && !mineTurn && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),

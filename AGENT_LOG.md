@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-16 (seventh run, full team)
+- Built: decline-reason presets swapped to the 4 requested (dev A, test added, not viewed); Home size-fit filter (dev B, viewed at 375px English only, Arabic/German/metric not checked); My reports status chip and hint plus exclusion-chip double-space fix (dev C, not viewed). Researcher 1: 3 new ideas from 2 searches (summaries only, 2 overlapped existing ideas). Researcher 2 (Chromium QA, en/ar/de 375px, as Sam): no console errors or overflow on Meet at summary, offers waiting, Saved by, tab bar; not checked: My reports with data, riley's views, .ics contents. Lead applied the patches and merged i18n by script. `npm test` 100/100, i18n check 1086 keys 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-16 (sixth run, full team)
 - Built: tab bar padding and wrapping industry chips (dev A, viewed in Chromium at 375px en/ar/de; could not reproduce the Arabic clip logged out, logged-in tab bar not checked); "Meet at time, spot" summary with Download again and credits chip in bdi (dev B, not viewed in a browser); "N offers waiting" count on item page (dev C, test added, not viewed; dev C found the trust line already built). Researcher 1: 5 ideas from 4 web searches (snippets only). Researcher 2 (Chromium QA at 375px en/ar/de, as Sam): no console errors or sideways scroll; nits logged (double space in exclusion chip, German My reports row wrap, Saved heading under sticky header); not checked: Arabic Saved tab highlight, Just listed badge visually, real phone. 8 ideas added. Lead applied the three patches (worktrees based on agent/next this time), merged keys.json by script. `npm test` 97/97, i18n check 1076 keys 0 problems, Node 22.23.5. Translations machine-written.
 

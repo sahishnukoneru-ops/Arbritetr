@@ -41,7 +41,7 @@ export default {
 "I ask for": "أطلب",
 "Sign in to offer a trade.": "سجّل الدخول لتقديم عرض تبادل.",
 "This is your listing.": "هذا إعلانك.",
-"See your offers": "اعرض عروضك",
+"See your offers": "اطّلع على عروضك",
 "Take listing down": "أزل الإعلان",
 "Listing removed.": "تمت إزالة الإعلان.",
 "This item is locked in another trade right now.": "هذا الغرض مقفل في تبادل آخر الآن.",
@@ -852,7 +852,6 @@ export default {
 "Asks for money": "يطلب مالاً",
 "Common reasons": "أسباب شائعة",
 "Offer sent": "تم إرسال العرض",
-"See your offers": "اطّلع على عروضك",
 "Recently viewed": "تمت مشاهدتها مؤخرًا",
 "Skip to content": "تخطَّ إلى المحتوى",
 "Trader checklist": "قائمة تحقق المتداول",
@@ -1075,5 +1074,15 @@ export default {
 "Older listing, ask if still available": "إعلان قديم، اسأل إن كان لا يزال متاحًا",
 "Couldn’t load. Check your connection and try again.": "تعذّر التحميل. تحقّق من اتصالك وحاول مجددًا.",
 "Meet at {0}, {1}": "الموعد {0}، {1}",
-"Download again": "تنزيل مرة أخرى"
+"Download again": "تنزيل مرة أخرى",
+"At least this long (in)": "بطول لا يقل عن (in)",
+"At least this wide (in)": "بعرض لا يقل عن (in)",
+"Min length": "الحد الأدنى للطول",
+"Min width": "الحد الأدنى للعرض",
+"Already promised to someone else": "وُعد بها شخص آخر بالفعل",
+"Not what I need": "ليست ما أحتاجه",
+"Too far for me": "بعيدة جدًا عني",
+"Different size please": "مقاس مختلف من فضلك",
+"A moderator will look at it soon.": "سيراجعه مشرف قريبًا.",
+"A moderator has looked at it. Thank you.": "راجعه مشرف. شكرًا لك."
 };
