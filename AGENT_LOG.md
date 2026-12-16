@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 2026-12-16
+- Shipped: Safety rules page, "Easy to carry" chip, German stepper fix, Arabic/locale list and size-row fix. `npm test` and i18n check run before push on Node 22.23.5.
+- Team: researcher 1 (ideas from general knowledge, no web search; 3 new ideas kept, 2 were duplicates); researcher 2 (headless Chromium bug check at 375px in en/ar/de: no console errors, no sideways scroll, no new bugs; 3 ideas added; not checked: Renew click, unit toggle, Arabic search, other languages); developer 1 Safety page (not viewed in a browser); developer 2 CSS and bidi fixes (German checked in Chromium; Arabic list unseen); developer 3 Easy to carry chip (checked at 375px). Lead reviewed the diffs and fixed a spacing nit.
+
 ## 2026-12-15 (run 19, full team)
 - Researcher 1: 5 ideas (1 web search covering Facebook Marketplace/Depop only; 3 from general knowledge). Researcher 2 (Chromium QA, 375px en/ar/de, signed in, no overflow or console errors): found German "Angenommen" still breaking mid-word, Arabic Latin commas and card size-row wrapping; 4 ideas plus 2 bug lines added.
 - Developer 1: multi-word search AND with whole-word synonyms (lib/market.js, new test). Developer 2: Wanted "Expired N days ago" and per-card Renew. Developer 3: translated report-from-message prefix with dir=auto quote. All worked in the shared tree on different areas, no merge needed.

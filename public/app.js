@@ -90,6 +90,13 @@ const typed = (text) => el('bdi', { 'data-user': true, dir: 'auto' }, text);
 // Isolated pieces inside a sentence: a typed name keeps its own direction, numbers and sizes always read left to right.
 const who = (text) => el('bdi', { 'data-user': true, dir: 'auto' }, text);
 const ltr = (text) => el('bdi', { dir: 'ltr' }, text);
+// Joins nodes as a list in the current language (Arabic comma, Chinese enumeration comma), falling back to commas.
+const listOf = (nodes) => {
+  try {
+    const marks = nodes.map((_, i) => `\u0000${i}\u0000`);
+    return new Intl.ListFormat(language(), { type: 'conjunction', style: 'long' }).format(marks).split(/\u0000(\d+)\u0000/).map((p, i) => (i % 2 ? nodes[Number(p)] : p));
+  } catch { return nodes.flatMap((n, i) => [i ? ', ' : '', n]); }
+};
 // Translates a phrase such as "Wants your {0}" and puts the nodes in where {0}, {1} are.
 const fill = (phrase, ...parts) => translate(phrase).split(/(\{\d\})/).map((p) => (/^\{\d\}$/.test(p) ? parts[Number(p[1])] : p));
 const lbl = (t) => (units() === 'metric' ? t.replace('(in', '(cm') : t);
@@ -342,6 +349,9 @@ function clearRecentQueries() {
   try { localStorage.removeItem(RECENT_Q_KEY); } catch { /* storage unavailable */ }
 }
 
+// 10 kg in pounds, the unit weights are stored in.
+const EASY_CARRY_LB = 22.0462;
+
 async function homePage() {
   const [stats, everything] = await Promise.all([api('/impact'), api('/listings')]);
   const open = everything.filter((l) => l.status === 'open');
@@ -350,6 +360,7 @@ async function homePage() {
   let latest = 0;
   let freeOnly = false;
   let photoOnly = false;
+  let carryOnly = false;
   let walking = false;
   // client-side condition chips: empty means any. Kept in the hash (#/?cond=new,good) so reload and Back restore them.
   const conds = new Set(new URLSearchParams(location.hash.split('?')[1] ?? '').get('cond')?.split(',').filter((c) => ['new', 'good', 'used'].includes(c)));
@@ -371,7 +382,7 @@ async function homePage() {
     try {
       const found = await api(`/listings?${query}`);
       const gone = hiddenIds();
-      const list = found.filter((l) => (!freeOnly || l.credit_price === 0) && (!photoOnly || l.photo_count > 0 || l.photo) && (conds.size === 0 || conds.has(l.condition)) && !gone.has(String(l.id)));
+      const list = found.filter((l) => (!freeOnly || l.credit_price === 0) && (!photoOnly || l.photo_count > 0 || l.photo) && (!carryOnly || (l.pounds > 0 && l.pounds <= EASY_CARRY_LB)) && (conds.size === 0 || conds.has(l.condition)) && !gone.has(String(l.id)));
       clearTimeout(slow);
       if (ticket !== latest) return;
       await show(
@@ -446,6 +457,10 @@ async function homePage() {
     type: 'button', class: 'sort-btn photo-chip', 'aria-pressed': 'false',
     onclick: () => { photoOnly = !photoOnly; syncControls(); drawChips(); load(); },
   }, 'Has photo');
+  const carryChip = el('button', {
+    type: 'button', class: 'sort-btn carry-chip', 'aria-pressed': 'false',
+    onclick: () => { carryOnly = !carryOnly; syncControls(); drawChips(); load(); },
+  }, 'Easy to carry');
   const walkChip = el('button', {
     type: 'button', class: 'sort-btn walk-chip', 'aria-pressed': 'false',
     onclick: () => { walking = !walking; syncControls(); drawChips(); load(); },
@@ -454,7 +469,7 @@ async function homePage() {
     type: 'button', class: 'sort-btn cond-chip', 'data-cond': value, 'aria-pressed': 'false',
     onclick: () => { conds.has(value) ? conds.delete(value) : conds.add(value); keepConds(); syncControls(); load(false); },
   }, text));
-  quickSort.append(freeChip, photoChip, ...condChips, ...(state.where ? [walkChip] : []));
+  quickSort.append(freeChip, photoChip, carryChip, ...condChips, ...(state.where ? [walkChip] : []));
   const sizeFields = [
     field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
@@ -463,7 +478,7 @@ async function homePage() {
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
   const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox,
-    textButton('Clear all', () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; conds.clear(); keepConds(); syncControls(); drawIndustry(); load(); }));
+    textButton('Clear all', () => { state.filter = {}; freeOnly = false; photoOnly = false; carryOnly = false; walking = false; conds.clear(); keepConds(); syncControls(); drawIndustry(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
     clearTimeout(timer);
@@ -484,6 +499,7 @@ async function homePage() {
     sort.querySelector('select').value = state.filter.sort ?? '';
     freeChip.setAttribute('aria-pressed', String(freeOnly));
     photoChip.setAttribute('aria-pressed', String(photoOnly));
+    carryChip.setAttribute('aria-pressed', String(carryOnly));
     walkChip.setAttribute('aria-pressed', String(walking));
     for (const b of condChips) b.setAttribute('aria-pressed', String(conds.has(b.dataset.cond)));
     for (const b of quickSort.children) if (b.dataset.sort !== undefined) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
@@ -503,9 +519,9 @@ async function homePage() {
     };
     const plain = (parts) => parts.map((p) => (typeof p === 'string' ? translate(p) : p.textContent)).join('');
     const active = Object.entries(names).filter(([, parts]) => parts);
-    const clearAll = (active.length > 0 || freeOnly || photoOnly || walking) && el('button', {
+    const clearAll = (active.length > 0 || freeOnly || photoOnly || carryOnly || walking) && el('button', {
       type: 'button', class: 'chip clear-all',
-      onclick: () => { state.filter = {}; freeOnly = false; photoOnly = false; walking = false; conds.clear(); syncControls(); drawIndustry(); load(); },
+      onclick: () => { state.filter = {}; freeOnly = false; photoOnly = false; carryOnly = false; walking = false; conds.clear(); syncControls(); drawIndustry(); load(); },
     }, 'Clear all filters');
     chips.replaceChildren(...active.map(([key, parts]) => el('button', {
       type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
@@ -839,7 +855,7 @@ async function itemPage(id) {
             el('li', {}, 'New: unused, still in its original state.'),
             el('li', {}, 'Good: used a little, no damage that affects use.'),
             el('li', {}, 'Used: clear wear or marks, still usable. Check the photos.'))),
-        el('p', { class: 'safety-tip' }, 'Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.'),
+        el('p', { class: 'safety-tip' }, 'Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.', ' ', el('a', { href: '#/safety' }, 'Read the safety rules')),
         el('p', { 'data-user': true, dir: 'auto' }, item.description),
         !mine && all.length === 1 && el('p', { class: 'meta photo-hint' }, 'Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.'),
         el('div', { class: 'row' }, textButton('Share link', shareListing), state.me && !mine && saveBtn),
@@ -1863,7 +1879,7 @@ async function traderPage(id) {
     active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
     recent && el('p', { class: 'trader' }, recentSwapsText(recent)),
     followThrough && el('p', { class: 'trader' }, fill('{0} of {1} handoffs completed', ltr(followThrough.done), ltr(followThrough.total))),
-    tradedSoFar && el('p', { class: 'trader' }, fill('Traded so far: {0}', tradedSoFar.flatMap((t, i) => [i ? ', ' : '', el('span', {}, cap(t.material)), ' ', ltr(t.count)]))),
+    tradedSoFar && el('p', { class: 'trader' }, fill('Traded so far: {0}', listOf(tradedSoFar.map((t) => el('span', {}, cap(t.material), ' ', ltr(t.count)))))),
     meetsAt?.length > 0 && el('p', { class: 'trader' }, fill('Usually meets at: {0}', meetsAt.map((k) => translate(state.spots[k] ?? '')).filter(Boolean).join(', '))),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
@@ -1876,8 +1892,10 @@ async function creditsPage() {
 }
 
 const legalRoute = (which) => () => legalPage(which);
+const safetyPage = () => [heading('Safety rules', 'These rules apply to every trade on SwapYard.'),
+  el('ul', { class: 'legal-part' }, ['Meet in a public spot. Use the public meeting spots suggested in the app.', 'Never send or ask for money. Money offers are not allowed.', 'A trade only happens when both sides accept and confirm.', 'Members must be 16 or older.', 'Report a listing or message, or block a member, if something feels wrong. Reported or unsafe accounts can be suspended by an admin.'].map((t) => el('li', {}, t)))];
 
-const PAGES = { credits: creditsPage, privacy: legalRoute('privacy'), terms: legalRoute('terms'),  '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, trader: traderPage, wallet: walletPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
+const PAGES = { safety: safetyPage, credits: creditsPage, privacy: legalRoute('privacy'), terms: legalRoute('terms'),  '': homePage, item: itemPage, sell: sellPage, mine: minePage, wanted: wantedPage, offer: offerPage, counter: counterPage, trades: tradesPage, trader: traderPage, wallet: walletPage, project: projectPage, teachers: teachersPage, impact: impactPage, admin: adminPage, signin: signInPage };
 
 function searchBar() {
   return form('search', (d) => {
@@ -1928,7 +1946,7 @@ function drawShell(route) {
   {
     $('foot').replaceChildren(el('p', {}, 'Trades and credits. 1 credit is worth 50 US cents when you buy and when you cash out.'),
       el('p', {}, el('label', {}, 'Units ', el('select', { class: 'lang-picker', onchange: (e) => { chooseUnits(e.target.value); render(); } },
-        [['imperial', 'Imperial (mi, in, lb)'], ['metric', 'Metric (km, cm, kg)']].map(([v, t]) => el('option', { value: v, selected: v === units() }, t))))), el('p', {}, el('a', { href: '#/privacy' }, 'Privacy (draft)'), ' · ', el('a', { href: '#/terms' }, 'Terms (draft)'), ' · ', el('a', { href: '#/credits' }, 'Photo credits')), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
+        [['imperial', 'Imperial (mi, in, lb)'], ['metric', 'Metric (km, cm, kg)']].map(([v, t]) => el('option', { value: v, selected: v === units() }, t))))), el('p', {}, el('a', { href: '#/privacy' }, 'Privacy (draft)'), ' · ', el('a', { href: '#/terms' }, 'Terms (draft)'), ' · ', el('a', { href: '#/safety' }, 'Safety rules'), ' · ', el('a', { href: '#/credits' }, 'Photo credits')), el('div', { class: 'foot-big', 'aria-hidden': true }, 'SwapYard'));
   }
 }
 
