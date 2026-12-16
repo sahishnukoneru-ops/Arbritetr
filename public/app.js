@@ -1,5 +1,6 @@
 import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, swapIcon, coinIcon, signpost, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
+import { buildIcs } from './ics.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 
 const state = { where: null, radius: String(Math.round(50 * 1.609344 * 10) / 10), me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
@@ -764,6 +765,15 @@ async function chatBox(t) {
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
       ? list.map((m) => el('p', { class: m.sender_id === state.me.id ? 'mine' : 'theirs', 'data-user': true }, m.body))
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
+    t.status === 'accepted' && form('calendar-add row', (d) => {
+      const text = buildIcs({ id: t.id, local: d.when, summary: translate('SwapYard meetup'), location: translate(state.spots[t.spot] ?? ''),
+        description: translate('Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.') });
+      if (!text) return;
+      const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+      const a = el('a', { href: url, download: `swapyard-trade-${t.id}.ics` });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }, el('input', { type: 'datetime-local', name: 'when', required: true, 'aria-label': 'Meeting time' }), submit('Add to calendar', 'line')),
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)),
       el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' }), submit('Send')));
 }
