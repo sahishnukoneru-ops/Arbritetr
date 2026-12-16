@@ -1038,4 +1038,5 @@ export default {
 "No longer available": "더 이상 이용할 수 없음",
 "This listing has closed": "이 게시물은 마감되었습니다",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "교환되었거나 삭제되었습니다. 비슷한 게시물을 보거나 필요한 것을 요청해 보세요.",
+"Listed over a month ago": "등록한 지 한 달 넘음",
 };

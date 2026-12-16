@@ -586,3 +586,10 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .show-photo:focus-visible { outline: 3px solid var(--indigo); outline-offset: -3px; }
 .saver-toggle { display: flex; align-items: center; gap: var(--s-8); min-height: 44px; font-size: var(--t-13); cursor: pointer; }
 .saver-toggle input { width: 20px; height: 20px; }
+
+/* tab bar edge fade: shown on the side that still has hidden tabs (physical sides, so RTL works) */
+@media (max-width: 800px) {
+  .site-head nav.clip-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .site-head nav.clip-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
+  .site-head nav.clip-l.clip-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+}

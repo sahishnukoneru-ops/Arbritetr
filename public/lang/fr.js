@@ -1039,4 +1039,5 @@ export default {
 "No longer available": "Plus disponible",
 "This listing has closed": "Cette annonce est fermée",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "Elle a été échangée ou retirée. Voici des annonces similaires, ou demandez ce qu'il vous faut.",
+"Listed over a month ago": "Publié il y a plus d'un mois",
 };

@@ -1039,4 +1039,5 @@ export default {
 "No longer available": "لم يعد متاحًا",
 "This listing has closed": "تم إغلاق هذا الإعلان",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "تمت مبادلته أو إزالته. إليك إعلانات مشابهة، أو اطلب ما تحتاجه.",
+"Listed over a month ago": "نُشر منذ أكثر من شهر",
 };

@@ -1038,4 +1038,5 @@ export default {
 "No longer available": "अब उपलब्ध नहीं",
 "This listing has closed": "यह लिस्टिंग बंद हो गई है",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "इसे बदला गया या हटा दिया गया। ये मिलती-जुलती खुली लिस्टिंग हैं, या अपनी ज़रूरत बताएँ।",
+"Listed over a month ago": "एक महीने से पहले सूचीबद्ध",
 };

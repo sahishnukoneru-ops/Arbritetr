@@ -1038,4 +1038,5 @@ export default {
 "No longer available": "Không còn nữa",
 "This listing has closed": "Tin đăng này đã đóng",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "Món này đã được trao đổi hoặc gỡ xuống. Đây là các tin tương tự, hoặc hãy đăng thứ bạn cần.",
+"Listed over a month ago": "Đăng cách đây hơn một tháng",
 };

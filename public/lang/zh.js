@@ -1039,4 +1039,5 @@ export default {
 "No longer available": "已不可用",
 "This listing has closed": "此物品已下架",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "它已被交换或下架。这里有类似的开放物品，也可以发布你的需求。",
+"Listed over a month ago": "发布已超过一个月",
 };

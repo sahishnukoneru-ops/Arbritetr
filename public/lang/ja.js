@@ -1039,4 +1039,5 @@ export default {
 "No longer available": "掲載は終了しました",
 "This listing has closed": "この出品は終了しました",
 "It was traded or taken down. Here are similar open ones, or ask for what you need.": "交換済みか削除されました。似た出品を見るか、必要なものを募集しましょう。",
+"Listed over a month ago": "掲載から1か月以上",
 };

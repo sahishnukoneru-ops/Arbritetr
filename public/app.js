@@ -204,9 +204,25 @@ function agoLine(l, opts = {}) {
   const [unit, size] = steps.find(([, n]) => Math.abs(secs) >= n) ?? ['second', 1];
   try {
     const text = new Intl.RelativeTimeFormat(language(), { numeric: 'auto' }).format(Math.min(0, Math.round(secs / size)), unit);
+    if (opts.hint && Date.now() - t > 30 * 864e5) return el('p', { class: 'meta ago ago-old' }, 'Listed over a month ago');
     if (opts.listed) return el('p', { class: `meta ago${Date.now() - t > 30 * 864e5 ? ' stale' : ''}` }, fill('Listed {0}', text));
     return el('p', { class: 'meta ago' }, text);
   } catch { return null; }
+}
+
+// Tab bar edge fade: marks which side still has hidden tabs. Physical sides, so it works in RTL (scrollLeft is negative there).
+function navHint(nav) {
+  if (!nav) return;
+  const update = () => {
+    const max = nav.scrollWidth - nav.clientWidth;
+    const x = Math.abs(nav.scrollLeft);
+    const rtl = getComputedStyle(nav).direction === 'rtl';
+    const atStart = x < 2, atEnd = x > max - 2;
+    nav.classList.toggle('clip-l', max > 2 && (rtl ? !atEnd : !atStart));
+    nav.classList.toggle('clip-r', max > 2 && (rtl ? !atStart : !atEnd));
+  };
+  if (!nav.dataset.hint) { nav.dataset.hint = '1'; nav.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); }
+  requestAnimationFrame(update);
 }
 
 const savedCache = { uid: null, ids: null };
@@ -301,7 +317,7 @@ function listingCard(l, opts) {
         el('h3', {}, typed(l.title)),
         el('p', { class: 'meta size-line' }, ltr(size(l)), ' · ', cap(l.condition)),
         el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
-        agoLine(l),
+        agoLine(l, { hint: true }),
       el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
     state.me && !mine && l.status !== 'removed' ? heartButton(l) : null);
   if (held) {
@@ -1984,6 +2000,7 @@ function drawShell(route) {
   paintSavedCount();
   // on phones the tab bar scrolls sideways: keep the current tab in view
   $('head').querySelector('nav a[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  navHint($('head').querySelector('nav'));
   {
     $('foot').replaceChildren(el('p', {}, 'Trades and credits. 1 credit is worth 50 US cents when you buy and when you cash out.'),
       el('p', {}, el('label', {}, 'Units ', el('select', { class: 'lang-picker', onchange: (e) => { chooseUnits(e.target.value); render(); } },
