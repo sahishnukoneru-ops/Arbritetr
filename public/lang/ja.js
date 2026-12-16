@@ -1167,4 +1167,5 @@ export default {
 "Send or accept an offer. Both sides must agree.": "オファーを送るか承諾します。双方の合意が必要です。",
 "Meet at a public spot in daylight.": "昼間に公共の場所で会いましょう。",
 "Both confirm the handoff. Then rate each other.": "双方が受け渡しを確認します。その後、お互いを評価します。",
+"Usually staffed or camera-covered": "通常は職員がいるか、カメラが設置されています",
 }

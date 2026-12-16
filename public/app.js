@@ -97,10 +97,16 @@ const materialOptions = () => state.materials.map((m) => [m, cap(m)]);
 const spotOptions = () => Object.entries(state.spots);
 // "Meet at" with one-tap shortcuts for the busiest public spots. Only listed spots exist, so nothing private can be picked.
 const SUGGESTED_SPOTS = ['library', 'school', 'police'];
+// Kinds of public spot that usually have staff or cameras. Worded as typical, never a promise about one place.
+const WATCHED_SPOTS = ['library', 'police', 'store'];
 function spotPicker(value) {
   const pick = select('Meet at', 'spot', spotOptions(), value);
   const menu = pick.querySelector('select');
-  return [pick, el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Suggested meeting spots:'),
+  const note = el('p', { class: 'meta' });
+  const showNote = () => { note.textContent = WATCHED_SPOTS.includes(menu.value) ? translate('Usually staffed or camera-covered') : ''; };
+  menu.addEventListener('change', showNote);
+  showNote();
+  return [pick, note, el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Suggested meeting spots:'),
     SUGGESTED_SPOTS.filter((k) => state.spots[k]).map((k) => button(state.spots[k], () => { menu.value = k; menu.dispatchEvent(new Event('change', { bubbles: true })); }, 'line')))];
 }
 const heading = (text, lede) => el('div', { class: 'page-head' }, el('h1', { 'data-rise': true }, text), lede && el('p', { class: 'lede', 'data-fade': true }, lede));
@@ -352,8 +358,8 @@ function listingCard(l, opts) {
       picture,
       el('div', { class: 'card-body' },
         el('h3', {}, typed(l.title)),
-        el('p', { class: 'meta size-line' }, ltr(size(l).split(' × ').map((d, i) => [i ? ' × ' : '', el('span', { class: 'dim' }, d)])), ' · ', cap(l.condition)),
-        el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
+        el('p', { class: 'meta size-line' }, ltr(size(l).split(' × ').map((d, i) => [i ? ' × ' : '', el('span', { class: 'dim' }, d)])), '\u00a0· ', cap(l.condition)),
+        el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && ['\u00a0· ', ltr(distanceText(l.distance_km))])),
         agoLine(l, { hint: true }),
       closed ? el('p', { class: 'wants meta' }, 'No longer available') : l.status === 'locked' ? el('p', { class: 'wants meta' }, 'In a trade') : el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants)),
       mine && l.savedBy >= 1 && !closed && el('p', { class: 'meta' }, fill(l.savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(l.savedBy)))),
@@ -1557,6 +1563,7 @@ async function tradeRow(t) {
   return el('article', { class: 'trade', 'data-card': true, 'data-id': `trade-${t.id}` },
     el('header', {}, el('h3', {}, `Trade with ${them}`), el('span', { class: `status ${t.status}` }, label)),
     steps,
+    t.proposerFollowThrough && el('p', { class: 'meta', 'data-follow-through': true }, fill('{0} of {1} handoffs completed', ltr(t.proposerFollowThrough.done), ltr(t.proposerFollowThrough.total))),
     nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
     confirmNote(t, confirmed, them),
     el('div', { class: 'swap' },
@@ -1650,6 +1657,7 @@ function findUsCard(t, copy) {
   return el('section', { class: 'find-us', 'aria-label': translate('How to find us') },
     el('h4', {}, 'How to find us'),
     el('p', {}, name),
+    WATCHED_SPOTS.includes(t.spot) && el('p', { class: 'meta' }, 'Usually staffed or camera-covered'),
     el('p', { class: 'meta' }, 'Agree the exact place in the chat. Never share a home address.'),
     el('div', { class: 'row' }, el('a', { class: 'btn btn-line', href: `https://www.openstreetmap.org/search?query=${encodeURIComponent(name)}`, target: '_blank', rel: 'noopener noreferrer' }, translate('Find one on the map')), copy));
 }

@@ -1167,4 +1167,5 @@ export default {
 "Send or accept an offer. Both sides must agree.": "Отправьте или примите предложение. Обе стороны должны согласиться.",
 "Meet at a public spot in daylight.": "Встречайтесь в общественном месте в светлое время суток.",
 "Both confirm the handoff. Then rate each other.": "Обе стороны подтверждают передачу. Потом оцените друг друга.",
+"Usually staffed or camera-covered": "Обычно есть персонал или камеры",
 }

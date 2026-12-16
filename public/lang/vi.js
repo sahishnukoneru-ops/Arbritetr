@@ -1167,4 +1167,5 @@ export default {
 "Send or accept an offer. Both sides must agree.": "Gửi hoặc chấp nhận đề nghị. Cả hai bên phải đồng ý.",
 "Meet at a public spot in daylight.": "Gặp nhau ở nơi công cộng vào ban ngày.",
 "Both confirm the handoff. Then rate each other.": "Cả hai xác nhận đã trao tay. Sau đó đánh giá nhau.",
+"Usually staffed or camera-covered": "Thường có nhân viên hoặc camera",
 }

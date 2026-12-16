@@ -1167,4 +1167,5 @@ export default {
 "Send or accept an offer. Both sides must agree.": "ऑफ़र भेजें या स्वीकार करें। दोनों पक्षों का सहमत होना ज़रूरी है।",
 "Meet at a public spot in daylight.": "दिन में किसी सार्वजनिक जगह पर मिलें।",
 "Both confirm the handoff. Then rate each other.": "दोनों लेन-देन की पुष्टि करते हैं। फिर एक-दूसरे को रेटिंग देते हैं।",
+"Usually staffed or camera-covered": "आमतौर पर स्टाफ़ या कैमरे होते हैं",
 }

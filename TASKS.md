@@ -18,14 +18,16 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Offer page: optional "When can you pick up?" chips (Today / This week / Weekend) sent with the offer and shown on the trade card (public/app.js, lib/trades.js). Helps the owner pick between offers.
 - Item page: owner "Pickup notes" with fixed ticks (stairs, bring a helper, vehicle, gloves) (sell page, itemPage, new column). Heavy materials fail on logistics.
 - Trades page: "Still keen?" one-tap nudge after 24h of no reply on a pending offer, fixed message, once per trade (tradesPage, lib/trades.js).
-- Offer card: show proposer's "Completed X of Y handoffs" only from 3 trades, reusing followThrough (tradesPage).
 - Chat: pinned "Agreed so far" strip (spot, time, who brings what) at the top of accepted chats (chatBox).
 - Report dialog: "Never pay or send a code outside the app" reminder with link to #/safety (reportDialog).
 - Report dialog: optional "Add a photo of the problem" for not-as-described reports (reportDialog, lib/safety.js; reuse photo size limits). Gives admins proof.
 - Trader page: "Usually replies within a few hours / a day" from 5+ answered offers, coarse buckets (traderPage, lib/market.js). Helps pick responsive traders.
-- Spots: "Staffed or camera-covered" tag on library, police and shop spots in the SPOTS list and "How to find us" block (public/app.js). Safer default meetups.
-- Demo data: seed spread-out `created` dates for demo users (seedDemoSam in lib/db.js) so "Member since" shows on demo traders and in the video.
-- Card meta line: stop a wrapped line starting with the "·" separator in Arabic and German (non-breaking space before it, text-wrap balance; public/style.css, listingCard in public/app.js).
+
+- Offer card: "Seen by owner" chip on a pending offer once the owner opened trades; seen or not only, no times (lib/trades.js, public/app.js tradesPage). Stops duplicate offers and chasing.
+- Offer page: optional "What I'll use it for" chips (Home repair, School project, Garden, Art or craft), fixed list checked server side (public/app.js, lib/trades.js). Owners pick between offers without free text.
+- My listings: owner "Still available" one-tap refresh on listings older than 30 days, once per 7 days (lib/market.js, minePage). Keeps stale listings honest.
+- Home: "Save this search" chip in localStorage (max 5, try/catch) with "N new since you looked" from `created` (public/app.js home). No tracking.
+- Rating step: optional fixed tags (As described, On time, Easy to deal with, Item differed) shown on trader page from 3 ratings (lib/trades.js, traderPage).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -38,6 +40,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 14: offer cards you received show "X of Y handoffs completed" for the proposer from 3 closed trades (counts only, test added; not viewed in a browser). Spot tag "Usually staffed or camera-covered" on library, police and store spots in the Meet at picker and How to find us (1 phrase x 12 languages, machine-translated; not viewed). Card meta separators use a non-breaking space so a wrapped line does not start with the dot (not viewed in Arabic/German; the meta lines are nowrap, so this mostly affects the sign-in hint). Fresh demo databases now give demo users spread-out sign-up dates so "Member since" shows (existing demo databases keep old dates; test added).
 - Run 13: Report dialog shows "Never pay or send codes up front" with a link to #/safety (reused existing phrases, no new text; not viewed in a browser). Empty trades page shows a dismissible "How a swap works" strip (dev A viewed it at 375px English, dismissal persists; 4 phrases x 12 languages, machine-translated). Per-card "Next step" line and saved-item changed tag were already built (developer duplicates discarded).
 - Dec 16 (run 5): Browse empty state offers "Show listings from anywhere" when a distance filter hides everything; trader page shows "Member since Month Year" from the recorded sign-up time (test added). Tab-bar edge fade was already built, so that idea was dropped. Not viewed in a browser; machine translations unreviewed.
 - Already built before Dec 16 (found by developers, moved out of Ideas): sell page "Looks good?" checklist, "More from this trader" row, accessibility pass (focus rings, reduced motion, labels). Dec 16 fixes: spacing class for "More from this trader" now matches (`.more-from-trader`), focus ring on the toast Undo button. Not viewed in a browser.

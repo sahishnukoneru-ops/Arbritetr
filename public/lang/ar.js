@@ -1167,4 +1167,5 @@ export default {
 "Send or accept an offer. Both sides must agree.": "أرسل عرضًا أو اقبله. يجب أن يوافق الطرفان.",
 "Meet at a public spot in daylight.": "التقيا في مكان عام وخلال النهار.",
 "Both confirm the handoff. Then rate each other.": "يؤكد الطرفان التسليم. ثم يقيّم كل منكما الآخر.",
+"Usually staffed or camera-covered": "غالبًا فيه موظفون أو كاميرات",
 }

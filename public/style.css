@@ -212,6 +212,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .listing h3 { font-size: var(--t-15); }
 .listing > a h3, .listing > a .meta { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .card-body .meta { margin: 0; }
+.card-body .meta.sign-hint { text-wrap: balance; }
 .listing > a .meta.sign-hint { white-space: normal; overflow: visible; text-overflow: clip; }
 .listing > a .size-line { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
 .listing > a .size-line bdi { display: inline-block; max-width: 100%; overflow-wrap: normal; }

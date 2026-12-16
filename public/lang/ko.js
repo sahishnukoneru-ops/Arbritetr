@@ -1167,4 +1167,5 @@ export default {
 "Send or accept an offer. Both sides must agree.": "제안을 보내거나 수락하세요. 양쪽 모두 동의해야 해요.",
 "Meet at a public spot in daylight.": "낮에 공공장소에서 만나세요.",
 "Both confirm the handoff. Then rate each other.": "양쪽 모두 전달을 확인해요. 그다음 서로 평가해요.",
+"Usually staffed or camera-covered": "보통 직원이 있거나 카메라가 설치되어 있습니다",
 }

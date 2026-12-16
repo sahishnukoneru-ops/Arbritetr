@@ -1167,4 +1167,5 @@ export default {
 "Send or accept an offer. Both sides must agree.": "发送或接受报价。双方都必须同意。",
 "Meet at a public spot in daylight.": "白天在公共场所见面。",
 "Both confirm the handoff. Then rate each other.": "双方都确认交接完成，然后互相评分。",
+"Usually staffed or camera-covered": "通常有工作人员或监控摄像头",
 }

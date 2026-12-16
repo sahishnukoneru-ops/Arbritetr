@@ -1167,4 +1167,5 @@ export default {
 "Send or accept an offer. Both sides must agree.": "Magpadala o tumanggap ng alok. Kailangang pumayag ang dalawang panig.",
 "Meet at a public spot in daylight.": "Magkita sa pampublikong lugar tuwing araw.",
 "Both confirm the handoff. Then rate each other.": "Kinukumpirma ng dalawa ang abutan. Pagkatapos, mag-rate sa isa't isa.",
+"Usually staffed or camera-covered": "Karaniwang may tauhan o kamera",
 }

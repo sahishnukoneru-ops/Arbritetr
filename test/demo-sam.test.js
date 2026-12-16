@@ -35,3 +35,12 @@ test('demo seed for sam is not part of public sample data', () => {
   assert.equal(db.prepare("SELECT COUNT(*) n FROM trades WHERE status = 'accepted'").get().n, 0);
   assert.equal(db.prepare("SELECT COUNT(*) n FROM credit_lots").get().n, 0);
 });
+
+test('demo seed spreads out sign-up dates so Member since differs between demo traders', () => {
+  const db = openDb();
+  seedSamples(db);
+  seedDemoSam(db);
+  const created = db.prepare("SELECT created FROM users WHERE email LIKE '%@demo.test'").all().map((u) => u.created);
+  assert.equal(new Set(created).size, created.length);
+  assert.ok(Math.max(...created) - Math.min(...created) > 300 * 86_400_000);
+});
