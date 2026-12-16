@@ -10,6 +10,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Own listings: "Mark as taken / traded elsewhere" one-tap close with 3 preset reasons; listing leaves Home and open offers get an in-app decline note (lib/market.js, public/app.js minePage). Stops messages about gone items.
+- Item page: "New here, no trades yet" / "N completed trades" line from existing counts, computed server side (lib/market.js, public/app.js itemPage). Tells a trader how far to trust a first offer.
+- Offer page: "You can still withdraw for N hours" line from pending-state data (public/app.js offerPage, tradesPage). Both sides still accept and confirm.
+- Home search: "-word" exclude terms with a removable chip, same start-of-word rule as searchGroups (lib/market.js, public/app.js home). Cuts noise quickly.
+- Tab bar: give "Saved" its own highlighted state instead of "My listings" (public/app.js nav, style.css). Shows the right place.
 - Home: "Near me" strip of the 3 nearest open listings above the fold when location is on, from existing distance data (public/app.js home). Gets a trader to pickups they can reach.
 - Sell and card: optional "Collect by" date shown as a chip with an "Ends soon" state; listing leaves Home after the date (public/app.js sellPage and listingCard, lib/market.js). Stops stale offers.
 - Item page: "Is it still here?" one-tap preset question to the owner (public/app.js itemPage). Cheap first contact.
@@ -243,6 +248,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Saved closed cards say "No longer available" instead of the "Open for offers" strip; header Saved link now scrolls to Saved items when already on My listings (public/app.js, no new text). `npm test` 89/89, i18n check passes. Not viewed in a browser after the change; found by the QA researcher in headless Chromium (ar, de, 375px).
 - Saved items: closed (traded or taken down) listings stay in the saver's Saved list with a "Taken down or traded" flag and can be unsaved (lib/market.js, public/app.js listingCard, test added). Not viewed in a browser.
 - Sell page checklist now shows a "done / not yet" word per row and an "n of 4 ready" count (not colour only). Seen at 375px in headless Chromium in English; Arabic, German and adding a photo not checked.
 - Accessibility (partial): focus rings for hearts, dismiss and viewer buttons on photos, summary, chips and thumbnails; reduced motion switched on mid-session finishes running animations (public/style.css, motion.js). Code-read only, not rendered.

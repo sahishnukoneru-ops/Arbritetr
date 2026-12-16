@@ -3,6 +3,10 @@
 Newest first.
 
 ## 2026-12-16
+- Fixed two bugs found by researcher 2 (closed saved card strip, Saved link on My listings). `npm test` 89/89 and i18n check pass on Node 22.23.5. Not viewed in a browser after the change.
+- Team: researcher 1 (no web search used, 4 ideas added), researcher 2 (headless Chromium QA in ar and de at 375px; found the 2 bugs, 2 more notes), developers A, B, C built an item-page question box, recent-search chips and arrival presets, but their worktrees were based on `main`, not `agent/next`, and agent/next already had Still available?, recent searches and On my way / I have arrived. All three were discarded as duplicates (nothing merged). Lead fixed the two bugs. Next run: base developer worktrees on agent/next.
+
+## 2026-12-16
 - Full team run. Built: saved items keep closed listings with a "Taken down or traded" flag (dev 2b); sell checklist state words and count (dev 1); accessibility focus rings and reduced-motion finish (dev 3b). Dev 3 (More from this trader) and dev 2 (meeting spot chips) found those features already built and changed nothing; they were replaced by the saved-items and accessibility developers. Researcher 1 gave 4 ideas from one web search (not opened pages); researcher 2 checked home, item, wanted, mine and trader pages at 375px in en, ar, de: no sideways scroll or console errors, but the Just listed badge, sort buttons, photo viewer and share link were not seen working, and a possible overlap of the sticky offer bar in the Arabic item screenshot is unconfirmed. 5 ideas added to TASKS.md. `npm test` 89/89, i18n check 12 languages 0 problems, Node 22.23.5. Not checked: real phone, RTL for new UI, new translations are machine-written.
 
 ## 2026-12-16 (third run, full team)

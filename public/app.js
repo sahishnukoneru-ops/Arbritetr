@@ -319,7 +319,7 @@ function listingCard(l, opts) {
         el('p', { class: 'meta size-line' }, ltr(size(l)), ' · ', cap(l.condition)),
         el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && [' · ', ltr(distanceText(l.distance_km))])),
         agoLine(l, { hint: true }),
-      el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
+      closed ? el('p', { class: 'wants meta' }, 'No longer available') : el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants))),
     state.me && !mine ? heartButton(l) : null);
   if (closed) card.classList.add('closed');
   if (held) {
@@ -2019,7 +2019,7 @@ function drawShell(route) {
   $('head').replaceChildren(
     el('a', { href: '#/', class: 'wordmark' }, el('span', { class: 'logo', 'aria-hidden': true }, signpost()), 'SwapYard'),
     searchBar(),
-    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'), me && el('a', { href: '#/mine', class: 'saved-link', onclick: () => { state.toSaved = true; } }, `${translate('Saved')} (0)`),
+    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'), me && el('a', { href: '#/mine', class: 'saved-link', onclick: () => { if (location.hash === '#/mine' && document.getElementById('saved-items')) document.getElementById('saved-items').scrollIntoView({ block: 'start' }); else state.toSaved = true; } }, `${translate('Saved')} (0)`),
       link('impact', 'Impact'), me?.role === 'admin' && link('admin', 'Admin')),
     el('div', { class: 'row account' },
       el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },
