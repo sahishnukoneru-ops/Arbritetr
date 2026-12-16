@@ -663,3 +663,7 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .close-row strong { flex: 1 1 100%; overflow-wrap: anywhere; }
 .close-row select { flex: 1 1 100%; min-width: 0; }
 .badge-help { margin: 0 0 var(--s-16, 16px); padding-inline-start: 1.2em; display: grid; gap: 8px; }
+
+/* Trade-card actions: long labels wrap inside the card; no-show actions sit apart from the normal ones. */
+.trade-noshow { margin-top: var(--s-12); padding-top: var(--s-12); border-top: 1px dashed var(--line); }
+.trade-noshow .btn { max-width: 100%; height: auto; padding-top: var(--s-8); padding-bottom: var(--s-8); white-space: normal; text-align: center; overflow-wrap: anywhere; }

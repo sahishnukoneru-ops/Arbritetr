@@ -1602,6 +1602,8 @@ async function tradeRow(t) {
           : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main'),
         t.turn_id === state.me.id && !t.proposer_received && !t.recipient_received && undoAcceptButton(t, () => act('undo', 'Back to pending. Items unlocked.')),
         !t.proposer_received && !t.recipient_received && button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line'),
+      ),
+      !t.proposer_received && !t.recipient_received && el('div', { class: 'row trade-noshow' },
         t.ownerNoShowAt && Date.now() >= t.ownerNoShowAt && !t.proposer_received && !t.recipient_received && button('They did not show - make it available again', () => {
           if (confirm(translate('Cancel this trade and make your item available again? The other person is told.'))) act('owner-no-show', 'Trade cancelled. Your item is available again.');
         }, 'line'),
