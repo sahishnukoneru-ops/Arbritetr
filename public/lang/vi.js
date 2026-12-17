@@ -1235,5 +1235,9 @@ export default {
 "Email verified": "Email đã xác minh",
 "School email verified": "Email trường đã xác minh",
 "Under {0} credits": "Dưới {0} tín dụng",
-"Accepting locks both items. Nothing changes hands until you both confirm.": "Chấp nhận sẽ khóa cả hai món đồ. Chưa có gì được trao tay cho đến khi cả hai cùng xác nhận."
+"Accepting locks both items. Nothing changes hands until you both confirm.": "Chấp nhận sẽ khóa cả hai món đồ. Chưa có gì được trao tay cho đến khi cả hai cùng xác nhận.",
+"Item differs from listing": "Món đồ khác với tin đăng",
+"Not what the listing showed? Do not confirm. Tell us what is different.": "Không giống tin đăng? Đừng xác nhận. Hãy cho chúng tôi biết điểm khác.",
+"Posted today": "Đăng hôm nay",
+"Within {0}": "Trong vòng {0}"
 };

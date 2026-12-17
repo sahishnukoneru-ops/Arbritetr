@@ -1235,5 +1235,9 @@ export default {
 "Email verified": "邮箱已验证",
 "School email verified": "学校邮箱已验证",
 "Under {0} credits": "低于 {0} 积分",
-"Accepting locks both items. Nothing changes hands until you both confirm.": "接受后两件物品都会被锁定。在双方确认之前，不会交付任何东西。"
+"Accepting locks both items. Nothing changes hands until you both confirm.": "接受后两件物品都会被锁定。在双方确认之前，不会交付任何东西。",
+"Item differs from listing": "物品与发布信息不符",
+"Not what the listing showed? Do not confirm. Tell us what is different.": "和发布信息不一样？请不要确认。告诉我们有什么不同。",
+"Posted today": "今天发布",
+"Within {0}": "{0} 以内"
 };

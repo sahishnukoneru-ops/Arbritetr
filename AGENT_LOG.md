@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-17 (nineteenth run, full team)
+- Built: home chips "Posted today" and "Within 5 km/3 mi" (dev A; chips render and toggle in Chromium at 375px, filtering on real data not seen); trade card "Item differs from listing" step opening the report form (dev C; not rendered); pickup time in the chat Agreed so far strip, the rest already existed (dev B; not rendered). Researcher 1: 5 ideas from 3 searches (Vinted, Freecycle, Facebook Marketplace snippets; Depop returned nothing; eBay, OLX, Craigslist not searched; 3 ideas from general knowledge). Researcher 2 (Chromium QA, en/ar/de 375px): no console errors or sideways scroll; one minor Arabic full-stop placement bug in the offer heading (in Ideas, not fixed); offer review step and chat notes not reached; 5 screenshots viewed. Lead cherry-picked the three commits and merged keys by script (1237 keys). `npm test` 143/143, i18n check 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-17
 - Full team run. Researcher 1 (web): 4 ideas added (profile complete, photos checklist, verified-only chip, ask for photo). Researcher 2 (headless Chromium, en/ar/de at 375px): no bugs found in the newest features; noted the login rate limit (429 after about 8 logins) can make QA scripts silently show guest pages, and the Arabic trader-reply line is awkward (needs a native reader); added 1 idea (Reset filters). Developer A: Under 5/10 credits chips (re-applied by hand because the worktree was cut from an older base). Developer B: report reason chooser, dropped because agent/next already has report preset chips. Developer C: offer summary recap above Accept. Lead merged A and C, added 3 phrases x 12 languages (translations machine-written), `npm test` 143/143 and i18n check pass on Node 22.23.5. Browser check of the chips only; the recap was checked by the developer, not re-viewed by me. Not checked: Arabic/German layout of the new chips, real phone.
 

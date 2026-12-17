@@ -1235,5 +1235,9 @@ export default {
 "Email verified": "이메일 인증됨",
 "School email verified": "학교 이메일 인증됨",
 "Under {0} credits": "{0} 크레딧 미만",
-"Accepting locks both items. Nothing changes hands until you both confirm.": "수락하면 두 물품이 모두 잠깁니다. 양쪽이 확인하기 전에는 아무것도 넘어가지 않습니다."
+"Accepting locks both items. Nothing changes hands until you both confirm.": "수락하면 두 물품이 모두 잠깁니다. 양쪽이 확인하기 전에는 아무것도 넘어가지 않습니다.",
+"Item differs from listing": "물품이 게시글과 다름",
+"Not what the listing showed? Do not confirm. Tell us what is different.": "게시글과 다른가요? 확인하지 말고 무엇이 다른지 알려 주세요.",
+"Posted today": "오늘 등록",
+"Within {0}": "{0} 이내"
 };

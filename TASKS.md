@@ -11,9 +11,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 ## Ideas (researchers add, developers build from the top)
 - Item/Sell page: owner can tick "Pickup window ends on [date]" (max 30 days); the listing locks itself after (public/app.js sellPage, itemPage, lib/market.js, new column). Stops stale "still available?" posts.
-- Chat: pinned "Agreed so far" strip with item, spot and pickup time from trade data (public/app.js chatBox, lib/trades.js).
 - Item page: "Ask a question" with 3 fixed question chips and Yes / No / Ask in chat answers (public/app.js itemPage, new table). Saves wasted offers.
-- Trade card: "Check the item before handing over" step with a one-tap "Item differs from listing" that opens the report form (public/app.js tradesPage).
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
 - Saved items: "Changed since you saved" tag for locked or removed items (public/app.js minePage).
 
@@ -52,7 +50,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: strip EXIF/GPS from photos client-side by redrawing on a canvas before upload (public/app.js sellPage photo handler; check first whether the server already re-encodes). Protects a trader's home location.
 - Trader page: "First-trade tips" card for New members with 3 fixed lines (traderPage).
 - Item page: "Handover at a public spot only" line on the sell and item pages that restates the existing meeting-spot rule (public/app.js sellPage, itemPage). Makes handover method clear up front.
-- Home: "Posted today" and "Within 5 km" quick filter chips with a result count (public/app.js home, existing created and distance fields). Fast way to find fresh local items.
 - Wanted page: make "Post a wanted ad" summary look tappable (chevron) so first-time users find it (public/app.js wantedPage, public/style.css).
 - Sell page: pre-post reminder "Add a photo of your actual item, with something in frame for scale", plus a same-owner duplicate-photo hash check (public/app.js sellPage, lib/market.js). Reused or stock photos are a top scam sign.
 - Item page: owner "How I choose" line with 3 fixed options (first to agree a time, I pick from interested traders, random draw) (sell page, itemPage, lib/market.js, new column). Stated up front, it stops arguments and ghosting; accepting still needs both sides.
@@ -95,6 +92,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: one-tap "Ask the owner to add a photo" using one fixed chat message, once per viewer per listing (public/app.js itemPage; new small table). Replaces vague "more pics?" posts.
 - Home: "Reset filters" chip beside the result count when any filter is active (public/app.js home; a Clear all chip already exists, check whether it is visible enough on a phone).
 
+- Report flow: after a not-as-described report, show the reported side "Reply within 2 days" with chips (Item matches listing / Agree it differs / Need more time); admins see both (reportDialog, lib/safety.js, public/app.js). Gives the accused a voice.
+- Item page (owner only): "N interested" count with oldest waiting offer first, never names (itemPage, lib/market.js). Fits one-person-at-a-time handovers.
+- Trader page: "Cancelled after accepting: 0 of N" from existing cancel_reason, shown from 5 trades (traderPage, lib/market.js). A reliability signal.
+- Sell page: "Use my last pickup spot and notes" chip, public spots only (sellPage, public/style.css). Faster repeat posting.
+- Chat: day-of "On my way" / "Running late" chips on the pickup day (chatBox, lib/trades.js; check the existing Leaving now notice first). Fewer no-shows.
+- RTL: wrap dimension strings used inside sentences in bdi/ltr() so the full stop stays at the end in Arabic, e.g. offer-page heading near public/app.js line 1370.
+- Home: show the result count and a second-tap clear on the active Under N credits chip (public/app.js home).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -106,6 +111,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Home quick chips "Posted today" and "Within 5 km / 3 mi" (only when location known), wired into Clear all (public/app.js home; 2 phrases x 12 languages). Chips render and toggle in headless Chromium; the filtering was not seen on real data, and 375px layout, Arabic/German were not viewed.
+- Trade card "Check the item before you hand anything over" with an "Item differs from listing" button that opens the report form (handoffCard in public/app.js; 2 phrases x 12 languages). Not rendered in a browser.
+- Chat "Agreed so far" strip now also shows the pickup time (the strip itself was already built). Not rendered in a browser.
 - Home "Under 5 / Under 10 credits" chips (Dec 17; public/app.js home, filtered in the browser because the server has no price filter; 1 phrase in 12 languages). Checked in headless Chromium at 375px: results 26 to 22, chip pressed, toggles back, no overflow or errors. Not checked: Arabic, German, desktop.
 - Trades page: read-only "Offer summary" recap above Accept on incoming offers (public/app.js tradeRow; 1 new phrase in 12 languages). Dev checked English, German and Arabic text at 375px; Arabic layout not looked at. Duplicates part of the swap block above it, owner may want to judge.
 - Report listing reason chooser: already built (report presets); the Dec 17 developer copy was dropped.

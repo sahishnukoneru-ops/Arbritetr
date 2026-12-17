@@ -1235,5 +1235,9 @@ export default {
 "Email verified": "メール確認済み",
 "School email verified": "学校のメール確認済み",
 "Under {0} credits": "{0} クレジット未満",
-"Accepting locks both items. Nothing changes hands until you both confirm.": "承諾すると両方のアイテムがロックされます。双方が確認するまで、何も受け渡されません。"
+"Accepting locks both items. Nothing changes hands until you both confirm.": "承諾すると両方のアイテムがロックされます。双方が確認するまで、何も受け渡されません。",
+"Item differs from listing": "品物が掲載内容と異なる",
+"Not what the listing showed? Do not confirm. Tell us what is different.": "掲載内容と違いますか？確認せず、何が違うか教えてください。",
+"Posted today": "今日の投稿",
+"Within {0}": "{0} 以内"
 };

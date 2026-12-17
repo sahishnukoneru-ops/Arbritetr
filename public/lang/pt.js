@@ -1235,5 +1235,9 @@ export default {
 "Email verified": "E-mail verificado",
 "School email verified": "E-mail escolar verificado",
 "Under {0} credits": "Menos de {0} créditos",
-"Accepting locks both items. Nothing changes hands until you both confirm.": "Aceitar bloqueia os dois itens. Nada muda de mãos até que ambos confirmem."
+"Accepting locks both items. Nothing changes hands until you both confirm.": "Aceitar bloqueia os dois itens. Nada muda de mãos até que ambos confirmem.",
+"Item differs from listing": "O item difere do anúncio",
+"Not what the listing showed? Do not confirm. Tell us what is different.": "Não é o que o anúncio mostrava? Não confirme. Diga-nos o que é diferente.",
+"Posted today": "Publicado hoje",
+"Within {0}": "A menos de {0}"
 };

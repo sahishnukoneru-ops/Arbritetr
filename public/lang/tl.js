@@ -1235,5 +1235,9 @@ export default {
 "Email verified": "Na-verify ang email",
 "School email verified": "Na-verify ang email ng paaralan",
 "Under {0} credits": "Wala pang {0} credits",
-"Accepting locks both items. Nothing changes hands until you both confirm.": "Kapag tinanggap, nakakandado ang dalawang item. Walang magpapalitan hanggang kumpirmahin ninyong dalawa."
+"Accepting locks both items. Nothing changes hands until you both confirm.": "Kapag tinanggap, nakakandado ang dalawang item. Walang magpapalitan hanggang kumpirmahin ninyong dalawa.",
+"Item differs from listing": "Iba ang item sa listing",
+"Not what the listing showed? Do not confirm. Tell us what is different.": "Hindi ito ang ipinakita ng listing? Huwag mag-confirm. Sabihin sa amin kung ano ang iba.",
+"Posted today": "Naka-post ngayon",
+"Within {0}": "Sa loob ng {0}"
 };

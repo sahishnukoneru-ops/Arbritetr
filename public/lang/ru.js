@@ -1234,5 +1234,9 @@ export default {
 "Email verified": "Почта подтверждена",
 "School email verified": "Школьная почта подтверждена",
 "Under {0} credits": "Менее {0} кредитов",
-"Accepting locks both items. Nothing changes hands until you both confirm.": "Принятие блокирует оба предмета. Ничего не передаётся, пока вы оба не подтвердите."
+"Accepting locks both items. Nothing changes hands until you both confirm.": "Принятие блокирует оба предмета. Ничего не передаётся, пока вы оба не подтвердите.",
+"Item differs from listing": "Вещь не совпадает с объявлением",
+"Not what the listing showed? Do not confirm. Tell us what is different.": "Не как в объявлении? Не подтверждайте. Расскажите, что отличается.",
+"Posted today": "Опубликовано сегодня",
+"Within {0}": "В пределах {0}"
 };

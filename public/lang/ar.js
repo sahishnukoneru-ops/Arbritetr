@@ -1235,5 +1235,9 @@ export default {
 "Email verified": "البريد الإلكتروني موثّق",
 "School email verified": "البريد الإلكتروني المدرسي موثّق",
 "Under {0} credits": "أقل من {0} رصيد",
-"Accepting locks both items. Nothing changes hands until you both confirm.": "القبول يقفل العنصرين معًا. لا يتغير شيء حتى يؤكد الطرفان."
+"Accepting locks both items. Nothing changes hands until you both confirm.": "القبول يقفل العنصرين معًا. لا يتغير شيء حتى يؤكد الطرفان.",
+"Item differs from listing": "السلعة تختلف عن الإعلان",
+"Not what the listing showed? Do not confirm. Tell us what is different.": "ليست كما في الإعلان؟ لا تؤكد. أخبرنا ما الذي يختلف.",
+"Posted today": "نُشر اليوم",
+"Within {0}": "ضمن {0}"
 };

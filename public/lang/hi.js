@@ -1235,5 +1235,9 @@ export default {
 "Email verified": "ईमेल सत्यापित",
 "School email verified": "स्कूल ईमेल सत्यापित",
 "Under {0} credits": "{0} क्रेडिट से कम",
-"Accepting locks both items. Nothing changes hands until you both confirm.": "स्वीकार करने पर दोनों चीज़ें लॉक हो जाती हैं। जब तक दोनों पुष्टि नहीं करते, कुछ भी हाथ नहीं बदलता।"
+"Accepting locks both items. Nothing changes hands until you both confirm.": "स्वीकार करने पर दोनों चीज़ें लॉक हो जाती हैं। जब तक दोनों पुष्टि नहीं करते, कुछ भी हाथ नहीं बदलता।",
+"Item differs from listing": "वस्तु लिस्टिंग से अलग है",
+"Not what the listing showed? Do not confirm. Tell us what is different.": "लिस्टिंग जैसा नहीं है? पुष्टि न करें। बताएँ क्या अलग है।",
+"Posted today": "आज पोस्ट किया",
+"Within {0}": "{0} के भीतर"
 };
