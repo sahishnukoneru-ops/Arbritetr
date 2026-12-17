@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-17 (twenty-fourth run, full team)
+- Dev A: Home "Save this search" with "N new since you looked" (localStorage, 5 max; seen at 375px English). Dev B: "Sell another like this" on own item page (fields prefilled in Chromium at 375px; pickup ticks, metric, ar/de not checked). Dev C: chat off-site note now has heading, Report and Got it, and catches QR/texting words (not rendered). Researcher 1 (2 web searches: Craigslist/Vinted/OfferUp safety and Buy Nothing; summaries only, no eBay/Facebook/Depop/OLX): 4 ideas. Researcher 2 (Chromium, en/ar/de 375px): Reserved, Seen by owner and Trade rules all render, no console errors or sideways scroll; Arabic bidi period still present, Trade rules strip shows on finished trades; 3 ideas and 2 checks added. Lead cherry-picked the commits, merged keys by script (first merge dropped a comma in 12 lang files; fixed before testing), `npm test` 153/153, i18n check 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-17 (twenty-third run, full team)
 - Dev A: "Reserved" chip on cards and item page when an accepted trade holds the listing (test). Dev B: "Seen by owner" line on pending offers for the proposer (db column, test). Dev C: chat "Trade rules" strip with Got it (localStorage); it also shows on finished trades. Researcher 1 (web: Buy Nothing and Vinted help pages only; others from general knowledge): 5 ideas. Researcher 2 (headless Chromium, en/ar/de 375px): no console errors or sideways scroll; viewed German item page, Arabic trades page and report dialog; found native file input and US date format in non-English, tab bar clipped without cue; 3 ideas added. Researcher 2 did not test the three new features. Lead cherry-picked the commits, merged keys by script (1264 keys), `npm test` 151/151, i18n check 0 problems, Node 22.23.5. None of the three new features was viewed in a browser. Translations machine-written.
 

@@ -26,7 +26,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader page: "Usually replies within a few hours / a day" from 5+ answered offers, coarse buckets (traderPage, lib/market.js). Helps pick responsive traders.
 
 - Offer card: "Seen by owner" chip on a pending offer once the owner opened trades; seen or not only, no times (lib/trades.js, public/app.js tradesPage). Stops duplicate offers and chasing.
-- Home: "Save this search" chip in localStorage (max 5, try/catch) with "N new since you looked" from `created` (public/app.js home). No tracking.
 - Rating step: optional fixed tags (As described, On time, Easy to deal with, Item differed) shown on trader page from 3 ratings (lib/trades.js, traderPage).
 - Check: home size hint "Pick a category to filter by size." stays visible after setting the "at least" fit fields (public/app.js home); and whether "Take listing down" removes without a confirm.
 
@@ -40,9 +39,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trades page: "Pickup window" preset chips (Morning / Afternoon / Evening) the accepted pair can both tap to agree, shown on the trade card (public/app.js tradesPage, lib/trades.js). Buy Nothing pickups are arranged by time windows; trades here store no time so no-show cannot be judged.
 
 
-- Chat: one-time inline warning when a message mentions texting, WhatsApp, a QR code or a link: "Keep the chat in the app" with a Report button (public/app.js chatBox, reuse FLAG_NOTE patterns). Moving off-platform is the top scam sign.
 - Sell page: non-blocking "Much lower than similar swaps" hint when the credit price is far below the median of 3+ completed trades in the category (public/app.js sellPage, lib/market.js). Catches typos like 5 for 500.
-- Sell page: "Sell another like this" button on own item page that prefills category, size and pickup notes, not photos (public/app.js itemPage, sellPage). Faster for people with several offcuts.
 - Trade card: "Add to my calendar" .ics download with agreed time and public spot name, built client-side (public/app.js tradesPage). Fewer no-shows. (Check first: a Download again .ics may already exist.)
 - Item page: owner "Still available?" one-tap refresh on listings older than 14 days, showing "Confirmed N days ago" (public/app.js itemPage, lib/market.js). Stops chasing gone items.
 - Check: German page body stayed English in 4 of 12 loads in one QA run (public/i18n.js setLanguage / translateNode catch-up); not reproduced in 30+ later loads.
@@ -133,6 +130,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trades page: "Pending offers expire in N days" summary line (public/app.js tradesPage).
 - Item page: "Report a problem" shortcut with preselected reason (public/app.js itemPage).
 - Check: a bare "0" under the item title on #/item/24 (en, ar), maybe an unlabelled save count.
+- Trade card: "Tell a friend" button on an accepted trade that copies a short meet note (item, public spot, time) with an arrive-early reminder (public/app.js tradesPage). Craigslist/OfferUp-style advice to tell someone where you are going.
+- Trade card: "Both sides check the handover" tickbox list at the Met step (condition matches, quantity right) before Done (public/app.js tradesPage). More honest ratings and disputes.
+- Item/Sell page: optional "Usually free" availability chips (Evenings, Weekends) shown beside the meeting-spot note (sellPage, itemPage, lib/market.js). Fewer stalled offers.
+- Trade card: lister's pickup instructions (public spot only, money filter) shown only to the accepted pair (tradesPage, lib/trades.js). Buy Nothing-style handover detail without leaking an address.
+- Home: "Available now" toggle beside the quick sort buttons that hides Reserved / In a trade cards (public/app.js home, listingCard). Fewer dead-end offers.
+- Item page (Reserved): "Tell me if it reopens" using the saved-items table, shown as an "Open again" tag in Saved items (itemPage, savedSection, lib/market.js).
+- Trades page: credits-only offers show a small credits tile instead of an empty dark photo tile (tradesPage, style.css).
+- Check: chat "Trade rules" strip also shows on completed/cancelled trades; gate it to accepted only (chatBox ~1596). Reserved item-page text is plain meta, may be too weak above the sticky offer bar.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -145,6 +150,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Home "Save this search" (Dec 17): up to 5 saved searches (query, category, condition) in localStorage with "N new since you looked"; no server change. Seen at 375px in English with a scratch DB. Not checked: Arabic, German, storage-blocked browsers.
+- "Sell another like this" on own item page (Dec 17): prefills category, size and pickup notes via sessionStorage. Opened in Chromium at 375px, fields filled; pickup tick-boxes, metric units, Arabic/German not checked.
+- Chat "Keep the chat in the app" note now has Report and Got it buttons and also catches QR/texting words (Dec 17). Not rendered in a browser.
 - Ratings count only once both sides rated or 14 days passed (lib/trades.js, test, 1 phrase x 12). Not viewed in a browser; old ratings under 14 days are hidden until then.
 - Sell page "Free extra" line shown as "+ extra" on cards and on the item page (new column, test, 4 phrases x 12). Card viewed at 375px; sell form submit, item page look, Arabic, German not viewed.
 - Phone header scrolls away instead of staying sticky (public/style.css, <=800px; tab bar stays fixed). Checked in Chromium at 375px English only.
