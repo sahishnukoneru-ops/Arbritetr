@@ -1554,7 +1554,8 @@ async function chatBox(t) {
     el('b', {}, 'Agreed so far'),
     agreed('You give', proposer ? t.giveTitle : t.wantTitle, net),
     agreed('You get', proposer ? t.wantTitle : t.giveTitle, -net),
-    el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]));
+    state.spots[t.spot] && el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
+    t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta' }, 'When can you pick up?', ': ', translate(PICKUPS[t.pickup])));
   return el('div', { class: 'chat-wrap' },
     strip,
     leaving && el('p', { class: 'note', role: 'status' }, 'They are on their way, about 15 minutes. Please head to the public spot.'),
