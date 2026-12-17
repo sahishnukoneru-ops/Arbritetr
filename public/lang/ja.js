@@ -1193,4 +1193,6 @@ export default {
 "Garden": "庭",
 "Art or craft": "アートや工作",
 "Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "電話番号、メールアドレス、リンクは出品情報に書かず、代わりに SwapYard のチャットを使ってください。",
+"SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "SwapYardのスタッフがチャットでコードや支払いを求めることはありません。スタッフを名乗る人や「認証」「購入保護」を持ちかける人には、支払いも情報の共有もしないでください。",
+"Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "今すぐ決めるよう急かされたら注意してください。時間をかけて、公共の場所で品物を確認しましょう。",
 }

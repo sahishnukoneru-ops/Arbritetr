@@ -8,13 +8,20 @@ const DEPOSIT = /\b(deposit|down\s?payment|advance\s+(payment|fee)|pay\s+(in\s+)
 // Suggests meeting at someone's home or other private place (house, apartment, car...). Hint only.
 const PRIVATE = /\b(come|coming|stop|swing|drop|head|pop)\s+(over\s+)?(to|by|in|round|around)?\s*(my|our)\s+(house|home|place|apartment|flat|condo|room|dorm|garage|basement|car|van|truck)\b|\b(meet|meeting|pick\s?up|pickup|hand\s?off|handoff|trade|swap)\b[^.!?\n]{0,25}\b(at|in|to)\s+(my|our)\s+(house|home|place|apartment|flat|condo|room|dorm|garage|basement|car|van|truck)\b|\b(my|our)\s+(house|home|place|apartment|flat|condo|dorm|garage|basement)\s+(is|works|would be)\s+(fine|better|easier|best|good)\b|\bcome\s+to\s+(my|our)\b|\bget\s+in\s+(my|the)\s+(car|van|truck)\b/i;
 
-// Returns 'code', 'deposit', 'move', 'private' or null.
+// Claims to be SwapYard staff, or talks of "verification" or "purchase protection". SwapYard never asks for these in chat.
+const STAFF = /\b(swap\s?yard)\s+(staff|support|team|admin|administrator|moderator|security|agent|official|verification)\b|\b(i\s?am|i'm|this\s+is|we\s+are|we're)\b[^.!?\n]{0,20}\b(staff|admin|administrator|moderator|support\s+team)\b|\b(purchase|buyer|seller|trade|payment)\s+protection\b|\b(account|identity|profile|seller|buyer)\s+verification\b|\bverify\s+(your|the)\s+(account|identity|profile)\b|\bverification\s+(fee|required|needed|step|payment)\b/i;
+// Pressure to decide right now. Hint only.
+const PRESSURE = /\b(urgent(ly)?|today\s+only|last\s+chance|must\s+(decide|answer|reply|accept)\b[^.!?\n]{0,12}\b(now|today|immediately)|decide\s+(right\s+)?now|act\s+now|hurry\s+up|final\s+offer|offer\s+(expires|ends)|expires\s+(today|tonight))\b/i;
+
+// Returns 'code', 'staff', 'deposit', 'move', 'private', 'pressure' or null.
 export function flagOffApp(text) {
   const s = String(text ?? '');
   if (CODE.test(s)) return 'code';
+  if (STAFF.test(s)) return 'staff';
   if (DEPOSIT.test(s)) return 'deposit';
   if (MOVE.test(s)) return 'move';
   if (PRIVATE.test(s)) return 'private';
+  if (PRESSURE.test(s)) return 'pressure';
   return null;
 }
 

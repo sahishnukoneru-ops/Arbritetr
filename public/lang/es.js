@@ -1193,4 +1193,6 @@ export default {
 "Garden": "Jardín",
 "Art or craft": "Arte o manualidades",
 "Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "Evita poner teléfonos, correos y enlaces en los anuncios. Usa mejor el chat de SwapYard.",
+"SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "El personal de SwapYard nunca pide códigos ni pagos en el chat. Si alguien dice ser del personal u ofrece «verificación» o «protección de compra», no pagues ni compartas nada.",
+"Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "Desconfía de la presión para decidir ya. Tómate tu tiempo y revisa el artículo en el lugar público.",
 }

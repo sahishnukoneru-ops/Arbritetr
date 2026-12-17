@@ -1193,4 +1193,6 @@ export default {
 "Garden": "园艺",
 "Art or craft": "艺术或手工",
 "Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "请不要在物品信息中留下电话、邮箱或链接，请改用 SwapYard 聊天。",
+"SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "SwapYard 工作人员绝不会在聊天中索要验证码或付款。如果有人自称工作人员，或提供“验证”或“购买保护”，请不要付款，也不要透露任何信息。",
+"Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "当心对方催你马上决定。慢慢来，在公共地点先查看物品。",
 }

@@ -44,3 +44,10 @@ test('every local module app.js imports is actually served', async (t) => {
     assert.equal(res.status, 200, f);
   }
 });
+
+test('flags staff and protection claims, and pressure words, as hints', () => {
+  for (const t of ['I am SwapYard staff, pay the verification fee', 'This is SwapYard support', 'we offer purchase protection', 'please verify your account', "I'm an admin here"]) assert.equal(flagOffApp(t), 'staff', t);
+  for (const t of ['This is urgent', 'Today only!', 'last chance to swap', 'you must decide now', 'final offer', 'act now']) assert.equal(flagOffApp(t), 'pressure', t);
+  for (const t of ['I will be there right now', 'Thanks, no hurry', 'The staff at the library were nice', 'Can we meet today at 4?']) assert.equal(flagOffApp(t), null, t);
+  assert.equal(flagOffApp('urgent: send the verification code'), 'code');
+});

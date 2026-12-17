@@ -1193,4 +1193,6 @@ export default {
 "Garden": "حديقة",
 "Art or craft": "فن أو حرف يدوية",
 "Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "يرجى عدم كتابة أرقام الهاتف أو البريد الإلكتروني أو الروابط في الإعلانات. استخدم دردشة SwapYard بدلاً من ذلك.",
+"SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "موظفو SwapYard لا يطلبون أبدًا رموزًا أو مدفوعات في الدردشة. إذا قال أحدهم إنه من الموظفين أو عرض «تحققًا» أو «حماية الشراء»، فلا تدفع ولا تشارك أي شيء.",
+"Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "احذر من الضغط لاتخاذ قرار فوري. خذ وقتك وافحص الغرض في المكان العام.",
 }

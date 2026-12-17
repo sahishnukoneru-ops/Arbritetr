@@ -1193,4 +1193,6 @@ export default {
 "Garden": "Hardin",
 "Art or craft": "Sining o crafts",
 "Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "Huwag maglagay ng numero ng telepono, email o link sa listing. Gamitin na lang ang chat ng SwapYard.",
+"SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "Ang staff ng SwapYard ay hindi kailanman humihingi ng code o bayad sa chat. Kung may nagsasabing staff siya o nag-aalok ng \"verification\" o \"purchase protection\", huwag magbayad at huwag magbahagi ng anuman.",
+"Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "Mag-ingat sa pamimilit na magdesisyon agad. Maglaan ng oras at suriin ang gamit sa pampublikong lugar.",
 }

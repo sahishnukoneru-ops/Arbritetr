@@ -1444,7 +1444,7 @@ const TRADE_NOTICES = [['Leaving now, about 15 min', LEAVING_MSG], ['Running lat
 const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here", 'Could you send another photo of the item?'];
 // Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
 const offSite = (text) => flagOffApp(text) !== null;
-const FLAG_NOTE = { code: 'Never share a verification code or PIN with anyone, even a trade partner.', deposit: 'Never pay a deposit or advance to hold an item. Check it at the public spot first.', private: 'This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.', move: 'This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.' };
+const FLAG_NOTE = { code: 'Never share a verification code or PIN with anyone, even a trade partner.', deposit: 'Never pay a deposit or advance to hold an item. Check it at the public spot first.', private: 'This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.', staff: 'SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers "verification" or "purchase protection", do not pay or share anything.', pressure: 'Be wary of pressure to decide right now. Take your time and check the item at the public spot.', move: 'This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.' };
 const OFFSITE_NOTE = 'Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.';
 
 // Gentle hint only: never blocks sending. Finds a clock time such as "6am", "9:30 pm" or "21:15" before 7am or after 8pm.
@@ -1482,7 +1482,7 @@ async function chatBox(t) {
         return [mine ? bubble : el('div', { class: 'msg-in' }, bubble,
           el('button', { type: 'button', class: 'text-btn msg-report', 'aria-label': 'Report message', title: 'Report message',
             onclick: () => reportDialog('trade', t.id, themId, them, undefined, 'Unsafe or unwanted message:', m.body) }, '...')),
-        flag && el('p', { class: 'note chat-flag', role: 'note' }, FLAG_NOTE[flag])];
+        flag && el('p', { class: 'note chat-flag', role: 'note' }, FLAG_NOTE[flag], flag === 'staff' && [' ', el('a', { href: '#/safety' }, 'Read the safety rules')])];
       })
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
     t.status === 'accepted' && el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),

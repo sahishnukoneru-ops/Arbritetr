@@ -1193,4 +1193,6 @@ export default {
 "Garden": "Làm vườn",
 "Art or craft": "Nghệ thuật hoặc thủ công",
 "Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "Vui lòng không ghi số điện thoại, email hoặc liên kết trong tin đăng. Hãy dùng trò chuyện của SwapYard.",
+"SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "Nhân viên SwapYard không bao giờ yêu cầu mã hoặc thanh toán trong chat. Nếu ai nói là nhân viên hoặc đề nghị \"xác minh\" hay \"bảo vệ giao dịch mua\", đừng trả tiền hay chia sẻ gì cả.",
+"Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "Hãy cảnh giác khi bị thúc ép quyết định ngay. Cứ từ từ và kiểm tra món đồ tại điểm hẹn công cộng.",
 }
