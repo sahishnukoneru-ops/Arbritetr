@@ -67,6 +67,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trade card: collapse accepted-trade extras (quick messages, move day, spots, calendar) into one "More" section; accepted card is about 2000px tall at 375px and buries Confirm (public/app.js tradesPage).
 - Home: "more categories" cue at the end of the category chip strip and nav at 375px, also RTL (public/app.js home, public/style.css). New traders miss categories past the edge.
 - Check: German "Zuletzt angesehen" card meta line wraps to 3 lines with a leading "· Gut" (public/app.js card meta).
+- Done trades: one-tap "Say thanks" with 3 preset lines (no free text) and a "Thanks received: N" count on the trader page from 3 thanks (public/app.js tradesPage, traderPage, lib/trades.js). Rewards good handovers without star pressure.
+- Sell and item page: optional "Quantity available" (1 to 20) so a stack of tiles is one listing; each accepted trade takes a count off (public/app.js, lib/market.js, new column). Both sides still confirm.
+- Saved items: "Credit price lowered" tag with old and new price (public/app.js minePage, listingCard, lib/market.js, `prev_price` column). Brings savers back.
+- Trades: after a trade falls through, an owner prompt "Offer this to the next interested trader" showing only a count of earlier declined offers (public/app.js itemPage, lib/trades.js). Less dead time.
+- Home: "Wanted nearby" strip of the 3 newest wanted ads that fit your open listings with an "Offer mine" link (public/app.js home, existing matches data).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -79,6 +84,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Sell page live "Preview" of the listing card as you type (inert real listingCard, 3 phrases x 12 languages; 375px English screenshot viewed; not Arabic, German, metric, photos, restored drafts).
+- Trades page: "This offer has waited N days for a reply" on pending offers from 2 days (waitingDays in lib/trades.js, test; not rendered in a browser).
+- Item page: fixed a stray "0" shown when neither "cleaned" nor "damage" was set (public/app.js; DOM-checked at 375px, source-guard test).
 - Item page "Similar items went for N to M credits" line from 3+ completed trades in the same material, no names (lib/market.js tradedRange, itemPage; 3 phrases x 12 languages; test). Seen as DOM text in en/de/ar at 375px with no overflow; not looked at visually, RTL not viewed. Uses listing credit prices of traded items, not credits moved.
 - Chat "Agreed so far" strip (items you give and get, credits, meeting spot) at the top of accepted chats (chatBox; 1 phrase x 12 languages). Viewed at 375px in English; Arabic text only, RTL layout, long titles and proposer side not viewed. Not sticky.
 - Long-title overflow idea: checked, not reproducible at 375px (titles already limited to 60 characters and wrap), no change.
