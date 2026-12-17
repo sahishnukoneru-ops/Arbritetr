@@ -1251,4 +1251,11 @@ export default {
 "Quiet for {0} days": "Тишина {0} дн.",
 "No reply, cancel trade": "Нет ответа, отменить обмен",
 "This trade is not quiet yet.": "Этот обмен ещё не затих.",
+"Pickup notes (optional)": "Заметки о самовывозе (необязательно)",
+"Pickup notes": "Заметки о самовывозе",
+"Stairs on the way out": "По пути вынос по лестнице",
+"Bring a helper": "Приходите с помощником",
+"Bring a vehicle": "Приезжайте на транспорте",
+"Bring gloves": "Возьмите перчатки",
+"Pick pickup notes from the list.": "Выберите заметки о самовывозе из списка.",
 };

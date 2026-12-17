@@ -1252,4 +1252,11 @@ export default {
 "Quiet for {0} days": "已安静 {0} 天",
 "No reply, cancel trade": "无回复，取消交换",
 "This trade is not quiet yet.": "这笔交换还没有沉寂足够久。",
+"Pickup notes (optional)": "取货说明（可选）",
+"Pickup notes": "取货说明",
+"Stairs on the way out": "搬出时要走楼梯",
+"Bring a helper": "请带人帮忙",
+"Bring a vehicle": "请开车来",
+"Bring gloves": "请带手套",
+"Pick pickup notes from the list.": "请从列表中选择取货说明。",
 };

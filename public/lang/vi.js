@@ -1252,4 +1252,11 @@ export default {
 "Quiet for {0} days": "Im lặng {0} ngày",
 "No reply, cancel trade": "Không phản hồi, hủy giao dịch",
 "This trade is not quiet yet.": "Giao dịch này chưa im lặng đủ lâu.",
+"Pickup notes (optional)": "Ghi chú nhận hàng (không bắt buộc)",
+"Pickup notes": "Ghi chú nhận hàng",
+"Stairs on the way out": "Có cầu thang khi mang ra",
+"Bring a helper": "Mang theo người giúp",
+"Bring a vehicle": "Mang theo phương tiện",
+"Bring gloves": "Mang theo găng tay",
+"Pick pickup notes from the list.": "Hãy chọn ghi chú nhận hàng từ danh sách.",
 };

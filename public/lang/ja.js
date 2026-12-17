@@ -1252,4 +1252,11 @@ export default {
 "Quiet for {0} days": "{0}日間やり取りなし",
 "No reply, cancel trade": "返信なし、交換をキャンセル",
 "This trade is not quiet yet.": "この交換はまだ無反応の期間に達していません。",
+"Pickup notes (optional)": "受け取りメモ（任意）",
+"Pickup notes": "受け取りメモ",
+"Stairs on the way out": "運び出しに階段あり",
+"Bring a helper": "手伝いの人を連れてきてください",
+"Bring a vehicle": "車で来てください",
+"Bring gloves": "手袋を持参してください",
+"Pick pickup notes from the list.": "受け取りメモは一覧から選んでください。",
 };

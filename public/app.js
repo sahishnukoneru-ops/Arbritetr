@@ -1013,7 +1013,8 @@ async function itemPage(id) {
         optionsBox),
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', ltr(size(item))), spec('Condition', el('button', { type: 'button', class: 'text-btn cond-help-btn', 'aria-haspopup': 'dialog', onclick: () => conditionSheet(item.condition) }, cap(item.condition), ' ', el('span', { 'aria-hidden': 'true' }, '(?)'))),
-          spec('Weight', [el('bdi', { dir: 'ltr' }, weightText(item.pounds)), ' ', '(estimate)'])),
+          spec('Weight', [el('bdi', { dir: 'ltr' }, weightText(item.pounds)), ' ', '(estimate)']),
+          item.pickup > 0 && spec('Pickup notes', PICKUP_TICKS.filter((_, i) => item.pickup & (1 << i)).map(([, t]) => translate(t)).join(', '))),
                 tradedRange && el('p', { class: 'meta' }, (tradedRange.min === tradedRange.max
           ? translate('Similar items traded for {0} credits.').replace('{0}', tradedRange.min)
           : translate('Similar items went for {0} to {1} credits.').replace('{0}', tradedRange.min).replace('{1}', tradedRange.max)),
@@ -1151,6 +1152,10 @@ function pickupChips() {
       box.dispatchEvent(new Event('input', { bubbles: true }));
     }, 'line')));
 }
+
+// Fixed pickup ticks, same order as PICKUP_NOTES in lib/market.js (one bit each).
+const PICKUP_TICKS = [['stairs', 'Stairs on the way out'], ['helper', 'Bring a helper'], ['vehicle', 'Bring a vehicle'], ['gloves', 'Bring gloves']];
+
 async function sellPage() {
   if (!state.me) return needSignIn();
   const uploader = photoUploader();
@@ -1224,7 +1229,8 @@ async function sellPage() {
       progress.start();
       try {
         toast('');
-        const { id } = await api('/listings', { ...d, photos: uploader.photos });
+        const pickup = PICKUP_TICKS.map(([k]) => k).filter((k) => d[`pickup_${k}`]);
+        const { id } = await api('/listings', { ...d, pickup, photos: uploader.photos });
         clearDraft();
         location.hash = `#/item/${id}`;
         toast('Your listing is live.');
@@ -1254,6 +1260,8 @@ async function sellPage() {
             el('label', { class: 'check' }, el('input', { type: 'checkbox', name, value: '1' }), el('span', {}, text)))),
         area('Description', 'description', { maxlength: 400 }),
         pickupChips(),
+        el('fieldset', { class: 'read-checks wide' }, el('legend', {}, 'Pickup notes (optional)'),
+          PICKUP_TICKS.map(([k, t]) => el('label', { class: 'check' }, el('input', { type: 'checkbox', name: `pickup_${k}`, value: '1' }), el('span', {}, t)))),
         select('Wanted material (for matching)', 'wantsMaterial', [['', 'Open to offers'], ...materialOptions()]),
         field(units() === 'metric' ? 'Estimated weight (kg)' : 'Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),

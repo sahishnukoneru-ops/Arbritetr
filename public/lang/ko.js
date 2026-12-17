@@ -1252,4 +1252,11 @@ export default {
 "Quiet for {0} days": "{0}일째 조용함",
 "No reply, cancel trade": "답장 없음, 교환 취소",
 "This trade is not quiet yet.": "이 교환은 아직 조용한 상태가 아닙니다.",
+"Pickup notes (optional)": "수령 안내 (선택)",
+"Pickup notes": "수령 안내",
+"Stairs on the way out": "반출 경로에 계단 있음",
+"Bring a helper": "도와줄 사람과 함께 오세요",
+"Bring a vehicle": "차량을 가져오세요",
+"Bring gloves": "장갑을 가져오세요",
+"Pick pickup notes from the list.": "수령 안내는 목록에서 선택하세요.",
 };

@@ -1252,4 +1252,11 @@ export default {
 "Quiet for {0} days": "{0} दिनों से शांत",
 "No reply, cancel trade": "कोई जवाब नहीं, ट्रेड रद्द करें",
 "This trade is not quiet yet.": "यह ट्रेड अभी इतना शांत नहीं है।",
+"Pickup notes (optional)": "पिकअप नोट्स (वैकल्पिक)",
+"Pickup notes": "पिकअप नोट्स",
+"Stairs on the way out": "बाहर ले जाने में सीढ़ियाँ हैं",
+"Bring a helper": "मदद के लिए किसी को साथ लाएँ",
+"Bring a vehicle": "वाहन साथ लाएँ",
+"Bring gloves": "दस्ताने साथ लाएँ",
+"Pick pickup notes from the list.": "सूची से पिकअप नोट्स चुनें।",
 };

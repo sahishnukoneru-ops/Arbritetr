@@ -1252,4 +1252,11 @@ export default {
 "Quiet for {0} days": "Tahimik sa loob ng {0} araw",
 "No reply, cancel trade": "Walang sagot, kanselahin ang trade",
 "This trade is not quiet yet.": "Hindi pa tahimik ang trade na ito.",
+"Pickup notes (optional)": "Mga tala sa pagkuha (opsyonal)",
+"Pickup notes": "Mga tala sa pagkuha",
+"Stairs on the way out": "May hagdan sa labas",
+"Bring a helper": "Magdala ng katulong",
+"Bring a vehicle": "Magdala ng sasakyan",
+"Bring gloves": "Magdala ng guwantes",
+"Pick pickup notes from the list.": "Pumili ng mga tala sa pagkuha mula sa listahan.",
 };

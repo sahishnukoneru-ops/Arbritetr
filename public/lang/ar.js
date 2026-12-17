@@ -1252,4 +1252,11 @@ export default {
 "Quiet for {0} days": "هادئة منذ {0} أيام",
 "No reply, cancel trade": "لا رد، إلغاء المبادلة",
 "This trade is not quiet yet.": "هذه المبادلة لم تهدأ بعد.",
+"Pickup notes (optional)": "ملاحظات الاستلام (اختياري)",
+"Pickup notes": "ملاحظات الاستلام",
+"Stairs on the way out": "توجد سلالم في طريق الإخراج",
+"Bring a helper": "أحضر مساعدًا",
+"Bring a vehicle": "أحضر مركبة",
+"Bring gloves": "أحضر قفازات",
+"Pick pickup notes from the list.": "اختر ملاحظات الاستلام من القائمة.",
 };

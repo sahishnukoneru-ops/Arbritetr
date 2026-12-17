@@ -1252,4 +1252,11 @@ export default {
 "Quiet for {0} days": "Sem atividade há {0} dias",
 "No reply, cancel trade": "Sem resposta, cancelar troca",
 "This trade is not quiet yet.": "Esta troca ainda não está parada.",
+"Pickup notes (optional)": "Notas de retirada (opcional)",
+"Pickup notes": "Notas de retirada",
+"Stairs on the way out": "Escadas no caminho de saída",
+"Bring a helper": "Traga um ajudante",
+"Bring a vehicle": "Traga um veículo",
+"Bring gloves": "Traga luvas",
+"Pick pickup notes from the list.": "Escolha as notas de retirada da lista.",
 };
