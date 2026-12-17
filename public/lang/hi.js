@@ -1198,4 +1198,6 @@ export default {
 "Rate your swap": "अपनी अदला-बदली को रेटिंग दें",
 "Ratings by star: {0}": "सितारों के अनुसार रेटिंग: {0}",
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "बैज पिछली गतिविधि दिखाते हैं, गारंटी नहीं। फिर भी सामान की जाँच करें और सार्वजनिक जगह पर मिलें।",
+"Open listings that fit now: {0}": "अभी फिट होने वाली खुली लिस्टिंग: {0}",
+"No open listing fits this yet.": "अभी कोई खुली लिस्टिंग फिट नहीं बैठती।",
 }

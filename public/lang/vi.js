@@ -1198,4 +1198,6 @@ export default {
 "Rate your swap": "Đánh giá lần trao đổi của bạn",
 "Ratings by star: {0}": "Đánh giá theo số sao: {0}",
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Huy hiệu cho thấy hoạt động trước đây, không phải là bảo đảm. Hãy vẫn kiểm tra món đồ và gặp ở nơi công cộng.",
+"Open listings that fit now: {0}": "Tin đang mở phù hợp hiện tại: {0}",
+"No open listing fits this yet.": "Chưa có tin đang mở nào phù hợp.",
 }

@@ -1198,4 +1198,6 @@ export default {
 "Rate your swap": "交換を評価する",
 "Ratings by star: {0}": "星ごとの評価数：{0}",
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "バッジは過去の活動を示すもので、保証ではありません。それでも品物を確認し、人目のある場所で会ってください。",
+"Open listings that fit now: {0}": "今合う公開中の出品：{0}",
+"No open listing fits this yet.": "今のところ合う公開中の出品はありません。",
 }

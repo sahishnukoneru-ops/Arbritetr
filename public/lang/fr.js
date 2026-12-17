@@ -1198,4 +1198,6 @@ export default {
 "Rate your swap": "Notez votre échange",
 "Ratings by star: {0}": "Notes par étoile : {0}",
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Les badges montrent l’activité passée, pas une garantie. Vérifie quand même l’objet et retrouvez-vous dans un lieu public.",
+"Open listings that fit now: {0}": "Annonces ouvertes qui conviennent maintenant : {0}",
+"No open listing fits this yet.": "Aucune annonce ouverte ne convient pour l'instant.",
 }

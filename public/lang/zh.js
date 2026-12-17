@@ -1198,4 +1198,6 @@ export default {
 "Rate your swap": "为你的交换评分",
 "Ratings by star: {0}": "按星级统计的评分：{0}",
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "徽章显示的是过往活动，并非保证。仍请检查物品，并在公共场所见面。",
+"Open listings that fit now: {0}": "现在合适的开放物品：{0}",
+"No open listing fits this yet.": "目前还没有合适的开放物品。",
 }

@@ -1198,4 +1198,6 @@ export default {
 "Rate your swap": "Оцените ваш обмен",
 "Ratings by star: {0}": "Оценки по звёздам: {0}",
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Значки показывают прошлую активность, а не гарантию. Всё равно проверяйте вещь и встречайтесь в общественном месте.",
+"Open listings that fit now: {0}": "Открытых объявлений, которые подходят сейчас: {0}",
+"No open listing fits this yet.": "Пока ни одно открытое объявление не подходит.",
 }

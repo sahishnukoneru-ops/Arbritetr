@@ -1198,4 +1198,6 @@ export default {
 "Rate your swap": "I-rate ang iyong palitan",
 "Ratings by star: {0}": "Mga rating ayon sa bituin: {0}",
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Ipinapakita ng mga badge ang nakaraang aktibidad, hindi garantiya. Suriin pa rin ang gamit at magkita sa pampublikong lugar.",
+"Open listings that fit now: {0}": "Mga bukas na listing na bagay ngayon: {0}",
+"No open listing fits this yet.": "Wala pang bukas na listing na bagay.",
 }

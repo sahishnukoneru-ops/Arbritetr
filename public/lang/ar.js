@@ -1198,4 +1198,6 @@ export default {
 "Rate your swap": "قيّم مبادلتك",
 "Ratings by star: {0}": "التقييمات حسب النجوم: {0}",
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "الشارات تعرض النشاط السابق وليست ضمانًا. تحقق من الغرض مع ذلك والتقِ في مكان عام.",
+"Open listings that fit now: {0}": "الإعلانات المفتوحة المناسبة الآن: {0}",
+"No open listing fits this yet.": "لا يوجد إعلان مفتوح مناسب حتى الآن.",
 }

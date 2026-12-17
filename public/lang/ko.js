@@ -1198,4 +1198,6 @@ export default {
 "Rate your swap": "교환 평가하기",
 "Ratings by star: {0}": "별점별 평가 수: {0}",
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "배지는 과거 활동을 보여 줄 뿐 보증이 아닙니다. 그래도 물품을 확인하고 공공장소에서 만나세요.",
+"Open listings that fit now: {0}": "지금 맞는 공개 게시물: {0}",
+"No open listing fits this yet.": "아직 맞는 공개 게시물이 없습니다.",
 }
