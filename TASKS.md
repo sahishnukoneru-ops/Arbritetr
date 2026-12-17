@@ -72,6 +72,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Saved items: "Credit price lowered" tag with old and new price (public/app.js minePage, listingCard, lib/market.js, `prev_price` column). Brings savers back.
 - Trades: after a trade falls through, an owner prompt "Offer this to the next interested trader" showing only a count of earlier declined offers (public/app.js itemPage, lib/trades.js). Less dead time.
 - Home: "Wanted nearby" strip of the 3 newest wanted ads that fit your open listings with an "Offer mine" link (public/app.js home, existing matches data).
+- BUG (QA, Dec 17): item page scrolls sideways at 375px for a trader with a 60-character unbroken title, because `p.offer-summary` (liveSummary in public/app.js, public/style.css ~line 304) has no overflow-wrap; adding `overflow-wrap:anywhere` fixed it in the browser. Reproduced en/ar/de.
+- BUG (QA): owner's incoming offer card shows "When can you pick up?" (public/app.js ~lines 1425, 1664); the owner is not the one picking up, so word it for the viewer.
+- BUG (QA): Arabic trade card mixes the credits part into the Latin title, and "Riley C." shows as ".Riley C"; wrap titles and names in bdi (public/app.js tradeRow).
+- German: optional-field legends wrap and break the fieldset border; "Angenommen" and "Getroffen" nearly touch in the stepper (public/style.css).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
