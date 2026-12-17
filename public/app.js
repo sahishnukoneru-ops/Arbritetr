@@ -1485,7 +1485,7 @@ async function wantedPage() {
   post.addEventListener('input', checkFit);
   post.addEventListener('change', checkFit);
   post.querySelector('.wide')?.before(fitLine);
-  const postBox = el('details', { class: 'want-post' }, el('summary', {}, 'Post a wanted ad'), post);
+  const postBox = el('details', { class: 'want-post', open: !list.some((n) => n.user_id === state.me.id) }, el('summary', {}, 'Post a wanted ad'), post);
   const live = list.filter((n) => !n.expired), expired = list.filter((n) => n.expired);
   const card = (n) => {
     const own = n.user_id === state.me.id;
@@ -1511,17 +1511,17 @@ async function wantedPage() {
         (() => { const fits = n.matches.filter((m) => m.owner_id === state.me.id); return fits.length
           ? [el('p', { class: 'meta' }, 'Your listings that fit:'), fits.map((m) => el('p', {}, el('a', { href: `#/item/${m.id}`, 'data-user': true, dir: 'auto' }, m.title)))]
           : el('p', { class: 'meta' }, 'None of your listings fit this yet.'); })(),
-        linkButton('Offer mine', `#/offer/${n.id}`, 'ink'),
-        textButton('Report', () => reportDialog('need', n.id, n.user_id, n.owner)),
+        el('div', { class: 'row' }, linkButton('Offer mine', `#/offer/${n.id}`, 'ink'),
+          textButton('Report', () => reportDialog('need', n.id, n.user_id, n.owner))),
       ]);
     };
   return [
     heading('Wanted', 'Say what you need. We show which listings can be cut to fit.'),
     postBox,
-    list.length ? [live.length > 0 && el('div', { class: 'grid' }, live.map(card)), expired.length > 0 && el('details', { class: 'want-expired' },
+    list.length ? [live.length > 0 && el('div', { class: 'grid wanted-grid' }, live.map(card)), expired.length > 0 && el('details', { class: 'want-expired' },
       el('summary', {}, fill('Expired ({0})', expired.length)),
       button('Renew all', () => run(() => Promise.all(expired.map((n) => api(`/needs/${n.id}/renew`, {}))), 'Expired ads renewed.'), 'line'),
-      el('div', { class: 'grid' }, expired.map(card)))] : empty('No wanted ads yet', 'Nobody has asked for a material so far.',
+      el('div', { class: 'grid wanted-grid' }, expired.map(card)))] : empty('No wanted ads yet', 'Nobody has asked for a material so far.',
       button('Post the first one', () => { postBox.open = true; post.querySelector('[name=material]').focus(); }, 'line')),
   ];
 }

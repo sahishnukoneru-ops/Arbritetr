@@ -229,6 +229,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .listing.want > a.btn-ink { background: var(--ink); color: #fff; }
 .listing.want > a.btn-ink:hover { background: #000; }
 .listing.want > .btn { margin-top: auto; align-self: stretch; width: auto; height: auto; padding-block: var(--s-8); text-align: center; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+.listing.want > .row { margin-top: auto; }
 .listing.want > .btn .btn-label { height: auto; min-height: 22px; overflow: visible; }
 .listing.want > .btn .roll { white-space: normal; overflow-wrap: anywhere; transform: none !important; }
 .listing.want > .btn .roll::after { display: none; }
@@ -409,6 +410,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filters > h3, .filters > .meta, .filters > .wide { grid-column: 1 / -1; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); }
+  .wanted-grid { grid-template-columns: minmax(0, 1fr); }
   .wants { padding-inline: 28px var(--s-8); }
   .listing > a .card-body { padding-inline: var(--s-8); }
 
