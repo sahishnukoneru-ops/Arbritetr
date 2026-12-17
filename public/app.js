@@ -1647,7 +1647,8 @@ const leavingFresh = (m, now = Date.now()) => m.body === LEAVING_MSG && now - Nu
 const TRADE_NOTICES = [['Leaving now, about 15 min', LEAVING_MSG], ['Running late', 'Sorry, I am running late. I will be there as soon as I can.'], ["Can't make it", "Sorry, I can't make it. Can we pick a new time at the same public spot?"]];
 const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here", 'Could you send another photo of the item?'];
 // Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
-const offSite = (text) => flagOffApp(text) !== null;
+const QR_OR_TEXT = /\bqr\b|\bqr[- ]?code\b|\btexting\b|\bsms\b|\btext\s+(me|you)\b/i;
+const offSite = (text) => flagOffApp(text) !== null || QR_OR_TEXT.test(String(text ?? ''));
 const FLAG_NOTE = { code: 'Never share a verification code or PIN with anyone, even a trade partner.', deposit: 'Never pay a deposit or advance to hold an item. Check it at the public spot first.', private: 'This is an unusual request. Meet at a public spot instead, and use Report if something feels wrong.', staff: 'SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers "verification" or "purchase protection", do not pay or share anything.', pressure: 'Be wary of pressure to decide right now. Take your time and check the item at the public spot.', proxy: 'Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.', extra: 'Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.', move: 'This message asks to move off SwapYard. Chats outside the app are not covered by reports or blocks.' };
 const OFFSITE_NOTE = 'Keep it in SwapYard. Chats outside the app are not covered by reports or blocks. Meet at the listed spot and never send money.';
 
@@ -1666,11 +1667,21 @@ function oddHour(text) {
 
 async function chatBox(t) {
   const list = await api(`/trades/${t.id}/messages`);
-  const warn = el('p', { class: 'note', role: 'status', hidden: !list.some((m) => m.sender_id !== state.me.id && offSite(m.body)) }, OFFSITE_NOTE);
+  // Shown while typing or when they send something off-site. Report files the last such message from them. "Got it" hides it for this trade on this device.
+  const SEEN_KEY = `swapyard.offsiteSeen.${t.id}`;
+  const themId = t.proposer_id === state.me.id ? t.recipient_id : t.proposer_id;
+  const them = t.proposer_id === state.me.id ? t.recipient : t.proposer;
+  const theirs = () => list.findLast((m) => m.sender_id !== state.me.id && offSite(m.body));
+  const warn = el('div', { class: 'note offsite-warn', role: 'status', hidden: !theirs() || !!read(SEEN_KEY) },
+    el('b', {}, 'Keep the chat in the app'),
+    el('p', { class: 'meta' }, OFFSITE_NOTE),
+    el('span', { class: 'row' },
+      textButton('Report', () => { const m = theirs(); if (m) reportDialog('trade', t.id, themId, them, undefined, 'Unsafe or unwanted message:', m.body); }),
+      textButton('Got it', () => { write(SEEN_KEY, true); warn.hidden = true; })));
   const input = el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' });
   const late = el('p', { class: 'note', role: 'status', hidden: !list.some((m) => oddHour(m.body)) }, ODD_HOUR_NOTE);
   input.addEventListener('input', () => { late.hidden = !(oddHour(input.value) || list.some((m) => oddHour(m.body))); });
-  input.addEventListener('input', () => { warn.hidden = !(offSite(input.value) || list.some((m) => m.sender_id !== state.me.id && offSite(m.body))); });
+  input.addEventListener('input', () => { warn.hidden = !!read(SEEN_KEY) || !(offSite(input.value) || theirs()); });
   const leaving = t.status === 'accepted' && list.findLast((m) => m.sender_id !== state.me.id && (leavingFresh(m) || leavingFresh({ ...m, body: m.body === translate(LEAVING_MSG) ? LEAVING_MSG : m.body })));
   // Recap of what both sides already agreed to, so nobody scrolls back through messages for it.
   const proposer = t.proposer_id === state.me.id;
@@ -1700,8 +1711,6 @@ async function chatBox(t) {
         const flag = mine ? null : flagOffApp(m.body);
         // The no-show note is written by the server, not typed by a person, so it can be translated.
         const system = m.body === NO_SHOW_NOTE;
-        const themId = t.proposer_id === state.me.id ? t.recipient_id : t.proposer_id;
-        const them = t.proposer_id === state.me.id ? t.recipient : t.proposer;
         const bubble = el('p', { class: mine ? 'mine' : 'theirs', 'data-user': system ? null : true, dir: 'auto' }, m.body);
         return [mine ? bubble : el('div', { class: 'msg-in' }, bubble,
           el('button', { type: 'button', class: 'text-btn msg-report', 'aria-label': 'Report message', title: 'Report message',

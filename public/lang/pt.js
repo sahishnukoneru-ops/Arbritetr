@@ -1275,5 +1275,6 @@ export default {
 "Remove saved search": "Remover busca salva",
 "Search saved": "Busca salva",
 "{0} new since you looked": "{0} novos desde a sua última visita",
-"Sell another like this": "Vender outro como este"
+"Sell another like this": "Vender outro como este",
+"Keep the chat in the app": "Mantenha a conversa no app",
 };

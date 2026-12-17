@@ -1275,5 +1275,6 @@ export default {
 "Remove saved search": "सहेजी गई खोज हटाएँ",
 "Search saved": "खोज सहेजी गई",
 "{0} new since you looked": "पिछली बार देखने के बाद {0} नए",
-"Sell another like this": "इसी जैसी एक और चीज़ बेचें"
+"Sell another like this": "इसी जैसी एक और चीज़ बेचें",
+"Keep the chat in the app": "चैट ऐप के अंदर ही रखें",
 };

@@ -1274,5 +1274,6 @@ export default {
 "Remove saved search": "Удалить сохранённый поиск",
 "Search saved": "Поиск сохранён",
 "{0} new since you looked": "Новых с прошлого раза: {0}",
-"Sell another like this": "Продать ещё одну такую же"
+"Sell another like this": "Продать ещё одну такую же",
+"Keep the chat in the app": "Общайтесь в приложении",
 };

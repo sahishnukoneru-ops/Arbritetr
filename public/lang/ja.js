@@ -1275,5 +1275,6 @@ export default {
 "Remove saved search": "保存した検索を削除",
 "Search saved": "検索を保存しました",
 "{0} new since you looked": "前回から {0} 件の新着",
-"Sell another like this": "同じようなものをもう1つ出品"
+"Sell another like this": "同じようなものをもう1つ出品",
+"Keep the chat in the app": "チャットはアプリ内で続けましょう",
 };
