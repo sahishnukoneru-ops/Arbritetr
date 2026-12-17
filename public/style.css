@@ -272,7 +272,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .specs dt { color: var(--muted); padding-inline-end: var(--s-24); }
 .specs dt:last-of-type, .specs dd:last-of-type { border: 0; }
 /* the swap tag: a coral label with a punched hole */
-.wanted-box { position: relative; display: grid; gap: var(--s-4); background: var(--coral-tint); border-radius: var(--r-card); padding: var(--s-16) var(--s-16) var(--s-16) 40px; margin-bottom: var(--s-16); overflow-wrap: anywhere; }
+.wanted-box { position: relative; display: grid; gap: var(--s-4); background: var(--coral-tint); border-radius: var(--r-card); padding: var(--s-16); padding-inline-start: 40px; margin-bottom: var(--s-16); overflow-wrap: anywhere; }
 .wanted-box::before { content: ''; position: absolute; inset-inline-start: var(--s-16); top: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--coral); }
 .wanted-box > :first-child { color: var(--coral-text); font-size: var(--t-13); font-weight: 600; }
 .wanted-box strong { font-size: var(--t-20); font-weight: 700; line-height: 1.35; }

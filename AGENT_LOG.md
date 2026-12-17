@@ -480,3 +480,8 @@ Newest first.
 - Researcher 1: 6 ideas from 2 WebSearch queries (snippets only). Researcher 2: Chromium QA at 375px (en/ar/de) of home, item, sell, trades, wanted, trader: no overflow, no console errors; Arabic bidi punctuation bug noted; 3 ideas (one already built, skipped). Not checked: logged-out views, chat, other languages, desktop.
 - Developer A: pickup line relabel. Developer B: Report button on the off-site chat note (rest of the idea already existed). Developer C: category strip edge fade (viewed one Arabic screenshot).
 - Lead: cherry-picked all three cleanly. `npm test` 148/148, i18n check 12 languages 0 problems on Node 22.23.5. Not viewed in a browser after merge; machine translations unreviewed.
+
+## 2026-12-17 (run 4, full team)
+- Researcher 1: 6 ideas from 2 WebSearch queries (snippets only). Researcher 2: Chromium QA at 375px (en/ar/de/ru/ja) of the newest features: no overflow or console errors; found the Arabic "Looking for" dot overlap (fixed by lead) and a bare "0" under an item title (noted); 3 ideas. Not checked: offer expiry text, desktop, de/ru traded range.
+- Developer A: phone header scrolls away (checked en, 375px). Developer B: ratings delayed until both rate or 14 days (tests, no browser). Developer C: free extra line (card viewed at 375px; sell form not driven).
+- Lead: cherry-picked all three, fixed conflicting keys.json and lang files by hand, RTL padding fix. `npm test` and i18n check run before push (see PR). Machine translations unreviewed.

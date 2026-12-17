@@ -38,9 +38,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader page "Usually replies within..." needs a stored accept/decline time on trades first (lib/trades.js schema change).
 
 - Trades page: "Pickup window" preset chips (Morning / Afternoon / Evening) the accepted pair can both tap to agree, shown on the trade card (public/app.js tradesPage, lib/trades.js). Buy Nothing pickups are arranged by time windows; trades here store no time so no-show cannot be judged.
-- Sell page: "Bundle with a free extra" optional line (one fixed-length text, money filter applies) shown on item cards as "+ extra" (public/app.js sellPage, lib/market.js). Vinted bundles and Buy Nothing "porch extras" help heavy-material traders clear leftovers.
 
-- Trade card/rating: hide each side's rating until both have rated or 14 days pass (lib/trades.js, public/app.js tradesPage, traderPage). Stops retaliation ratings.
 
 - Chat: one-time inline warning when a message mentions texting, WhatsApp, a QR code or a link: "Keep the chat in the app" with a Report button (public/app.js chatBox, reuse FLAG_NOTE patterns). Moving off-platform is the top scam sign.
 - Sell page: non-blocking "Much lower than similar swaps" hint when the credit price is far below the median of 3+ completed trades in the category (public/app.js sellPage, lib/market.js). Catches typos like 5 for 500.
@@ -126,6 +124,15 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Bottom tab bar: fade or arrow edge hint that it scrolls; tabs are cut off at 375px in de and ar (public/style.css, nav).
 - Listing and accepted trade cards: one-line pickup notes summary, e.g. "Stairs, bring a helper" (public/app.js card, trade card). Helps plan before travelling.
 - Check: message composer date/time field shows US format in Arabic and German (public/app.js chat form), still open.
+- Item page: "What is not covered" one-line note (SwapYard does not hold or insure items; keep chat, handover and reports in the app) (public/app.js itemPage, 1 key x 12). Sets expectations.
+- Trades page: optional private "Photo at handover" after both accept, visible to the two traders and admins in a report, reuse report-photo cap (public/app.js tradesPage, lib/trades.js). Evidence for disputes.
+- Item page: owner "Working with one offer" label so other proposers see it instead of a blank wait, boolean only (public/app.js itemPage, lib/trades.js). Fewer duplicate chases.
+- Trade card: "Still on?" Yes/No prompt before the agreed pickup time, "Both confirmed" tag (public/app.js tradesPage, lib/trades.js). No-shows are the top complaint.
+- Trader page: "Good communicator" tag from 5+ trades, no cancels after accepting, no no-show reports in 60 days (lib/market.js, traderPage).
+- Item page: "Similar items I can offer" strip from your own listings in the owner's wanted category, tap to prefill offer (public/app.js itemPage, lib/matching.js).
+- Trades page: "Pending offers expire in N days" summary line (public/app.js tradesPage).
+- Item page: "Report a problem" shortcut with preselected reason (public/app.js itemPage).
+- Check: a bare "0" under the item title on #/item/24 (en, ar), maybe an unlabelled save count.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -138,6 +145,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Ratings count only once both sides rated or 14 days passed (lib/trades.js, test, 1 phrase x 12). Not viewed in a browser; old ratings under 14 days are hidden until then.
+- Sell page "Free extra" line shown as "+ extra" on cards and on the item page (new column, test, 4 phrases x 12). Card viewed at 375px; sell form submit, item page look, Arabic, German not viewed.
+- Phone header scrolls away instead of staying sticky (public/style.css, <=800px; tab bar stays fixed). Checked in Chromium at 375px English only.
+- Arabic "Looking for" box: dot no longer covers the label (padding-inline-start). Not re-viewed after the fix.
 - Reserved chip (Dec 17): grid cards and item page show "Reserved" when an accepted trade holds the listing (boolean only, no identities; lib/market.js, public/app.js). Test added. Not viewed in a browser (ar/de/phone unchecked).
 - "Seen by owner" line on pending offers the proposer sent, once the owner opened their trades (lib/db.js column, lib/trades.js, tradeRow). Test added. Not viewed in a browser.
 - Chat "Trade rules" strip with link to #/safety and a Got it button remembered in localStorage (chatBox). Not viewed in a browser; it also shows on finished trades.
