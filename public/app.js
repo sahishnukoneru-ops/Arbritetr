@@ -536,6 +536,17 @@ async function homePage() {
   // A category with nothing open is greyed out and cannot be picked (unless it is already the chosen one).
   const dimEmpty = () => { for (const t of tiles.children) t.disabled = t.dataset.material !== '' && t.querySelector('.cat-count').textContent === '0' && state.filter.material !== t.dataset.material; };
   dimEmpty();
+  // Edge fade: show a soft fade on whichever side still has hidden categories (works in LTR and RTL).
+  const edgeFade = () => {
+    const max = tiles.scrollWidth - tiles.clientWidth, x = Math.abs(tiles.scrollLeft);
+    const rtl = getComputedStyle(tiles).direction === 'rtl';
+    const startHidden = x > 4, endHidden = max - x > 4;
+    tiles.style.setProperty('--fade-l', (rtl ? endHidden : startHidden) ? '32px' : '0px');
+    tiles.style.setProperty('--fade-r', (rtl ? startHidden : endHidden) ? '32px' : '0px');
+  };
+  tiles.addEventListener('scroll', edgeFade, { passive: true });
+  window.addEventListener('resize', edgeFade);
+  requestAnimationFrame(edgeFade); setTimeout(edgeFade, 400);
 
   const f = state.filter;
   const condition = select('Condition', 'condition', [['', 'Any'], ['new', 'New'], ['good', 'Good'], ['used', 'Used']], f.condition);
