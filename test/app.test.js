@@ -1555,3 +1555,26 @@ test('item page shows a traded credit range only from 3 completed trades in the 
   assert.deepEqual(r, { count: 6, min: 4, max: 10 });
   assert.deepEqual(Object.keys(r).sort(), ['count', 'max', 'min']);
 });
+
+test('pickup notes are fixed ticks, validated, stored as a bitmask and shown on the item', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const item = { title: 'Slab offcut', material: 'wood', length: 40, condition: 'good', pounds: 80, newValue: 5, creditPrice: 1, wants: 'Offers', area: 'Downtown' };
+  const plain = await sam('/listings', item);
+  assert.equal((await sam(`/listings/${plain.data.id}`)).data.item.pickup, 0);
+  const made = await sam('/listings', { ...item, pickup: ['helper', 'gloves'] });
+  assert.equal(made.status, 200);
+  assert.equal((await sam(`/listings/${made.data.id}`)).data.item.pickup, 2 | 8);
+  assert.equal((await sam('/listings', { ...item, pickup: ['call me'] })).status, 400);
+  assert.equal((await sam('/listings', { ...item, pickup: 'stairs' })).status, 400);
+  // An older database without the column gets it added on open.
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const file = `${mkdtempSync(`${tmpdir()}/swap-`)}/old.db`;
+  const first = openDb(file);
+  first.exec('ALTER TABLE listings DROP COLUMN pickup');
+  first.close();
+  const again = openDb(file);
+  assert.ok(again.prepare('PRAGMA table_info(listings)').all().some((c) => c.name === 'pickup'));
+  again.close();
+});

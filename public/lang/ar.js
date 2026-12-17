@@ -1244,5 +1244,12 @@ export default {
 "Items are under {0} apart": "المسافة بين الغرضين أقل من {0}",
 "Items are {0} or more apart": "المسافة بين الغرضين {0} أو أكثر",
 "Changed since you saved": "تغيّر منذ حفظته",
-"Cancelled after accepting: {0} of {1}": "أُلغيت بعد القبول: {0} من {1}"
+"Cancelled after accepting: {0} of {1}": "أُلغيت بعد القبول: {0} من {1}",
+"Pickup notes (optional)": "ملاحظات الاستلام (اختياري)",
+"Pickup notes": "ملاحظات الاستلام",
+"Stairs on the way out": "توجد سلالم في طريق الإخراج",
+"Bring a helper": "أحضر مساعدًا",
+"Bring a vehicle": "أحضر مركبة",
+"Bring gloves": "أحضر قفازات",
+"Pick pickup notes from the list.": "اختر ملاحظات الاستلام من القائمة.",
 };

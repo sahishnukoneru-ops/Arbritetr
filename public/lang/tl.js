@@ -1244,5 +1244,12 @@ export default {
 "Items are under {0} apart": "Wala pang {0} ang layo ng dalawang gamit",
 "Items are {0} or more apart": "{0} o higit pa ang layo ng dalawang gamit",
 "Changed since you saved": "Nagbago mula nang i-save mo",
-"Cancelled after accepting: {0} of {1}": "Kinansela pagkatapos tanggapin: {0} sa {1}"
+"Cancelled after accepting: {0} of {1}": "Kinansela pagkatapos tanggapin: {0} sa {1}",
+"Pickup notes (optional)": "Mga tala sa pagkuha (opsyonal)",
+"Pickup notes": "Mga tala sa pagkuha",
+"Stairs on the way out": "May hagdan sa labas",
+"Bring a helper": "Magdala ng katulong",
+"Bring a vehicle": "Magdala ng sasakyan",
+"Bring gloves": "Magdala ng guwantes",
+"Pick pickup notes from the list.": "Pumili ng mga tala sa pagkuha mula sa listahan.",
 };

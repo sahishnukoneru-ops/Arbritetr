@@ -1244,5 +1244,12 @@ export default {
 "Items are under {0} apart": "Die Artikel sind weniger als {0} voneinander entfernt",
 "Items are {0} or more apart": "Die Artikel sind {0} oder mehr voneinander entfernt",
 "Changed since you saved": "Seit dem Speichern geändert",
-"Cancelled after accepting: {0} of {1}": "Nach Annahme abgebrochen: {0} von {1}"
+"Cancelled after accepting: {0} of {1}": "Nach Annahme abgebrochen: {0} von {1}",
+"Pickup notes (optional)": "Hinweise zur Abholung (optional)",
+"Pickup notes": "Hinweise zur Abholung",
+"Stairs on the way out": "Treppen auf dem Weg nach draußen",
+"Bring a helper": "Eine Hilfsperson mitbringen",
+"Bring a vehicle": "Ein Fahrzeug mitbringen",
+"Bring gloves": "Handschuhe mitbringen",
+"Pick pickup notes from the list.": "Wähle die Abholhinweise aus der Liste.",
 };

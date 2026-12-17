@@ -1244,5 +1244,12 @@ export default {
 "Items are under {0} apart": "두 물건은 {0} 미만 떨어져 있습니다",
 "Items are {0} or more apart": "두 물건은 {0} 이상 떨어져 있습니다",
 "Changed since you saved": "저장한 후 변경됨",
-"Cancelled after accepting: {0} of {1}": "수락 후 취소: {1}건 중 {0}건"
+"Cancelled after accepting: {0} of {1}": "수락 후 취소: {1}건 중 {0}건",
+"Pickup notes (optional)": "수령 안내 (선택)",
+"Pickup notes": "수령 안내",
+"Stairs on the way out": "반출 경로에 계단 있음",
+"Bring a helper": "도와줄 사람과 함께 오세요",
+"Bring a vehicle": "차량을 가져오세요",
+"Bring gloves": "장갑을 가져오세요",
+"Pick pickup notes from the list.": "수령 안내는 목록에서 선택하세요.",
 };

@@ -1244,5 +1244,12 @@ export default {
 "Items are under {0} apart": "2つの品物は {0} 未満の距離です",
 "Items are {0} or more apart": "2つの品物は {0} 以上離れています",
 "Changed since you saved": "保存後に変更されました",
-"Cancelled after accepting: {0} of {1}": "承諾後にキャンセル:{1} 件中 {0} 件"
+"Cancelled after accepting: {0} of {1}": "承諾後にキャンセル:{1} 件中 {0} 件",
+"Pickup notes (optional)": "受け取りメモ（任意）",
+"Pickup notes": "受け取りメモ",
+"Stairs on the way out": "運び出しに階段あり",
+"Bring a helper": "手伝いの人を連れてきてください",
+"Bring a vehicle": "車で来てください",
+"Bring gloves": "手袋を持参してください",
+"Pick pickup notes from the list.": "受け取りメモは一覧から選んでください。",
 };

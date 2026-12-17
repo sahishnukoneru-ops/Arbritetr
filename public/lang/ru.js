@@ -1243,5 +1243,12 @@ export default {
 "Items are under {0} apart": "Вещи находятся ближе чем в {0} друг от друга",
 "Items are {0} or more apart": "Вещи находятся на расстоянии {0} или больше друг от друга",
 "Changed since you saved": "Изменилось с момента сохранения",
-"Cancelled after accepting: {0} of {1}": "Отменено после принятия: {0} из {1}"
+"Cancelled after accepting: {0} of {1}": "Отменено после принятия: {0} из {1}",
+"Pickup notes (optional)": "Заметки о самовывозе (необязательно)",
+"Pickup notes": "Заметки о самовывозе",
+"Stairs on the way out": "По пути вынос по лестнице",
+"Bring a helper": "Приходите с помощником",
+"Bring a vehicle": "Приезжайте на транспорте",
+"Bring gloves": "Возьмите перчатки",
+"Pick pickup notes from the list.": "Выберите заметки о самовывозе из списка.",
 };

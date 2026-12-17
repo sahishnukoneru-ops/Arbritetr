@@ -1243,5 +1243,12 @@ export default {
 "Items are under {0} apart": "Les objets sont à moins de {0} l'un de l'autre",
 "Items are {0} or more apart": "Les objets sont à {0} ou plus l'un de l'autre",
 "Changed since you saved": "Modifié depuis votre enregistrement",
-"Cancelled after accepting: {0} of {1}": "Annulés après acceptation : {0} sur {1}"
+"Cancelled after accepting: {0} of {1}": "Annulés après acceptation : {0} sur {1}",
+"Pickup notes (optional)": "Notes de retrait (facultatif)",
+"Pickup notes": "Notes de retrait",
+"Stairs on the way out": "Escaliers sur le trajet",
+"Bring a helper": "Venez avec un coup de main",
+"Bring a vehicle": "Venez avec un véhicule",
+"Bring gloves": "Apportez des gants",
+"Pick pickup notes from the list.": "Choisissez les notes de retrait dans la liste.",
 };

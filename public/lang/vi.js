@@ -1244,5 +1244,12 @@ export default {
 "Items are under {0} apart": "Hai món đồ cách nhau dưới {0}",
 "Items are {0} or more apart": "Hai món đồ cách nhau từ {0} trở lên",
 "Changed since you saved": "Đã thay đổi kể từ khi bạn lưu",
-"Cancelled after accepting: {0} of {1}": "Đã hủy sau khi chấp nhận: {0} trên {1}"
+"Cancelled after accepting: {0} of {1}": "Đã hủy sau khi chấp nhận: {0} trên {1}",
+"Pickup notes (optional)": "Ghi chú nhận hàng (không bắt buộc)",
+"Pickup notes": "Ghi chú nhận hàng",
+"Stairs on the way out": "Có cầu thang khi mang ra",
+"Bring a helper": "Mang theo người giúp",
+"Bring a vehicle": "Mang theo phương tiện",
+"Bring gloves": "Mang theo găng tay",
+"Pick pickup notes from the list.": "Hãy chọn ghi chú nhận hàng từ danh sách.",
 };

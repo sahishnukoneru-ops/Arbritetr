@@ -1244,5 +1244,12 @@ export default {
 "Items are under {0} apart": "两件物品相距不到 {0}",
 "Items are {0} or more apart": "两件物品相距 {0} 或更远",
 "Changed since you saved": "自你收藏后已变更",
-"Cancelled after accepting: {0} of {1}": "接受后取消:{1} 中的 {0}"
+"Cancelled after accepting: {0} of {1}": "接受后取消:{1} 中的 {0}",
+"Pickup notes (optional)": "取货说明（可选）",
+"Pickup notes": "取货说明",
+"Stairs on the way out": "搬出时要走楼梯",
+"Bring a helper": "请带人帮忙",
+"Bring a vehicle": "请开车来",
+"Bring gloves": "请带手套",
+"Pick pickup notes from the list.": "请从列表中选择取货说明。",
 };
