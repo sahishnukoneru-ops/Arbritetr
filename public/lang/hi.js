@@ -1299,4 +1299,5 @@ export default {
 "It matches the description": "यह विवरण से मेल खाता है",
 "Duplicate or repost": "डुप्लिकेट या दोबारा पोस्ट",
 "Reports by reason": "कारण के अनुसार रिपोर्ट",
+"Mark all seen": "सभी को देखा हुआ चिह्नित करें",
 };

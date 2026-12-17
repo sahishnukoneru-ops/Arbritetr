@@ -1299,4 +1299,5 @@ export default {
 "It matches the description": "説明どおり",
 "Duplicate or repost": "重複または再投稿",
 "Reports by reason": "理由別の報告",
+"Mark all seen": "すべて既読にする",
 };

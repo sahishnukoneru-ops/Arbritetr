@@ -1299,4 +1299,5 @@ export default {
 "It matches the description": "Đúng như mô tả",
 "Duplicate or repost": "Trùng lặp hoặc đăng lại",
 "Reports by reason": "Báo cáo theo lý do",
+"Mark all seen": "Đánh dấu tất cả đã xem",
 };

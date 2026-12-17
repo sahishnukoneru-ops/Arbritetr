@@ -1299,4 +1299,5 @@ export default {
 "It matches the description": "설명과 일치함",
 "Duplicate or repost": "중복 또는 재게시",
 "Reports by reason": "사유별 신고",
+"Mark all seen": "모두 확인함으로 표시",
 };

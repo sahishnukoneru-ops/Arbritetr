@@ -1299,4 +1299,5 @@ export default {
 "It matches the description": "与描述相符",
 "Duplicate or repost": "重复或重新发布",
 "Reports by reason": "按原因统计的举报",
+"Mark all seen": "全部标为已读",
 };

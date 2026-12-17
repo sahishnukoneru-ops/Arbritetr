@@ -731,7 +731,7 @@ async function homePage() {
     const label = (x) => [x.q && typed(`"${x.q}"`), x.material && cap(x.material), x.condition && cap(x.condition)].filter(Boolean).flatMap((p, i) => (i ? [' · ', p] : [p]));
     savedBox.replaceChildren(...(savedBox.hidden ? [] : [
       el('h3', {}, 'Saved searches'),
-      el('div', { class: 'chips' },
+      el('div', { class: 'chips saved-scroll', 'data-lenis-prevent-horizontal': true },
         list.map((x, i) => {
           const n = newSince(x, open);
           return el('span', { class: 'saved-chip' },
@@ -747,7 +747,10 @@ async function homePage() {
         canSave && el('button', { type: 'button', class: 'chip save-search', onclick: () => {
           if (writeSavedSearches([...savedSearches(), { ...now, seen: Date.now() }])) announce(translate('Search saved'));
           drawSaved();
-        } }, 'Save this search'))]));
+        } }, 'Save this search')),
+      ...(list.some((x) => newSince(x, open) > 0) ? [textButton('Mark all seen', () => {
+        writeSavedSearches(savedSearches().map((x) => ({ ...x, seen: Date.now() }))); drawSaved();
+      })] : [])]));
   }
   drawSaved();
 

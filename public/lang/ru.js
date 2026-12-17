@@ -1298,4 +1298,5 @@ export default {
 "It matches the description": "Соответствует описанию",
 "Duplicate or repost": "Дубликат или повторная публикация",
 "Reports by reason": "Жалобы по причинам",
+"Mark all seen": "Отметить всё как просмотренное",
 };

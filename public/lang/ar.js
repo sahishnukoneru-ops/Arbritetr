@@ -1299,4 +1299,5 @@ export default {
 "It matches the description": "مطابق للوصف",
 "Duplicate or repost": "مكرر أو أعيد نشره",
 "Reports by reason": "البلاغات حسب السبب",
+"Mark all seen": "وضع علامة مقروء على الكل",
 };

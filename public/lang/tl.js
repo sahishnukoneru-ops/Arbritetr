@@ -1299,4 +1299,5 @@ export default {
 "It matches the description": "Tugma ito sa paglalarawan",
 "Duplicate or repost": "Doble o ni-repost",
 "Reports by reason": "Mga ulat ayon sa dahilan",
+"Mark all seen": "Markahan lahat bilang nakita",
 };

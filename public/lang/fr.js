@@ -1298,4 +1298,5 @@ export default {
 "It matches the description": "Il correspond à la description",
 "Duplicate or repost": "Doublon ou republication",
 "Reports by reason": "Signalements par motif",
+"Mark all seen": "Tout marquer comme vu",
 };

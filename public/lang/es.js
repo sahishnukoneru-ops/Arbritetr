@@ -1299,4 +1299,5 @@ export default {
 "It matches the description": "Coincide con la descripción",
 "Duplicate or repost": "Duplicado o repost",
 "Reports by reason": "Reportes por motivo",
+"Mark all seen": "Marcar todo como visto",
 };

@@ -1299,4 +1299,5 @@ export default {
 "It matches the description": "Er entspricht der Beschreibung",
 "Duplicate or repost": "Duplikat oder erneut eingestellt",
 "Reports by reason": "Meldungen nach Grund",
+"Mark all seen": "Alle als gesehen markieren",
 };

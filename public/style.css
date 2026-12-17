@@ -705,7 +705,9 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .free-extra { margin: var(--s-8) 0; }
 
 /* Saved searches (home) */
-.saved-searches .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.saved-searches .chips { display: flex; flex-wrap: nowrap; gap: .4rem; min-width: 0; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none; }
+.saved-searches .chips::-webkit-scrollbar { display: none; }
+.saved-searches .chips > * { flex: none; scroll-snap-align: start; white-space: nowrap; }
 .saved-chip { display: inline-flex; gap: .2rem; }
 .new-count { font-weight: 600; }
 /* Wanted page: the post form folds under a tappable heading with a chevron. */
