@@ -1217,4 +1217,6 @@ export default {
 "Your title": "आपका शीर्षक",
 "Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "किसी और का सामान लेने आना एक आम धोखाधड़ी है। सामान केवल उसी व्यक्ति को दें जिससे आपने अदला-बदली तय की है, सार्वजनिक जगह पर।",
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "अधिक भुगतान कभी अदला-बदली का हिस्सा नहीं होता। अतिरिक्त पैसे न भेजें और अंतर की रकम वापस न करें। सामान के बदले सामान दें।",
+"You can report a problem with this swap for {0} more hours.": "आप इस अदला-बदली की समस्या की रिपोर्ट अगले {0} घंटे तक कर सकते हैं।",
+"Report a problem": "समस्या की रिपोर्ट करें",
 }

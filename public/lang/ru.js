@@ -1217,4 +1217,6 @@ export default {
 "Your title": "Ваш заголовок",
 "Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "Если за вещью приходит другой человек, это распространённая мошенническая схема. Передавайте вещь только тому, с кем вы договорились об обмене, в общественном месте.",
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "Переплата никогда не входит в обмен. Не отправляйте лишние деньги и не возвращайте разницу. Меняйте вещь на вещь.",
+"You can report a problem with this swap for {0} more hours.": "О проблеме с этим обменом можно сообщить ещё {0} ч.",
+"Report a problem": "Сообщить о проблеме",
 }

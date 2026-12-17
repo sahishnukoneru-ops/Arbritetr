@@ -1217,4 +1217,6 @@ export default {
 "Your title": "你的标题",
 "Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "由他人代取物品是常见骗局。只在公共地点把物品交给与你约定交换的本人。",
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "多付款从来不属于交换。不要多汇钱，也不要退还差额。请以物换物。",
+"You can report a problem with this swap for {0} more hours.": "你还可以在 {0} 小时内报告此次交换的问题。",
+"Report a problem": "报告问题",
 }

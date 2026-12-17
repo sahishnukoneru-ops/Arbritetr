@@ -1217,4 +1217,6 @@ export default {
 "Your title": "Ang pamagat mo",
 "Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "Karaniwang panloloko kapag ibang tao ang kukuha ng item. Ibigay lang ang item sa taong kasundo mo sa palitan, sa pampublikong lugar.",
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "Hindi kailanman bahagi ng palitan ang sobrang bayad. Huwag magpadala ng dagdag na pera o magbalik ng diperensya. Item kapalit ng item.",
+"You can report a problem with this swap for {0} more hours.": "Maaari kang mag-ulat ng problema sa palitang ito sa loob ng {0} oras pa.",
+"Report a problem": "Mag-ulat ng problema",
 }

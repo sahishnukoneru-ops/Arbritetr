@@ -1217,4 +1217,6 @@ export default {
 "Your title": "Tiêu đề của bạn",
 "Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "Người khác đến nhận món đồ thay là chiêu lừa đảo phổ biến. Chỉ giao đồ cho đúng người bạn đã thỏa thuận trao đổi, tại điểm công cộng.",
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "Trả thừa tiền không bao giờ là một phần của việc trao đổi. Đừng gửi thêm tiền hay hoàn lại khoản chênh lệch. Hãy đổi đồ lấy đồ.",
+"You can report a problem with this swap for {0} more hours.": "Bạn có thể báo cáo sự cố của lần trao đổi này trong {0} giờ nữa.",
+"Report a problem": "Báo cáo sự cố",
 }

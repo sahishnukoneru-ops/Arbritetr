@@ -1738,6 +1738,9 @@ async function tradeRow(t) {
         e.currentTarget.parentElement.remove();
         star?.scrollIntoView({ block: 'center' }); star?.focus();
       } }, 'Rate your swap')),
+    t.status === 'completed' && t.reportUntil && Date.now() < t.reportUntil && el('div', { class: 'row' },
+      el('span', { class: 'meta' }, translate('You can report a problem with this swap for {0} more hours.').replace('{0}', Math.ceil((t.reportUntil - Date.now()) / 36e5))),
+      button('Report a problem', () => reportDialog('trade', t.id, themId, them), 'line')),
     t.status === 'completed' && (t.myRating
       ? el('p', { class: 'meta' }, `You rated ${them} ${t.myRating} of 5 stars.`)
       : el('div', { class: 'row', id: `rate-${t.id}` }, el('span', { class: 'meta' }, `Rate ${them}:`),

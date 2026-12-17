@@ -1217,4 +1217,6 @@ export default {
 "Your title": "Votre titre",
 "Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "Qu'une autre personne vienne chercher l'objet est une arnaque courante. Ne remettez l'objet qu'à la personne avec qui vous avez convenu de l'échange, au lieu public.",
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "Un trop-perçu ne fait jamais partie d'un échange. N'envoyez pas d'argent en plus et ne remboursez pas de différence. Échangez objet contre objet.",
+"You can report a problem with this swap for {0} more hours.": "Vous pouvez signaler un problème avec cet échange pendant encore {0} heures.",
+"Report a problem": "Signaler un problème",
 }

@@ -1217,4 +1217,6 @@ export default {
 "Your title": "عنوانك",
 "Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "أن يأتي شخص آخر لاستلام الغرض أسلوب احتيال شائع. سلّم الغرض فقط للشخص الذي اتفقت معه على المقايضة، في مكان عام.",
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "الدفع الزائد ليس جزءًا من أي مقايضة. لا ترسل مبلغًا إضافيًا ولا تردّ فرق المبلغ. بادل غرضًا بغرض.",
+"You can report a problem with this swap for {0} more hours.": "يمكنك الإبلاغ عن مشكلة في هذه المبادلة خلال {0} ساعة أخرى.",
+"Report a problem": "الإبلاغ عن مشكلة",
 }
