@@ -437,3 +437,8 @@ Newest first.
 - Researcher 1: 6 ideas from 2 WebSearch queries (Vinted/Depop/eBay, Craigslist/Freecycle/OLX; snippets only). Researcher 2: Chromium QA at 375px (en/ar/de) of wanted, trader, item, trades, mine, safety: no overflow, no console errors; 3 ideas. Not checked: ratings spread, wrapped buttons in de/ar, desktop, other languages.
 - Developer A: offer "When can you pick up?" chips (new `pickup` column, test). Developer B: item page "Matches your wanted ad" line. Developer C: found "Can't make it" already built, changed nothing.
 - Lead: applied A and B, merged keys.json and lang files by script. `npm test` 131/131, i18n check 12 languages 1207 keys 0 problems on Node 22.23.5. Neither feature viewed in a browser; migration not run on an old DB; machine translations unreviewed.
+
+## 2026-12-17 (run 2, full team)
+- Researcher 1: 6 ideas from 2 WebSearch queries (Vinted/Depop, Buy Nothing/Freecycle; snippets only; 2 were repeats, 4 added). Researcher 2: Chromium QA at 375px (en/ar/de) of offer chips, item match line, wanted, trades, report: no overflow, no console errors; found the "When can you pick up?" label reads wrong on the owner's card (added as idea); 3 ideas. Not checked: Mark as found click, Still available, report What happens next, desktop.
+- Developer A: long-title overflow could not be reproduced, no change. Developer B: item page traded credit range. Developer C: Agreed so far chat strip.
+- Lead: worktrees were again on old main; ported B and C by hand with scripts for translations. `npm test` 132/132, i18n check 12 languages 1211 keys 0 problems on Node 22.23.5. Neither feature viewed visually after merge; machine translations unreviewed.

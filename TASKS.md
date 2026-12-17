@@ -17,7 +17,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 - Item page: owner "Pickup notes" with fixed ticks (stairs, bring a helper, vehicle, gloves) (sell page, itemPage, new column). Heavy materials fail on logistics.
 - Trades page: "Still keen?" one-tap nudge after 24h of no reply on a pending offer, fixed message, once per trade (tradesPage, lib/trades.js).
-- Chat: pinned "Agreed so far" strip (spot, time, who brings what) at the top of accepted chats (chatBox).
 - Report dialog: "Never pay or send a code outside the app" reminder with link to #/safety (reportDialog).
 - Report dialog: optional "Add a photo of the problem" for not-as-described reports (reportDialog, lib/safety.js; reuse photo size limits). Gives admins proof.
 - Trader page: "Usually replies within a few hours / a day" from 5+ answered offers, coarse buckets (traderPage, lib/market.js). Helps pick responsive traders.
@@ -36,7 +35,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader page "Usually replies within..." needs a stored accept/decline time on trades first (lib/trades.js schema change).
 
 - Trades page: pending offers show "Expires in N days" and auto-expire after 7 days, releasing holds, with a Send again button on the proposer's side (lib/trades.js, public/app.js tradesPage). Stale offers stop locking listings; fixed lifetime is clearer than a manual cancel.
-- Item page: "Similar items traded for N to M credits" range from completed trades in the same category, shown from 3 trades, no names (lib/market.js, public/app.js itemPage). Helps traders pitch fair counters.
 - Item page: "Gifted before" / "Wanted in return" clarity line "Swap only - no money" badge near the Offer button, with a one-line "How offers work" link (public/app.js itemPage). Freecycle/Buy Nothing show a clear post type; helps traders know what is expected before offering.
 - Trades page: "Pickup window" preset chips (Morning / Afternoon / Evening) the accepted pair can both tap to agree, shown on the trade card (public/app.js tradesPage, lib/trades.js). Buy Nothing pickups are arranged by time windows; trades here store no time so no-show cannot be judged.
 - Sell page: "Bundle with a free extra" optional line (one fixed-length text, money filter applies) shown on item cards as "+ extra" (public/app.js sellPage, lib/market.js). Vinted bundles and Buy Nothing "porch extras" help heavy-material traders clear leftovers.
@@ -61,6 +59,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Handover at a public spot only" line on the sell and item pages that restates the existing meeting-spot rule (public/app.js sellPage, itemPage). Makes handover method clear up front.
 - Home: "Posted today" and "Within 5 km" quick filter chips with a result count (public/app.js home, existing created and distance fields). Fast way to find fresh local items.
 - Wanted page: make "Post a wanted ad" summary look tappable (chevron) so first-time users find it (public/app.js wantedPage, public/style.css).
+- Sell page: pre-post reminder "Add a photo of your actual item, with something in frame for scale", plus a same-owner duplicate-photo hash check (public/app.js sellPage, lib/market.js). Reused or stock photos are a top scam sign.
+- Item page: owner "How I choose" line with 3 fixed options (first to agree a time, I pick from interested traders, random draw) (sell page, itemPage, lib/market.js, new column). Stated up front, it stops arguments and ghosting; accepting still needs both sides.
+- Chat: "Ask about this item" quick-question chips with fixed translated questions that fill the message box (public/app.js chatBox). Fewer typing and language barriers on a phone.
+- Item page/Home: owner tick "Can leave it at a public spot near transit" with a Home filter (sell page, itemPage, home filter, lib/market.js). Helps traders without a car, including 16-17 year olds.
+- Trade card: relabel the pickup line as "Pickup: This week" instead of "When can you pick up?" (public/app.js tradesPage ~1648 and review ~1421, new key in 12 languages). It reads like a question to the owner.
+- Trade card: collapse accepted-trade extras (quick messages, move day, spots, calendar) into one "More" section; accepted card is about 2000px tall at 375px and buries Confirm (public/app.js tradesPage).
+- Home: "more categories" cue at the end of the category chip strip and nav at 375px, also RTL (public/app.js home, public/style.css). New traders miss categories past the edge.
+- Check: German "Zuletzt angesehen" card meta line wraps to 3 lines with a leading "· Gut" (public/app.js card meta).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -73,6 +79,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Item page "Similar items went for N to M credits" line from 3+ completed trades in the same material, no names (lib/market.js tradedRange, itemPage; 3 phrases x 12 languages; test). Seen as DOM text in en/de/ar at 375px with no overflow; not looked at visually, RTL not viewed. Uses listing credit prices of traded items, not credits moved.
+- Chat "Agreed so far" strip (items you give and get, credits, meeting spot) at the top of accepted chats (chatBox; 1 phrase x 12 languages). Viewed at 375px in English; Arabic text only, RTL layout, long titles and proposer side not viewed. Not sticky.
+- Long-title overflow idea: checked, not reproducible at 375px (titles already limited to 60 characters and wrap), no change.
 - Offer "When can you pick up?" chips Today / This week / Weekend (Dec 17; lib/db.js migration, lib/trades.js, offer form, trade card; 6 phrases x 12 languages; test added). `npm test` and i18n check pass. Not viewed in a browser; migration not run against an old DB file.
 - Item page "Matches your wanted ad: ..." line for signed-in viewers (Dec 17; public/app.js itemPage, 1 phrase x 12 languages). `npm test` passes. Not viewed in a browser.
 - Chat "Can't make it" note was already built (Dec 16); the release-hold part is covered by the "Quiet for 3 days" idea.
