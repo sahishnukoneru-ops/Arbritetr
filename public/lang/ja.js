@@ -1265,4 +1265,5 @@ export default {
 "Seen by owner": "持ち主が確認済み",
 "Trade rules": "取引のルール",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "チャットはアプリ内で行い、お金の送金や要求はせず、人目のある場所で会いましょう。",
+"Your rating counts once they rate too, or after 14 days.": "相手も評価するか、14日が過ぎると、あなたの評価が反映されます。",
 };

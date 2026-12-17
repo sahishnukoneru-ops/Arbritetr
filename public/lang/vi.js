@@ -1265,4 +1265,5 @@ export default {
 "Seen by owner": "Chủ đồ đã xem",
 "Trade rules": "Quy tắc giao dịch",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "Hãy trò chuyện trong ứng dụng, không bao giờ gửi hoặc đòi tiền, và gặp nhau ở nơi công cộng.",
+"Your rating counts once they rate too, or after 14 days.": "Đánh giá của bạn được tính khi đối phương cũng đánh giá, hoặc sau 14 ngày.",
 };

@@ -1265,4 +1265,5 @@ export default {
 "Seen by owner": "Visto pelo dono",
 "Trade rules": "Regras da troca",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "Mantenha a conversa no app, nunca envie nem peça dinheiro e encontre-se em um local público.",
+"Your rating counts once they rate too, or after 14 days.": "Sua avaliação conta quando a outra pessoa também avaliar, ou após 14 dias.",
 };

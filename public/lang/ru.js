@@ -1264,4 +1264,5 @@ export default {
 "Seen by owner": "Владелец просмотрел",
 "Trade rules": "Правила обмена",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "Общайтесь в приложении, никогда не отправляйте и не просите деньги, встречайтесь в общественном месте.",
+"Your rating counts once they rate too, or after 14 days.": "Ваша оценка учитывается, когда вторая сторона тоже оценит, или через 14 дней.",
 };

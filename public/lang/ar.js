@@ -1265,4 +1265,5 @@ export default {
 "Seen by owner": "اطّلع عليه المالك",
 "Trade rules": "قواعد التبادل",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "أبقِ المحادثة داخل التطبيق، ولا ترسل أموالًا ولا تطلبها أبدًا، والتقِ في مكان عام.",
+"Your rating counts once they rate too, or after 14 days.": "يُحتسب تقييمك عندما يقيّم الطرف الآخر أيضًا، أو بعد 14 يومًا.",
 };

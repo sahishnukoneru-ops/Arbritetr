@@ -410,6 +410,10 @@ test('ratings: only after completion, once each, 1 to 5, average shown from 3 ra
   assert.equal((await riley('/listings/6')).data.ownerRating, null);
   add.run(901); add.run(902);
   db.prepare('INSERT INTO ratings (trade_id, rater_id, ratee_id, stars, created) VALUES (903, 4, 2, 4, 0)').run();
+  // Not revealed yet: the other side has not rated these trades and they never completed 14 days ago.
+  assert.equal((await riley('/listings/6')).data.ownerRating, null);
+  const back = db.prepare('INSERT INTO ratings (trade_id, rater_id, ratee_id, stars, created) VALUES (?, 2, ?, 3, 0)');
+  back.run(901, 3); back.run(902, 3); back.run(903, 4);
   assert.deepEqual((await riley('/listings/6')).data.ownerRating, { average: 4.7, count: 3 });
 });
 

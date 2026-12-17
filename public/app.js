@@ -1829,7 +1829,8 @@ async function tradeRow(t) {
       el('span', { class: 'meta' }, translate('You can report a problem with this swap for {0} more hours.').replace('{0}', Math.ceil((t.reportUntil - Date.now()) / 36e5))),
       button('Report a problem', () => reportDialog('trade', t.id, themId, them), 'line')),
     t.status === 'completed' && (t.myRating
-      ? el('p', { class: 'meta' }, `You rated ${them} ${t.myRating} of 5 stars.`)
+      ? el('div', {}, el('p', { class: 'meta' }, `You rated ${them} ${t.myRating} of 5 stars.`),
+        t.myRatingCounted === false && el('p', { class: 'meta' }, translate('Your rating counts once they rate too, or after 14 days.')))
       : el('div', { class: 'row', id: `rate-${t.id}` }, el('span', { class: 'meta' }, `Rate ${them}:`),
         [1, 2, 3, 4, 5].map((n) => button(`${n} ${n === 1 ? 'star' : 'stars'}`, () => act2('rate', { stars: n }, 'Thanks for rating.'), 'line')))),
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),

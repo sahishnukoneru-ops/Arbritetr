@@ -1265,4 +1265,5 @@ export default {
 "Seen by owner": "物主已查看",
 "Trade rules": "交易规则",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "请在应用内聊天，不要转账或索要钱款，并在公共场所见面。",
+"Your rating counts once they rate too, or after 14 days.": "对方也评分后，或14天后，你的评分才会计入。",
 };

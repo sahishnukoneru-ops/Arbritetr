@@ -1265,4 +1265,5 @@ export default {
 "Seen by owner": "मालिक ने देखा",
 "Trade rules": "अदला-बदली के नियम",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "चैट ऐप के अंदर ही रखें, कभी पैसे न भेजें और न माँगें, और किसी सार्वजनिक जगह पर मिलें।",
+"Your rating counts once they rate too, or after 14 days.": "आपकी रेटिंग तब गिनी जाती है जब दूसरा पक्ष भी रेटिंग दे, या 14 दिन बाद।",
 };
