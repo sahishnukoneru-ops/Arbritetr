@@ -1506,3 +1506,15 @@ test('offer purpose: a listed value is stored and shown, anything else is refuse
   const none = await sam('/trades', swap);
   assert.equal((await sam('/trades')).data.find((x) => x.id === none.data.id).purpose, null);
 });
+
+test('offer pick-up window: a listed value is stored, anything else is refused, old rows stay null', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const ok = await sam('/trades', { ...swap, pickup: 'weekend' });
+  assert.equal(ok.status, 200);
+  assert.equal((await riley('/trades')).data.find((x) => x.id === ok.data.id).pickup, 'weekend');
+  for (const pickup of ['Weekend', 'tomorrow', '<b>x</b>', 5, '']) assert.equal((await sam('/trades', { ...swap, pickup })).status, 400, String(pickup));
+  const none = await sam('/trades', swap);
+  assert.equal((await sam('/trades')).data.find((x) => x.id === none.data.id).pickup, null);
+});

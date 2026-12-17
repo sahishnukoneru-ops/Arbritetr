@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "배지는 과거 활동을 보여 줄 뿐 보증이 아닙니다. 그래도 물품을 확인하고 공공장소에서 만나세요.",
 "Open listings that fit now: {0}": "지금 맞는 공개 게시물: {0}",
 "No open listing fits this yet.": "아직 맞는 공개 게시물이 없습니다.",
+"When can you pick up? (optional)": "언제 가져갈 수 있나요? (선택)",
+"When can you pick up?": "언제 가져갈 수 있나요?",
+"Today": "오늘",
+"This week": "이번 주",
+"Weekend": "주말",
+"Pick one of the listed times.": "목록에서 하나를 선택하세요.",
+"Matches your wanted ad: {0}": "내가 올린 구함 글과 맞아요: {0}",
 }

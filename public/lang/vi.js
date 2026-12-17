@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Huy hiệu cho thấy hoạt động trước đây, không phải là bảo đảm. Hãy vẫn kiểm tra món đồ và gặp ở nơi công cộng.",
 "Open listings that fit now: {0}": "Tin đang mở phù hợp hiện tại: {0}",
 "No open listing fits this yet.": "Chưa có tin đang mở nào phù hợp.",
+"When can you pick up? (optional)": "Khi nào bạn có thể đến lấy? (không bắt buộc)",
+"When can you pick up?": "Khi nào bạn có thể đến lấy?",
+"Today": "Hôm nay",
+"This week": "Tuần này",
+"Weekend": "Cuối tuần",
+"Pick one of the listed times.": "Hãy chọn một mốc thời gian trong danh sách.",
+"Matches your wanted ad: {0}": "Phù hợp với tin cần tìm của bạn: {0}",
 }

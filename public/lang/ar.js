@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "الشارات تعرض النشاط السابق وليست ضمانًا. تحقق من الغرض مع ذلك والتقِ في مكان عام.",
 "Open listings that fit now: {0}": "الإعلانات المفتوحة المناسبة الآن: {0}",
 "No open listing fits this yet.": "لا يوجد إعلان مفتوح مناسب حتى الآن.",
+"When can you pick up? (optional)": "متى يمكنك الاستلام؟ (اختياري)",
+"When can you pick up?": "متى يمكنك الاستلام؟",
+"Today": "اليوم",
+"This week": "هذا الأسبوع",
+"Weekend": "عطلة نهاية الأسبوع",
+"Pick one of the listed times.": "اختر أحد الأوقات في القائمة.",
+"Matches your wanted ad: {0}": "يطابق إعلان طلبك: {0}",
 }

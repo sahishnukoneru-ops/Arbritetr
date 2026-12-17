@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "बैज पिछली गतिविधि दिखाते हैं, गारंटी नहीं। फिर भी सामान की जाँच करें और सार्वजनिक जगह पर मिलें।",
 "Open listings that fit now: {0}": "अभी फिट होने वाली खुली लिस्टिंग: {0}",
 "No open listing fits this yet.": "अभी कोई खुली लिस्टिंग फिट नहीं बैठती।",
+"When can you pick up? (optional)": "आप कब लेने आ सकते हैं? (वैकल्पिक)",
+"When can you pick up?": "आप कब लेने आ सकते हैं?",
+"Today": "आज",
+"This week": "इस सप्ताह",
+"Weekend": "सप्ताहांत",
+"Pick one of the listed times.": "सूची में से कोई एक समय चुनें।",
+"Matches your wanted ad: {0}": "आपके वांछित विज्ञापन से मेल खाता है: {0}",
 }

@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Os selos mostram atividade passada, não são uma garantia. Confira o item mesmo assim e encontrem-se em um local público.",
 "Open listings that fit now: {0}": "Anúncios abertos que servem agora: {0}",
 "No open listing fits this yet.": "Nenhum anúncio aberto serve ainda.",
+"When can you pick up? (optional)": "Quando você pode retirar? (opcional)",
+"When can you pick up?": "Quando você pode retirar?",
+"Today": "Hoje",
+"This week": "Esta semana",
+"Weekend": "Fim de semana",
+"Pick one of the listed times.": "Escolha um dos horários da lista.",
+"Matches your wanted ad: {0}": "Combina com o seu anúncio de procura: {0}",
 }

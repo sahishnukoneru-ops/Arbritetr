@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Las insignias muestran actividad pasada, no son una garantía. Revisa igualmente el artículo y quedad en un lugar público.",
 "Open listings that fit now: {0}": "Anuncios abiertos que encajan ahora: {0}",
 "No open listing fits this yet.": "Ningún anuncio abierto encaja todavía.",
+"When can you pick up? (optional)": "¿Cuándo puedes recoger? (opcional)",
+"When can you pick up?": "¿Cuándo puedes recoger?",
+"Today": "Hoy",
+"This week": "Esta semana",
+"Weekend": "Fin de semana",
+"Pick one of the listed times.": "Elige una de las opciones de la lista.",
+"Matches your wanted ad: {0}": "Coincide con tu anuncio de búsqueda: {0}",
 }

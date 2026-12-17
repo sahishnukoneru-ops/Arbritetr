@@ -15,7 +15,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Report this listing" reason chooser with 4 fixed reasons (public/app.js itemPage, existing report flow).
 - Saved items: "Changed since you saved" tag for locked or removed items (public/app.js minePage).
 
-- Offer page: optional "When can you pick up?" chips (Today / This week / Weekend) sent with the offer and shown on the trade card (public/app.js, lib/trades.js). Helps the owner pick between offers.
 - Item page: owner "Pickup notes" with fixed ticks (stairs, bring a helper, vehicle, gloves) (sell page, itemPage, new column). Heavy materials fail on logistics.
 - Trades page: "Still keen?" one-tap nudge after 24h of no reply on a pending offer, fixed message, once per trade (tradesPage, lib/trades.js).
 - Chat: pinned "Agreed so far" strip (spot, time, who brings what) at the top of accepted chats (chatBox).
@@ -32,8 +31,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader page: tick up to 3 of a trader's open listings and send one bundle offer (public/app.js traderPage, lib/trades.js). Saves trips for heavy materials; both sides still accept.
 - Chat: show quick-message chips by trade state, pre-accept vs accepted (public/app.js chatBox). Less clutter on a phone.
 - Trades page: "Quiet for 3 days" label with a one-tap cancel reason "No reply" that releases holds (public/app.js tradesPage, lib/trades.js). Stale trades lock listings.
-- Item page: "Matches your wanted ad: title" line for signed-in users (public/app.js itemPage, existing matches data). Act on a match without going back to Wanted.
-- Chat: "I can't make it" one-tap polite cancel note with reschedule or release-hold (public/app.js chatBox). Fewer no-shows.
 - Offer page: optional "Why I'd like this" preset note shown on the owner's offer card (public/app.js offer form, lib/trades.js; money filter applies).
 - Check: item-page header showed guest links while body was signed in in one QA run (public/app.js drawShell vs session fetch); unconfirmed, may be screenshot timing.
 - Trader page "Usually replies within..." needs a stored accept/decline time on trades first (lib/trades.js schema change).
@@ -56,6 +53,15 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Fix: very long unbroken listing titles overflow cards and make the item page scroll sideways at 375px (public/style.css: overflow-wrap:anywhere on card h3, item h1 and buttons). Also check whether the server limits title characters.
 - Check: German page body stayed English in 4 of 12 loads in one QA run (public/i18n.js setLanguage / translateNode catch-up); not reproduced in 30+ later loads.
 
+- Sell page: strip EXIF/GPS from photos client-side by redrawing on a canvas before upload (public/app.js sellPage photo handler; check first whether the server already re-encodes). Protects a trader's home location.
+- Chat: one-time note when a message says a friend/courier/agent will collect (public/offsite.js patterns, chatBox note, 12 languages). Proxy pickups are a classic scam.
+- Chat: gentle note when a message offers to pay "extra" or asks for a refund of the difference (public/offsite.js, chatBox). Overpayment is never part of a swap.
+- Trade card: "Time left to report a problem" (48 h after both confirm) with link to the report dialog (public/app.js tradesPage, lib/trades.js).
+- Trader page: "First-trade tips" card for New members with 3 fixed lines (traderPage).
+- Item page: "Handover at a public spot only" line on the sell and item pages that restates the existing meeting-spot rule (public/app.js sellPage, itemPage). Makes handover method clear up front.
+- Home: "Posted today" and "Within 5 km" quick filter chips with a result count (public/app.js home, existing created and distance fields). Fast way to find fresh local items.
+- Wanted page: make "Post a wanted ad" summary look tappable (chevron) so first-time users find it (public/app.js wantedPage, public/style.css).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -67,6 +73,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Offer "When can you pick up?" chips Today / This week / Weekend (Dec 17; lib/db.js migration, lib/trades.js, offer form, trade card; 6 phrases x 12 languages; test added). `npm test` and i18n check pass. Not viewed in a browser; migration not run against an old DB file.
+- Item page "Matches your wanted ad: ..." line for signed-in viewers (Dec 17; public/app.js itemPage, 1 phrase x 12 languages). `npm test` passes. Not viewed in a browser.
+- Chat "Can't make it" note was already built (Dec 16); the release-hold part is covered by the "Quiet for 3 days" idea.
 - Wanted form shows "Open listings that fit now: N" before posting (GET /api/needs/fit returns a count only; test; 2 phrases x 12). Viewed at 375px English; not checked in de/ar or metric.
 - Trader page "Ratings by star" counts from 5 ratings, and a badge dialog line that badges are not a guarantee (test; 2 phrases x 12). Viewed at 375px English; German text only, not Arabic.
 - Clipped "Mark as found" and "They did not show" buttons now wrap (public/style.css). Checked only in a harness page with real de/ar strings at 375px, not the live app.

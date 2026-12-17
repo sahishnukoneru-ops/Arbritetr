@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Значки показывают прошлую активность, а не гарантию. Всё равно проверяйте вещь и встречайтесь в общественном месте.",
 "Open listings that fit now: {0}": "Открытых объявлений, которые подходят сейчас: {0}",
 "No open listing fits this yet.": "Пока ни одно открытое объявление не подходит.",
+"When can you pick up? (optional)": "Когда вы можете забрать? (необязательно)",
+"When can you pick up?": "Когда вы можете забрать?",
+"Today": "Сегодня",
+"This week": "На этой неделе",
+"Weekend": "Выходные",
+"Pick one of the listed times.": "Выберите один из вариантов в списке.",
+"Matches your wanted ad: {0}": "Подходит к вашему объявлению о поиске: {0}",
 }

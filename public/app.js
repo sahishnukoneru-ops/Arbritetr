@@ -894,6 +894,11 @@ async function itemPage(id) {
     ? (await api(`/users/${item.owner_id}/profile`).catch(() => ({ listings: [] }))).listings.filter((l) => l.id !== item.id).slice(0, 6)
     : [];
 
+  // Which of my wanted ads this listing fits (signed-in viewers, not the owner).
+  const wantedFit = state.me && !mine && item.status === 'open'
+    ? (await api('/needs').catch(() => [])).find((n) => n.user_id === state.me.id && !n.expired && n.matches.some((m) => m.id === item.id))
+    : null;
+
   let options;
   if (!state.me) {
     options = [el('p', {}, 'Sign in to offer a trade.'), linkButton('Sign in or join', '#/signin', 'main')];
@@ -967,6 +972,7 @@ async function itemPage(id) {
             ownerNew && [' · ', el('span', { class: 'new-member' }, 'New member')],
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
+        wantedFit && el('p', { class: 'meta wanted-fit' }, '\u2713 ', fill('Matches your wanted ad: {0}', el('a', { href: '#/wanted' }, materialWord(wantedFit.material), ' ', el('bdi', { dir: 'ltr' }, size(wantedFit))))),
         agoLine(item, { listed: true }),
         Date.now() - Number(item.refreshed ?? item.created) > 30 * 864e5 && el('p', { class: 'meta ago ago-old' }, 'Older listing, ask if still available'),
         savedBy >= 1 && el('p', { class: 'meta' }, fill(savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(savedBy))),
@@ -1377,6 +1383,17 @@ async function offerPage(needId) {
         for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b.dataset.purpose === purpose));
       },
     }, text))));
+  // Optional: one fixed pick-up window, tapped again to clear.
+  let pickup = null;
+  const pickupChips = () => el('fieldset', { class: 'purpose-chips' },
+    el('legend', {}, 'When can you pick up? (optional)'),
+    el('div', { class: 'chips' }, Object.entries(PICKUPS).map(([key, text]) => el('button', {
+      type: 'button', class: 'chip', 'aria-pressed': 'false', 'data-pickup': key,
+      onclick: (e) => {
+        pickup = pickup === key ? null : key;
+        for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b.dataset.pickup === pickup));
+      },
+    }, text))));
   // Both boxes must be ticked before Send works. This only asks for a quick read; both sides still accept and confirm later.
   const readChecks = () => el('fieldset', { class: 'read-checks' },
     el('legend', {}, 'Before you send'),
@@ -1393,7 +1410,7 @@ async function offerPage(needId) {
     const c = creditsFrom(d);
     const title = el('h2', { tabindex: -1 }, 'Offer summary');
     const send = button('Send offer', () => run(
-      () => api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: c, spot: d.spot, purpose }),
+      () => api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: c, spot: d.spot, purpose, pickup }),
       'Offer sent.', '#/trades'), 'main');
     const edit = button('Edit', () => { review.remove(); review = null; offer.hidden = false; offer.querySelector('select, input')?.focus(); }, 'line');
     review = el('section', { class: 'offer-review', 'aria-label': translate('Offer summary') }, title,
@@ -1401,6 +1418,7 @@ async function offerPage(needId) {
       el('p', { class: 'meta' }, el('b', {}, 'Credits'), ': ', c ? translate(creditsText(Math.abs(c))) : translate('None')),
       el('p', { class: 'meta' }, el('b', {}, 'Meet at'), ': ', translate(state.spots[d.spot] ?? '')),
       purpose && el('p', { class: 'meta' }, el('b', {}, 'What I\'ll use it for'), ': ', translate(PURPOSES[purpose])),
+      pickup && el('p', { class: 'meta' }, el('b', {}, 'When can you pick up?'), ': ', translate(PICKUPS[pickup])),
       el('p', { class: 'note' }, 'Check everything, then send. Nothing locks until they accept.'),
       el('div', { class: 'row' }, edit, send));
     offer.hidden = true;
@@ -1415,6 +1433,7 @@ async function offerPage(needId) {
   creditChoice(),
   spotPicker(),
   purposeChips(),
+  pickupChips(),
   el('p', { class: 'note bring' }, el('b', {}, 'What to bring'), ' ', BRING[need.material] ?? BRING.other),
   readChecks(),
   sendOffer);
@@ -1560,6 +1579,7 @@ async function chatBox(t) {
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }
 
+const PICKUPS = { today: 'Today', week: 'This week', weekend: 'Weekend' };
 const PURPOSES = { home_repair: 'Home repair', school_project: 'School project', garden: 'Garden', art_craft: 'Art or craft' };
 const DECLINE_REASONS = { already_promised: 'Already promised to someone else', not_needed: 'Not what I need', too_far: 'Too far for me', different_size: 'Different size please', more_credits: 'Needs more credits', different_item: 'Prefers a different item', different_spot: 'Prefers a different meeting spot', item_gone: 'Item is no longer available' };
 
@@ -1625,6 +1645,7 @@ async function tradeRow(t) {
     el('header', {}, el('h3', {}, `Trade with ${them}`), el('span', { class: `status ${t.status}` }, label)),
     steps,
     t.purpose && PURPOSES[t.purpose] && t.recipient_id === state.me.id && el('p', { class: 'meta', 'data-purpose-note': true }, el('b', {}, 'What I\'ll use it for'), ': ', translate(PURPOSES[t.purpose])),
+    t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta', 'data-pickup-note': true }, el('b', {}, 'When can you pick up?'), ': ', translate(PICKUPS[t.pickup])),
     t.proposerFollowThrough && el('p', { class: 'meta', 'data-follow-through': true }, fill('{0} of {1} handoffs completed', ltr(t.proposerFollowThrough.done), ltr(t.proposerFollowThrough.total))),
     nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
     confirmNote(t, confirmed, them),

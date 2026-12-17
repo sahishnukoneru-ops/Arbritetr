@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "バッジは過去の活動を示すもので、保証ではありません。それでも品物を確認し、人目のある場所で会ってください。",
 "Open listings that fit now: {0}": "今合う公開中の出品：{0}",
 "No open listing fits this yet.": "今のところ合う公開中の出品はありません。",
+"When can you pick up? (optional)": "いつ受け取れますか？（任意）",
+"When can you pick up?": "いつ受け取れますか？",
+"Today": "今日",
+"This week": "今週",
+"Weekend": "週末",
+"Pick one of the listed times.": "リストの中から選んでください。",
+"Matches your wanted ad: {0}": "あなたの募集に合っています：{0}",
 }

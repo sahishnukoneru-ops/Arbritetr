@@ -432,3 +432,8 @@ Newest first.
 - Researcher 1: 6 ideas from 3 WebSearch queries (Craigslist, OLX, eBay; snippets only). Researcher 2: Chromium QA at 375px (en/ar/de) found the comma-joined "Older listing" text bug (fixed by lead) and a clipped German meta line (noted in TASKS.md); 3 ideas from general knowledge, no live browsing of those sites. Not checked: German report dialog, clicks on Still available / Tell a friend.
 - Developer A: report "What happens next" (not rendered). Developer B: wanted "Mark as found" with reason (viewed at 375px English; the bottom bar overlapped the first cards in its screenshot, not investigated). Developer C: offer purpose chips (viewed one chip at 375px).
 - Lead: cherry-picked, resolved the report dialog conflict by hand, merged translations by script. `npm test` 124/124, i18n check 12 languages 1192 keys 0 problems on Node 22.23.5. Machine translations unreviewed.
+
+## 2026-12-17 (full team)
+- Researcher 1: 6 ideas from 2 WebSearch queries (Vinted/Depop/eBay, Craigslist/Freecycle/OLX; snippets only). Researcher 2: Chromium QA at 375px (en/ar/de) of wanted, trader, item, trades, mine, safety: no overflow, no console errors; 3 ideas. Not checked: ratings spread, wrapped buttons in de/ar, desktop, other languages.
+- Developer A: offer "When can you pick up?" chips (new `pickup` column, test). Developer B: item page "Matches your wanted ad" line. Developer C: found "Can't make it" already built, changed nothing.
+- Lead: applied A and B, merged keys.json and lang files by script. `npm test` 131/131, i18n check 12 languages 1207 keys 0 problems on Node 22.23.5. Neither feature viewed in a browser; migration not run on an old DB; machine translations unreviewed.

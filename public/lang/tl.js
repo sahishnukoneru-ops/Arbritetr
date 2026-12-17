@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Ipinapakita ng mga badge ang nakaraang aktibidad, hindi garantiya. Suriin pa rin ang gamit at magkita sa pampublikong lugar.",
 "Open listings that fit now: {0}": "Mga bukas na listing na bagay ngayon: {0}",
 "No open listing fits this yet.": "Wala pang bukas na listing na bagay.",
+"When can you pick up? (optional)": "Kailan mo ito makukuha? (opsyonal)",
+"When can you pick up?": "Kailan mo ito makukuha?",
+"Today": "Ngayon",
+"This week": "Ngayong linggo",
+"Weekend": "Weekend",
+"Pick one of the listed times.": "Pumili ng isa sa mga nakalistang oras.",
+"Matches your wanted ad: {0}": "Tugma sa iyong hinahanap na ad: {0}",
 }

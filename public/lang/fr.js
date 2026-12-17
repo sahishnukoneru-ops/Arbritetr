@@ -1200,4 +1200,11 @@ export default {
 "Badges show past activity, not a guarantee. Still check the item and meet in public.": "Les badges montrent l’activité passée, pas une garantie. Vérifie quand même l’objet et retrouvez-vous dans un lieu public.",
 "Open listings that fit now: {0}": "Annonces ouvertes qui conviennent maintenant : {0}",
 "No open listing fits this yet.": "Aucune annonce ouverte ne convient pour l'instant.",
+"When can you pick up? (optional)": "Quand pouvez-vous venir le chercher ? (facultatif)",
+"When can you pick up?": "Quand pouvez-vous venir le chercher ?",
+"Today": "Aujourd'hui",
+"This week": "Cette semaine",
+"Weekend": "Week-end",
+"Pick one of the listed times.": "Choisissez une des options proposées.",
+"Matches your wanted ad: {0}": "Correspond à ton annonce de recherche : {0}",
 }
