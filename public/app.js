@@ -436,6 +436,33 @@ function clearRecentQueries() {
   try { localStorage.removeItem(RECENT_Q_KEY); } catch { /* storage unavailable */ }
 }
 
+// Saved searches: up to 5 on this device only. "seen" is when the shopper last opened it, so new ones can be counted.
+const SAVED_Q_KEY = 'swapyard.savedSearches';
+const SAVED_MAX = 5;
+function savedSearches() {
+  try {
+    const v = JSON.parse(localStorage.getItem(SAVED_Q_KEY) || '[]');
+    return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object' && Number.isFinite(x.seen)).slice(0, SAVED_MAX) : [];
+  } catch { return []; }
+}
+function writeSavedSearches(list) {
+  try { localStorage.setItem(SAVED_Q_KEY, JSON.stringify(list.slice(0, SAVED_MAX))); return true; } catch { return false; }
+}
+const searchCore = (f) => ({ q: splitQ(f.q).include ? String(f.q).trim() : '', material: f.material || '', condition: f.condition || '' });
+const sameSearch = (a, b) => ['q', 'material', 'condition'].every((k) => String(a[k] ?? '').toLowerCase() === String(b[k] ?? '').toLowerCase());
+function newSince(search, listings) {
+  const words = splitQ(search.q);
+  const inc = words.include.toLowerCase().split(/\s+/).filter(Boolean);
+  const exc = words.exclude.map((w) => w.replace(/^-+/, '').toLowerCase());
+  return listings.filter((l) => {
+    if (l.status !== 'open' || !(Number(l.created) > search.seen)) return false;
+    if (search.material && l.material !== search.material) return false;
+    if (search.condition && l.condition !== search.condition) return false;
+    const text = `${l.title ?? ''} ${l.description ?? ''} ${l.material ?? ''}`.toLowerCase();
+    return inc.every((w) => text.includes(w)) && !exc.some((w) => text.includes(w));
+  }).length;
+}
+
 // 10 kg in pounds, the unit weights are stored in.
 const EASY_CARRY_LB = 22.0462;
 
@@ -673,6 +700,7 @@ async function homePage() {
       type: 'button', class: 'chip clear-all',
       onclick: () => { state.filter = {}; freeOnly = false; maxCredits = 0; photoOnly = false; carryOnly = false; walking = false; todayOnly = false; near5 = false; conds.clear(); syncControls(); drawIndustry(); load(); },
     }, 'Clear all filters');
+    if (typeof drawSaved === 'function') queueMicrotask(drawSaved);
     chips.replaceChildren(...without, ...active.map(([key, parts]) => el('button', {
       type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
       onclick: () => { delete state.filter[key]; if (key === 'fit') for (const k of FIT_KEYS) delete state.filter[k]; if (key === 'industry') delete state.filter.item; syncControls(); drawIndustry(); load(); },
@@ -692,6 +720,36 @@ async function homePage() {
       textButton('Clear recent searches', () => { clearRecentQueries(); drawRecentSearches(); })]));
   }
   drawRecentSearches();
+
+  // Saved searches (this device only): one tap to repeat, with how many matching listings are newer than the last look.
+  const savedBox = el('div', { class: 'recent-searches saved-searches' });
+  function drawSaved() {
+    const list = savedSearches();
+    const now = searchCore(state.filter);
+    const canSave = (now.q || now.material || now.condition) && list.length < SAVED_MAX && !list.some((x) => sameSearch(x, now));
+    savedBox.hidden = list.length === 0 && !canSave;
+    const label = (x) => [x.q && typed(`"${x.q}"`), x.material && cap(x.material), x.condition && cap(x.condition)].filter(Boolean).flatMap((p, i) => (i ? [' · ', p] : [p]));
+    savedBox.replaceChildren(...(savedBox.hidden ? [] : [
+      el('h3', {}, 'Saved searches'),
+      el('div', { class: 'chips' },
+        list.map((x, i) => {
+          const n = newSince(x, open);
+          return el('span', { class: 'saved-chip' },
+            el('button', { type: 'button', class: 'chip', onclick: () => {
+              state.filter = { ...state.filter, q: x.q || undefined, material: x.material || undefined, condition: x.condition || undefined };
+              const all = savedSearches(); if (all[i]) { all[i].seen = Date.now(); writeSavedSearches(all); }
+              syncControls(); drawChips(); load().then(() => $('browse')?.scrollIntoView());
+            } }, ...label(x), n > 0 && [' ', el('b', { class: 'new-count' }, fill('{0} new since you looked', String(n)))]),
+            el('button', { type: 'button', class: 'chip', 'aria-label': translate('Remove saved search'), onclick: () => {
+              writeSavedSearches(savedSearches().filter((_, j) => j !== i)); drawSaved();
+            } }, el('span', { 'aria-hidden': true }, '\u00d7')));
+        }),
+        canSave && el('button', { type: 'button', class: 'chip save-search', onclick: () => {
+          if (writeSavedSearches([...savedSearches(), { ...now, seen: Date.now() }])) announce(translate('Search saved'));
+          drawSaved();
+        } }, 'Save this search'))]));
+  }
+  drawSaved();
 
   // Listings hidden with "Not interested", with a way to bring each back.
   const hiddenBox = el('details', { class: 'hidden-items' });
@@ -736,7 +794,7 @@ async function homePage() {
     pickRow,
     tiles,
     nearPrompt(),
-    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), recentBox, saverToggle(() => load(false)), quickSort, quickRange, chips, results, hiddenBox)),
+    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), savedBox, recentBox, saverToggle(() => load(false)), quickSort, quickRange, chips, results, hiddenBox)),
   ];
 }
 

@@ -1269,5 +1269,10 @@ export default {
 "Free extra with it (optional)": "Tặng kèm miễn phí (tùy chọn)",
 "A scrap bag of offcuts": "Một túi phần thừa",
 "Free extra with this item": "Tặng kèm miễn phí cùng món này",
-"+ extra": "+ tặng kèm"
+"+ extra": "+ tặng kèm",
+"Save this search": "Lưu tìm kiếm này",
+"Saved searches": "Tìm kiếm đã lưu",
+"Remove saved search": "Xóa tìm kiếm đã lưu",
+"Search saved": "Đã lưu tìm kiếm",
+"{0} new since you looked": "{0} mới từ lần xem trước"
 };

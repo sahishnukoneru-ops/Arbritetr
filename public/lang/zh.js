@@ -1269,5 +1269,10 @@ export default {
 "Free extra with it (optional)": "附送免费赠品（可选）",
 "A scrap bag of offcuts": "一袋边角料",
 "Free extra with this item": "此物品附送的免费赠品",
-"+ extra": "+ 赠品"
+"+ extra": "+ 赠品",
+"Save this search": "保存此搜索",
+"Saved searches": "已保存的搜索",
+"Remove saved search": "移除已保存的搜索",
+"Search saved": "搜索已保存",
+"{0} new since you looked": "自上次查看后有 {0} 个新的"
 };

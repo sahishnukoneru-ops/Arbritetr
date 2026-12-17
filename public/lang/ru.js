@@ -1268,5 +1268,10 @@ export default {
 "Free extra with it (optional)": "Бесплатное дополнение (необязательно)",
 "A scrap bag of offcuts": "Мешок обрезков",
 "Free extra with this item": "Бесплатное дополнение к этой вещи",
-"+ extra": "+ бонус"
+"+ extra": "+ бонус",
+"Save this search": "Сохранить этот поиск",
+"Saved searches": "Сохранённые поиски",
+"Remove saved search": "Удалить сохранённый поиск",
+"Search saved": "Поиск сохранён",
+"{0} new since you looked": "Новых с прошлого раза: {0}"
 };

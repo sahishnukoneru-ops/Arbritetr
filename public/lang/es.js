@@ -1269,5 +1269,10 @@ export default {
 "Free extra with it (optional)": "Extra gratis incluido (opcional)",
 "A scrap bag of offcuts": "Una bolsa de recortes",
 "Free extra with this item": "Extra gratis con este artículo",
-"+ extra": "+ extra"
+"+ extra": "+ extra",
+"Save this search": "Guardar esta búsqueda",
+"Saved searches": "Búsquedas guardadas",
+"Remove saved search": "Quitar búsqueda guardada",
+"Search saved": "Búsqueda guardada",
+"{0} new since you looked": "{0} nuevos desde tu última visita"
 };

@@ -1269,5 +1269,10 @@ export default {
 "Free extra with it (optional)": "साथ में मुफ़्त अतिरिक्त (वैकल्पिक)",
 "A scrap bag of offcuts": "बचे टुकड़ों का एक थैला",
 "Free extra with this item": "इस वस्तु के साथ मुफ़्त अतिरिक्त",
-"+ extra": "+ अतिरिक्त"
+"+ extra": "+ अतिरिक्त",
+"Save this search": "यह खोज सहेजें",
+"Saved searches": "सहेजी गई खोजें",
+"Remove saved search": "सहेजी गई खोज हटाएँ",
+"Search saved": "खोज सहेजी गई",
+"{0} new since you looked": "पिछली बार देखने के बाद {0} नए"
 };

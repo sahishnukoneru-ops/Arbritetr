@@ -1269,5 +1269,10 @@ export default {
 "Free extra with it (optional)": "Libreng dagdag (opsyonal)",
 "A scrap bag of offcuts": "Isang supot ng mga tira",
 "Free extra with this item": "Libreng dagdag kasama ng item na ito",
-"+ extra": "+ dagdag"
+"+ extra": "+ dagdag",
+"Save this search": "I-save ang paghahanap na ito",
+"Saved searches": "Mga naka-save na paghahanap",
+"Remove saved search": "Alisin ang naka-save na paghahanap",
+"Search saved": "Na-save ang paghahanap",
+"{0} new since you looked": "{0} bago mula nang huli mong tingnan"
 };

@@ -1269,5 +1269,10 @@ export default {
 "Free extra with it (optional)": "إضافة مجانية معها (اختياري)",
 "A scrap bag of offcuts": "كيس من القصاصات",
 "Free extra with this item": "إضافة مجانية مع هذه القطعة",
-"+ extra": "+ إضافة"
+"+ extra": "+ إضافة",
+"Save this search": "احفظ هذا البحث",
+"Saved searches": "عمليات البحث المحفوظة",
+"Remove saved search": "إزالة البحث المحفوظ",
+"Search saved": "تم حفظ البحث",
+"{0} new since you looked": "{0} جديد منذ آخر زيارة"
 };

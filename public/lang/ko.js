@@ -1269,5 +1269,10 @@ export default {
 "Free extra with it (optional)": "무료 덤 (선택)",
 "A scrap bag of offcuts": "자투리 한 봉지",
 "Free extra with this item": "이 물품과 함께 주는 무료 덤",
-"+ extra": "+ 덤"
+"+ extra": "+ 덤",
+"Save this search": "이 검색 저장",
+"Saved searches": "저장한 검색",
+"Remove saved search": "저장한 검색 삭제",
+"Search saved": "검색을 저장했어요",
+"{0} new since you looked": "마지막 확인 이후 새 글 {0}개"
 };

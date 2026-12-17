@@ -700,3 +700,8 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .swap-only ul { margin: var(--s-8) 0 0; padding-inline-start: var(--s-24); font-size: var(--t-15); }
 .extra-tag { display: inline-block; font-size: var(--t-13); font-weight: 600; line-height: 1.4; padding: 0 var(--s-8); border-radius: var(--r-control); border: 1px solid currentColor; white-space: nowrap; }
 .free-extra { margin: var(--s-8) 0; }
+
+/* Saved searches (home) */
+.saved-searches .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.saved-chip { display: inline-flex; gap: .2rem; }
+.new-count { font-weight: 600; }

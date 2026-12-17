@@ -1269,5 +1269,10 @@ export default {
 "Free extra with it (optional)": "無料のおまけ（任意）",
 "A scrap bag of offcuts": "端材の袋",
 "Free extra with this item": "この品のおまけ（無料）",
-"+ extra": "+ おまけ"
+"+ extra": "+ おまけ",
+"Save this search": "この検索を保存",
+"Saved searches": "保存した検索",
+"Remove saved search": "保存した検索を削除",
+"Search saved": "検索を保存しました",
+"{0} new since you looked": "前回から {0} 件の新着"
 };
