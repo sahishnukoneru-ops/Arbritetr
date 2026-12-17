@@ -443,6 +443,7 @@ async function homePage() {
   const chips = el('div', { class: 'active-filters' });
   let latest = 0;
   let freeOnly = false;
+  let maxCredits = 0; // "Under N credits" chips; the server has no price filter, so it is applied here
   let photoOnly = false;
   let carryOnly = false;
   let walking = false;
@@ -466,7 +467,7 @@ async function homePage() {
     try {
       const found = await api(`/listings?${query}`);
       const gone = hiddenIds();
-      const list = found.filter((l) => (!freeOnly || l.credit_price === 0) && (!photoOnly || l.photo_count > 0 || l.photo) && (!carryOnly || (l.pounds > 0 && l.pounds <= EASY_CARRY_LB)) && (conds.size === 0 || conds.has(l.condition)) && !gone.has(String(l.id)));
+      const list = found.filter((l) => (!freeOnly || l.credit_price === 0) && (!maxCredits || l.credit_price < maxCredits) && (!photoOnly || l.photo_count > 0 || l.photo) && (!carryOnly || (l.pounds > 0 && l.pounds <= EASY_CARRY_LB)) && (conds.size === 0 || conds.has(l.condition)) && !gone.has(String(l.id)));
       clearTimeout(slow);
       if (ticket !== latest) return;
       await show(
@@ -567,7 +568,11 @@ async function homePage() {
     type: 'button', class: 'sort-btn cond-chip', 'data-cond': value, 'aria-pressed': 'false',
     onclick: () => { conds.has(value) ? conds.delete(value) : conds.add(value); keepConds(); syncControls(); load(false); },
   }, text));
-  quickSort.append(freeChip, photoChip, carryChip, ...condChips, ...(state.where ? [walkChip] : []));
+  const underChips = [5, 10].map((n) => el('button', {
+    type: 'button', class: 'sort-btn under-chip', 'data-under': n, 'aria-pressed': 'false',
+    onclick: () => { maxCredits = maxCredits === n ? 0 : n; syncControls(); drawChips(); load(); },
+  }, translate('Under {0} credits').replace('{0}', n)));
+  quickSort.append(freeChip, ...underChips, photoChip, carryChip, ...condChips, ...(state.where ? [walkChip] : []));
   const sizeFields = [
     field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
@@ -581,7 +586,7 @@ async function homePage() {
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
   const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox, el('div', { class: 'size-fields fields wide' }, ...fitFields),
-    textButton('Clear all', () => { state.filter = {}; freeOnly = false; photoOnly = false; carryOnly = false; walking = false; conds.clear(); keepConds(); syncControls(); drawIndustry(); load(); }));
+    textButton('Clear all', () => { state.filter = {}; freeOnly = false; maxCredits = 0; photoOnly = false; carryOnly = false; walking = false; conds.clear(); keepConds(); syncControls(); drawIndustry(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
     clearTimeout(timer);
@@ -603,6 +608,7 @@ async function homePage() {
     condition.querySelector('select').value = state.filter.condition ?? '';
     sort.querySelector('select').value = state.filter.sort ?? '';
     freeChip.setAttribute('aria-pressed', String(freeOnly));
+    for (const b of underChips) b.setAttribute('aria-pressed', String(maxCredits === Number(b.dataset.under)));
     photoChip.setAttribute('aria-pressed', String(photoOnly));
     carryChip.setAttribute('aria-pressed', String(carryOnly));
     walkChip.setAttribute('aria-pressed', String(walking));
@@ -637,9 +643,9 @@ async function homePage() {
         onclick: () => { state.filter.q = String(state.filter.q).split(/\s+/).filter((t) => t !== w).join(' '); syncControls(); drawChips(); load(); },
       }, el('span', {}, parts), el('span', { 'aria-hidden': true }, '\u00d7'));
     });
-    const clearAll = (active.length > 0 || without.length > 0 || freeOnly || photoOnly || carryOnly || walking) && el('button', {
+    const clearAll = (active.length > 0 || without.length > 0 || freeOnly || maxCredits || photoOnly || carryOnly || walking) && el('button', {
       type: 'button', class: 'chip clear-all',
-      onclick: () => { state.filter = {}; freeOnly = false; photoOnly = false; carryOnly = false; walking = false; conds.clear(); syncControls(); drawIndustry(); load(); },
+      onclick: () => { state.filter = {}; freeOnly = false; maxCredits = 0; photoOnly = false; carryOnly = false; walking = false; conds.clear(); syncControls(); drawIndustry(); load(); },
     }, 'Clear all filters');
     chips.replaceChildren(...without, ...active.map(([key, parts]) => el('button', {
       type: 'button', class: 'chip', 'aria-label': `${translate('Remove filter')} ${plain(parts)}`,
@@ -1683,6 +1689,17 @@ async function tradeRow(t) {
   const act = (name, done) => run(() => api(`/trades/${t.id}/${name}`, {}), done, null, `trade-${t.id}`);
   const act2 = (name, body, done) => run(() => api(`/trades/${t.id}/${name}`, body), done, null, `trade-${t.id}`);
   const mineTurn = t.status === 'pending' && t.turn_id === state.me.id;
+  // Read-only recap of the terms in front of you, shown above Accept. Uses the trade data already loaded.
+  const recap = () => {
+    const give = proposer ? t.giveTitle : t.wantTitle;
+    const get = proposer ? t.wantTitle : t.giveTitle;
+    const line = (name, title, credits) => el('p', { class: 'recap-line' }, el('b', {}, name), ' ',
+      title || credits > 0 ? [title && typed(title), title && credits > 0 && ' + ', credits > 0 && creditsText(credits)] : 'Nothing');
+    return el('section', { class: 'note recap', 'aria-label': translate('Offer summary') }, el('b', {}, 'Offer summary'),
+      line('You get', get, -net), line('You give', give, net),
+      el('p', { class: 'recap-line' }, el('b', {}, 'Meet at:'), ' ', state.spots[t.spot]),
+      el('p', { class: 'recap-line' }, 'Accepting locks both items. Nothing changes hands until you both confirm.'));
+  };
   const label = { pending: mineTurn ? 'Your move' : `Waiting for ${them}`, accepted: 'Accepted, meet up', completed: 'Completed', declined: 'Declined', cancelled: 'Cancelled', expired: 'Expired' }[t.status];
   // Steps reached so far; the next one is "now". Declined and cancelled trades show only their status.
   const reached = { pending: 0, accepted: t.proposer_received || t.recipient_received ? 3 : 2, completed: 4 }[t.status];
@@ -1710,6 +1727,7 @@ async function tradeRow(t) {
     t.status === 'accepted' && handoffCard(t, proposer, them, net),
     t.status === 'declined' && proposer && DECLINE_REASONS[t.decline_reason] && el('p', { class: 'note' }, translate('Declined: {0}').replace('{0}', translate(DECLINE_REASONS[t.decline_reason]))),
     t.wish_id && el('p', { class: 'note' }, 'Gift to a teacher. Nothing is traded back.'),
+    mineTurn && recap(),
     mineTurn && el('div', { class: 'row' }, button('Accept', () => act('accept', 'Accepted. Items are locked.'), 'main'),
       !t.wish_id && linkButton('Counter', `#/counter/${t.id}`, 'line'), button('Decline', (e) => {
         const row = e.currentTarget.closest('.row');

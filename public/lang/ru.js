@@ -1233,4 +1233,6 @@ export default {
 "Agree on a public meeting spot": "Договоритесь о публичном месте встречи",
 "Email verified": "Почта подтверждена",
 "School email verified": "Школьная почта подтверждена",
+"Under {0} credits": "Менее {0} кредитов",
+"Accepting locks both items. Nothing changes hands until you both confirm.": "Принятие блокирует оба предмета. Ничего не передаётся, пока вы оба не подтвердите."
 };

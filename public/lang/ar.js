@@ -1234,4 +1234,6 @@ export default {
 "Agree on a public meeting spot": "اتفقا على مكان لقاء عام",
 "Email verified": "البريد الإلكتروني موثّق",
 "School email verified": "البريد الإلكتروني المدرسي موثّق",
+"Under {0} credits": "أقل من {0} رصيد",
+"Accepting locks both items. Nothing changes hands until you both confirm.": "القبول يقفل العنصرين معًا. لا يتغير شيء حتى يؤكد الطرفان."
 };

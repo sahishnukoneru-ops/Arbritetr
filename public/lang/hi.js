@@ -1234,4 +1234,6 @@ export default {
 "Agree on a public meeting spot": "किसी सार्वजनिक जगह पर मिलने पर सहमत हों",
 "Email verified": "ईमेल सत्यापित",
 "School email verified": "स्कूल ईमेल सत्यापित",
+"Under {0} credits": "{0} क्रेडिट से कम",
+"Accepting locks both items. Nothing changes hands until you both confirm.": "स्वीकार करने पर दोनों चीज़ें लॉक हो जाती हैं। जब तक दोनों पुष्टि नहीं करते, कुछ भी हाथ नहीं बदलता।"
 };

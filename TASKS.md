@@ -11,13 +11,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 ## Ideas (researchers add, developers build from the top)
 - Item/Sell page: owner can tick "Pickup window ends on [date]" (max 30 days); the listing locks itself after (public/app.js sellPage, itemPage, lib/market.js, new column). Stops stale "still available?" posts.
-- Home: "Under N credits" quick chip beside the filters using `credit_price` (public/app.js home). Traders with few credits see what they can afford.
 - Chat: pinned "Agreed so far" strip with item, spot and pickup time from trade data (public/app.js chatBox, lib/trades.js).
 - Item page: "Ask a question" with 3 fixed question chips and Yes / No / Ask in chat answers (public/app.js itemPage, new table). Saves wasted offers.
-- Trades page: read-only "Offer summary" recap for the owner before Accept (public/app.js tradesPage).
 - Trade card: "Check the item before handing over" step with a one-tap "Item differs from listing" that opens the report form (public/app.js tradesPage).
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
-- Item page: "Report this listing" reason chooser with 4 fixed reasons (public/app.js itemPage, existing report flow).
 - Saved items: "Changed since you saved" tag for locked or removed items (public/app.js minePage).
 
 - Item page: owner "Pickup notes" with fixed ticks (stairs, bring a helper, vehicle, gloves) (sell page, itemPage, new column). Heavy materials fail on logistics.
@@ -92,6 +89,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader page: "Usually after" line from open wanted ads and categories of last 3 trades (public/app.js traderPage, lib/market.js). Helps pick what to offer.
 - Offer page: "Compare sizes" bars from existing size fields (public/app.js offer page). Size at a glance on a phone.
 - My listings: "Clear out my shelf" list of open listings over 30 days old with "Lower price by 1" or "Close" (public/app.js minePage, existing routes). Keeps stock moving.
+- Trader/item page: "Profile complete" row of fixed ticks (email verified, photo, completed trade) as N of 4, no private data (public/app.js traderPage, itemPage; lib/market.js). New traders look more trustworthy at a glance.
+- Item page: "Photos checklist" line (close-up, scale object) from owner-ticked options on the sell page (public/app.js sellPage, itemPage; new column). Buyers judge photos before asking for more.
+- Home: "Verified traders only" chip using the existing `ownerVerified` flag (public/app.js home; lib/market.js). One-tap caution.
+- Item page: one-tap "Ask the owner to add a photo" using one fixed chat message, once per viewer per listing (public/app.js itemPage; new small table). Replaces vague "more pics?" posts.
+- Home: "Reset filters" chip beside the result count when any filter is active (public/app.js home; a Clear all chip already exists, check whether it is visible enough on a phone).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -104,6 +106,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Home "Under 5 / Under 10 credits" chips (Dec 17; public/app.js home, filtered in the browser because the server has no price filter; 1 phrase in 12 languages). Checked in headless Chromium at 375px: results 26 to 22, chip pressed, toggles back, no overflow or errors. Not checked: Arabic, German, desktop.
+- Trades page: read-only "Offer summary" recap above Accept on incoming offers (public/app.js tradeRow; 1 new phrase in 12 languages). Dev checked English, German and Arabic text at 375px; Arabic layout not looked at. Duplicates part of the swap block above it, owner may want to judge.
+- Report listing reason chooser: already built (report presets); the Dec 17 developer copy was dropped.
 - Item page "Pickup checklist" (3 fixed lines in Trade options on other people's listings, 4 phrases x 12 languages). Seen at 375px in English only; Arabic and German not viewed.
 - Trader page shows "Email verified" or "School email verified" from existing flags (lib/market.js traderProfile `verifiedLevel`, no email or domain exposed). Test added; school path untested (no approved teacher in demo data); not viewed in a browser.
 - Offers expire (Dec 17): pending offers close after 7 days (`expireStale` in lib/trades.js), "Expires in N days" on the card, expired offers show "Send again" for the proposer. Nothing is held by a pending offer, so no hold to release. 2 tests; 5 phrases in 12 languages (machine). Not viewed in a browser. The clock runs from creation, a counter does not extend it.

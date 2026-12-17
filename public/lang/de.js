@@ -1234,4 +1234,6 @@ export default {
 "Agree on a public meeting spot": "Vereinbart einen öffentlichen Treffpunkt",
 "Email verified": "E-Mail bestätigt",
 "School email verified": "Schul-E-Mail bestätigt",
+"Under {0} credits": "Unter {0} Credits",
+"Accepting locks both items. Nothing changes hands until you both confirm.": "Mit dem Annehmen werden beide Artikel gesperrt. Nichts wechselt den Besitzer, bis ihr beide bestätigt."
 };

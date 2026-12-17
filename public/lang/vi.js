@@ -1234,4 +1234,6 @@ export default {
 "Agree on a public meeting spot": "Thống nhất một nơi hẹn công cộng",
 "Email verified": "Email đã xác minh",
 "School email verified": "Email trường đã xác minh",
+"Under {0} credits": "Dưới {0} tín dụng",
+"Accepting locks both items. Nothing changes hands until you both confirm.": "Chấp nhận sẽ khóa cả hai món đồ. Chưa có gì được trao tay cho đến khi cả hai cùng xác nhận."
 };

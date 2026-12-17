@@ -1234,4 +1234,6 @@ export default {
 "Agree on a public meeting spot": "约定一个公共见面地点",
 "Email verified": "邮箱已验证",
 "School email verified": "学校邮箱已验证",
+"Under {0} credits": "低于 {0} 积分",
+"Accepting locks both items. Nothing changes hands until you both confirm.": "接受后两件物品都会被锁定。在双方确认之前，不会交付任何东西。"
 };

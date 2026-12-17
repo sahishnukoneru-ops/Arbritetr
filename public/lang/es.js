@@ -1234,4 +1234,6 @@ export default {
 "Agree on a public meeting spot": "Acordad un lugar de encuentro público",
 "Email verified": "Correo verificado",
 "School email verified": "Correo escolar verificado",
+"Under {0} credits": "Menos de {0} créditos",
+"Accepting locks both items. Nothing changes hands until you both confirm.": "Al aceptar se bloquean ambos artículos. Nada cambia de manos hasta que los dos confirmen."
 };

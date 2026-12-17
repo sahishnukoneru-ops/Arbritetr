@@ -1234,4 +1234,6 @@ export default {
 "Agree on a public meeting spot": "공공장소에서 만나기로 정하세요",
 "Email verified": "이메일 인증됨",
 "School email verified": "학교 이메일 인증됨",
+"Under {0} credits": "{0} 크레딧 미만",
+"Accepting locks both items. Nothing changes hands until you both confirm.": "수락하면 두 물품이 모두 잠깁니다. 양쪽이 확인하기 전에는 아무것도 넘어가지 않습니다."
 };
