@@ -1211,4 +1211,5 @@ export default {
 "Similar items went for {0} to {1} credits.": "Itens semelhantes foram trocados por {0} a {1} créditos.",
 "Based on {0} completed trades.": "Com base em {0} trocas concluídas.",
 "Agreed so far": "Combinado até agora",
+"This offer has waited {0} days for a reply.": "Esta oferta aguarda resposta há {0} dias.",
 }

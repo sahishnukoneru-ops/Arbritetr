@@ -1211,4 +1211,5 @@ export default {
 "Similar items went for {0} to {1} credits.": "似たアイテムは {0}〜{1} クレジットで交換されました。",
 "Based on {0} completed trades.": "完了した {0} 件の交換に基づきます。",
 "Agreed so far": "これまでの合意",
+"This offer has waited {0} days for a reply.": "このオファーは返事を待って{0}日たっています。",
 }

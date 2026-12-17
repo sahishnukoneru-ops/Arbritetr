@@ -1211,4 +1211,5 @@ export default {
 "Similar items went for {0} to {1} credits.": "تم تبادل عناصر مشابهة مقابل {0} إلى {1} رصيد.",
 "Based on {0} completed trades.": "استنادًا إلى {0} من الصفقات المكتملة.",
 "Agreed so far": "المتفق عليه حتى الآن",
+"This offer has waited {0} days for a reply.": "ينتظر هذا العرض ردًا منذ {0} أيام.",
 }

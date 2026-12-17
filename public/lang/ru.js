@@ -1211,4 +1211,5 @@ export default {
 "Similar items went for {0} to {1} credits.": "Похожие вещи обменяли за {0}–{1} кредитов.",
 "Based on {0} completed trades.": "На основе {0} завершённых обменов.",
 "Agreed so far": "Уже согласовано",
+"This offer has waited {0} days for a reply.": "Это предложение ждёт ответа уже {0} дн.",
 }
