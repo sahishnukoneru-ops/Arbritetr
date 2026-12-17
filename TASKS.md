@@ -41,7 +41,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: "Bundle with a free extra" optional line (one fixed-length text, money filter applies) shown on item cards as "+ extra" (public/app.js sellPage, lib/market.js). Vinted bundles and Buy Nothing "porch extras" help heavy-material traders clear leftovers.
 
 - Trade card/rating: hide each side's rating until both have rated or 14 days pass (lib/trades.js, public/app.js tradesPage, traderPage). Stops retaliation ratings.
-- Header is about 200px tall at 375px when sticky; collapse or unstick it on scroll (public/style.css header).
 
 - Chat: one-time inline warning when a message mentions texting, WhatsApp, a QR code or a link: "Keep the chat in the app" with a Report button (public/app.js chatBox, reuse FLAG_NOTE patterns). Moving off-platform is the top scam sign.
 - Sell page: non-blocking "Much lower than similar swaps" hint when the credit price is far below the median of 3+ completed trades in the category (public/app.js sellPage, lib/market.js). Catches typos like 5 for 500.

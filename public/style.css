@@ -366,6 +366,10 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   body { padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
   main { padding-top: var(--s-16); padding-bottom: var(--s-48); }
   .site-head { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-8); padding: var(--s-8) var(--pad); }
+  /* about 155px tall on a phone: let it scroll away (the tab bar is fixed to the bottom, so nothing is lost) */
+  .site-head { position: static; }
+  html { scroll-padding-top: 16px; }
+  .options { scroll-margin-top: 16px; }
   /* any translate on the header would carry the fixed tab bar away with it */
   .site-head, .site-head.away { translate: none !important; transform: none !important; filter: none; backdrop-filter: none; }
   .site-head .search { grid-column: 1 / -1; order: 2; }
@@ -400,7 +404,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   .banner { grid-template-columns: minmax(0, 1fr); gap: var(--s-16); padding: var(--s-16); }
   .banner h1 { font-size: var(--t-36); }
   .deal { justify-self: center; max-width: 320px; }
-  .browse { grid-template-columns: minmax(0, 1fr); gap: var(--s-16); scroll-margin-top: 130px; }
+  .browse { grid-template-columns: minmax(0, 1fr); gap: var(--s-16); scroll-margin-top: 16px; }
   .filter-panel, .browse > .filters { padding: var(--s-12) var(--s-16); }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filters > h3, .filters > .meta, .filters > .wide { grid-column: 1 / -1; }
