@@ -1593,7 +1593,14 @@ async function chatBox(t) {
     agreed('You get', proposer ? t.wantTitle : t.giveTitle, -net),
     state.spots[t.spot] && el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
     t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta' }, 'Pickup', ': ', translate(PICKUPS[t.pickup])));
+  // One-time rules reminder; once dismissed it stays hidden on this device.
+  const RULES_KEY = 'swapyard.chatRulesSeen';
+  const rules = !read(RULES_KEY) && el('div', { class: 'note agreed chat-rules', role: 'note' },
+    el('b', {}, 'Trade rules'),
+    el('p', { class: 'meta' }, 'Keep the chat in the app, never send or ask for money, and meet in a public spot.', ' ', el('a', { href: '#/safety' }, 'Read the safety rules')),
+    textButton('Got it', (e) => { write(RULES_KEY, true); e.target.closest('.chat-rules').remove(); }));
   return el('div', { class: 'chat-wrap' },
+    rules,
     strip,
     leaving && el('p', { class: 'note', role: 'status' }, 'They are on their way, about 15 minutes. Please head to the public spot.'),
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length

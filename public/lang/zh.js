@@ -1263,4 +1263,6 @@ export default {
 "Reserved": "已预订",
 "Reserved: an offer on this item was accepted.": "已预订：此物品的一个报价已被接受。",
 "Seen by owner": "物主已查看",
+"Trade rules": "交易规则",
+"Keep the chat in the app, never send or ask for money, and meet in a public spot.": "请在应用内聊天，不要转账或索要钱款，并在公共场所见面。",
 };

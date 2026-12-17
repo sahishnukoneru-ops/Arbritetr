@@ -1263,4 +1263,6 @@ export default {
 "Reserved": "予約済み",
 "Reserved: an offer on this item was accepted.": "予約済み：このアイテムへのオファーが承諾されました。",
 "Seen by owner": "持ち主が確認済み",
+"Trade rules": "取引のルール",
+"Keep the chat in the app, never send or ask for money, and meet in a public spot.": "チャットはアプリ内で行い、お金の送金や要求はせず、人目のある場所で会いましょう。",
 };

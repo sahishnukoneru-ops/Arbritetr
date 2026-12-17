@@ -1263,4 +1263,6 @@ export default {
 "Reserved": "예약됨",
 "Reserved: an offer on this item was accepted.": "예약됨: 이 물품에 대한 제안이 수락되었습니다.",
 "Seen by owner": "소유자가 확인함",
+"Trade rules": "거래 규칙",
+"Keep the chat in the app, never send or ask for money, and meet in a public spot.": "채팅은 앱 안에서 하고, 돈을 보내거나 요구하지 말고, 공공장소에서 만나세요.",
 };

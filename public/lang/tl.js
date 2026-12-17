@@ -1263,4 +1263,6 @@ export default {
 "Reserved": "Naka-reserba",
 "Reserved: an offer on this item was accepted.": "Naka-reserba: may tinanggap na alok para sa item na ito.",
 "Seen by owner": "Nakita na ng may-ari",
+"Trade rules": "Mga tuntunin ng palitan",
+"Keep the chat in the app, never send or ask for money, and meet in a public spot.": "Manatili sa chat ng app, huwag kailanman magpadala o humingi ng pera, at magkita sa pampublikong lugar.",
 };

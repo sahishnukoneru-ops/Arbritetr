@@ -1263,4 +1263,6 @@ export default {
 "Reserved": "محجوز",
 "Reserved: an offer on this item was accepted.": "محجوز: تم قبول عرض على هذا الغرض.",
 "Seen by owner": "اطّلع عليه المالك",
+"Trade rules": "قواعد التبادل",
+"Keep the chat in the app, never send or ask for money, and meet in a public spot.": "أبقِ المحادثة داخل التطبيق، ولا ترسل أموالًا ولا تطلبها أبدًا، والتقِ في مكان عام.",
 };

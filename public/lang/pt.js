@@ -1263,4 +1263,6 @@ export default {
 "Reserved": "Reservado",
 "Reserved: an offer on this item was accepted.": "Reservado: uma oferta para este item foi aceita.",
 "Seen by owner": "Visto pelo dono",
+"Trade rules": "Regras da troca",
+"Keep the chat in the app, never send or ask for money, and meet in a public spot.": "Mantenha a conversa no app, nunca envie nem peça dinheiro e encontre-se em um local público.",
 };

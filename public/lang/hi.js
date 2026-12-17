@@ -1263,4 +1263,6 @@ export default {
 "Reserved": "आरक्षित",
 "Reserved: an offer on this item was accepted.": "आरक्षित: इस वस्तु के लिए एक प्रस्ताव स्वीकार किया गया है।",
 "Seen by owner": "मालिक ने देखा",
+"Trade rules": "अदला-बदली के नियम",
+"Keep the chat in the app, never send or ask for money, and meet in a public spot.": "चैट ऐप के अंदर ही रखें, कभी पैसे न भेजें और न माँगें, और किसी सार्वजनिक जगह पर मिलें।",
 };
