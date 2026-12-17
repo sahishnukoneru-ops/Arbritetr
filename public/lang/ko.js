@@ -1282,4 +1282,5 @@ export default {
 "Meet in a public place, in daylight.": "낮에 공공장소에서 만나세요.",
 "Check the item before you confirm the trade.": "교환을 확정하기 전에 물품을 확인하세요.",
 "Never send money. Trade item for item.": "돈을 보내지 마세요. 물품끼리 교환하세요.",
+"Free to a good home": "좋은 곳으로 무료 나눔",
 };

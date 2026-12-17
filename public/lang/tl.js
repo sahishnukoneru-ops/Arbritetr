@@ -1282,4 +1282,5 @@ export default {
 "Meet in a public place, in daylight.": "Magkita sa pampublikong lugar, sa araw.",
 "Check the item before you confirm the trade.": "Suriin ang gamit bago kumpirmahin ang palit.",
 "Never send money. Trade item for item.": "Huwag magpadala ng pera. Gamit kkapalit ng gamit.",
+"Free to a good home": "Libre para sa mabuting tahanan",
 };

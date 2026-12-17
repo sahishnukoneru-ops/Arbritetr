@@ -1282,4 +1282,5 @@ export default {
 "Meet in a public place, in daylight.": "दिन की रोशनी में सार्वजनिक जगह पर मिलें।",
 "Check the item before you confirm the trade.": "अदला-बदली पक्की करने से पहले सामान जाँच लें।",
 "Never send money. Trade item for item.": "कभी पैसे न भेजें। सामान के बदले सामान दें।",
+"Free to a good home": "अच्छे घर के लिए मुफ़्त",
 };

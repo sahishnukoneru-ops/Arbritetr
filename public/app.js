@@ -359,7 +359,7 @@ function listingCard(l, opts) {
       picture,
       el('div', { class: 'card-body' },
         el('h3', {}, typed(l.title)),
-        el('p', { class: 'meta size-line' }, ltr(size(l).split(' × ').map((d, i) => [i ? ' × ' : '', el('span', { class: 'dim' }, d)])), '\u00a0· ', cap(l.condition), l.free_extra && ['\u00a0· ', el('span', { class: 'extra-tag', title: l.free_extra }, translate('+ extra'))]),
+        el('p', { class: 'meta size-line' }, ltr(size(l).split(' × ').map((d, i) => [i ? ' × ' : '', el('span', { class: 'dim' }, d)])), '\u00a0· ', cap(l.condition), l.free_extra && ['\u00a0· ', el('span', { class: 'extra-tag', title: l.free_extra }, translate('+ extra'))], l.credit_price === 0 && ['\u00a0· ', el('span', { class: 'extra-tag' }, translate('Free to a good home'))]),
         el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && ['\u00a0· ', ltr(distanceText(l.distance_km))])),
         agoLine(l, { hint: true }),
       closed ? el('p', { class: 'wants meta' }, 'No longer available') : l.status === 'locked' ? el('p', { class: 'wants meta' }, 'In a trade') : el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants)),
@@ -1721,7 +1721,9 @@ async function chatBox(t) {
           flag === 'move' && [' ', textButton('Report', () => reportDialog('trade', t.id, themId, them, undefined, 'Unsafe or unwanted message:', m.body))])];
       })
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
-    t.status === 'accepted' && el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),
+    // Extras sit in one closed section so Confirm and the message box stay near the top on a phone.
+    t.status === 'accepted' && el('details', { class: 'more chat-more' }, el('summary', {}, 'More'),
+    el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),
       QUICK_MESSAGES.map((m) => button(m, (e) => {
         const box = e.target.closest('.chat-wrap').querySelector('input[name=body]');
         box.value = translate(m);
@@ -1771,7 +1773,7 @@ async function chatBox(t) {
         summary.hidden = false;
         save();
       }, el('input', { type: 'datetime-local', name: 'when', required: true, 'aria-label': 'Meeting time' }), submit('Add to calendar', 'line')), summary);
-    })(),
+    })()),
     warn, late,
     t.status === 'accepted' && form('send', (d) => run(() => api(`/trades/${t.id}/messages`, d)), input, submit('Send')));
 }

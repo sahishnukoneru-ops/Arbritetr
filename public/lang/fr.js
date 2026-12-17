@@ -1281,4 +1281,5 @@ export default {
 "Meet in a public place, in daylight.": "Retrouvez-vous dans un lieu public, en plein jour.",
 "Check the item before you confirm the trade.": "Vérifiez l'objet avant de confirmer l'échange.",
 "Never send money. Trade item for item.": "N'envoyez jamais d'argent. Échangez objet contre objet.",
+"Free to a good home": "Gratuit pour un bon foyer",
 };

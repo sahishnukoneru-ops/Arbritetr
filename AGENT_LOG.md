@@ -505,3 +505,8 @@ Newest first.
 - Developer 2: built a chat Trade rules strip, but agent/next already has one (links to #/safety), so the work was dropped. The `<bdi>` item was not done.
 - Developer 3: Wanted form chevron was already on agent/next (dropped); kept the public-spot note and the First trade tips card, re-applied on the current code. Not seen on screen.
 - `npm test` 159 pass, i18n check 12 languages 0 problems. Real phone, Arabic and German views of the new text not checked.
+
+## 2026-12-17 (run 27)
+- Researcher 1: 4 ideas from 2 web searches (Vinted, Freecycle/Buy Nothing/Trash Nothing; Depop and OLX not searched). Researcher 2: headless Chromium at 375px en/de/ar signed in; no console errors or overflow; found Wanted form chevron missing (flex summary); only 2 screenshots viewed; 3 ideas.
+- Developer A: 0-credit Home filter already existed; added a "Free to a good home" card tag (12 languages), dormant because credit price min is 1. Developer B: accessibility already complete, no change. Developer C: folded accepted-trade chat extras into a "More" section.
+- Lead: added chevron CSS for the flex summaries (not viewed). `npm test` 159 pass, i18n check 0 problems on Node 22.23.5. Not viewed in a browser: More section, chevron, tag.

@@ -715,3 +715,8 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .post-ad[open] > summary::after { transform: rotate(-135deg); }
 .tips { margin: var(--s-16) 0; }
 .tips ul { margin: 0; padding-inline-start: var(--s-24); }
+
+/* Flex summaries lose the native marker; draw a small chevron so they look tappable. */
+.want-post > summary::after, .want-expired > summary::after { content: ""; width: 8px; height: 8px; margin-inline-start: var(--s-8); border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
+.want-post[open] > summary::after, .want-expired[open] > summary::after { transform: rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { .want-post > summary::after, .want-expired > summary::after { transition: none; } }

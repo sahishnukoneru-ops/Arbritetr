@@ -1282,4 +1282,5 @@ export default {
 "Meet in a public place, in daylight.": "日中に公共の場所で会いましょう。",
 "Check the item before you confirm the trade.": "交換を確定する前に品物を確認しましょう。",
 "Never send money. Trade item for item.": "お金は送らないでください。物と物を交換しましょう。",
+"Free to a good home": "大切に使ってくれる方へ無料",
 };

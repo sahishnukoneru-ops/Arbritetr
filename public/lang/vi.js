@@ -1282,4 +1282,5 @@ export default {
 "Meet in a public place, in daylight.": "Gặp nhau ở nơi công cộng, ban ngày.",
 "Check the item before you confirm the trade.": "Kiểm tra món đồ trước khi xác nhận trao đổi.",
 "Never send money. Trade item for item.": "Không bao giờ gửi tiền. Trao đổi đồ lấy đồ.",
+"Free to a good home": "Tặng miễn phí cho nhà tử tế",
 };

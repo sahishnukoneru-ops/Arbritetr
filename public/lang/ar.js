@@ -1282,4 +1282,5 @@ export default {
 "Meet in a public place, in daylight.": "التقيا في مكان عام وفي ضوء النهار.",
 "Check the item before you confirm the trade.": "افحص الغرض قبل تأكيد المبادلة.",
 "Never send money. Trade item for item.": "لا ترسل المال أبدًا. بادل غرضًا بغرض.",
+"Free to a good home": "مجاني لمنزل طيب",
 };
