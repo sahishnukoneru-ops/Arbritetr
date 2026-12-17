@@ -366,6 +366,8 @@ function listingCard(l, opts) {
       mine && l.savedBy >= 1 && !closed && el('p', { class: 'meta' }, fill(l.savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(l.savedBy)))),
     state.me && !mine ? heartButton(l) : null);
   if (closed) card.classList.add('closed');
+  // Saved items: say plainly when the listing is no longer open (in a trade, traded or taken down).
+  if (opts?.savedTag && l.status !== 'open') card.querySelector('.card-body').append(el('p', { class: 'meta changed-tag' }, 'Changed since you saved'));
   if (held) {
     const show = el('button', { type: 'button', class: 'show-photo', 'aria-label': `${translate('Show photo')}: ${l.title}`, onclick: () => {
       picture.querySelector('.nophoto')?.replaceWith(art(l)); show.remove();
@@ -1316,7 +1318,7 @@ async function minePage() {
   return [heading('Your listings'), awayBox, closeBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
     ageRows.length > 0 && el('section', {}, ageRows),
     el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
-      grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')))),
+      grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line'))), { savedTag: true }),
     reports.length > 0 && el('section', {}, el('h2', {}, 'My reports'),
       reports.map((r) => el('div', { class: 'report-row' },
         el('div', { class: 'report-top' }, el('span', {}, REPORT_KIND[r.kind] ?? 'Report'), el('span', { class: `status ${r.status === 'Received' ? 'pending' : 'completed'}` }, r.status)),

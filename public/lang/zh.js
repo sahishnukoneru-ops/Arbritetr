@@ -1241,5 +1241,6 @@ export default {
 "Posted today": "今天发布",
 "Within {0}": "{0} 以内",
 "Items are under {0} apart": "两件物品相距不到 {0}",
-"Items are {0} or more apart": "两件物品相距 {0} 或更远"
+"Items are {0} or more apart": "两件物品相距 {0} 或更远",
+"Changed since you saved": "自你收藏后已变更"
 };

@@ -1241,5 +1241,6 @@ export default {
 "Posted today": "今日の投稿",
 "Within {0}": "{0} 以内",
 "Items are under {0} apart": "2つの品物は {0} 未満の距離です",
-"Items are {0} or more apart": "2つの品物は {0} 以上離れています"
+"Items are {0} or more apart": "2つの品物は {0} 以上離れています",
+"Changed since you saved": "保存後に変更されました"
 };

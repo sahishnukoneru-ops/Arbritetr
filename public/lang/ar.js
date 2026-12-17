@@ -1241,5 +1241,6 @@ export default {
 "Posted today": "نُشر اليوم",
 "Within {0}": "ضمن {0}",
 "Items are under {0} apart": "المسافة بين الغرضين أقل من {0}",
-"Items are {0} or more apart": "المسافة بين الغرضين {0} أو أكثر"
+"Items are {0} or more apart": "المسافة بين الغرضين {0} أو أكثر",
+"Changed since you saved": "تغيّر منذ حفظته"
 };

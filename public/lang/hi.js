@@ -1241,5 +1241,6 @@ export default {
 "Posted today": "आज पोस्ट किया",
 "Within {0}": "{0} के भीतर",
 "Items are under {0} apart": "दोनों सामान {0} से कम दूरी पर हैं",
-"Items are {0} or more apart": "दोनों सामान {0} या उससे अधिक दूरी पर हैं"
+"Items are {0} or more apart": "दोनों सामान {0} या उससे अधिक दूरी पर हैं",
+"Changed since you saved": "आपके सहेजने के बाद बदला"
 };

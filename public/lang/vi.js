@@ -1241,5 +1241,6 @@ export default {
 "Posted today": "Đăng hôm nay",
 "Within {0}": "Trong vòng {0}",
 "Items are under {0} apart": "Hai món đồ cách nhau dưới {0}",
-"Items are {0} or more apart": "Hai món đồ cách nhau từ {0} trở lên"
+"Items are {0} or more apart": "Hai món đồ cách nhau từ {0} trở lên",
+"Changed since you saved": "Đã thay đổi kể từ khi bạn lưu"
 };

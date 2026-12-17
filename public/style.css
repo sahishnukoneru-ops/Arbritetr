@@ -645,6 +645,7 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 /* Saved items: closed (taken down or traded) listings are dimmed so they read as gone. */
 .listing.closed .art { opacity: .55; }
 .listing.closed .flag { background: var(--line, #ddd); color: inherit; }
+.card-body .changed-tag { font-weight: 600; }
 
 .listing > a .size-line .dim { white-space: nowrap; }
 /* Couldn't-load banner */

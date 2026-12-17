@@ -1241,5 +1241,6 @@ export default {
 "Posted today": "Heute eingestellt",
 "Within {0}": "Im Umkreis von {0}",
 "Items are under {0} apart": "Die Artikel sind weniger als {0} voneinander entfernt",
-"Items are {0} or more apart": "Die Artikel sind {0} oder mehr voneinander entfernt"
+"Items are {0} or more apart": "Die Artikel sind {0} oder mehr voneinander entfernt",
+"Changed since you saved": "Seit dem Speichern geändert"
 };

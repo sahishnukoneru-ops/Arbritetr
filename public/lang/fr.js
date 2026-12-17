@@ -1240,5 +1240,6 @@ export default {
 "Posted today": "Publié aujourd’hui",
 "Within {0}": "Dans un rayon de {0}",
 "Items are under {0} apart": "Les objets sont à moins de {0} l'un de l'autre",
-"Items are {0} or more apart": "Les objets sont à {0} ou plus l'un de l'autre"
+"Items are {0} or more apart": "Les objets sont à {0} ou plus l'un de l'autre",
+"Changed since you saved": "Modifié depuis votre enregistrement"
 };

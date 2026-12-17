@@ -1241,5 +1241,6 @@ export default {
 "Posted today": "오늘 등록",
 "Within {0}": "{0} 이내",
 "Items are under {0} apart": "두 물건은 {0} 미만 떨어져 있습니다",
-"Items are {0} or more apart": "두 물건은 {0} 이상 떨어져 있습니다"
+"Items are {0} or more apart": "두 물건은 {0} 이상 떨어져 있습니다",
+"Changed since you saved": "저장한 후 변경됨"
 };
