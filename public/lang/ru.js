@@ -1276,4 +1276,9 @@ export default {
 "{0} new since you looked": "Новых с прошлого раза: {0}",
 "Sell another like this": "Продать ещё одну такую же",
 "Keep the chat in the app": "Общайтесь в приложении",
+"Handover at a public spot only.": "Передача только в общественном месте.",
+"First trade tips": "Советы для первого обмена",
+"Meet in a public place, in daylight.": "Встречайтесь в общественном месте днём.",
+"Check the item before you confirm the trade.": "Проверьте вещь, прежде чем подтверждать обмен.",
+"Never send money. Trade item for item.": "Никогда не отправляйте деньги. Обменивайте вещь на вещь.",
 };

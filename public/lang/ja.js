@@ -1277,4 +1277,9 @@ export default {
 "{0} new since you looked": "前回から {0} 件の新着",
 "Sell another like this": "同じようなものをもう1つ出品",
 "Keep the chat in the app": "チャットはアプリ内で続けましょう",
+"Handover at a public spot only.": "受け渡しは公共の場所のみ。",
+"First trade tips": "初めての交換のヒント",
+"Meet in a public place, in daylight.": "日中に公共の場所で会いましょう。",
+"Check the item before you confirm the trade.": "交換を確定する前に品物を確認しましょう。",
+"Never send money. Trade item for item.": "お金は送らないでください。物と物を交換しましょう。",
 };

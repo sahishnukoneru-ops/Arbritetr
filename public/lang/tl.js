@@ -1277,4 +1277,9 @@ export default {
 "{0} new since you looked": "{0} bago mula nang huli mong tingnan",
 "Sell another like this": "Magbenta pa ng tulad nito",
 "Keep the chat in the app": "Manatili sa chat sa app",
+"Handover at a public spot only.": "Ang abutan ay sa pampublikong lugar lamang.",
+"First trade tips": "Mga tip para sa unang palit",
+"Meet in a public place, in daylight.": "Magkita sa pampublikong lugar, sa araw.",
+"Check the item before you confirm the trade.": "Suriin ang gamit bago kumpirmahin ang palit.",
+"Never send money. Trade item for item.": "Huwag magpadala ng pera. Gamit kkapalit ng gamit.",
 };

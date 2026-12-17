@@ -1277,4 +1277,9 @@ export default {
 "{0} new since you looked": "पिछली बार देखने के बाद {0} नए",
 "Sell another like this": "इसी जैसी एक और चीज़ बेचें",
 "Keep the chat in the app": "चैट ऐप के अंदर ही रखें",
+"Handover at a public spot only.": "सामान केवल सार्वजनिक जगह पर सौंपें।",
+"First trade tips": "पहले अदला-बदली के सुझाव",
+"Meet in a public place, in daylight.": "दिन की रोशनी में सार्वजनिक जगह पर मिलें।",
+"Check the item before you confirm the trade.": "अदला-बदली पक्की करने से पहले सामान जाँच लें।",
+"Never send money. Trade item for item.": "कभी पैसे न भेजें। सामान के बदले सामान दें।",
 };

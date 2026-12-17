@@ -706,3 +706,12 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .saved-searches .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 .saved-chip { display: inline-flex; gap: .2rem; }
 .new-count { font-weight: 600; }
+/* Wanted page: the post form folds under a tappable heading with a chevron. */
+.post-ad { margin: 0 0 var(--s-24); }
+.post-ad > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-12); min-height: 44px; padding: var(--s-8) var(--s-16); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); font-size: var(--t-17); }
+.post-ad > summary::-webkit-details-marker { display: none; }
+.post-ad > summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s ease; flex: none; }
+.post-ad[open] > summary { margin-bottom: var(--s-12); }
+.post-ad[open] > summary::after { transform: rotate(-135deg); }
+.tips { margin: var(--s-16) 0; }
+.tips ul { margin: 0; padding-inline-start: var(--s-24); }

@@ -1277,4 +1277,9 @@ export default {
 "{0} new since you looked": "{0} جديد منذ آخر زيارة",
 "Sell another like this": "بيع قطعة أخرى مثل هذه",
 "Keep the chat in the app": "أبقِ المحادثة داخل التطبيق",
+"Handover at a public spot only.": "التسليم في مكان عام فقط.",
+"First trade tips": "نصائح لأول مبادلة",
+"Meet in a public place, in daylight.": "التقيا في مكان عام وفي ضوء النهار.",
+"Check the item before you confirm the trade.": "افحص الغرض قبل تأكيد المبادلة.",
+"Never send money. Trade item for item.": "لا ترسل المال أبدًا. بادل غرضًا بغرض.",
 };

@@ -1277,4 +1277,9 @@ export default {
 "{0} new since you looked": "{0} mới từ lần xem trước",
 "Sell another like this": "Đăng thêm món giống thế này",
 "Keep the chat in the app": "Hãy trò chuyện trong ứng dụng",
+"Handover at a public spot only.": "Chỉ bàn giao tại nơi công cộng.",
+"First trade tips": "Mẹo cho lần trao đổi đầu tiên",
+"Meet in a public place, in daylight.": "Gặp nhau ở nơi công cộng, ban ngày.",
+"Check the item before you confirm the trade.": "Kiểm tra món đồ trước khi xác nhận trao đổi.",
+"Never send money. Trade item for item.": "Không bao giờ gửi tiền. Trao đổi đồ lấy đồ.",
 };

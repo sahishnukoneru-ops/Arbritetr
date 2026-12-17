@@ -1028,6 +1028,7 @@ async function itemPage(id) {
       !own.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
       el('details', {}, el('summary', {}, 'Add or ask for credits'), creditChoice()),
       spotPicker(),
+      el('p', { class: 'meta' }, 'Handover at a public spot only.'),
       submit('Offer this trade', 'main'));
     if (sentAlready) offer.querySelector('[type=submit]').disabled = true;
     options = [
@@ -1333,7 +1334,8 @@ async function sellPage() {
       length,
       field('What do you want in return? (optional)', 'wants', { maxlength: 120, placeholder: translate(units() === 'metric' ? 'About 2 m of rope' : 'About 7 ft of rope') }),
       field('General area (no street address)', 'area', { maxlength: 40, placeholder: 'North side', value: lastArea }),
-      place),
+      place,
+      el('p', { class: 'meta wide' }, 'Handover at a public spot only.')),
     el('details', { class: 'extra' }, el('summary', {}, 'More details (optional, helps matching)'),
       sheet('Details',
         width, thickness,
@@ -2559,6 +2561,8 @@ async function traderPage(id) {
     meetsAt?.length > 0 && el('p', { class: 'trader' }, fill('Usually meets at: {0}', meetsAt.map((k) => translate(state.spots[k] ?? '')).filter(Boolean).join(', '))),
     trader.verifiedLevel && el('p', { class: 'trader' }, trader.verifiedLevel === 'school' ? 'School email verified' : 'Email verified'),
     textButton('What do these mean?', () => badgeSheet(newMember, !!followThrough)),
+    completed === 0 && el('section', { class: 'tips' }, el('h2', {}, 'First trade tips'),
+      el('ul', {}, ['Meet in a public place, in daylight.', 'Check the item before you confirm the trade.', 'Never send money. Trade item for item.'].map((t) => el('li', {}, t)))),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
 }

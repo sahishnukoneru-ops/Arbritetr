@@ -1277,4 +1277,9 @@ export default {
 "{0} new since you looked": "自上次查看后有 {0} 个新的",
 "Sell another like this": "再发布一个类似的",
 "Keep the chat in the app": "请在应用内聊天",
+"Handover at a public spot only.": "仅在公共场所交接。",
+"First trade tips": "首次交换小贴士",
+"Meet in a public place, in daylight.": "在公共场所、白天见面。",
+"Check the item before you confirm the trade.": "确认交换前先检查物品。",
+"Never send money. Trade item for item.": "切勿汇款。以物换物。",
 };

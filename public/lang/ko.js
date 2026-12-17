@@ -1277,4 +1277,9 @@ export default {
 "{0} new since you looked": "마지막 확인 이후 새 글 {0}개",
 "Sell another like this": "비슷한 물품 하나 더 등록",
 "Keep the chat in the app": "대화는 앱 안에서 하세요",
+"Handover at a public spot only.": "물품 전달은 공공장소에서만 합니다.",
+"First trade tips": "첫 교환 팁",
+"Meet in a public place, in daylight.": "낮에 공공장소에서 만나세요.",
+"Check the item before you confirm the trade.": "교환을 확정하기 전에 물품을 확인하세요.",
+"Never send money. Trade item for item.": "돈을 보내지 마세요. 물품끼리 교환하세요.",
 };
