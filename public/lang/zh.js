@@ -1244,5 +1244,8 @@ export default {
 "Items are under {0} apart": "两件物品相距不到 {0}",
 "Items are {0} or more apart": "两件物品相距 {0} 或更远",
 "Changed since you saved": "自你收藏后已变更",
-"Cancelled after accepting: {0} of {1}": "接受后取消:{1} 中的 {0}"
+"Cancelled after accepting: {0} of {1}": "接受后取消:{1} 中的 {0}",
+"Quiet for {0} days": "已安静 {0} 天",
+"No reply, cancel trade": "无回复，取消交换",
+"This trade is not quiet yet.": "这笔交换还没有沉寂足够久。",
 };

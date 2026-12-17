@@ -1244,5 +1244,8 @@ export default {
 "Items are under {0} apart": "Wala pang {0} ang layo ng dalawang gamit",
 "Items are {0} or more apart": "{0} o higit pa ang layo ng dalawang gamit",
 "Changed since you saved": "Nagbago mula nang i-save mo",
-"Cancelled after accepting: {0} of {1}": "Kinansela pagkatapos tanggapin: {0} sa {1}"
+"Cancelled after accepting: {0} of {1}": "Kinansela pagkatapos tanggapin: {0} sa {1}",
+"Quiet for {0} days": "Tahimik sa loob ng {0} araw",
+"No reply, cancel trade": "Walang sagot, kanselahin ang trade",
+"This trade is not quiet yet.": "Hindi pa tahimik ang trade na ito.",
 };

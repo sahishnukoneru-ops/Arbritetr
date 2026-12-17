@@ -1244,5 +1244,8 @@ export default {
 "Items are under {0} apart": "두 물건은 {0} 미만 떨어져 있습니다",
 "Items are {0} or more apart": "두 물건은 {0} 이상 떨어져 있습니다",
 "Changed since you saved": "저장한 후 변경됨",
-"Cancelled after accepting: {0} of {1}": "수락 후 취소: {1}건 중 {0}건"
+"Cancelled after accepting: {0} of {1}": "수락 후 취소: {1}건 중 {0}건",
+"Quiet for {0} days": "{0}일째 조용함",
+"No reply, cancel trade": "답장 없음, 교환 취소",
+"This trade is not quiet yet.": "이 교환은 아직 조용한 상태가 아닙니다.",
 };

@@ -1244,5 +1244,8 @@ export default {
 "Items are under {0} apart": "المسافة بين الغرضين أقل من {0}",
 "Items are {0} or more apart": "المسافة بين الغرضين {0} أو أكثر",
 "Changed since you saved": "تغيّر منذ حفظته",
-"Cancelled after accepting: {0} of {1}": "أُلغيت بعد القبول: {0} من {1}"
+"Cancelled after accepting: {0} of {1}": "أُلغيت بعد القبول: {0} من {1}",
+"Quiet for {0} days": "هادئة منذ {0} أيام",
+"No reply, cancel trade": "لا رد، إلغاء المبادلة",
+"This trade is not quiet yet.": "هذه المبادلة لم تهدأ بعد.",
 };

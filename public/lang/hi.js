@@ -1244,5 +1244,8 @@ export default {
 "Items are under {0} apart": "दोनों सामान {0} से कम दूरी पर हैं",
 "Items are {0} or more apart": "दोनों सामान {0} या उससे अधिक दूरी पर हैं",
 "Changed since you saved": "आपके सहेजने के बाद बदला",
-"Cancelled after accepting: {0} of {1}": "स्वीकार के बाद रद्द: {1} में से {0}"
+"Cancelled after accepting: {0} of {1}": "स्वीकार के बाद रद्द: {1} में से {0}",
+"Quiet for {0} days": "{0} दिनों से शांत",
+"No reply, cancel trade": "कोई जवाब नहीं, ट्रेड रद्द करें",
+"This trade is not quiet yet.": "यह ट्रेड अभी इतना शांत नहीं है।",
 };

@@ -1243,5 +1243,8 @@ export default {
 "Items are under {0} apart": "Les objets sont à moins de {0} l'un de l'autre",
 "Items are {0} or more apart": "Les objets sont à {0} ou plus l'un de l'autre",
 "Changed since you saved": "Modifié depuis votre enregistrement",
-"Cancelled after accepting: {0} of {1}": "Annulés après acceptation : {0} sur {1}"
+"Cancelled after accepting: {0} of {1}": "Annulés après acceptation : {0} sur {1}",
+"Quiet for {0} days": "Silencieux depuis {0} jours",
+"No reply, cancel trade": "Sans réponse, annuler l'échange",
+"This trade is not quiet yet.": "Cet échange n'est pas encore inactif.",
 };

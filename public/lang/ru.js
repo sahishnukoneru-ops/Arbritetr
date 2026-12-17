@@ -1243,5 +1243,8 @@ export default {
 "Items are under {0} apart": "Вещи находятся ближе чем в {0} друг от друга",
 "Items are {0} or more apart": "Вещи находятся на расстоянии {0} или больше друг от друга",
 "Changed since you saved": "Изменилось с момента сохранения",
-"Cancelled after accepting: {0} of {1}": "Отменено после принятия: {0} из {1}"
+"Cancelled after accepting: {0} of {1}": "Отменено после принятия: {0} из {1}",
+"Quiet for {0} days": "Тишина {0} дн.",
+"No reply, cancel trade": "Нет ответа, отменить обмен",
+"This trade is not quiet yet.": "Этот обмен ещё не затих.",
 };
