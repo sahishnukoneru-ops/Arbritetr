@@ -990,7 +990,7 @@ async function itemPage(id) {
           ? translate('Similar items traded for {0} credits.').replace('{0}', tradedRange.min)
           : translate('Similar items went for {0} to {1} credits.').replace('{0}', tradedRange.min).replace('{1}', tradedRange.max)),
           ' ', translate('Based on {0} completed trades.').replace('{0}', tradedRange.count)),
-(item.clean_ready || item.damage_noted) && el('ul', { class: 'trader-checks owner-says', 'aria-label': translate('The owner says') },
+Boolean(item.clean_ready || item.damage_noted) && el('ul', { class: 'trader-checks owner-says', 'aria-label': translate('The owner says') },
           item.clean_ready ? el('li', {}, '\u2713 ', translate('Cleaned and ready to go')) : null,
           item.damage_noted ? el('li', {}, '\u2713 ', translate('Any damage is shown in the photos or description')) : null),
         el('details', { class: 'condition-guide' }, el('summary', {}, 'Condition guide'),
