@@ -1260,4 +1260,6 @@ export default {
 "Bring gloves": "장갑을 가져오세요",
 "Pick pickup notes from the list.": "수령 안내는 목록에서 선택하세요.",
 "Pickup": "수령",
+"Reserved": "예약됨",
+"Reserved: an offer on this item was accepted.": "예약됨: 이 물품에 대한 제안이 수락되었습니다.",
 };

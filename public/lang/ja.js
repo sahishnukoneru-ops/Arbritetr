@@ -1260,4 +1260,6 @@ export default {
 "Bring gloves": "手袋を持参してください",
 "Pick pickup notes from the list.": "受け取りメモは一覧から選んでください。",
 "Pickup": "受け取り",
+"Reserved": "予約済み",
+"Reserved: an offer on this item was accepted.": "予約済み：このアイテムへのオファーが承諾されました。",
 };

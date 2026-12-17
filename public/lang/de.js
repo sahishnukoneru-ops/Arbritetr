@@ -1260,4 +1260,6 @@ export default {
 "Bring gloves": "Handschuhe mitbringen",
 "Pick pickup notes from the list.": "Wähle die Abholhinweise aus der Liste.",
 "Pickup": "Abholung",
+"Reserved": "Reserviert",
+"Reserved: an offer on this item was accepted.": "Reserviert: Ein Angebot für diesen Artikel wurde angenommen.",
 };

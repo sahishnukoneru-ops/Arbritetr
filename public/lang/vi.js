@@ -1260,4 +1260,6 @@ export default {
 "Bring gloves": "Mang theo găng tay",
 "Pick pickup notes from the list.": "Hãy chọn ghi chú nhận hàng từ danh sách.",
 "Pickup": "Nhận hàng",
+"Reserved": "Đã đặt trước",
+"Reserved: an offer on this item was accepted.": "Đã đặt trước: một đề nghị cho món đồ này đã được chấp nhận.",
 };

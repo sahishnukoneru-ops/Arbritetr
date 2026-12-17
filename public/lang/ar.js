@@ -1260,4 +1260,6 @@ export default {
 "Bring gloves": "أحضر قفازات",
 "Pick pickup notes from the list.": "اختر ملاحظات الاستلام من القائمة.",
 "Pickup": "الاستلام",
+"Reserved": "محجوز",
+"Reserved: an offer on this item was accepted.": "محجوز: تم قبول عرض على هذا الغرض.",
 };

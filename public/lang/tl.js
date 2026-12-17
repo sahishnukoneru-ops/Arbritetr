@@ -1260,4 +1260,6 @@ export default {
 "Bring gloves": "Magdala ng guwantes",
 "Pick pickup notes from the list.": "Pumili ng mga tala sa pagkuha mula sa listahan.",
 "Pickup": "Pickup",
+"Reserved": "Naka-reserba",
+"Reserved: an offer on this item was accepted.": "Naka-reserba: may tinanggap na alok para sa item na ito.",
 };

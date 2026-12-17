@@ -1260,4 +1260,6 @@ export default {
 "Bring gloves": "请带手套",
 "Pick pickup notes from the list.": "请从列表中选择取货说明。",
 "Pickup": "取货",
+"Reserved": "已预订",
+"Reserved: an offer on this item was accepted.": "已预订：此物品的一个报价已被接受。",
 };

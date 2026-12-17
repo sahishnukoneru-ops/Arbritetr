@@ -1259,4 +1259,6 @@ export default {
 "Bring gloves": "Возьмите перчатки",
 "Pick pickup notes from the list.": "Выберите заметки о самовывозе из списка.",
 "Pickup": "Самовывоз",
+"Reserved": "Зарезервировано",
+"Reserved: an offer on this item was accepted.": "Зарезервировано: предложение по этому предмету принято.",
 };
