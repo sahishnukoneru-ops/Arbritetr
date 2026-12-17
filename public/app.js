@@ -1566,6 +1566,16 @@ function undoAcceptButton(t, onUndo) {
   return btn;
 }
 
+// One-time nudge per trade, remembered in this browser only.
+function rateChipSeen(id, set) {
+  try {
+    const seen = JSON.parse(localStorage.getItem('swapyard-rate-chip') || '[]');
+    if (!set) return seen.includes(id);
+    localStorage.setItem('swapyard-rate-chip', JSON.stringify([...seen, id].slice(-200)));
+  } catch { /* storage blocked */ }
+  return false;
+}
+
 async function tradeRow(t) {
   const proposer = t.proposer_id === state.me.id;
   const them = proposer ? t.recipient : t.proposer;
@@ -1643,9 +1653,16 @@ async function tradeRow(t) {
           if (confirm(translate('Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.'))) act('no-show', 'Reported as a no-show. Trade cancelled, held credits released.');
         }, 'line')),
     ],
+    t.status === 'completed' && !t.myRating && t.completedAt && Date.now() - t.completedAt > 7 * 864e5 && !rateChipSeen(t.id) && el('div', { class: 'row' },
+      el('button', { type: 'button', class: 'chip', onclick: (e) => {
+        rateChipSeen(t.id, true);
+        const star = document.getElementById(`rate-${t.id}`)?.querySelector('button');
+        e.currentTarget.parentElement.remove();
+        star?.scrollIntoView({ block: 'center' }); star?.focus();
+      } }, 'Rate your swap')),
     t.status === 'completed' && (t.myRating
       ? el('p', { class: 'meta' }, `You rated ${them} ${t.myRating} of 5 stars.`)
-      : el('div', { class: 'row' }, el('span', { class: 'meta' }, `Rate ${them}:`),
+      : el('div', { class: 'row', id: `rate-${t.id}` }, el('span', { class: 'meta' }, `Rate ${them}:`),
         [1, 2, 3, 4, 5].map((n) => button(`${n} ${n === 1 ? 'star' : 'stars'}`, () => act2('rate', { stars: n }, 'Thanks for rating.'), 'line')))),
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
     el('details', { class: 'more' }, el('summary', {}, 'More'),

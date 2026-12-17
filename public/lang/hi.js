@@ -1195,4 +1195,5 @@ export default {
 "Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "कृपया लिस्टिंग में फ़ोन नंबर, ईमेल या लिंक न लिखें। इसके बजाय SwapYard चैट का उपयोग करें।",
 "SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "SwapYard का स्टाफ चैट में कभी कोड या भुगतान नहीं मांगता। अगर कोई खुद को स्टाफ बताए या \"सत्यापन\" या \"खरीद सुरक्षा\" की पेशकश करे, तो भुगतान न करें और कुछ साझा न करें।",
 "Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "अभी फैसला करने के दबाव से सावधान रहें। आराम से समय लें और सार्वजनिक जगह पर सामान जांचें।",
+"Rate your swap": "अपनी अदला-बदली को रेटिंग दें",
 }

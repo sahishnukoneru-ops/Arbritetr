@@ -1195,4 +1195,5 @@ export default {
 "Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "전화번호, 이메일, 링크는 게시글에 적지 말고 SwapYard 채팅을 이용하세요.",
 "SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "SwapYard 직원은 채팅에서 코드나 결제를 절대 요구하지 않습니다. 직원이라고 하거나 '인증' 또는 '구매 보호'를 제안하는 사람에게는 결제하거나 아무것도 알려 주지 마세요.",
 "Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "지금 당장 결정하라는 압박을 조심하세요. 서두르지 말고 공공장소에서 물건을 확인하세요.",
+"Rate your swap": "교환 평가하기",
 }
