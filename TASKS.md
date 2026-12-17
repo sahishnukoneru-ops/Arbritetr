@@ -45,12 +45,16 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: "Bundle with a free extra" optional line (one fixed-length text, money filter applies) shown on item cards as "+ extra" (public/app.js sellPage, lib/market.js). Vinted bundles and Buy Nothing "porch extras" help heavy-material traders clear leftovers.
 
 - Trade card/rating: hide each side's rating until both have rated or 14 days pass (lib/trades.js, public/app.js tradesPage, traderPage). Stops retaliation ratings.
-- Trader page: star spread (5 to 1 counts) from 5 ratings (public/app.js traderPage, lib/market.js). One average hides mixed trades.
-- Badge dialog: line "Badges show past activity, not a guarantee. Still check the item and meet in public." (public/app.js badge explainer, 1 key x 12).
 - Accepted trade card: coarse "About N km apart" bucket, no coordinates (lib/trades.js, public/app.js tradesPage). Heavy materials fail on distance.
-- Wanted form: live "N open listings fit this now" count before posting (public/app.js wantedPage, existing matches). Fewer duplicate wanted ads.
-- Fix: "Mark as found" button on wanted cards is clipped in de and ar at 375px (public/app.js ~1306 .close-row, style.css); "They did not show" button also clipped (.btn-label needs white-space: normal).
 - Header is about 200px tall at 375px when sticky; collapse or unstick it on scroll (public/style.css header).
+
+- Chat: one-time inline warning when a message mentions texting, WhatsApp, a QR code or a link: "Keep the chat in the app" with a Report button (public/app.js chatBox, reuse FLAG_NOTE patterns). Moving off-platform is the top scam sign.
+- Sell page: non-blocking "Much lower than similar swaps" hint when the credit price is far below the median of 3+ completed trades in the category (public/app.js sellPage, lib/market.js). Catches typos like 5 for 500.
+- Sell page: "Sell another like this" button on own item page that prefills category, size and pickup notes, not photos (public/app.js itemPage, sellPage). Faster for people with several offcuts.
+- Trade card: "Add to my calendar" .ics download with agreed time and public spot name, built client-side (public/app.js tradesPage). Fewer no-shows. (Check first: a Download again .ics may already exist.)
+- Item page: owner "Still available?" one-tap refresh on listings older than 14 days, showing "Confirmed N days ago" (public/app.js itemPage, lib/market.js). Stops chasing gone items.
+- Fix: very long unbroken listing titles overflow cards and make the item page scroll sideways at 375px (public/style.css: overflow-wrap:anywhere on card h3, item h1 and buttons). Also check whether the server limits title characters.
+- Check: German page body stayed English in 4 of 12 loads in one QA run (public/i18n.js setLanguage / translateNode catch-up); not reproduced in 30+ later loads.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -63,6 +67,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Wanted form shows "Open listings that fit now: N" before posting (GET /api/needs/fit returns a count only; test; 2 phrases x 12). Viewed at 375px English; not checked in de/ar or metric.
+- Trader page "Ratings by star" counts from 5 ratings, and a badge dialog line that badges are not a guarantee (test; 2 phrases x 12). Viewed at 375px English; German text only, not Arabic.
+- Clipped "Mark as found" and "They did not show" buttons now wrap (public/style.css). Checked only in a harness page with real de/ar strings at 375px, not the live app.
 - Sell page soft note for phone numbers, emails or links in title, description or wants (offsite.js hasContactInfo, test). Chromium 375px English only.
 - Chat notes for staff/verification claims and pressure words (offsite.js, test). Loaded in Chromium; note not seen inside a real chat; English-only matching.
 - "Older listing" meta line wraps (style.css; German checked with an injected line only). "Rate your swap" chip on Done trades unrated after 7 days (tradeRow, completedAt; not rendered in a browser; once-only is per browser).

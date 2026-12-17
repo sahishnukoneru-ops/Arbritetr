@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-17 (sixteenth run, full team)
+- Built: wanted form "Open listings that fit now: N" with count-only route GET /api/needs/fit and test (dev B; viewed at 375px English, not de/ar/metric); trader page star spread from 5 ratings plus badge-dialog disclaimer, test (dev C; English screenshot viewed, German text only); clipped "Mark as found"/"They did not show" buttons now wrap (dev A; checked in a harness page with real de/ar strings, not the live app). Researcher 1: 5 ideas from 3 searches (snippets only; Vinted, Depop, Freecycle, Buy Nothing, Craigslist, FB Marketplace; OLX and motion references not searched). Researcher 2 (Chromium QA, en/ar/de 375px, sam and riley, scratch DB edited to show features): no console errors; Older listing, rate chip, handoffs, safe-swap checklist present in all 3 languages by DOM; viewed only a few screenshots; found overflow from very long unbroken titles and an unreproduced case of German pages showing English (both in Ideas, not fixed). Lead cherry-picked three commits and merged keys by script (1200 keys). `npm test` 130/130, i18n check 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-17 (fifteenth run, full team)
 - Built: sell page contact-info note (dev A, test, 375px English viewed by DOM and a mid-transition screenshot); chat staff-claim and pressure notes (dev B, test, not seen in a real chat); Older listing wrap and "Rate your swap" chip with `completedAt` (dev C, chip not rendered). Researcher 1: 5 ideas from 4 searches (snippets only; eBay, Depop, OLX, Facebook Marketplace). Researcher 2 (Chromium QA, en/ar/de 375px, sam and riley): no console errors or sideways scroll; found "Mark as found" and "They did not show" buttons clipped in de/ar (not fixed, in Ideas); viewed 5 screenshots, rest DOM only. Lead cherry-picked the three commits and rebuilt keys.json (1196 keys). `npm test` 128/128, i18n check 0 problems, Node 22.23.5. Translations machine-written.
 
