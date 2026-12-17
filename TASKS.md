@@ -10,6 +10,11 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- More ideas (run 25): Follow a trader with a private follow table and "New from traders you follow" strip (traderPage, home, lib/market.js). Choose the cover photo with Make cover / move controls (sellPage, style.css). Optional 140-char "About me" on the trader page, run through the money and contact filters (lib/offsite.js). Collapsible trade "History" with dated fixed events, no message text (tradesPage, lib/trades.js).
+- Sticky "Offer a trade" bar covers the end of the item page at 375px: add bottom padding to `.item-main` (style.css). Seen in German.
+- Phone toasts land on the category chips: place `.toast` above the tab bar and sticky bar (style.css, motion.css).
+- Helper `when(cond, node)` in public/ui.js to stop `0 && el()` rendering a stray 0, plus a source-guard test.
+- Arabic: wrap listing titles inside "wants" sentences in `<bdi>` so mixed-direction lines read well (public/app.js).
 - Home/Wanted: "Save this wanted alert" chip for a category plus size fit, with "N new fits since you looked" on the Wanted tab, localStorage in try/catch (public/app.js home, wantedPage). Brings traders back, no email or tracking.
 - Chat: one-time "Trade rules" strip on the first message (chat stays in the app, no money, public spot) linking to #/safety (public/app.js chatBox). Helps new traders before a problem.
 - Home/Item: "Price dropped" tag with old and new credits on any listing the owner lowered, plus a lowest-credits sort (lib/market.js prev_price, listingCard).
@@ -150,6 +155,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 25 (Dec 17): fixed stray "0" under the title on item pages (reserved flag, public/app.js); Teacher wishlist "Give my X" card now uses the meeting-spot chips; trades filter empty state has a "Browse listings" button; two low-contrast spots fixed in dark theme (.next-steps number, .swap-mark). `npm test` 153/153. Not viewed in a browser after the changes; Arabic/German not rechecked.
 - Home "Save this search" (Dec 17): up to 5 saved searches (query, category, condition) in localStorage with "N new since you looked"; no server change. Seen at 375px in English with a scratch DB. Not checked: Arabic, German, storage-blocked browsers.
 - "Sell another like this" on own item page (Dec 17): prefills category, size and pickup notes via sessionStorage. Opened in Chromium at 375px, fields filled; pickup tick-boxes, metric units, Arabic/German not checked.
 - Chat "Keep the chat in the app" note now has Report and Got it buttons and also catches QR/texting words (Dec 17). Not rendered in a browser.

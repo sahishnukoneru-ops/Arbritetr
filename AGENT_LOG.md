@@ -488,3 +488,9 @@ Newest first.
 - Researcher 1: 6 ideas from 2 WebSearch queries (snippets only). Researcher 2: Chromium QA at 375px (en/ar/de/ru/ja) of the newest features: no overflow or console errors; found the Arabic "Looking for" dot overlap (fixed by lead) and a bare "0" under an item title (noted); 3 ideas. Not checked: offer expiry text, desktop, de/ru traded range.
 - Developer A: phone header scrolls away (checked en, 375px). Developer B: ratings delayed until both rate or 14 days (tests, no browser). Developer C: free extra line (card viewed at 375px; sell form not driven).
 - Lead: cherry-picked all three, fixed conflicting keys.json and lang files by hand, RTL padding fix. `npm test` and i18n check run before push (see PR). Machine translations unreviewed.
+
+## 2026-12-17 (run 25)
+- Merged dev work; fixed stray "0" on item pages (QA found it). `npm test` 153/153 on Node 22.23.5; i18n check 0 problems. Not re-viewed in a browser.
+- Researcher 1: 4 new ideas (follow, cover photo, About me, trade history). Researcher 2: Chromium QA at 375px en/ar/de: found the stray 0, sticky CTA overlap, toast overlap; no console errors; trade chat screens not exercised.
+- Dev A: checklist already built, no change. Dev B: meeting-spot chips already existed; added them to the teacher wishlist card. Dev C: accessibility audit found most done; fixed 2 contrast spots. Dev D: "More from trader" already built; added next action to an empty trades state.
+- Lead: review, merge, tests, push.

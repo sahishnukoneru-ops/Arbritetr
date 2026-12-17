@@ -1075,7 +1075,7 @@ async function itemPage(id) {
       el('div', { class: 'item-photo' }, picture, gallery),
       el('div', { class: 'item-main' },
         el('h1', { 'data-rise': true, 'data-user': true, dir: 'auto' }, item.title),
-        item.reserved && item.status === 'locked' && el('p', { class: 'meta changed-tag reserved-chip' }, 'Reserved'),
+        !!item.reserved && item.status === 'locked' && el('p', { class: 'meta changed-tag reserved-chip' }, 'Reserved'),
         el('div', { class: 'wanted-box', 'data-fade': true }, el('span', {}, 'Looking for'), el('strong', {}, wantsText(item.wants))),
         el('p', { class: 'trader' }, item.owner
           ? [el('a', { href: `#/trader/${item.owner_id}` }, who(item.owner)), ' · ', fill(ownerSwaps === 1 ? '{0} completed trade' : '{0} completed trades', ltr(ownerSwaps)),
