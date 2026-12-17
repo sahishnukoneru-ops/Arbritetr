@@ -38,16 +38,19 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Check: item-page header showed guest links while body was signed in in one QA run (public/app.js drawShell vs session fetch); unconfirmed, may be screenshot timing.
 - Trader page "Usually replies within..." needs a stored accept/decline time on trades first (lib/trades.js schema change).
 
-- Chat: gentle "Be wary of pressure to decide right now" note when a message uses urgency words (urgent, today only, last chance, must decide now); never blocks (public/offsite.js, chatBox). Pressure is a common scam sign on classifieds.
-- Chat: gentle note when a message claims to be SwapYard staff, "verification" or "purchase protection"; says SwapYard never asks for codes or payments in chat, links #/safety (public/offsite.js, chatBox). Impersonating the platform is a known classifieds scam.
-- Sell page: warning when title or description holds a phone number, email or link, with "Use SwapYard chat instead" (public/app.js sellPage, lib/security.js server check on listing text). Keeps contact in-app, matches the chat off-app note.
 - Trades page: pending offers show "Expires in N days" and auto-expire after 7 days, releasing holds, with a Send again button on the proposer's side (lib/trades.js, public/app.js tradesPage). Stale offers stop locking listings; fixed lifetime is clearer than a manual cancel.
-- Trades page: one-time "Rate your swap" chip on Done trades still unrated after 7 days (public/app.js tradesPage, existing rating route). More ratings makes trader pages more trustworthy; modeled on marketplace feedback windows.
 - Item page: "Similar items traded for N to M credits" range from completed trades in the same category, shown from 3 trades, no names (lib/market.js, public/app.js itemPage). Helps traders pitch fair counters.
 - Item page: "Gifted before" / "Wanted in return" clarity line "Swap only - no money" badge near the Offer button, with a one-line "How offers work" link (public/app.js itemPage). Freecycle/Buy Nothing show a clear post type; helps traders know what is expected before offering.
 - Trades page: "Pickup window" preset chips (Morning / Afternoon / Evening) the accepted pair can both tap to agree, shown on the trade card (public/app.js tradesPage, lib/trades.js). Buy Nothing pickups are arranged by time windows; trades here store no time so no-show cannot be judged.
 - Sell page: "Bundle with a free extra" optional line (one fixed-length text, money filter applies) shown on item cards as "+ extra" (public/app.js sellPage, lib/market.js). Vinted bundles and Buy Nothing "porch extras" help heavy-material traders clear leftovers.
-- Check: German My listings "Older listing" meta line is clipped at 375px (public/style.css .ago-old / .meta nowrap).
+
+- Trade card/rating: hide each side's rating until both have rated or 14 days pass (lib/trades.js, public/app.js tradesPage, traderPage). Stops retaliation ratings.
+- Trader page: star spread (5 to 1 counts) from 5 ratings (public/app.js traderPage, lib/market.js). One average hides mixed trades.
+- Badge dialog: line "Badges show past activity, not a guarantee. Still check the item and meet in public." (public/app.js badge explainer, 1 key x 12).
+- Accepted trade card: coarse "About N km apart" bucket, no coordinates (lib/trades.js, public/app.js tradesPage). Heavy materials fail on distance.
+- Wanted form: live "N open listings fit this now" count before posting (public/app.js wantedPage, existing matches). Fewer duplicate wanted ads.
+- Fix: "Mark as found" button on wanted cards is clipped in de and ar at 375px (public/app.js ~1306 .close-row, style.css); "They did not show" button also clipped (.btn-label needs white-space: normal).
+- Header is about 200px tall at 375px when sticky; collapse or unstick it on scroll (public/style.css header).
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -60,6 +63,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Sell page soft note for phone numbers, emails or links in title, description or wants (offsite.js hasContactInfo, test). Chromium 375px English only.
+- Chat notes for staff/verification claims and pressure words (offsite.js, test). Loaded in Chromium; note not seen inside a real chat; English-only matching.
+- "Older listing" meta line wraps (style.css; German checked with an injected line only). "Rate your swap" chip on Done trades unrated after 7 days (tradeRow, completedAt; not rendered in a browser; once-only is per browser).
 - Run 16: report dialog shows "What happens next" (3 steps, each checked against lib/safety.js) after sending, also before the Block offer; wanted ads close with a reason (Found here / Found elsewhere / No longer needed, validated server side, new `close_reason` column, test added; reason stored only, not shown); offer form has optional "What I'll use it for" chips (home repair, school project, garden, art or craft), validated server side, shown to the owner on the received offer (new `trades.purpose` column, test added). Fixed "Older listing. Listed ,40, days ago" (array joined into a string) on My listings. 15 phrases x 12 languages, machine-translated. Seen in headless Chromium at 375px English only: wanted close row, offer chips. Not viewed: report next-steps panel, received offer card, Arabic/German.
 - Run 15: trade-card no-show actions sit in their own row with a dashed divider, buttons wrap inside the card (public/style.css, tradesPage; the confirm already existed). My listings: "Still available" refresh for open listings older than 30 days, once per 7 days (POST /api/listings/:id/refresh, new `refreshed` column, bumps the Browse order, test added, 9 phrases x 12 languages machine-translated). Item-page "Older listing" note now counts from the refresh. Not viewed in a browser after merge (developer B saw the older version at 375px English); not checked: Arabic, German, the no-show layout.
 - Run 14: offer cards you received show "X of Y handoffs completed" for the proposer from 3 closed trades (counts only, test added; not viewed in a browser). Spot tag "Usually staffed or camera-covered" on library, police and store spots in the Meet at picker and How to find us (1 phrase x 12 languages, machine-translated; not viewed). Card meta separators use a non-breaking space so a wrapped line does not start with the dot (not viewed in Arabic/German; the meta lines are nowrap, so this mostly affects the sign-in hint). Fresh demo databases now give demo users spread-out sign-up dates so "Member since" shows (existing demo databases keep old dates; test added).

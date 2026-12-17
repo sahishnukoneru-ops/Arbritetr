@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-17 (fifteenth run, full team)
+- Built: sell page contact-info note (dev A, test, 375px English viewed by DOM and a mid-transition screenshot); chat staff-claim and pressure notes (dev B, test, not seen in a real chat); Older listing wrap and "Rate your swap" chip with `completedAt` (dev C, chip not rendered). Researcher 1: 5 ideas from 4 searches (snippets only; eBay, Depop, OLX, Facebook Marketplace). Researcher 2 (Chromium QA, en/ar/de 375px, sam and riley): no console errors or sideways scroll; found "Mark as found" and "They did not show" buttons clipped in de/ar (not fixed, in Ideas); viewed 5 screenshots, rest DOM only. Lead cherry-picked the three commits and rebuilt keys.json (1196 keys). `npm test` 128/128, i18n check 0 problems, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-16 (fourteenth run, full team)
 - Built: "X of Y handoffs completed" on received offers (dev C, test, not viewed); "Usually staffed or camera-covered" spot tag (dev B, 1 phrase x 12 languages, not viewed); card separator non-breaking space and spread demo sign-up dates with test (dev A, not viewed in a browser). Researcher 1: 5 ideas from 3 searches (snippets only; Vinted, Craigslist/FB Marketplace, Freecycle/Buy Nothing; eBay, Depop, OLX not searched). Researcher 2 (Chromium QA, en/ar/de 375px) reported after the push: no console errors; one real bug, the "They did not show" button overflows its card (3px en, 11px de), not fixed, added to Ideas with 2 more notes; most screenshots not viewed, dark mode only, no real phone. Developer worktrees were based on agent/next this time; the lead applied the patches. `npm test` 121/121, i18n check 1168 keys 0 problems, Node 22.23.5. Translations machine-written.
 
