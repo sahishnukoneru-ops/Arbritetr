@@ -1215,4 +1215,6 @@ export default {
 "Preview": "预览",
 "This is how your listing will look in the list.": "你的物品在列表中会这样显示。",
 "Your title": "你的标题",
+"Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "由他人代取物品是常见骗局。只在公共地点把物品交给与你约定交换的本人。",
+"Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "多付款从来不属于交换。不要多汇钱，也不要退还差额。请以物换物。",
 }

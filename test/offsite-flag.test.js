@@ -51,3 +51,19 @@ test('flags staff and protection claims, and pressure words, as hints', () => {
   for (const t of ['I will be there right now', 'Thanks, no hurry', 'The staff at the library were nice', 'Can we meet today at 4?']) assert.equal(flagOffApp(t), null, t);
   assert.equal(flagOffApp('urgent: send the verification code'), 'code');
 });
+
+test('flags someone else collecting the item (proxy pickup)', () => {
+  for (const t of ['My friend will pick it up tomorrow', 'my courier will collect the boards', 'A driver can come get it', "I'll send my brother", 'someone will pick up the item for me', 'my agent is coming to get it']) assert.equal(flagOffApp(t), 'proxy', t);
+  for (const t of ['I will pick it up at 4', 'My friend likes your boards', 'Can you pick it up at the library?', 'The courier service is slow']) assert.equal(flagOffApp(t), null, t);
+});
+test('flags offers to pay extra or refund the difference', () => {
+  for (const t of ['I can pay extra if you hold it', 'I will add extra cash', 'extra money for you', 'please refund me the difference', 'send back the difference', 'I overpaid, return the balance']) assert.equal(flagOffApp(t), 'extra', t);
+  for (const t of ['I can bring an extra board', 'Do you have extra paint?', 'I will give you an extra bag of screws']) assert.equal(flagOffApp(t), null, t);
+});
+test('the proxy and extra notes exist in app.js and every language', async () => {
+  const { readFileSync } = await import('node:fs');
+  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.match(app, /proxy: 'Someone else collecting/);
+  assert.match(app, /extra: 'Overpayment is never/);
+  for (const k of ['Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.', 'Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.']) assert.ok(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')).includes(k));
+});

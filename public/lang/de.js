@@ -1215,4 +1215,6 @@ export default {
 "Preview": "Vorschau",
 "This is how your listing will look in the list.": "So sieht dein Inserat in der Liste aus.",
 "Your title": "Dein Titel",
+"Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "Wenn jemand anderes den Artikel abholt, ist das eine häufige Betrugsmasche. Gib den Artikel nur an die Person, mit der du den Tausch vereinbart hast, am öffentlichen Treffpunkt.",
+"Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "Eine Überzahlung gehört nie zu einem Tausch. Sende kein zusätzliches Geld und erstatte keine Differenz. Tausche Artikel gegen Artikel.",
 }

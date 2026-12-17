@@ -1215,4 +1215,6 @@ export default {
 "Preview": "プレビュー",
 "This is how your listing will look in the list.": "リストではこのように表示されます。",
 "Your title": "あなたのタイトル",
+"Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "別の人が品物を受け取りに来るのはよくある詐欺です。品物は、交換を約束した本人にだけ、公共の場所で渡してください。",
+"Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "多めの支払いは交換には含まれません。余分なお金を送ったり、差額を返金したりしないでください。品物と品物で交換しましょう。",
 }

@@ -13,7 +13,12 @@ const STAFF = /\b(swap\s?yard)\s+(staff|support|team|admin|administrator|moderat
 // Pressure to decide right now. Hint only.
 const PRESSURE = /\b(urgent(ly)?|today\s+only|last\s+chance|must\s+(decide|answer|reply|accept)\b[^.!?\n]{0,12}\b(now|today|immediately)|decide\s+(right\s+)?now|act\s+now|hurry\s+up|final\s+offer|offer\s+(expires|ends)|expires\s+(today|tonight))\b/i;
 
-// Returns 'code', 'staff', 'deposit', 'move', 'private', 'pressure' or null.
+// Someone else will collect the item (friend, courier, agent). Proxy pickups are a common scam. Hint only.
+const PROXY = /\b(friend|buddy|brother|sister|cousin|uncle|aunt|courier|driver|agent|assistant|shipper|representative|someone|somebody|person)\b[^.!?\n]{0,30}\b(pick(s|ing)?\s+(it|that|them|this|the\s+\w+)\s+up|pick(s|ing)?\s+up|collect(s|ing)?|(will|can|could|is\s+going\s+to|is\s+coming\s+to)\s+(come|get|take|grab|fetch))\b|\b(i(?:'|\u2019)?ll|i\s+will|i\s+can|let\s+me)\s+send\s+(my\s+|a\s+)?(friend|courier|driver|agent|someone|somebody|brother|sister|cousin)\b/i;
+// Offers to pay "extra", or asks for the difference back. Overpayment is never part of a swap. Hint only.
+const EXTRA = /\b(pay|paying|overpay\w*|add)\b[^.!?\n]{0,20}\bextra\b|\bextra\s+(cash|money|funds|payment)\b|\b(refund|send\s+back|give\s+back|return|pay\s+back)\b[^.!?\n]{0,20}\b(the\s+)?(difference|change|balance|overpayment)\b|\boverpa(y|id|yment)\b/i;
+
+// Returns 'code', 'staff', 'deposit', 'move', 'private', 'proxy', 'extra', 'pressure' or null.
 export function flagOffApp(text) {
   const s = String(text ?? '');
   if (CODE.test(s)) return 'code';
@@ -21,6 +26,8 @@ export function flagOffApp(text) {
   if (DEPOSIT.test(s)) return 'deposit';
   if (MOVE.test(s)) return 'move';
   if (PRIVATE.test(s)) return 'private';
+  if (PROXY.test(s)) return 'proxy';
+  if (EXTRA.test(s)) return 'extra';
   if (PRESSURE.test(s)) return 'pressure';
   return null;
 }

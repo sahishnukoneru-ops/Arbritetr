@@ -1215,4 +1215,6 @@ export default {
 "Preview": "미리보기",
 "This is how your listing will look in the list.": "목록에서 이렇게 보입니다.",
 "Your title": "내 제목",
+"Someone else collecting the item is a common scam. Hand over the item only to the person you agreed the trade with, at the public spot.": "다른 사람이 물건을 대신 받으러 오는 것은 흔한 사기 수법입니다. 거래하기로 한 본인에게만, 공공장소에서 물건을 건네세요.",
+"Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "초과 결제는 교환에 포함되지 않습니다. 추가 금액을 보내거나 차액을 환불하지 마세요. 물건과 물건으로 교환하세요.",
 }
