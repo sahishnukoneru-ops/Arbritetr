@@ -1173,6 +1173,21 @@ async function sellPage() {
   };
   new MutationObserver(() => { tick(); tapeNote.hidden = uploader.photos.length !== 1; }).observe(uploader.node, { childList: true, subtree: true });
   setTimeout(() => { const f = checklist.closest('form'); f?.addEventListener('input', tick); f?.addEventListener('change', tick); tick(); });
+  // Live preview: the same card traders will see in the grid, redrawn as the form changes.
+  const previewBox = el('div', { class: 'sell-preview', inert: true, 'aria-hidden': 'true' });
+  const drawPreview = () => {
+    const f = previewBox.closest('form');
+    if (!f) return;
+    const v = (n) => f.querySelector(`[name=${n}]`)?.value ?? '';
+    const dims = stored({ length: v('length'), width: v('width'), thickness: v('thickness') });
+    const num = (x) => (x === '' || x == null || !(Number(x) > 0) ? null : Number(x));
+    previewBox.replaceChildren(listingCard({
+      id: 'preview', owner_id: state.me.id, status: 'open', created: Date.now(),
+      title: v('title').trim() || translate('Your title'), photo: uploader.photos[0] || null, photo_count: uploader.photos.length,
+      length: num(dims.length) ?? 0, width: num(dims.width), thickness: num(dims.thickness),
+      condition: f.querySelector('[name=condition]:checked')?.value || 'good', area: v('area').trim() || null, wants: v('wants').trim() || 'Open to offers',
+    }, { fresh: new Set() }));
+  };
   const sheetForm = form('sell', async (d) => {
       if (sending) return;
       sending = true;
@@ -1214,8 +1229,13 @@ async function sellPage() {
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),
         field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }))),
     el('section', { class: 'sheet', 'aria-live': 'polite' }, el('h3', {}, 'Looks good?'), checkCount, checklist),
+    el('section', { class: 'sheet' }, el('h3', {}, 'Preview'), el('p', { class: 'meta' }, 'This is how your listing will look in the list.'), previewBox),
     el('div', {}, submit('Publish listing', 'main')));
   restoreDraft(sheetForm);
+  sheetForm.addEventListener('input', drawPreview);
+  sheetForm.addEventListener('change', drawPreview);
+  new MutationObserver(drawPreview).observe(uploader.node, { childList: true, subtree: true });
+  setTimeout(drawPreview);
   checkDup(sheetForm.querySelector('[name=title]')?.value || '');
   bannedNote.hidden = !BANNED_TITLE.test(sheetForm.querySelector('[name=title]')?.value || '');
   sheetForm.addEventListener('input', (e) => { if (e.target.name === 'title') { checkDup(e.target.value); bannedNote.hidden = !BANNED_TITLE.test(e.target.value); } });

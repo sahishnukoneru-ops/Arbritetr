@@ -1212,4 +1212,7 @@ export default {
 "Based on {0} completed trades.": "基于 {0} 笔已完成的交换。",
 "Agreed so far": "目前已约定",
 "This offer has waited {0} days for a reply.": "此提议已等待回复 {0} 天。",
+"Preview": "预览",
+"This is how your listing will look in the list.": "你的物品在列表中会这样显示。",
+"Your title": "你的标题",
 }

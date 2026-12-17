@@ -1212,4 +1212,7 @@ export default {
 "Based on {0} completed trades.": "Basado en {0} intercambios completados.",
 "Agreed so far": "Acordado hasta ahora",
 "This offer has waited {0} days for a reply.": "Esta oferta lleva {0} días esperando respuesta.",
+"Preview": "Vista previa",
+"This is how your listing will look in the list.": "Así se verá tu anuncio en la lista.",
+"Your title": "Tu título",
 }

@@ -680,3 +680,7 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .close-row .btn-label, .trade-noshow .btn-label { height: auto; min-height: 22px; overflow: visible; }
 .close-row .roll, .trade-noshow .roll { white-space: normal; }
 .close-row .roll::after, .trade-noshow .roll::after { display: none; }
+
+/* Sell page live preview: a non-interactive copy of the listing card. */
+.sell-preview { max-width: 280px; pointer-events: none; }
+.sell-preview .listing { margin: 0; }

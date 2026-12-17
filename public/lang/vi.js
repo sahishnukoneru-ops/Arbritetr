@@ -1212,4 +1212,7 @@ export default {
 "Based on {0} completed trades.": "Dựa trên {0} giao dịch đã hoàn tất.",
 "Agreed so far": "Đã thống nhất đến nay",
 "This offer has waited {0} days for a reply.": "Đề nghị này đã chờ phản hồi {0} ngày.",
+"Preview": "Xem trước",
+"This is how your listing will look in the list.": "Tin của bạn sẽ hiển thị trong danh sách như thế này.",
+"Your title": "Tiêu đề của bạn",
 }

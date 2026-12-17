@@ -1212,4 +1212,7 @@ export default {
 "Based on {0} completed trades.": "完了した {0} 件の交換に基づきます。",
 "Agreed so far": "これまでの合意",
 "This offer has waited {0} days for a reply.": "このオファーは返事を待って{0}日たっています。",
+"Preview": "プレビュー",
+"This is how your listing will look in the list.": "リストではこのように表示されます。",
+"Your title": "あなたのタイトル",
 }

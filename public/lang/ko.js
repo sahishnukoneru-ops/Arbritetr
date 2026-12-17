@@ -1212,4 +1212,7 @@ export default {
 "Based on {0} completed trades.": "완료된 교환 {0}건 기준입니다.",
 "Agreed so far": "지금까지 합의한 내용",
 "This offer has waited {0} days for a reply.": "이 제안은 {0}일째 답을 기다리고 있어요.",
+"Preview": "미리보기",
+"This is how your listing will look in the list.": "목록에서 이렇게 보입니다.",
+"Your title": "내 제목",
 }

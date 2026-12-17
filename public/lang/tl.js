@@ -1212,4 +1212,7 @@ export default {
 "Based on {0} completed trades.": "Batay sa {0} nakumpletong palitan.",
 "Agreed so far": "Napagkasunduan na",
 "This offer has waited {0} days for a reply.": "Ang alok na ito ay naghihintay ng sagot nang {0} araw.",
+"Preview": "Preview",
+"This is how your listing will look in the list.": "Ganito lalabas ang listing mo sa listahan.",
+"Your title": "Ang pamagat mo",
 }

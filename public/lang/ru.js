@@ -1212,4 +1212,7 @@ export default {
 "Based on {0} completed trades.": "На основе {0} завершённых обменов.",
 "Agreed so far": "Уже согласовано",
 "This offer has waited {0} days for a reply.": "Это предложение ждёт ответа уже {0} дн.",
+"Preview": "Предпросмотр",
+"This is how your listing will look in the list.": "Так ваше объявление будет выглядеть в списке.",
+"Your title": "Ваш заголовок",
 }

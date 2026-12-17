@@ -1212,4 +1212,7 @@ export default {
 "Based on {0} completed trades.": "استنادًا إلى {0} من الصفقات المكتملة.",
 "Agreed so far": "المتفق عليه حتى الآن",
 "This offer has waited {0} days for a reply.": "ينتظر هذا العرض ردًا منذ {0} أيام.",
+"Preview": "معاينة",
+"This is how your listing will look in the list.": "هكذا سيظهر إعلانك في القائمة.",
+"Your title": "عنوانك",
 }
