@@ -2228,13 +2228,13 @@ async function teachersPage() {
 
   const wishCard = (w) => {
     const own = w.teacher_id === state.me.id;
-    const spot = select('Meet at', 'spot', spotOptions(), 'school');
+    const [spot, ...spotExtras] = spotPicker('school');
     return el('article', { class: 'trade', 'data-card': true },
       el('h3', {}, cap(w.material), ', ', ltr(size(w))),
       el('p', { class: 'meta' }, `${w.teacher} · ${w.school}`),
       el('p', { 'data-user': true, dir: 'auto' }, w.note),
       own ? textButton('Remove from wishlist', () => run(() => api(`/wishes/${w.id}/close`, {})))
-        : w.yours.length ? [spot, w.yours.map((l) => button(`Give my ${l.title}`, () => run(
+        : w.yours.length ? [spot, ...spotExtras, w.yours.map((l) => button(`Give my ${l.title}`, () => run(
           () => api(`/wishes/${w.id}/give`, { listingId: l.id, spot: spot.querySelector('select').value }),
           'Gift offered. The teacher has to accept it.', '#/trades'), 'main'))]
           : el('p', { class: 'meta' }, 'None of your open listings fit.'));
