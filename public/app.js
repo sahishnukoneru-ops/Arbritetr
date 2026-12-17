@@ -2,7 +2,7 @@ import { $, el, button, submit, linkButton, textButton, field, area, select, for
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
 import { buildIcs } from './ics.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
-import { flagOffApp } from './offsite.js';
+import { flagOffApp, hasContactInfo } from './offsite.js';
 import { freshIds } from './fresh.js';
 
 const state = { where: null, radius: String(Math.round(50 * 1.609344 * 10) / 10), me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
@@ -1128,6 +1128,7 @@ async function sellPage() {
   // Early heads-up only (the server still decides). Keep this list in step with BANNED in lib/security.js.
   const BANNED_TITLE = /\b(knife|knives|blades?|firearms?|ammo|ammunition|fireworks?|batter(y|ies)|lithium|solvents?|acids?|gasoline|propane|pesticides?|asbestos|chainsaws?|power\s?tools?)\b/i;
   const bannedNote = el('p', { class: 'note', role: 'status', hidden: true }, 'This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.');
+  const contactNote = el('p', { class: 'note', role: 'status', hidden: true }, 'Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.');
   const CONDITION_HELP = { new: 'New: unused, still in its original state.', good: 'Good: used a little, no damage that affects use.', used: 'Used: clear wear or marks, still usable. Check the photos.' };
   const conditionHelp = el('p', { class: 'meta condition-help', 'aria-live': 'polite' }, CONDITION_HELP.good);
   const tapeNote = el('p', { class: 'note', role: 'status', hidden: true }, 'Tip: add a second photo with a tape measure beside the item so people can judge the size.');
@@ -1181,7 +1182,7 @@ async function sellPage() {
     },
     sheet('Quick listing', uploader.node, tapeNote,
       field('Title', 'title', { required: true, maxlength: 60 }),
-      dupNote, bannedNote,
+      dupNote, bannedNote, contactNote,
       choices('Material', 'material', materialOptions(), state.materials[0]),
       kindPick,
       length,
@@ -1208,6 +1209,9 @@ async function sellPage() {
   checkDup(sheetForm.querySelector('[name=title]')?.value || '');
   bannedNote.hidden = !BANNED_TITLE.test(sheetForm.querySelector('[name=title]')?.value || '');
   sheetForm.addEventListener('input', (e) => { if (e.target.name === 'title') { checkDup(e.target.value); bannedNote.hidden = !BANNED_TITLE.test(e.target.value); } });
+  const checkContact = () => { contactNote.hidden = !hasContactInfo(['title', 'description', 'wants'].map((n) => sheetForm.querySelector(`[name=${n}]`)?.value || '').join('\n')); };
+  checkContact();
+  sheetForm.addEventListener('input', (e) => { if (['title', 'description', 'wants'].includes(e.target.name)) checkContact(); });
   const showCondition = () => { const c = sheetForm.querySelector('[name=condition]:checked')?.value; conditionHelp.textContent = translate(CONDITION_HELP[c] || CONDITION_HELP.good); };
   sheetForm.addEventListener('change', (e) => { if (e.target.name === 'condition') showCondition(); });
   showCondition();

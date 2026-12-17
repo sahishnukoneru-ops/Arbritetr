@@ -17,3 +17,9 @@ export function flagOffApp(text) {
   if (PRIVATE.test(s)) return 'private';
   return null;
 }
+
+// Listing text only: true if it holds a phone number, email address or link. Hint only, never blocks.
+const CONTACT = /(\+?\d[\d\s().-]{7,}\d|[\w.+-]+@[\w-]+\.[\w.-]+|https?:\/\/|\bwww\.|\b[\w-]+\.(com|net|org|io|me|ly)\b)/i;
+export function hasContactInfo(text) {
+  return CONTACT.test(String(text ?? ''));
+}

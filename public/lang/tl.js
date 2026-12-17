@@ -1192,4 +1192,5 @@ export default {
 "School project": "Proyekto sa paaralan",
 "Garden": "Hardin",
 "Art or craft": "Sining o crafts",
+"Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "Huwag maglagay ng numero ng telepono, email o link sa listing. Gamitin na lang ang chat ng SwapYard.",
 }

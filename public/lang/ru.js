@@ -1192,4 +1192,5 @@ export default {
 "School project": "Школьный проект",
 "Garden": "Сад",
 "Art or craft": "Искусство или рукоделие",
+"Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "Не указывайте в объявлениях телефоны, почту и ссылки. Лучше используйте чат SwapYard.",
 }

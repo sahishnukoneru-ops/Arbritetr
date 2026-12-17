@@ -1192,4 +1192,5 @@ export default {
 "School project": "学校の課題",
 "Garden": "庭",
 "Art or craft": "アートや工作",
+"Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "電話番号、メールアドレス、リンクは出品情報に書かず、代わりに SwapYard のチャットを使ってください。",
 }

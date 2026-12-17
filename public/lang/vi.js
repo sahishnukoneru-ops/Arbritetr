@@ -1192,4 +1192,5 @@ export default {
 "School project": "Dự án ở trường",
 "Garden": "Làm vườn",
 "Art or craft": "Nghệ thuật hoặc thủ công",
+"Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.": "Vui lòng không ghi số điện thoại, email hoặc liên kết trong tin đăng. Hãy dùng trò chuyện của SwapYard.",
 }
