@@ -10,6 +10,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Home/Wanted: "Save this wanted alert" chip for a category plus size fit, with "N new fits since you looked" on the Wanted tab, localStorage in try/catch (public/app.js home, wantedPage). Brings traders back, no email or tracking.
+- Chat: one-time "Trade rules" strip on the first message (chat stays in the app, no money, public spot) linking to #/safety (public/app.js chatBox). Helps new traders before a problem.
+- Home/Item: "Price dropped" tag with old and new credits on any listing the owner lowered, plus a lowest-credits sort (lib/market.js prev_price, listingCard).
+- Sell page: "Renew listing" once per 7 days with "Renewed N days ago" (public/app.js minePage, lib/market.js). Keeps fresh listings visible.
+- Trader page: "N reports upheld" from 10+ completed trades, admin-confirmed only (lib/safety.js, traderPage). Trust signal.
+- Item page: "Pickup notes" fixed chips (Porch pickup, Daytime only, Bring a car, Can deliver nearby) set on Sell (public/app.js sellPage, itemPage, lib/market.js). Fewer questions before an offer.
+- Sell page: "Reserved" chip on grid and item page once an accepted offer exists (public/app.js grid, itemPage, lib/trades.js). Stops duplicate offers.
+- Check: Arabic trade title shows the period before the Latin name ("Riley C."), and the "(0)" count on the Saved link is flipped; wrap names/counts in bdi (public/app.js tradesPage, drawShell).
 - Item/Sell page: owner can tick "Pickup window ends on [date]" (max 30 days); the listing locks itself after (public/app.js sellPage, itemPage, lib/market.js, new column). Stops stale "still available?" posts.
 - Item page: "Ask a question" with 3 fixed question chips and Yes / No / Ask in chat answers (public/app.js itemPage, new table). Saves wasted offers.
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
@@ -50,9 +58,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: owner "How I choose" line with 3 fixed options (first to agree a time, I pick from interested traders, random draw) (sell page, itemPage, lib/market.js, new column). Stated up front, it stops arguments and ghosting; accepting still needs both sides.
 - Chat: "Ask about this item" quick-question chips with fixed translated questions that fill the message box (public/app.js chatBox). Fewer typing and language barriers on a phone.
 - Item page/Home: owner tick "Can leave it at a public spot near transit" with a Home filter (sell page, itemPage, home filter, lib/market.js). Helps traders without a car, including 16-17 year olds.
-- Trade card: relabel the pickup line as "Pickup: This week" instead of "When can you pick up?" (public/app.js tradesPage ~1648 and review ~1421, new key in 12 languages). It reads like a question to the owner.
 - Trade card: collapse accepted-trade extras (quick messages, move day, spots, calendar) into one "More" section; accepted card is about 2000px tall at 375px and buries Confirm (public/app.js tradesPage).
-- Home: "more categories" cue at the end of the category chip strip and nav at 375px, also RTL (public/app.js home, public/style.css). New traders miss categories past the edge.
 - Check: German "Zuletzt angesehen" card meta line wraps to 3 lines with a leading "· Gut" (public/app.js card meta).
 - Done trades: one-tap "Say thanks" with 3 preset lines (no free text) and a "Thanks received: N" count on the trader page from 3 thanks (public/app.js tradesPage, traderPage, lib/trades.js). Rewards good handovers without star pressure.
 - Sell and item page: optional "Quantity available" (1 to 20) so a stack of tiles is one listing; each accepted trade takes a count off (public/app.js, lib/market.js, new column). Both sides still confirm.
@@ -124,6 +130,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Trade card pickup line now reads "Pickup: This week" on both sides and in the review and preview (public/app.js, 1 key in 12 languages). `npm test` and i18n check pass; not viewed in a browser; one-word translations unreviewed.
+- Chat: the inline "asks to move off SwapYard" note now has a Report button (public/app.js chatBox; the off-site warning itself already existed). Not viewed in a browser.
+- Home category strip fades at the edge that still has hidden chips, also in RTL (public/app.js edgeFade, public/style.css). Read at 375px in en and ar, one ar screenshot viewed. Not checked: light theme, desktop, keyboard focus outline near the faded edge (may be dimmed), real phone.
 - Pickup notes (Dec 17): fixed ticks (stairs, helper, vehicle, gloves) on the sell page, stored as a bitmask, shown on the item page; server rejects unknown ids. Test added. Not viewed: sell page checkboxes, Arabic, German. Overlaps partly with the free-text description chips ("Heavy item", "Fits in a car"); chips left alone.
 - "Quiet for N days" note and "No reply, cancel trade" button on accepted trades with no chat for 3 days (either side; uses release(), 409 before 3 days). Test added. Button clicked in 375px Chromium; the note text, Arabic and German not viewed.
 - Report dialog optional private photo of the problem (re-uses 400k JPEG cap, shown only on the admin reports screen, cleared on account deletion). Test added. Dialog checked at 375px before the rebase onto the newer reportDialog, not rechecked after; Arabic and German not viewed.
