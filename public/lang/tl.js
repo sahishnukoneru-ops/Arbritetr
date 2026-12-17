@@ -1249,4 +1249,7 @@ export default {
 "Only you and the admins can see this photo.": "Ikaw at ang mga admin lang ang makakakita ng larawang ito.",
 "Photo of the problem": "Larawan ng problema",
 "Photo from the reporter": "Larawan mula sa nag-ulat",
+"Quiet for {0} days": "Tahimik sa loob ng {0} araw",
+"No reply, cancel trade": "Walang sagot, kanselahin ang trade",
+"This trade is not quiet yet.": "Hindi pa tahimik ang trade na ito.",
 };

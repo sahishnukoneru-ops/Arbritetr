@@ -1249,4 +1249,7 @@ export default {
 "Only you and the admins can see this photo.": "أنت والمشرفون فقط يمكنكم رؤية هذه الصورة.",
 "Photo of the problem": "صورة المشكلة",
 "Photo from the reporter": "صورة من المُبلِّغ",
+"Quiet for {0} days": "هادئة منذ {0} أيام",
+"No reply, cancel trade": "لا رد، إلغاء المبادلة",
+"This trade is not quiet yet.": "هذه المبادلة لم تهدأ بعد.",
 };

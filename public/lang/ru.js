@@ -1248,4 +1248,7 @@ export default {
 "Only you and the admins can see this photo.": "Это фото видите только вы и администраторы.",
 "Photo of the problem": "Фото проблемы",
 "Photo from the reporter": "Фото от автора жалобы",
+"Quiet for {0} days": "Тишина {0} дн.",
+"No reply, cancel trade": "Нет ответа, отменить обмен",
+"This trade is not quiet yet.": "Этот обмен ещё не затих.",
 };

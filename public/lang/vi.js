@@ -1249,4 +1249,7 @@ export default {
 "Only you and the admins can see this photo.": "Chỉ bạn và quản trị viên xem được ảnh này.",
 "Photo of the problem": "Ảnh về vấn đề",
 "Photo from the reporter": "Ảnh từ người báo cáo",
+"Quiet for {0} days": "Im lặng {0} ngày",
+"No reply, cancel trade": "Không phản hồi, hủy giao dịch",
+"This trade is not quiet yet.": "Giao dịch này chưa im lặng đủ lâu.",
 };

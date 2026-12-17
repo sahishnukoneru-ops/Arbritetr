@@ -1249,4 +1249,7 @@ export default {
 "Only you and the admins can see this photo.": "यह फ़ोटो केवल आप और एडमिन देख सकते हैं।",
 "Photo of the problem": "समस्या की फ़ोटो",
 "Photo from the reporter": "रिपोर्ट करने वाले की फ़ोटो",
+"Quiet for {0} days": "{0} दिनों से शांत",
+"No reply, cancel trade": "कोई जवाब नहीं, ट्रेड रद्द करें",
+"This trade is not quiet yet.": "यह ट्रेड अभी इतना शांत नहीं है।",
 };

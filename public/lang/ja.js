@@ -1249,4 +1249,7 @@ export default {
 "Only you and the admins can see this photo.": "この写真を見られるのは、あなたと管理者だけです。",
 "Photo of the problem": "問題の写真",
 "Photo from the reporter": "報告者の写真",
+"Quiet for {0} days": "{0}日間やり取りなし",
+"No reply, cancel trade": "返信なし、交換をキャンセル",
+"This trade is not quiet yet.": "この交換はまだ無反応の期間に達していません。",
 };

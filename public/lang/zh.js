@@ -1249,4 +1249,7 @@ export default {
 "Only you and the admins can see this photo.": "只有你和管理员能看到这张照片。",
 "Photo of the problem": "问题照片",
 "Photo from the reporter": "举报人的照片",
+"Quiet for {0} days": "已安静 {0} 天",
+"No reply, cancel trade": "无回复，取消交换",
+"This trade is not quiet yet.": "这笔交换还没有沉寂足够久。",
 };

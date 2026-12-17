@@ -1249,4 +1249,7 @@ export default {
 "Only you and the admins can see this photo.": "이 사진은 나와 관리자만 볼 수 있습니다.",
 "Photo of the problem": "문제 사진",
 "Photo from the reporter": "신고자가 올린 사진",
+"Quiet for {0} days": "{0}일째 조용함",
+"No reply, cancel trade": "답장 없음, 교환 취소",
+"This trade is not quiet yet.": "이 교환은 아직 조용한 상태가 아닙니다.",
 };

@@ -1249,4 +1249,7 @@ export default {
 "Only you and the admins can see this photo.": "Nur du und die Admins können dieses Foto sehen.",
 "Photo of the problem": "Foto vom Problem",
 "Photo from the reporter": "Foto der meldenden Person",
+"Quiet for {0} days": "Seit {0} Tagen ruhig",
+"No reply, cancel trade": "Keine Antwort, Tausch abbrechen",
+"This trade is not quiet yet.": "Dieser Tausch ist noch nicht lange genug ruhig.",
 };
