@@ -48,13 +48,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: "Sell another like this" button on own item page that prefills category, size and pickup notes, not photos (public/app.js itemPage, sellPage). Faster for people with several offcuts.
 - Trade card: "Add to my calendar" .ics download with agreed time and public spot name, built client-side (public/app.js tradesPage). Fewer no-shows. (Check first: a Download again .ics may already exist.)
 - Item page: owner "Still available?" one-tap refresh on listings older than 14 days, showing "Confirmed N days ago" (public/app.js itemPage, lib/market.js). Stops chasing gone items.
-- Fix: very long unbroken listing titles overflow cards and make the item page scroll sideways at 375px (public/style.css: overflow-wrap:anywhere on card h3, item h1 and buttons). Also check whether the server limits title characters.
 - Check: German page body stayed English in 4 of 12 loads in one QA run (public/i18n.js setLanguage / translateNode catch-up); not reproduced in 30+ later loads.
 
 - Sell page: strip EXIF/GPS from photos client-side by redrawing on a canvas before upload (public/app.js sellPage photo handler; check first whether the server already re-encodes). Protects a trader's home location.
-- Chat: one-time note when a message says a friend/courier/agent will collect (public/offsite.js patterns, chatBox note, 12 languages). Proxy pickups are a classic scam.
-- Chat: gentle note when a message offers to pay "extra" or asks for a refund of the difference (public/offsite.js, chatBox). Overpayment is never part of a swap.
-- Trade card: "Time left to report a problem" (48 h after both confirm) with link to the report dialog (public/app.js tradesPage, lib/trades.js).
 - Trader page: "First-trade tips" card for New members with 3 fixed lines (traderPage).
 - Item page: "Handover at a public spot only" line on the sell and item pages that restates the existing meeting-spot rule (public/app.js sellPage, itemPage). Makes handover method clear up front.
 - Home: "Posted today" and "Within 5 km" quick filter chips with a result count (public/app.js home, existing created and distance fields). Fast way to find fresh local items.
@@ -77,6 +73,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - BUG (QA): Arabic trade card mixes the credits part into the Latin title, and "Riley C." shows as ".Riley C"; wrap titles and names in bdi (public/app.js tradeRow).
 - German: optional-field legends wrap and break the fieldset border; "Angenommen" and "Getroffen" nearly touch in the stepper (public/style.css).
 
+- Trader/item page: "You have traded with this person N times" line for a signed-in viewer with completed trades (lib/market.js count, traderPage, itemPage). Counts only.
+- Chat: giver "heads-up" quick chips (Item is by the gate, Please bring gloves) (public/app.js QUICK_MESSAGES, chatBox, 12 languages).
+- Trade card, accepted: "Agree a new spot" one-time flow, other side must tap OK or the old spot stays (lib/trades.js, tradesPage).
+- Home: "Taken" ribbon for about 7 days on cards after a listing trades, with "See similar" (listingCard, lib/market.js).
+
+- Sell page Preview: hide the size text until a length is typed; blank form shows "0 cm · Good" (public/app.js drawPreview ~line 1184).
+- Trades page: "Nudge" button on a pending offer waiting 5+ days that sends one fixed reminder message (tradesPage, lib/trades.js).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -88,6 +92,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Chat notes for proxy pickup ("friend will collect") and overpayment/refund-the-difference messages (public/offsite.js, FLAG_NOTE, 2 phrases x 12 languages, tests). Not viewed in a browser; translations machine-written.
+- Trade card "You can report a problem with this swap for N more hours" + Report a problem button for 48 h after completion (lib/trades.js reportUntil, public/app.js, 2 phrases x 12 languages, test). Viewed at 375px English in headless Chromium with an edited scratch DB; Arabic and German not viewed.
+- Long unbroken titles: server already caps titles at 60 chars and CSS already wraps/ellipsises; checked at 375px (home, item pages) by DOM; test added for the cap. Chat/trade long strings not rendered.
 - Sell page live "Preview" of the listing card as you type (inert real listingCard, 3 phrases x 12 languages; 375px English screenshot viewed; not Arabic, German, metric, photos, restored drafts).
 - Trades page: "This offer has waited N days for a reply" on pending offers from 2 days (waitingDays in lib/trades.js, test; not rendered in a browser).
 - Item page: fixed a stray "0" shown when neither "cleaned" nor "damage" was set (public/app.js; DOM-checked at 375px, source-guard test).
