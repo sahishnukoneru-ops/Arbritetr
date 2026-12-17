@@ -10,6 +10,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- More ideas (run 26): "Free to a good home" chip and Home filter for 0-credit listings, offer still needs both sides (listingCard, home, lib/market.js). "Heads-up before you go" optional ticks on an accepted trade card, browser-only (tradesPage). "Condition notes" fixed chips on Sell and item page (sellPage, itemPage, lib/market.js, new column). Item page "Share this listing" with Web Share and copy fallback, no owner name (itemPage). Sell page "List another like this" on My listings cards (minePage, sellPage).
 - More ideas (run 25): Follow a trader with a private follow table and "New from traders you follow" strip (traderPage, home, lib/market.js). Choose the cover photo with Make cover / move controls (sellPage, style.css). Optional 140-char "About me" on the trader page, run through the money and contact filters (lib/offsite.js). Collapsible trade "History" with dated fixed events, no message text (tradesPage, lib/trades.js).
 - Arabic: wrap listing titles inside "wants" sentences in `<bdi>` so mixed-direction lines read well (public/app.js).
 - Home/Wanted: "Save this wanted alert" chip for a category plus size fit, with "N new fits since you looked" on the Wanted tab, localStorage in try/catch (public/app.js home, wantedPage). Brings traders back, no email or tracking.
@@ -45,9 +46,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: owner "Still available?" one-tap refresh on listings older than 14 days, showing "Confirmed N days ago" (public/app.js itemPage, lib/market.js). Stops chasing gone items.
 - Check: German page body stayed English in 4 of 12 loads in one QA run (public/i18n.js setLanguage / translateNode catch-up); not reproduced in 30+ later loads.
 
-- Sell page: strip EXIF/GPS from photos client-side by redrawing on a canvas before upload (public/app.js sellPage photo handler; check first whether the server already re-encodes). Protects a trader's home location.
-- Trader page: "First-trade tips" card for New members with 3 fixed lines (traderPage).
-- Item page: "Handover at a public spot only" line on the sell and item pages that restates the existing meeting-spot rule (public/app.js sellPage, itemPage). Makes handover method clear up front.
 - Wanted page: make "Post a wanted ad" summary look tappable (chevron) so first-time users find it (public/app.js wantedPage, public/style.css).
 - Sell page: pre-post reminder "Add a photo of your actual item, with something in frame for scale", plus a same-owner duplicate-photo hash check (public/app.js sellPage, lib/market.js). Reused or stock photos are a top scam sign.
 - Item page: owner "How I choose" line with 3 fixed options (first to agree a time, I pick from interested traders, random draw) (sell page, itemPage, lib/market.js, new column). Stated up front, it stops arguments and ghosting; accepting still needs both sides.
@@ -160,6 +158,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 26 (Dec 17): server strips EXIF/GPS and comment segments from every stored listing photo (lib/jpeg.js, 2 tests; the client already redraws photos on a canvas). Note under the meeting-spot picker on the offer form, "Handover at a public spot only." (also on the sell quick sheet), and a "First trade tips" card on a trader page with 0 completed trades (4 phrases in 12 languages, machine translated). `npm test` passes; headless Chromium at 375px loaded wanted, trader and home signed out with no script errors and no sideways scroll; the new card and note were not seen on screen, no Arabic or German view.
 - Run 26 (Dec 17): `when(cond, node)` helper in public/ui.js with test; Saved count and header link wrapped in a left-to-right span for Arabic; item page bottom padding so the phone offer bar does not cover the end; toast gap 4px above the offer bar. `npm test` 157/157, i18n check passes. Not viewed in a browser (item page at 375px, Arabic); toast on category chips could not be reproduced.
 - Run 25 (Dec 17): fixed stray "0" under the title on item pages (reserved flag, public/app.js); Teacher wishlist "Give my X" card now uses the meeting-spot chips; trades filter empty state has a "Browse listings" button; two low-contrast spots fixed in dark theme (.next-steps number, .swap-mark). `npm test` 153/153. Not viewed in a browser after the changes; Arabic/German not rechecked.
 - Home "Save this search" (Dec 17): up to 5 saved searches (query, category, condition) in localStorage with "N new since you looked"; no server change. Seen at 375px in English with a scratch DB. Not checked: Arabic, German, storage-blocked browsers.

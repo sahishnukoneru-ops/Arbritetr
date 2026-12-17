@@ -497,3 +497,11 @@ Newest first.
 
 ## 2026-12-17 (run 26)
 - Team: researcher 1 (ideas, 5 added; Chromium 375px ar/de signed-out, no bugs confirmed, German "Wirkung" link reaches x=389), researcher 2 (ideas, 5 added; no web search run, ideas from own knowledge), developer A (style.css: item page padding, toast gap; not viewed), developer B (ui.js `when` helper + test/when-helper.test.js), developer C (app.js: Saved count in left-to-right span; other bdi spots already existed; Arabic not viewed). Lead reviewed diffs, `npm test` 157/157, i18n check 0 problems on Node 22.23.5.
+
+## 2026-12-17 (run 26)
+- Merged main (already up to date). Lead merged 3 developer diffs by hand because the developers' worktrees started from main, not agent/next.
+- Researcher 1: proposed 4 ideas from its own knowledge (it ran no web searches); added to Ideas. Researcher 2: ran the demo app in headless Chromium at 375px in German and Arabic across many pages; found no overflow or console errors, looked at only 2 screenshots; proposed 2 ideas (added).
+- Developer 1: server-side EXIF/GPS stripping (lib/jpeg.js). Not checked with a real camera JPEG or decoded in a browser.
+- Developer 2: built a chat Trade rules strip, but agent/next already has one (links to #/safety), so the work was dropped. The `<bdi>` item was not done.
+- Developer 3: Wanted form chevron was already on agent/next (dropped); kept the public-spot note and the First trade tips card, re-applied on the current code. Not seen on screen.
+- `npm test` 159 pass, i18n check 12 languages 0 problems. Real phone, Arabic and German views of the new text not checked.
