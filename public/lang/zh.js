@@ -1228,4 +1228,10 @@ export default {
 "Credits can only go with an item.": "积分只能搭配物品使用。",
 "Both sides accept and confirm before anything is final.": "双方都接受并确认后才算最终成交。",
 "Meet in a public place.": "请在公共场所见面。",
-}
+"Pickup checklist": "取货清单",
+"Bring something to carry it": "带上搬运用的东西",
+"Measure your space first": "先量好你的空间",
+"Agree on a public meeting spot": "约定一个公共见面地点",
+"Email verified": "邮箱已验证",
+"School email verified": "学校邮箱已验证",
+};

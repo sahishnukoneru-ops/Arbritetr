@@ -953,7 +953,10 @@ async function itemPage(id) {
     el('span', { class: 'swap-badge' }, 'Swap only - no money'),
     el('details', {}, el('summary', {}, 'How offers work'),
       el('ul', {}, el('li', {}, 'Credits can only go with an item.'), el('li', {}, 'Both sides accept and confirm before anything is final.'), el('li', {}, 'Meet in a public place.'))));
-  const optionsBox = el('div', { class: 'options', tabindex: '-1', 'data-fade': true }, el('h2', {}, 'Trade options'), howOffers, stillBtn, stillNote, options);
+  const optionsBox = el('div', { class: 'options', tabindex: '-1', 'data-fade': true }, el('h2', {}, 'Trade options'), howOffers, stillBtn, stillNote,
+    !mine && el('div', { class: 'pickup' }, el('h3', {}, 'Pickup checklist'),
+      el('ul', {}, ['Bring something to carry it', 'Measure your space first', 'Agree on a public meeting spot'].map((x) => el('li', {}, x)))),
+    options);
   // The router owns the hash, so this link scrolls by hand.
   const offerBar = el('a', {
     class: 'offer-bar', href: '#main',
@@ -2359,6 +2362,7 @@ async function traderPage(id) {
     followThrough && el('p', { class: 'trader' }, fill('{0} of {1} handoffs completed', ltr(followThrough.done), ltr(followThrough.total))),
     tradedSoFar && el('p', { class: 'trader' }, fill('Traded so far: {0}', listOf(tradedSoFar.map((t) => el('span', {}, cap(t.material), ' ', ltr(t.count)))))),
     meetsAt?.length > 0 && el('p', { class: 'trader' }, fill('Usually meets at: {0}', meetsAt.map((k) => translate(state.spots[k] ?? '')).filter(Boolean).join(', '))),
+    trader.verifiedLevel && el('p', { class: 'trader' }, trader.verifiedLevel === 'school' ? 'School email verified' : 'Email verified'),
     textButton('What do these mean?', () => badgeSheet(newMember, !!followThrough)),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];

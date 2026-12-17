@@ -1228,4 +1228,10 @@ export default {
 "How offers work": "كيف تعمل العروض",
 "Credits can only go with an item.": "لا يمكن إرسال الرصيد إلا مع غرض.",
 "Both sides accept and confirm before anything is final.": "يقبل الطرفان ويؤكدان قبل أن يصبح أي شيء نهائيًا.",
-}
+"Pickup checklist": "قائمة التحقق للاستلام",
+"Bring something to carry it": "أحضر ما تحمل به الغرض",
+"Measure your space first": "قِس مساحتك أولاً",
+"Agree on a public meeting spot": "اتفقا على مكان لقاء عام",
+"Email verified": "البريد الإلكتروني موثّق",
+"School email verified": "البريد الإلكتروني المدرسي موثّق",
+};

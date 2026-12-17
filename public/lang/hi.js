@@ -1228,4 +1228,10 @@ export default {
 "How offers work": "ऑफ़र कैसे काम करते हैं",
 "Credits can only go with an item.": "क्रेडिट केवल किसी वस्तु के साथ ही जा सकते हैं।",
 "Both sides accept and confirm before anything is final.": "कुछ भी पक्का होने से पहले दोनों पक्ष स्वीकार करते हैं और पुष्टि करते हैं।",
-}
+"Pickup checklist": "सामान लेने की चेकलिस्ट",
+"Bring something to carry it": "उसे ले जाने के लिए कुछ साथ लाएँ",
+"Measure your space first": "पहले अपनी जगह नाप लें",
+"Agree on a public meeting spot": "किसी सार्वजनिक जगह पर मिलने पर सहमत हों",
+"Email verified": "ईमेल सत्यापित",
+"School email verified": "स्कूल ईमेल सत्यापित",
+};

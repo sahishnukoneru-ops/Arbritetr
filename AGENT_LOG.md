@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 2026-12-17 (full team run)
+- Built the item page Pickup checklist and the trader page "Email verified / School email verified" line (6 phrases x 12 languages, 1 test). `npm test` 143/143 and i18n check pass on Node 22.23.5. Checklist seen at 375px in English only; verified line not viewed in a browser; translations machine-written.
+- Team: Researcher 1 added 5 marketplace ideas and ran headless Chromium QA (en/ar/de, 375px): no overflow, no untranslated UI text, no new bugs; it also saw one unexplained dev-server stall, unconfirmed. Researcher 2 read style.css and motion.js, found a dark-theme toast contrast bug and physical left/right RTL rules (both now in Ideas) plus 3 more ideas; no browser. Developer A (bdi fix and report reminder) found both already built on agent/next, so its diff was dropped. Developer B built the checklist, developer C the verified line. Lead merged diffs by hand (worktrees were based on main).
+
 ## 2026-12-17 (eighteenth run, full team)
 - Built: chat notes for proxy pickup and overpayment/refund-the-difference (dev B, tests, not rendered in a browser); "You can report a problem for N more hours" + button on completed trades for 48 h (dev C, test; 375px English screenshot viewed on an edited scratch DB; ar/de not viewed); dev A found long-title overflow does not reproduce (server caps titles at 60, CSS already handles it; DOM-checked at 375px; added a cap test only). Researcher 1: 5 ideas from 4 searches (help pages and news summaries only; ideas partly from general knowledge; 4 added to Ideas, the report-window one was already built). Researcher 2 (Chromium QA, en/ar/de 375px): no console errors or sideways scroll; 4 screenshots viewed, rest DOM only; one minor bug (Preview shows "0 cm" on blank form) and 2 ideas added. Lead cherry-picked the three commits and merged keys by script (1219 keys). `npm test` 140/140, i18n check 0 problems, Node 22.23.5. Translations machine-written.
 

@@ -1228,4 +1228,10 @@ export default {
 "Credits can only go with an item.": "크레딧은 물품과 함께만 사용할 수 있습니다.",
 "Both sides accept and confirm before anything is final.": "최종 확정 전에 양쪽 모두 수락하고 확인합니다.",
 "Meet in a public place.": "공공장소에서 만나세요.",
-}
+"Pickup checklist": "수령 체크리스트",
+"Bring something to carry it": "운반할 도구를 챙기세요",
+"Measure your space first": "먼저 공간을 재 보세요",
+"Agree on a public meeting spot": "공공장소에서 만나기로 정하세요",
+"Email verified": "이메일 인증됨",
+"School email verified": "학교 이메일 인증됨",
+};

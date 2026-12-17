@@ -1228,4 +1228,10 @@ export default {
 "Credits can only go with an item.": "クレジットは品物と一緒にのみ使えます。",
 "Both sides accept and confirm before anything is final.": "最終確定の前に、双方が承諾して確認します。",
 "Meet in a public place.": "公共の場所で会ってください。",
-}
+"Pickup checklist": "受け取りチェックリスト",
+"Bring something to carry it": "運ぶためのものを持っていく",
+"Measure your space first": "先に置き場所の寸法を測る",
+"Agree on a public meeting spot": "公共の待ち合わせ場所を決める",
+"Email verified": "メール確認済み",
+"School email verified": "学校のメール確認済み",
+};

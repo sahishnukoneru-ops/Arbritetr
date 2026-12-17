@@ -1228,4 +1228,10 @@ export default {
 "How offers work": "Paano gumagana ang mga alok",
 "Credits can only go with an item.": "Ang credits ay maipapadala lang kasama ng isang gamit.",
 "Both sides accept and confirm before anything is final.": "Parehong panig ay tatanggap at kukumpirma bago maging pinal ang anumang bagay.",
-}
+"Pickup checklist": "Checklist sa pagkuha",
+"Bring something to carry it": "Magdala ng pambuhat o pambitbit",
+"Measure your space first": "Sukatin muna ang iyong espasyo",
+"Agree on a public meeting spot": "Magkasundo sa pampublikong tagpuan",
+"Email verified": "Na-verify ang email",
+"School email verified": "Na-verify ang email ng paaralan",
+};

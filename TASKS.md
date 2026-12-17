@@ -11,13 +11,10 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 ## Ideas (researchers add, developers build from the top)
 - Item/Sell page: owner can tick "Pickup window ends on [date]" (max 30 days); the listing locks itself after (public/app.js sellPage, itemPage, lib/market.js, new column). Stops stale "still available?" posts.
-- Item page: "Pickup checklist" of 3 fixed lines above the Offer button (bring something to carry it, measure your space, agree a public spot) (public/app.js itemPage). Most failed handovers are logistics.
 - Home: "Under N credits" quick chip beside the filters using `credit_price` (public/app.js home). Traders with few credits see what they can afford.
 - Chat: pinned "Agreed so far" strip with item, spot and pickup time from trade data (public/app.js chatBox, lib/trades.js).
 - Item page: "Ask a question" with 3 fixed question chips and Yes / No / Ask in chat answers (public/app.js itemPage, new table). Saves wasted offers.
 - Trades page: read-only "Offer summary" recap for the owner before Accept (public/app.js tradesPage).
-- Trader page: "Email verified" / "School email verified" line from existing account flags only (lib/market.js profile, traderPage).
-- Fix: Arabic trade title shows "Riley C." with the dot before the name; wrap names in `<bdi>` in tradeRow (public/app.js).
 - Trade card: "Check the item before handing over" step with a one-tap "Item differs from listing" that opens the report form (public/app.js tradesPage).
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
 - Item page: "Report this listing" reason chooser with 4 fixed reasons (public/app.js itemPage, existing report flow).
@@ -25,7 +22,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 - Item page: owner "Pickup notes" with fixed ticks (stairs, bring a helper, vehicle, gloves) (sell page, itemPage, new column). Heavy materials fail on logistics.
 - Trades page: "Still keen?" one-tap nudge after 24h of no reply on a pending offer, fixed message, once per trade (tradesPage, lib/trades.js).
-- Report dialog: "Never pay or send a code outside the app" reminder with link to #/safety (reportDialog).
 - Report dialog: optional "Add a photo of the problem" for not-as-described reports (reportDialog, lib/safety.js; reuse photo size limits). Gives admins proof.
 - Trader page: "Usually replies within a few hours / a day" from 5+ answered offers, coarse buckets (traderPage, lib/market.js). Helps pick responsive traders.
 
@@ -86,6 +82,16 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 - Sell page Preview: hide the size text until a length is typed; blank form shows "0 cm · Good" (public/app.js drawPreview ~line 1184).
 - Trades page: "Nudge" button on a pending offer waiting 5+ days that sends one fixed reminder message (tradesPage, lib/trades.js).
+- Fix: dark theme toast and Undo button are white on near-white (about 1.1:1); give `#toast` and `#toast.error` dark text (public/style.css ~350-353). Traders miss confirmations.
+- Fix: swap physical left/right in .heart, .flag, .photo-count, .dismiss, .wants icon, .wanted-box dot, .credit-list for logical properties (public/style.css). Arabic cards and wanted ads overlap icons and text.
+- Home: aria-live status on the result count and filter chips so screen readers hear "12 listings" after filtering (public/app.js home).
+- Forms: `inputmode="decimal"` and `enterkeyhint` on size, price and chat inputs (public/app.js). Right phone keyboard, faster typing.
+- Photo strip and category chips: `overscroll-behavior: contain` and scroll-snap (public/style.css). Swiping no longer drags the page.
+- Item page: owner "Reserved until [date]" tag, 48h expiry, offers still allowed (public/app.js itemPage, lib/market.js, new column). Stops "is it still there?" pile-ups.
+- Sell page: sub-type chips per category (plywood, MDF, pine...) feeding search synonyms (public/app.js sellPage, lib/market.js). Fewer wood vs plywood mismatches.
+- Trader page: "Usually after" line from open wanted ads and categories of last 3 trades (public/app.js traderPage, lib/market.js). Helps pick what to offer.
+- Offer page: "Compare sizes" bars from existing size fields (public/app.js offer page). Size at a glance on a phone.
+- My listings: "Clear out my shelf" list of open listings over 30 days old with "Lower price by 1" or "Close" (public/app.js minePage, existing routes). Keeps stock moving.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -98,6 +104,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Item page "Pickup checklist" (3 fixed lines in Trade options on other people's listings, 4 phrases x 12 languages). Seen at 375px in English only; Arabic and German not viewed.
+- Trader page shows "Email verified" or "School email verified" from existing flags (lib/market.js traderProfile `verifiedLevel`, no email or domain exposed). Test added; school path untested (no approved teacher in demo data); not viewed in a browser.
 - Offers expire (Dec 17): pending offers close after 7 days (`expireStale` in lib/trades.js), "Expires in N days" on the card, expired offers show "Send again" for the proposer. Nothing is held by a pending offer, so no hold to release. 2 tests; 5 phrases in 12 languages (machine). Not viewed in a browser. The clock runs from creation, a counter does not extend it.
 - "Swap only - no money" badge and a "How offers work" expander at the top of Trade options on the item page (5 phrases in 12 languages, machine). Checked at 375px in headless Chromium, English only, signed-out: no overflow, no errors. Not checked: signed in, Arabic/German, dark mode. The "Changed since you saved" tag was not built (listings that are removed drop out of saved items).
 - Chat notes for proxy pickup ("friend will collect") and overpayment/refund-the-difference messages (public/offsite.js, FLAG_NOTE, 2 phrases x 12 languages, tests). Not viewed in a browser; translations machine-written.

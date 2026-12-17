@@ -1228,4 +1228,10 @@ export default {
 "Credits can only go with an item.": "Tín dụng chỉ đi kèm với một món đồ.",
 "Both sides accept and confirm before anything is final.": "Cả hai bên chấp nhận và xác nhận trước khi có gì được chốt.",
 "Meet in a public place.": "Hãy gặp nhau ở nơi công cộng.",
-}
+"Pickup checklist": "Danh sách kiểm tra khi nhận đồ",
+"Bring something to carry it": "Mang theo thứ để chở đồ",
+"Measure your space first": "Đo không gian của bạn trước",
+"Agree on a public meeting spot": "Thống nhất một nơi hẹn công cộng",
+"Email verified": "Email đã xác minh",
+"School email verified": "Email trường đã xác minh",
+};

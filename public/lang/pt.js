@@ -1228,4 +1228,10 @@ export default {
 "Credits can only go with an item.": "Créditos só podem acompanhar um item.",
 "Both sides accept and confirm before anything is final.": "Os dois lados aceitam e confirmam antes de algo ser definitivo.",
 "Meet in a public place.": "Encontre-se em um local público.",
-}
+"Pickup checklist": "Lista para a retirada",
+"Bring something to carry it": "Leve algo para transportar",
+"Measure your space first": "Meça primeiro o seu espaço",
+"Agree on a public meeting spot": "Combinem um local público de encontro",
+"Email verified": "E-mail verificado",
+"School email verified": "E-mail escolar verificado",
+};

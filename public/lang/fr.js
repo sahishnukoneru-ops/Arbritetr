@@ -1227,4 +1227,10 @@ export default {
 "How offers work": "Comment fonctionnent les offres",
 "Credits can only go with an item.": "Les crédits ne peuvent accompagner qu'un objet.",
 "Both sides accept and confirm before anything is final.": "Les deux parties acceptent et confirment avant que rien ne soit définitif.",
-}
+"Pickup checklist": "Liste pour le retrait",
+"Bring something to carry it": "Apportez de quoi le transporter",
+"Measure your space first": "Mesurez d’abord votre espace",
+"Agree on a public meeting spot": "Convenez d’un lieu de rencontre public",
+"Email verified": "E-mail vérifié",
+"School email verified": "E-mail scolaire vérifié",
+};

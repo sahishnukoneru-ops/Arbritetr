@@ -1018,6 +1018,14 @@ test('newMember is true with no completed trades or a fresh account, and false f
   }
 });
 
+test('trader profile shows only an email-verified level, never the address or domain', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const res = await sam('/users/3/profile');
+  assert.equal(res.data.trader.verifiedLevel, 'basic');
+  assert.ok(!/demo\.test|@/.test(JSON.stringify(res.data)), 'no email or domain');
+});
+
 test('saved items are private, can be removed, and never leak coordinates', async (t) => {
   const { as } = await start(t);
   const sam = await as('sam@demo.test');

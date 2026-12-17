@@ -1227,4 +1227,10 @@ export default {
 "How offers work": "Как работают предложения",
 "Credits can only go with an item.": "Кредиты можно отправить только вместе с вещью.",
 "Both sides accept and confirm before anything is final.": "Обе стороны принимают и подтверждают, прежде чем что-либо станет окончательным.",
-}
+"Pickup checklist": "Список для самовывоза",
+"Bring something to carry it": "Возьмите что-нибудь для перевозки",
+"Measure your space first": "Сначала измерьте своё место",
+"Agree on a public meeting spot": "Договоритесь о публичном месте встречи",
+"Email verified": "Почта подтверждена",
+"School email verified": "Школьная почта подтверждена",
+};
