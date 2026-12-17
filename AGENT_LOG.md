@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-17 (twentieth run, full team)
+- Built: "Items are under N apart" bucket on accepted trade cards (dev A; test; not rendered); "Changed since you saved" tag on saved items (dev B; not rendered); dark toast contrast and logical-property RTL CSS (dev C; en and ar 375px screenshots viewed for toast and flag only). Researcher 1: 5 ideas from 2 searches (snippets only, mostly general knowledge). Researcher 2 (Chromium QA, en/ar/de 375px): no console errors or sideways scroll; sell Preview still shows "0 in" and an area on a blank form, "mi" unit stays Latin in Arabic chips; offer recap, report-window and pickup checklist not seen. Both noted in Ideas. Lead cherry-picked the three commits and merged keys by script. `npm test` and i18n check run before push, Node 22.23.5. Translations machine-written.
+
 ## 2026-12-17 (nineteenth run, full team)
 - Built: home chips "Posted today" and "Within 5 km/3 mi" (dev A; chips render and toggle in Chromium at 375px, filtering on real data not seen); trade card "Item differs from listing" step opening the report form (dev C; not rendered); pickup time in the chat Agreed so far strip, the rest already existed (dev B; not rendered). Researcher 1: 5 ideas from 3 searches (Vinted, Freecycle, Facebook Marketplace snippets; Depop returned nothing; eBay, OLX, Craigslist not searched; 3 ideas from general knowledge). Researcher 2 (Chromium QA, en/ar/de 375px): no console errors or sideways scroll; one minor Arabic full-stop placement bug in the offer heading (in Ideas, not fixed); offer review step and chat notes not reached; 5 screenshots viewed. Lead cherry-picked the three commits and merged keys by script (1237 keys). `npm test` 143/143, i18n check 0 problems, Node 22.23.5. Translations machine-written.
 

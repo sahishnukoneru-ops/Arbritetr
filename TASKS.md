@@ -13,7 +13,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item/Sell page: owner can tick "Pickup window ends on [date]" (max 30 days); the listing locks itself after (public/app.js sellPage, itemPage, lib/market.js, new column). Stops stale "still available?" posts.
 - Item page: "Ask a question" with 3 fixed question chips and Yes / No / Ask in chat answers (public/app.js itemPage, new table). Saves wasted offers.
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
-- Saved items: "Changed since you saved" tag for locked or removed items (public/app.js minePage).
 
 - Item page: owner "Pickup notes" with fixed ticks (stairs, bring a helper, vehicle, gloves) (sell page, itemPage, new column). Heavy materials fail on logistics.
 - Trades page: "Still keen?" one-tap nudge after 24h of no reply on a pending offer, fixed message, once per trade (tradesPage, lib/trades.js).
@@ -37,7 +36,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Sell page: "Bundle with a free extra" optional line (one fixed-length text, money filter applies) shown on item cards as "+ extra" (public/app.js sellPage, lib/market.js). Vinted bundles and Buy Nothing "porch extras" help heavy-material traders clear leftovers.
 
 - Trade card/rating: hide each side's rating until both have rated or 14 days pass (lib/trades.js, public/app.js tradesPage, traderPage). Stops retaliation ratings.
-- Accepted trade card: coarse "About N km apart" bucket, no coordinates (lib/trades.js, public/app.js tradesPage). Heavy materials fail on distance.
 - Header is about 200px tall at 375px when sticky; collapse or unstick it on scroll (public/style.css header).
 
 - Chat: one-time inline warning when a message mentions texting, WhatsApp, a QR code or a link: "Keep the chat in the app" with a Report button (public/app.js chatBox, reuse FLAG_NOTE patterns). Moving off-platform is the top scam sign.
@@ -100,6 +98,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - RTL: wrap dimension strings used inside sentences in bdi/ltr() so the full stop stays at the end in Arabic, e.g. offer-page heading near public/app.js line 1370.
 - Home: show the result count and a second-tap clear on the active Under N credits chip (public/app.js home).
 
+- Trades page: when an owner accepts one offer, other pending offers on that listing show "Owner chose another trader" and a See similar link (lib/trades.js, public/app.js tradesPage). Ends Freecycle-style silent waiting.
+- Chat: "Confirm the day" mini-card, giver taps 1 of 3 fixed times, receiver taps "Works for me", feeds the Agreed so far strip (chatBox, lib/trades.js). Fewer no-shows.
+- Item page: "Describe the pickup spot" fixed chips (steps, ground floor, lift, parking close) (sellPage, itemPage, lib/market.js, new column). Buy Nothing-style access info.
+- Trade card: one line under Report a problem saying problems must be reported in the app within 48 hours (tradesPage, style.css).
+- Sell page Preview: hide size line and area until filled, show "Size not set"; blank form shows "0 in" and an area (drawPreview in public/app.js). Looks like a data bug. (QA, still open from run 18)
+- Home distance chips in Arabic: unit "mi" stays Latin inside RTL text; wrap in bdi or localise (public/app.js near line 577).
+- Demo data: seed a few listings near one spot created in the last day so Posted today and Within 5 km chips show results (lib/db.js seedSamples).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -111,6 +117,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Accepted trade card shows a coarse "Items are under N apart" line (4 buckets, km or miles, no coordinates; lib/trades.js apartBucket, test, 2 phrases x 12 languages). Not rendered in a browser.
+- Saved items show a "Changed since you saved" tag when the listing is no longer open (public/app.js, 1 phrase x 12). Not rendered in a browser.
+- Dark-theme toast text contrast fixed (was ~1.1:1, now computed ~17:1) and physical left/right CSS moved to logical properties; motion.js already respects reduced motion (public/style.css). Toast and start-edge flag seen at 375px in en and ar; other RTL items not seen.
 - Home quick chips "Posted today" and "Within 5 km / 3 mi" (only when location known), wired into Clear all (public/app.js home; 2 phrases x 12 languages). Chips render and toggle in headless Chromium; the filtering was not seen on real data, and 375px layout, Arabic/German were not viewed.
 - Trade card "Check the item before you hand anything over" with an "Item differs from listing" button that opens the report form (handoffCard in public/app.js; 2 phrases x 12 languages). Not rendered in a browser.
 - Chat "Agreed so far" strip now also shows the pickup time (the strip itself was already built). Not rendered in a browser.
