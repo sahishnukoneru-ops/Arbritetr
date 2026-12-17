@@ -325,9 +325,10 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .steps li.done { border-color: var(--success); color: var(--success); }
 .steps li.done::before { content: '\2713  ' / 'Done: '; }
 .steps li.now { border-color: var(--indigo); color: var(--indigo-ink); font-weight: 700; }
-@media (max-width: 420px) { .steps { gap: 6px; } .steps li { font-size: 10.5px; overflow-wrap: normal; word-break: keep-all; letter-spacing: -0.01em; } .steps li.done::before { content: "\2713" / "Done: "; margin-inline-end: 2px; } }
+@media (max-width: 420px) { .steps { gap: 6px; } .steps li { flex: 1 1 auto; font-size: 10.5px; overflow-wrap: normal; word-break: keep-all; letter-spacing: -0.01em; } .steps li.done::before { content: "\2713" / "Done: "; margin-inline-end: 2px; } }
 .more { margin: 0; border-top: 1px solid var(--line); padding-top: var(--s-12); }
 .more[open] > summary { margin-bottom: var(--s-12); }
+.safety-fold > .note, .safety-fold > .meta { margin-block: 0; }
 .more > * + * { margin-top: var(--s-8); }
 .swap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); }
 .side { display: grid; gap: var(--s-4); }

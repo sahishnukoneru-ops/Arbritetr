@@ -1297,4 +1297,6 @@ export default {
 "It works": "यह काम करता है",
 "It is complete": "यह पूरा है",
 "It matches the description": "यह विवरण से मेल खाता है",
+"Report or block": "रिपोर्ट या ब्लॉक करें",
+"Message ideas": "संदेश के सुझाव",
 };

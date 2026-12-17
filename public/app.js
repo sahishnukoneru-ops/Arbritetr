@@ -1703,14 +1703,7 @@ async function chatBox(t) {
     agreed('You get', proposer ? t.wantTitle : t.giveTitle, -net),
     state.spots[t.spot] && el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
     t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta' }, 'Pickup', ': ', translate(PICKUPS[t.pickup])));
-  // One-time rules reminder; once dismissed it stays hidden on this device.
-  const RULES_KEY = 'swapyard.chatRulesSeen';
-  const rules = t.status === 'accepted' && !read(RULES_KEY) && el('div', { class: 'note agreed chat-rules', role: 'note' },
-    el('b', {}, 'Trade rules'),
-    el('p', { class: 'meta' }, 'Keep the chat in the app, never send or ask for money, and meet in a public spot.', ' ', el('a', { href: '#/safety' }, 'Read the safety rules')),
-    textButton('Got it', (e) => { write(RULES_KEY, true); e.target.closest('.chat-rules').remove(); }));
   return el('div', { class: 'chat-wrap' },
-    rules,
     strip,
     leaving && el('p', { class: 'note', role: 'status' }, 'They are on their way, about 15 minutes. Please head to the public spot.'),
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
@@ -1728,7 +1721,7 @@ async function chatBox(t) {
       })
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
     // Extras sit in one closed section so Confirm and the message box stay near the top on a phone.
-    t.status === 'accepted' && el('details', { class: 'more chat-more' }, el('summary', {}, 'More'),
+    t.status === 'accepted' && el('details', { class: 'more chat-more' }, el('summary', {}, 'Message ideas'),
     el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),
       QUICK_MESSAGES.map((m) => button(m, (e) => {
         const box = e.target.closest('.chat-wrap').querySelector('input[name=body]');
@@ -1901,9 +1894,14 @@ async function tradeRow(t) {
     }), 'Offer sent again.', null, `trade-${t.id}`), 'line'),
     t.status === 'pending' && proposer && !mineTurn && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
     t.status === 'accepted' && [
-      el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
-      el('div', { class: 'note tips' }, el('b', {}, 'Safe meeting tips'),
-        el('ul', {}, ['Bring a friend if the item is heavy.', 'Meet in daylight at a public spot.', 'Never pay or send codes up front.'].map((x) => el('li', {}, x)))),
+      // One fold for every safety note; open until "Got it" is tapped once on this device.
+      el('details', { class: 'more safety-fold', open: !read('swapyard.chatRulesSeen') }, el('summary', {}, 'Safety'),
+        el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
+        el('p', { class: 'meta' }, 'Keep the chat in the app, never send or ask for money, and meet in a public spot.', ' ', el('a', { href: '#/safety' }, 'Read the safety rules')),
+        el('div', { class: 'note tips' }, el('b', {}, 'Safe meeting tips'),
+          el('ul', {}, ['Bring a friend if the item is heavy.', 'Meet in daylight at a public spot.', 'Never pay or send codes up front.'].map((x) => el('li', {}, x)))),
+        !confirmed && el('p', { class: 'meta' }, 'Reminder: hand over only in a public place. Confirm after you have the item in your hands.'),
+        textButton('Got it', (e) => { write('swapyard.chatRulesSeen', true); e.target.closest('details').open = false; })),
       t.theirStatus && el('p', { class: 'note meet-status', role: 'status' }, fill(t.theirStatus === 'arrived' ? '{0} has arrived.' : '{0} is on the way.', who(them)),
         ' ', el('span', { class: 'meta' }, new Date(t.theirStatusAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))),
       el('div', { class: 'row' },
@@ -1911,7 +1909,6 @@ async function tradeRow(t) {
         button('I have arrived', () => act2('status', { status: 'arrived' }, 'Status shared. No location is sent.'), 'line')),
       t.myStatus && el('p', { class: 'meta' }, t.myStatus === 'arrived' ? 'You said: I have arrived.' : 'You said: On my way.'),
       el('p', { class: 'meta' }, `This only lets ${noDot(them)} know. It does not replace confirming the handoff.`),
-      !confirmed && el('p', { class: 'meta' }, 'Reminder: hand over only in a public place. Confirm after you have the item in your hands.'),
       !confirmed && el('fieldset', { class: 'ticks' }, el('legend', { class: 'meta' }, 'Item checked'),
         ['It works', 'It is complete', 'It matches the description'].map((text) =>
           el('label', { class: 'tick' }, el('input', { type: 'checkbox', onchange: (e) => {
@@ -1952,7 +1949,7 @@ async function tradeRow(t) {
       : el('div', { class: 'row', id: `rate-${t.id}` }, el('span', { class: 'meta' }, `Rate ${them}:`),
         [1, 2, 3, 4, 5].map((n) => button(`${n} ${n === 1 ? 'star' : 'stars'}`, () => act2('rate', { stars: n }, 'Thanks for rating.'), 'line')))),
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
-    el('details', { class: 'more' }, el('summary', {}, 'More'),
+    el('details', { class: 'more' }, el('summary', {}, 'Report or block'),
       el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id, themId, them)), textButton('Block trader', () => blockUser(themId, them)))));
 }
 

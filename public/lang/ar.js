@@ -1297,4 +1297,6 @@ export default {
 "It works": "يعمل",
 "It is complete": "كامل",
 "It matches the description": "مطابق للوصف",
+"Report or block": "أبلغ أو احظر",
+"Message ideas": "أفكار للرسائل",
 };

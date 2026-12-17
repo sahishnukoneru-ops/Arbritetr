@@ -1297,4 +1297,6 @@ export default {
 "It works": "動作する",
 "It is complete": "欠品がない",
 "It matches the description": "説明どおり",
+"Report or block": "報告またはブロック",
+"Message ideas": "メッセージ例",
 };

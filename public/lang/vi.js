@@ -1297,4 +1297,6 @@ export default {
 "It works": "Dùng được",
 "It is complete": "Đầy đủ",
 "It matches the description": "Đúng như mô tả",
+"Report or block": "Báo cáo hoặc chặn",
+"Message ideas": "Gợi ý tin nhắn",
 };

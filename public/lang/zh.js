@@ -1297,4 +1297,6 @@ export default {
 "It works": "能正常使用",
 "It is complete": "配件齐全",
 "It matches the description": "与描述相符",
+"Report or block": "举报或屏蔽",
+"Message ideas": "消息建议",
 };

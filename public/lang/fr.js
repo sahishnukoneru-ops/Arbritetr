@@ -1296,4 +1296,6 @@ export default {
 "It works": "Il fonctionne",
 "It is complete": "Il est complet",
 "It matches the description": "Il correspond à la description",
+"Report or block": "Signaler ou bloquer",
+"Message ideas": "Idées de messages",
 };
