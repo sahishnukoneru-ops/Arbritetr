@@ -1261,4 +1261,5 @@ export default {
 "Pickup": "Самовывоз",
 "Reserved": "Зарезервировано",
 "Reserved: an offer on this item was accepted.": "Зарезервировано: предложение по этому предмету принято.",
+"Seen by owner": "Владелец просмотрел",
 };

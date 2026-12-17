@@ -1262,4 +1262,5 @@ export default {
 "Pickup": "取货",
 "Reserved": "已预订",
 "Reserved: an offer on this item was accepted.": "已预订：此物品的一个报价已被接受。",
+"Seen by owner": "物主已查看",
 };

@@ -1262,4 +1262,5 @@ export default {
 "Pickup": "Nhận hàng",
 "Reserved": "Đã đặt trước",
 "Reserved: an offer on this item was accepted.": "Đã đặt trước: một đề nghị cho món đồ này đã được chấp nhận.",
+"Seen by owner": "Chủ đồ đã xem",
 };

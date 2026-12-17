@@ -1262,4 +1262,5 @@ export default {
 "Pickup": "Abholung",
 "Reserved": "Reserviert",
 "Reserved: an offer on this item was accepted.": "Reserviert: Ein Angebot für diesen Artikel wurde angenommen.",
+"Seen by owner": "Vom Besitzer gesehen",
 };

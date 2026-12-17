@@ -1754,6 +1754,7 @@ async function tradeRow(t) {
     t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta', 'data-pickup-note': true }, el('b', {}, 'Pickup'), ': ', translate(PICKUPS[t.pickup])),
     t.proposerFollowThrough && el('p', { class: 'meta', 'data-follow-through': true }, fill('{0} of {1} handoffs completed', ltr(t.proposerFollowThrough.done), ltr(t.proposerFollowThrough.total))),
     nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
+    t.seenByOwner && el('p', { class: 'meta', 'data-seen-by-owner': true }, translate('Seen by owner')),
     t.status === 'pending' && t.waitingDays >= 2 && el('p', { class: 'meta', 'data-waiting': true }, fill('This offer has waited {0} days for a reply.', ltr(t.waitingDays))),
     confirmNote(t, confirmed, them),
     el('div', { class: 'swap' },

@@ -1262,4 +1262,5 @@ export default {
 "Pickup": "Pickup",
 "Reserved": "Naka-reserba",
 "Reserved: an offer on this item was accepted.": "Naka-reserba: may tinanggap na alok para sa item na ito.",
+"Seen by owner": "Nakita na ng may-ari",
 };

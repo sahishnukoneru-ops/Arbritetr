@@ -1262,4 +1262,5 @@ export default {
 "Pickup": "الاستلام",
 "Reserved": "محجوز",
 "Reserved: an offer on this item was accepted.": "محجوز: تم قبول عرض على هذا الغرض.",
+"Seen by owner": "اطّلع عليه المالك",
 };

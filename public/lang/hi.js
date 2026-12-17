@@ -1262,4 +1262,5 @@ export default {
 "Pickup": "पिकअप",
 "Reserved": "आरक्षित",
 "Reserved: an offer on this item was accepted.": "आरक्षित: इस वस्तु के लिए एक प्रस्ताव स्वीकार किया गया है।",
+"Seen by owner": "मालिक ने देखा",
 };

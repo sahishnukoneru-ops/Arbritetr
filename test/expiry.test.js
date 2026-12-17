@@ -44,3 +44,16 @@ test('offers under 7 days old and accepted trades do not expire', () => {
   trades.expireStale(db);
   assert.equal(db.prepare('SELECT status FROM trades WHERE id = ?').get(id).status, 'accepted');
 });
+
+test('proposer sees a seen-by-owner flag once the owner opens the trades list', () => {
+  const { db, a, b, user } = setup();
+  const proposer = user(a.owner_id);
+  const owner = user(b.owner_id);
+  const { id } = trades.propose(db, proposer, { recipientId: b.owner_id, wantListing: b.id, giveListing: a.id, credits: 0, spot: 'library' });
+  const row = (u) => trades.trades(db, u).find((t) => t.id === id);
+  assert.equal(row(proposer).seenByOwner, false);
+  assert.equal(JSON.stringify(row(proposer)).includes('seen_by_recipient'), false);
+  assert.equal(row(owner).seenByOwner, null);
+  assert.equal(row(proposer).seenByOwner, true);
+  assert.equal(row(owner).seenByOwner, null);
+});

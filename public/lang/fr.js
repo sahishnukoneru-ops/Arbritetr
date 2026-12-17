@@ -1261,4 +1261,5 @@ export default {
 "Pickup": "Retrait",
 "Reserved": "Réservé",
 "Reserved: an offer on this item was accepted.": "Réservé : une offre sur cet article a été acceptée.",
+"Seen by owner": "Vu par le propriétaire",
 };

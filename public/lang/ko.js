@@ -1262,4 +1262,5 @@ export default {
 "Pickup": "수령",
 "Reserved": "예약됨",
 "Reserved: an offer on this item was accepted.": "예약됨: 이 물품에 대한 제안이 수락되었습니다.",
+"Seen by owner": "소유자가 확인함",
 };

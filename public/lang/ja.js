@@ -1262,4 +1262,5 @@ export default {
 "Pickup": "受け取り",
 "Reserved": "予約済み",
 "Reserved: an offer on this item was accepted.": "予約済み：このアイテムへのオファーが承諾されました。",
+"Seen by owner": "持ち主が確認済み",
 };
