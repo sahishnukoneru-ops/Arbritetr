@@ -1283,4 +1283,13 @@ export default {
 "Check the item before you confirm the trade.": "Suriin ang gamit bago kumpirmahin ang palit.",
 "Never send money. Trade item for item.": "Huwag magpadala ng pera. Gamit kkapalit ng gamit.",
 "Free to a good home": "Libre para sa mabuting tahanan",
+"Usually replies within a few hours": "Karaniwang sumasagot sa loob ng ilang oras",
+"Usually replies within about a day": "Karaniwang sumasagot sa loob ng halos isang araw",
+"Usually replies within a few days": "Karaniwang sumasagot sa loob ng ilang araw",
+"Pickup spot access": "Daan papunta sa pick-up",
+"Pickup spot access (optional)": "Daan papunta sa pick-up (opsyonal)",
+"Steps to reach it": "May hagdan papunta",
+"Ground floor": "Ground floor",
+"Lift available": "May elevator",
+"Parking close by": "May paradahan malapit",
 };

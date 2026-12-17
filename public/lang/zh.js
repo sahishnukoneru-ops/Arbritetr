@@ -1283,4 +1283,13 @@ export default {
 "Check the item before you confirm the trade.": "确认交换前先检查物品。",
 "Never send money. Trade item for item.": "切勿汇款。以物换物。",
 "Free to a good home": "免费送给好人家",
+"Usually replies within a few hours": "通常几小时内回复",
+"Usually replies within about a day": "通常一天左右回复",
+"Usually replies within a few days": "通常几天内回复",
+"Pickup spot access": "取货地点通行情况",
+"Pickup spot access (optional)": "取货地点通行情况（可选）",
+"Steps to reach it": "途中有台阶",
+"Ground floor": "一楼",
+"Lift available": "有电梯",
+"Parking close by": "附近可停车",
 };

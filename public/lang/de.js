@@ -1283,4 +1283,13 @@ export default {
 "Check the item before you confirm the trade.": "Prüfe den Artikel, bevor du den Tausch bestätigst.",
 "Never send money. Trade item for item.": "Sende nie Geld. Tausche Ware gegen Ware.",
 "Free to a good home": "Gratis in gute Hände",
+"Usually replies within a few hours": "Antwortet meist innerhalb weniger Stunden",
+"Usually replies within about a day": "Antwortet meist innerhalb eines Tages",
+"Usually replies within a few days": "Antwortet meist innerhalb weniger Tage",
+"Pickup spot access": "Zugang zum Abholort",
+"Pickup spot access (optional)": "Zugang zum Abholort (optional)",
+"Steps to reach it": "Stufen auf dem Weg",
+"Ground floor": "Erdgeschoss",
+"Lift available": "Aufzug vorhanden",
+"Parking close by": "Parkplatz in der Nähe",
 };

@@ -1283,4 +1283,13 @@ export default {
 "Check the item before you confirm the trade.": "교환을 확정하기 전에 물품을 확인하세요.",
 "Never send money. Trade item for item.": "돈을 보내지 마세요. 물품끼리 교환하세요.",
 "Free to a good home": "좋은 곳으로 무료 나눔",
+"Usually replies within a few hours": "보통 몇 시간 안에 답장해요",
+"Usually replies within about a day": "보통 하루쯤 걸려 답장해요",
+"Usually replies within a few days": "보통 며칠 안에 답장해요",
+"Pickup spot access": "수령 장소 접근성",
+"Pickup spot access (optional)": "수령 장소 접근성 (선택)",
+"Steps to reach it": "가는 길에 계단 있음",
+"Ground floor": "1층",
+"Lift available": "엘리베이터 있음",
+"Parking close by": "근처에 주차 가능",
 };

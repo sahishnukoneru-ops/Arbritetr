@@ -1097,7 +1097,8 @@ async function itemPage(id) {
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', ltr(size(item))), spec('Condition', el('button', { type: 'button', class: 'text-btn cond-help-btn', 'aria-haspopup': 'dialog', onclick: () => conditionSheet(item.condition) }, cap(item.condition), ' ', el('span', { 'aria-hidden': 'true' }, '(?)'))),
           spec('Weight', [el('bdi', { dir: 'ltr' }, weightText(item.pounds)), ' ', '(estimate)']),
-          item.pickup > 0 && spec('Pickup notes', PICKUP_TICKS.filter((_, i) => item.pickup & (1 << i)).map(([, t]) => translate(t)).join(', '))),
+          item.pickup > 0 && spec('Pickup notes', PICKUP_TICKS.filter((_, i) => item.pickup & (1 << i)).map(([, t]) => translate(t)).join(', ')),
+          item.access > 0 && spec('Pickup spot access', ACCESS_TICKS.filter((_, i) => item.access & (1 << i)).map(([, t]) => translate(t)).join(', '))),
                 tradedRange && el('p', { class: 'meta' }, (tradedRange.min === tradedRange.max
           ? translate('Similar items traded for {0} credits.').replace('{0}', tradedRange.min)
           : translate('Similar items went for {0} to {1} credits.').replace('{0}', tradedRange.min).replace('{1}', tradedRange.max)),
@@ -1240,6 +1241,8 @@ function pickupChips() {
 
 // Fixed pickup ticks, same order as PICKUP_NOTES in lib/market.js (one bit each).
 const PICKUP_TICKS = [['stairs', 'Stairs on the way out'], ['helper', 'Bring a helper'], ['vehicle', 'Bring a vehicle'], ['gloves', 'Bring gloves']];
+// Pickup spot access, same order as ACCESS_NOTES in lib/market.js (one bit each).
+const ACCESS_TICKS = [['steps', 'Steps to reach it'], ['ground', 'Ground floor'], ['lift', 'Lift available'], ['parking', 'Parking close by']];
 
 async function sellPage() {
   if (!state.me) return needSignIn();
@@ -1315,7 +1318,8 @@ async function sellPage() {
       try {
         toast('');
         const pickup = PICKUP_TICKS.map(([k]) => k).filter((k) => d[`pickup_${k}`]);
-        const { id } = await api('/listings', { ...d, pickup, photos: uploader.photos });
+        const access = ACCESS_TICKS.map(([k]) => k).filter((k) => d[`access_${k}`]);
+        const { id } = await api('/listings', { ...d, pickup, access, photos: uploader.photos });
         clearDraft();
         location.hash = `#/item/${id}`;
         toast('Your listing is live.');
@@ -1349,6 +1353,8 @@ async function sellPage() {
         pickupChips(),
         el('fieldset', { class: 'read-checks wide' }, el('legend', {}, 'Pickup notes (optional)'),
           PICKUP_TICKS.map(([k, t]) => el('label', { class: 'check' }, el('input', { type: 'checkbox', name: `pickup_${k}`, value: '1' }), el('span', {}, t)))),
+        el('fieldset', { class: 'read-checks wide' }, el('legend', {}, 'Pickup spot access (optional)'),
+          ACCESS_TICKS.map(([k, t]) => el('label', { class: 'check' }, el('input', { type: 'checkbox', name: `access_${k}`, value: '1' }), el('span', {}, t)))),
         select('Wanted material (for matching)', 'wantsMaterial', [['', 'Open to offers'], ...materialOptions()]),
         field(units() === 'metric' ? 'Estimated weight (kg)' : 'Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),
@@ -1699,7 +1705,7 @@ async function chatBox(t) {
     t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta' }, 'Pickup', ': ', translate(PICKUPS[t.pickup])));
   // One-time rules reminder; once dismissed it stays hidden on this device.
   const RULES_KEY = 'swapyard.chatRulesSeen';
-  const rules = !read(RULES_KEY) && el('div', { class: 'note agreed chat-rules', role: 'note' },
+  const rules = t.status === 'accepted' && !read(RULES_KEY) && el('div', { class: 'note agreed chat-rules', role: 'note' },
     el('b', {}, 'Trade rules'),
     el('p', { class: 'meta' }, 'Keep the chat in the app, never send or ask for money, and meet in a public spot.', ' ', el('a', { href: '#/safety' }, 'Read the safety rules')),
     textButton('Got it', (e) => { write(RULES_KEY, true); e.target.closest('.chat-rules').remove(); }));
@@ -2545,7 +2551,7 @@ function badgeSheet(newMember, hasFollow) {
 }
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, newMember, rating, ratingSpread, listings, active, away, meetsAt, recent, usualDays, followThrough, cancelledAfterAccept, tradedSoFar } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, ratingSpread, listings, active, away, meetsAt, recent, usualDays, replyTime, followThrough, cancelledAfterAccept, tradedSoFar } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
@@ -2557,6 +2563,7 @@ async function traderPage(id) {
     active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
     recent && el('p', { class: 'trader' }, recentSwapsText(recent)),
     usualDays && el('p', { class: 'trader' }, usualDaysText(usualDays)),
+    replyTime && el('p', { class: 'trader', 'data-reply-time': replyTime }, { hours: 'Usually replies within a few hours', day: 'Usually replies within about a day', days: 'Usually replies within a few days' }[replyTime]),
     followThrough && el('p', { class: 'trader' }, fill('{0} of {1} handoffs completed', ltr(followThrough.done), ltr(followThrough.total))),
     cancelledAfterAccept && el('p', { class: 'trader', 'data-cancel-after-accept': true }, fill('Cancelled after accepting: {0} of {1}', ltr(cancelledAfterAccept.cancelled), ltr(cancelledAfterAccept.total))),
     tradedSoFar && el('p', { class: 'trader' }, fill('Traded so far: {0}', listOf(tradedSoFar.map((t) => el('span', {}, cap(t.material), ' ', ltr(t.count)))))),

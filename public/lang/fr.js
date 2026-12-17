@@ -1282,4 +1282,13 @@ export default {
 "Check the item before you confirm the trade.": "Vérifiez l'objet avant de confirmer l'échange.",
 "Never send money. Trade item for item.": "N'envoyez jamais d'argent. Échangez objet contre objet.",
 "Free to a good home": "Gratuit pour un bon foyer",
+"Usually replies within a few hours": "Répond en général en quelques heures",
+"Usually replies within about a day": "Répond en général en environ un jour",
+"Usually replies within a few days": "Répond en général en quelques jours",
+"Pickup spot access": "Accès au lieu de remise",
+"Pickup spot access (optional)": "Accès au lieu de remise (facultatif)",
+"Steps to reach it": "Des marches pour y accéder",
+"Ground floor": "Rez-de-chaussée",
+"Lift available": "Ascenseur disponible",
+"Parking close by": "Stationnement à proximité",
 };

@@ -1282,4 +1282,13 @@ export default {
 "Check the item before you confirm the trade.": "Проверьте вещь, прежде чем подтверждать обмен.",
 "Never send money. Trade item for item.": "Никогда не отправляйте деньги. Обменивайте вещь на вещь.",
 "Free to a good home": "Бесплатно в добрые руки",
+"Usually replies within a few hours": "Обычно отвечает в течение нескольких часов",
+"Usually replies within about a day": "Обычно отвечает примерно за день",
+"Usually replies within a few days": "Обычно отвечает в течение нескольких дней",
+"Pickup spot access": "Доступ к месту передачи",
+"Pickup spot access (optional)": "Доступ к месту передачи (по желанию)",
+"Steps to reach it": "По пути есть ступени",
+"Ground floor": "Первый этаж",
+"Lift available": "Есть лифт",
+"Parking close by": "Рядом есть парковка",
 };

@@ -10,6 +10,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- More ideas (run 28): "Item checked" ticks (works, complete, as described) on the confirm step before Confirm (tradesPage, lib/trades.js). "Why this match" line on Project mode and match cards from stored fields (listingCard, lib/market.js). Offer sheet "Trade-fit" strip comparing both items' size, condition and distance (offerPage, style.css). "Offers received / saved by N" counts on My listings, no names (minePage, lib/market.js). Owner decline reasons from a fixed list (Not available, Looking for something else, Too far) (tradesPage, lib/trades.js). "Pickup-ready" ticks (cleaned, bundled, by the door) on Sell (sellPage, itemPage). "Seller on a break" owner switch (minePage, traderPage).
+- Bug (run 28 QA, unconfirmed): German trades step labels "Angenommen" and "Getroffen" run together at 375px (stepper in tradesPage, style.css); two "Mehr" folds on an accepted card share one label; Wanted page is two narrow columns at 375px with buttons wrapping (wantedPage, style.css); accepted trade card is ~3000px tall with repeated safety text.
 - More ideas (run 27): Access notes chips (steps, ground floor, two people, heavy 20kg+) on Sell and item page (sellPage, itemPage, lib/market.js). "Didn't show" one-tap on an accepted trade after the agreed day, then relist (tradesPage, lib/trades.js). Owner "Interested traders" comparison list with completed-trade counts only (itemPage, lib/trades.js). Trader page "New trader" label for zero trades. Wanted form open by default for users with no wanted ads (wantedPage). Public-spot reminder line above Confirm (tradesPage). Scroll-snap and faded edge on the scrolling header nav (style.css).
 - Product decision for owner: credit price is limited to 1-20 (lib/market.js); 0-credit "Free to a good home" listings need the minimum lowered. The card tag is built but nothing can show it yet.
 - More ideas (run 26): "Free to a good home" chip and Home filter for 0-credit listings, offer still needs both sides (listingCard, home, lib/market.js). "Heads-up before you go" optional ticks on an accepted trade card, browser-only (tradesPage). "Condition notes" fixed chips on Sell and item page (sellPage, itemPage, lib/market.js, new column). Item page "Share this listing" with Web Share and copy fallback, no owner name (itemPage). Sell page "List another like this" on My listings cards (minePage, sellPage).
@@ -27,7 +29,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
 
 - Trades page: "Still keen?" one-tap nudge after 24h of no reply on a pending offer, fixed message, once per trade (tradesPage, lib/trades.js).
-- Trader page: "Usually replies within a few hours / a day" from 5+ answered offers, coarse buckets (traderPage, lib/market.js). Helps pick responsive traders.
 
 - Offer card: "Seen by owner" chip on a pending offer once the owner opened trades; seen or not only, no times (lib/trades.js, public/app.js tradesPage). Stops duplicate offers and chasing.
 - Rating step: optional fixed tags (As described, On time, Easy to deal with, Item differed) shown on trader page from 3 ratings (lib/trades.js, traderPage).
@@ -38,7 +39,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Chat: show quick-message chips by trade state, pre-accept vs accepted (public/app.js chatBox). Less clutter on a phone.
 - Offer page: optional "Why I'd like this" preset note shown on the owner's offer card (public/app.js offer form, lib/trades.js; money filter applies).
 - Check: item-page header showed guest links while body was signed in in one QA run (public/app.js drawShell vs session fetch); unconfirmed, may be screenshot timing.
-- Trader page "Usually replies within..." needs a stored accept/decline time on trades first (lib/trades.js schema change).
 
 - Trades page: "Pickup window" preset chips (Morning / Afternoon / Evening) the accepted pair can both tap to agree, shown on the trade card (public/app.js tradesPage, lib/trades.js). Buy Nothing pickups are arranged by time windows; trades here store no time so no-show cannot be judged.
 
@@ -92,7 +92,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 - Trades page: when an owner accepts one offer, other pending offers on that listing show "Owner chose another trader" and a See similar link (lib/trades.js, public/app.js tradesPage). Ends Freecycle-style silent waiting.
 - Chat: "Confirm the day" mini-card, giver taps 1 of 3 fixed times, receiver taps "Works for me", feeds the Agreed so far strip (chatBox, lib/trades.js). Fewer no-shows.
-- Item page: "Describe the pickup spot" fixed chips (steps, ground floor, lift, parking close) (sellPage, itemPage, lib/market.js, new column). Buy Nothing-style access info.
 - Trade card: one line under Report a problem saying problems must be reported in the app within 48 hours (tradesPage, style.css).
 - Sell page Preview: hide size line and area until filled, show "Size not set"; blank form shows "0 in" and an area (drawPreview in public/app.js). Looks like a data bug. (QA, still open from run 18)
 - Home distance chips in Arabic: unit "mi" stays Latin inside RTL text; wrap in bdi or localise (public/app.js near line 577).
@@ -160,6 +159,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 28: trader page "Usually replies within a few hours / about a day / a few days" from 5+ answered offers (median of offer to first answer, new nullable trades.responded_at, only a coarse bucket leaves the server; 3 phrases in 12 languages; test/reply-time.test.js). Pickup spot access ticks on Sell (steps, ground floor, lift, parking) shown on the item page (new listings.access bitmask, allowlist checked on the server; 6 phrases in 12 languages). Trade rules strip in chat now shows only on accepted trades. Not viewed in a browser; older offers have no reply time so the line fills in slowly; accept/decline hooks not covered end to end.
 - Run 27: accepted-trade extras (quick messages, tell-them notices, move day, spots, calendar) folded into one closed "More" section in chatBox; chevron drawn on the Wanted form and expired-wanted summaries (style.css); "Free to a good home" card tag (dormant, see Ideas). `npm test` and i18n check pass; not viewed in a browser.
 - Run 26 (Dec 17): server strips EXIF/GPS and comment segments from every stored listing photo (lib/jpeg.js, 2 tests; the client already redraws photos on a canvas). Note under the meeting-spot picker on the offer form, "Handover at a public spot only." (also on the sell quick sheet), and a "First trade tips" card on a trader page with 0 completed trades (4 phrases in 12 languages, machine translated). `npm test` passes; headless Chromium at 375px loaded wanted, trader and home signed out with no script errors and no sideways scroll; the new card and note were not seen on screen, no Arabic or German view.
 - Run 26 (Dec 17): `when(cond, node)` helper in public/ui.js with test; Saved count and header link wrapped in a left-to-right span for Arabic; item page bottom padding so the phone offer bar does not cover the end; toast gap 4px above the offer bar. `npm test` 157/157, i18n check passes. Not viewed in a browser (item page at 375px, Arabic); toast on category chips could not be reproduced.

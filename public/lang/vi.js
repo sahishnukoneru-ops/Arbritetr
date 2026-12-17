@@ -1283,4 +1283,13 @@ export default {
 "Check the item before you confirm the trade.": "Kiểm tra món đồ trước khi xác nhận trao đổi.",
 "Never send money. Trade item for item.": "Không bao giờ gửi tiền. Trao đổi đồ lấy đồ.",
 "Free to a good home": "Tặng miễn phí cho nhà tử tế",
+"Usually replies within a few hours": "Thường trả lời trong vài giờ",
+"Usually replies within about a day": "Thường trả lời trong khoảng một ngày",
+"Usually replies within a few days": "Thường trả lời trong vài ngày",
+"Pickup spot access": "Lối vào nơi nhận",
+"Pickup spot access (optional)": "Lối vào nơi nhận (không bắt buộc)",
+"Steps to reach it": "Có bậc thang",
+"Ground floor": "Tầng trệt",
+"Lift available": "Có thang máy",
+"Parking close by": "Có chỗ đỗ xe gần đó",
 };

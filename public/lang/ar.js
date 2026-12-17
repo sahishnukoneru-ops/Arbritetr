@@ -1283,4 +1283,13 @@ export default {
 "Check the item before you confirm the trade.": "افحص الغرض قبل تأكيد المبادلة.",
 "Never send money. Trade item for item.": "لا ترسل المال أبدًا. بادل غرضًا بغرض.",
 "Free to a good home": "مجاني لمنزل طيب",
+"Usually replies within a few hours": "يرد عادةً خلال بضع ساعات",
+"Usually replies within about a day": "يرد عادةً خلال يوم تقريبًا",
+"Usually replies within a few days": "يرد عادةً خلال بضعة أيام",
+"Pickup spot access": "سهولة الوصول إلى مكان الاستلام",
+"Pickup spot access (optional)": "سهولة الوصول إلى مكان الاستلام (اختياري)",
+"Steps to reach it": "توجد درجات في الطريق",
+"Ground floor": "الطابق الأرضي",
+"Lift available": "يتوفر مصعد",
+"Parking close by": "موقف سيارات قريب",
 };

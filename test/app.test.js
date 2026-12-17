@@ -1591,6 +1591,13 @@ test('pickup notes are fixed ticks, validated, stored as a bitmask and shown on 
   assert.equal((await sam(`/listings/${made.data.id}`)).data.item.pickup, 2 | 8);
   assert.equal((await sam('/listings', { ...item, pickup: ['call me'] })).status, 400);
   assert.equal((await sam('/listings', { ...item, pickup: 'stairs' })).status, 400);
+  // Pickup spot access: separate fixed ticks, own column.
+  assert.equal((await sam(`/listings/${plain.data.id}`)).data.item.access, 0);
+  const acc = await sam('/listings', { ...item, access: ['ground', 'parking'] });
+  assert.equal(acc.status, 200);
+  assert.equal((await sam(`/listings/${acc.data.id}`)).data.item.access, 2 | 8);
+  assert.equal((await sam('/listings', { ...item, access: ['my house'] })).status, 400);
+  assert.equal((await sam('/listings', { ...item, access: 'lift' })).status, 400);
   // An older database without the column gets it added on open.
   const { mkdtempSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');

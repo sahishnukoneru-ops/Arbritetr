@@ -1283,4 +1283,13 @@ export default {
 "Check the item before you confirm the trade.": "交換を確定する前に品物を確認しましょう。",
 "Never send money. Trade item for item.": "お金は送らないでください。物と物を交換しましょう。",
 "Free to a good home": "大切に使ってくれる方へ無料",
+"Usually replies within a few hours": "通常は数時間以内に返信します",
+"Usually replies within about a day": "通常は1日ほどで返信します",
+"Usually replies within a few days": "通常は数日以内に返信します",
+"Pickup spot access": "受け渡し場所のアクセス",
+"Pickup spot access (optional)": "受け渡し場所のアクセス（任意）",
+"Steps to reach it": "途中に階段あり",
+"Ground floor": "1階",
+"Lift available": "エレベーターあり",
+"Parking close by": "近くに駐車できる",
 };

@@ -1283,4 +1283,13 @@ export default {
 "Check the item before you confirm the trade.": "अदला-बदली पक्की करने से पहले सामान जाँच लें।",
 "Never send money. Trade item for item.": "कभी पैसे न भेजें। सामान के बदले सामान दें।",
 "Free to a good home": "अच्छे घर के लिए मुफ़्त",
+"Usually replies within a few hours": "आमतौर पर कुछ घंटों में जवाब देते हैं",
+"Usually replies within about a day": "आमतौर पर लगभग एक दिन में जवाब देते हैं",
+"Usually replies within a few days": "आमतौर पर कुछ दिनों में जवाब देते हैं",
+"Pickup spot access": "पिकअप जगह तक पहुँच",
+"Pickup spot access (optional)": "पिकअप जगह तक पहुँच (वैकल्पिक)",
+"Steps to reach it": "रास्ते में सीढ़ियाँ हैं",
+"Ground floor": "भूतल",
+"Lift available": "लिफ्ट उपलब्ध है",
+"Parking close by": "पास में पार्किंग है",
 };
