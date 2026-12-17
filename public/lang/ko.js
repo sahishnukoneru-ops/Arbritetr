@@ -1297,6 +1297,6 @@ export default {
 "It works": "작동함",
 "It is complete": "구성품이 모두 있음",
 "It matches the description": "설명과 일치함",
-"Report or block": "신고 또는 차단",
-"Message ideas": "메시지 아이디어",
+"Duplicate or repost": "중복 또는 재게시",
+"Reports by reason": "사유별 신고",
 };

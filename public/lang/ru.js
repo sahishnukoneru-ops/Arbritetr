@@ -1296,6 +1296,6 @@ export default {
 "It works": "Работает",
 "It is complete": "Комплектна",
 "It matches the description": "Соответствует описанию",
-"Report or block": "Пожаловаться или заблокировать",
-"Message ideas": "Идеи для сообщений",
+"Duplicate or repost": "Дубликат или повторная публикация",
+"Reports by reason": "Жалобы по причинам",
 };

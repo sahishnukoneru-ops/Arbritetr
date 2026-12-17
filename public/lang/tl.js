@@ -1297,6 +1297,6 @@ export default {
 "It works": "Gumagana ito",
 "It is complete": "Kumpleto ito",
 "It matches the description": "Tugma ito sa paglalarawan",
-"Report or block": "I-report o i-block",
-"Message ideas": "Mga ideya sa mensahe",
+"Duplicate or repost": "Doble o ni-repost",
+"Reports by reason": "Mga ulat ayon sa dahilan",
 };
