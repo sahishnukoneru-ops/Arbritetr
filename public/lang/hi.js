@@ -1202,6 +1202,7 @@ export default {
 "No open listing fits this yet.": "अभी कोई खुली लिस्टिंग फिट नहीं बैठती।",
 "When can you pick up? (optional)": "आप कब लेने आ सकते हैं? (वैकल्पिक)",
 "When can you pick up?": "आप कब लेने आ सकते हैं?",
+"When can they pick up?": "वे कब लेने आ सकते हैं?",
 "Today": "आज",
 "This week": "इस सप्ताह",
 "Weekend": "सप्ताहांत",
@@ -1242,5 +1243,6 @@ export default {
 "Within {0}": "{0} के भीतर",
 "Items are under {0} apart": "दोनों सामान {0} से कम दूरी पर हैं",
 "Items are {0} or more apart": "दोनों सामान {0} या उससे अधिक दूरी पर हैं",
-"Changed since you saved": "आपके सहेजने के बाद बदला"
+"Changed since you saved": "आपके सहेजने के बाद बदला",
+"Cancelled after accepting: {0} of {1}": "स्वीकार के बाद रद्द: {1} में से {0}"
 };

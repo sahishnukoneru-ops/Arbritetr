@@ -1202,6 +1202,7 @@ export default {
 "No open listing fits this yet.": "아직 맞는 공개 게시물이 없습니다.",
 "When can you pick up? (optional)": "언제 가져갈 수 있나요? (선택)",
 "When can you pick up?": "언제 가져갈 수 있나요?",
+"When can they pick up?": "언제 가져갈 수 있나요?",
 "Today": "오늘",
 "This week": "이번 주",
 "Weekend": "주말",
@@ -1242,5 +1243,6 @@ export default {
 "Within {0}": "{0} 이내",
 "Items are under {0} apart": "두 물건은 {0} 미만 떨어져 있습니다",
 "Items are {0} or more apart": "두 물건은 {0} 이상 떨어져 있습니다",
-"Changed since you saved": "저장한 후 변경됨"
+"Changed since you saved": "저장한 후 변경됨",
+"Cancelled after accepting: {0} of {1}": "수락 후 취소: {1}건 중 {0}건"
 };

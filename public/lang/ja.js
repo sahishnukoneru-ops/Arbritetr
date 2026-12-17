@@ -1202,6 +1202,7 @@ export default {
 "No open listing fits this yet.": "今のところ合う公開中の出品はありません。",
 "When can you pick up? (optional)": "いつ受け取れますか？（任意）",
 "When can you pick up?": "いつ受け取れますか？",
+"When can they pick up?": "いつ受け取りに来られますか？",
 "Today": "今日",
 "This week": "今週",
 "Weekend": "週末",
@@ -1242,5 +1243,6 @@ export default {
 "Within {0}": "{0} 以内",
 "Items are under {0} apart": "2つの品物は {0} 未満の距離です",
 "Items are {0} or more apart": "2つの品物は {0} 以上離れています",
-"Changed since you saved": "保存後に変更されました"
+"Changed since you saved": "保存後に変更されました",
+"Cancelled after accepting: {0} of {1}": "承諾後にキャンセル:{1} 件中 {0} 件"
 };

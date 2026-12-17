@@ -1202,6 +1202,7 @@ export default {
 "No open listing fits this yet.": "Ningún anuncio abierto encaja todavía.",
 "When can you pick up? (optional)": "¿Cuándo puedes recoger? (opcional)",
 "When can you pick up?": "¿Cuándo puedes recoger?",
+"When can they pick up?": "¿Cuándo pueden recogerlo?",
 "Today": "Hoy",
 "This week": "Esta semana",
 "Weekend": "Fin de semana",
@@ -1242,5 +1243,6 @@ export default {
 "Within {0}": "A menos de {0}",
 "Items are under {0} apart": "Los artículos están a menos de {0} de distancia",
 "Items are {0} or more apart": "Los artículos están a {0} o más de distancia",
-"Changed since you saved": "Cambió desde que lo guardaste"
+"Changed since you saved": "Cambió desde que lo guardaste",
+"Cancelled after accepting: {0} of {1}": "Canceladas tras aceptar: {0} de {1}"
 };

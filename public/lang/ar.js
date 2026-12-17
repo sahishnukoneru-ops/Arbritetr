@@ -1202,6 +1202,7 @@ export default {
 "No open listing fits this yet.": "لا يوجد إعلان مفتوح مناسب حتى الآن.",
 "When can you pick up? (optional)": "متى يمكنك الاستلام؟ (اختياري)",
 "When can you pick up?": "متى يمكنك الاستلام؟",
+"When can they pick up?": "متى يمكنهم الاستلام؟",
 "Today": "اليوم",
 "This week": "هذا الأسبوع",
 "Weekend": "عطلة نهاية الأسبوع",
@@ -1242,5 +1243,6 @@ export default {
 "Within {0}": "ضمن {0}",
 "Items are under {0} apart": "المسافة بين الغرضين أقل من {0}",
 "Items are {0} or more apart": "المسافة بين الغرضين {0} أو أكثر",
-"Changed since you saved": "تغيّر منذ حفظته"
+"Changed since you saved": "تغيّر منذ حفظته",
+"Cancelled after accepting: {0} of {1}": "أُلغيت بعد القبول: {0} من {1}"
 };

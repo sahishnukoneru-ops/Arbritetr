@@ -1202,6 +1202,7 @@ export default {
 "No open listing fits this yet.": "Wala pang bukas na listing na bagay.",
 "When can you pick up? (optional)": "Kailan mo ito makukuha? (opsyonal)",
 "When can you pick up?": "Kailan mo ito makukuha?",
+"When can they pick up?": "Kailan nila ito makukuha?",
 "Today": "Ngayon",
 "This week": "Ngayong linggo",
 "Weekend": "Weekend",
@@ -1242,5 +1243,6 @@ export default {
 "Within {0}": "Sa loob ng {0}",
 "Items are under {0} apart": "Wala pang {0} ang layo ng dalawang gamit",
 "Items are {0} or more apart": "{0} o higit pa ang layo ng dalawang gamit",
-"Changed since you saved": "Nagbago mula nang i-save mo"
+"Changed since you saved": "Nagbago mula nang i-save mo",
+"Cancelled after accepting: {0} of {1}": "Kinansela pagkatapos tanggapin: {0} sa {1}"
 };

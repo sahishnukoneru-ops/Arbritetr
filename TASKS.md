@@ -62,17 +62,12 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Saved items: "Credit price lowered" tag with old and new price (public/app.js minePage, listingCard, lib/market.js, `prev_price` column). Brings savers back.
 - Trades: after a trade falls through, an owner prompt "Offer this to the next interested trader" showing only a count of earlier declined offers (public/app.js itemPage, lib/trades.js). Less dead time.
 - Home: "Wanted nearby" strip of the 3 newest wanted ads that fit your open listings with an "Offer mine" link (public/app.js home, existing matches data).
-- BUG (QA, Dec 17): item page scrolls sideways at 375px for a trader with a 60-character unbroken title, because `p.offer-summary` (liveSummary in public/app.js, public/style.css ~line 304) has no overflow-wrap; adding `overflow-wrap:anywhere` fixed it in the browser. Reproduced en/ar/de.
-- BUG (QA): owner's incoming offer card shows "When can you pick up?" (public/app.js ~lines 1425, 1664); the owner is not the one picking up, so word it for the viewer.
-- BUG (QA): Arabic trade card mixes the credits part into the Latin title, and "Riley C." shows as ".Riley C"; wrap titles and names in bdi (public/app.js tradeRow).
-- German: optional-field legends wrap and break the fieldset border; "Angenommen" and "Getroffen" nearly touch in the stepper (public/style.css).
 
 - Trader/item page: "You have traded with this person N times" line for a signed-in viewer with completed trades (lib/market.js count, traderPage, itemPage). Counts only.
 - Chat: giver "heads-up" quick chips (Item is by the gate, Please bring gloves) (public/app.js QUICK_MESSAGES, chatBox, 12 languages).
 - Trade card, accepted: "Agree a new spot" one-time flow, other side must tap OK or the old spot stays (lib/trades.js, tradesPage).
 - Home: "Taken" ribbon for about 7 days on cards after a listing trades, with "See similar" (listingCard, lib/market.js).
 
-- Sell page Preview: hide the size text until a length is typed; blank form shows "0 cm · Good" (public/app.js drawPreview ~line 1184).
 - Trades page: "Nudge" button on a pending offer waiting 5+ days that sends one fixed reminder message (tradesPage, lib/trades.js).
 - Fix: dark theme toast and Undo button are white on near-white (about 1.1:1); give `#toast` and `#toast.error` dark text (public/style.css ~350-353). Traders miss confirmations.
 - Fix: swap physical left/right in .heart, .flag, .photo-count, .dismiss, .wants icon, .wanted-box dot, .credit-list for logical properties (public/style.css). Arabic cards and wanted ads overlap icons and text.
@@ -92,7 +87,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 - Report flow: after a not-as-described report, show the reported side "Reply within 2 days" with chips (Item matches listing / Agree it differs / Need more time); admins see both (reportDialog, lib/safety.js, public/app.js). Gives the accused a voice.
 - Item page (owner only): "N interested" count with oldest waiting offer first, never names (itemPage, lib/market.js). Fits one-person-at-a-time handovers.
-- Trader page: "Cancelled after accepting: 0 of N" from existing cancel_reason, shown from 5 trades (traderPage, lib/market.js). A reliability signal.
 - Sell page: "Use my last pickup spot and notes" chip, public spots only (sellPage, public/style.css). Faster repeat posting.
 - Chat: day-of "On my way" / "Running late" chips on the pickup day (chatBox, lib/trades.js; check the existing Leaving now notice first). Fewer no-shows.
 - RTL: wrap dimension strings used inside sentences in bdi/ltr() so the full stop stays at the end in Arabic, e.g. offer-page heading near public/app.js line 1370.
@@ -106,6 +100,13 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Home distance chips in Arabic: unit "mi" stays Latin inside RTL text; wrap in bdi or localise (public/app.js near line 577).
 - Demo data: seed a few listings near one spot created in the last day so Posted today and Within 5 km chips show results (lib/db.js seedSamples).
 
+- Trader page and Settings: optional "I speak" language chips (up to 3 of the 12 app languages) on the trader page and offer cards (public/app.js traderPage, tradeRow, settings; lib/market.js, new column). Shows before offering whether you can chat.
+- Trade card, accepted: a 4-digit handover code shown only to the receiver, typed by the giver to unlock "Confirm handoff" (lib/trades.js, public/app.js tradesPage; new column, test). Cuts false confirmations; both sides still accept and confirm.
+- Wanted ad form and cards: optional "Similar material is fine" tick widening matching to the same category, with a "Flexible" tag (public/app.js wantedPage, lib/market.js, new column). Fewer unanswered ads.
+- Trades tab: count badge for trades waiting on your action and a "Your turn" label (public/app.js drawShell, tradesPage). Trades go stale less often.
+- Saved items: sort changed cards (taken, in a trade) to the bottom and a "Remove all unavailable" button (public/app.js minePage, style.css). Keeps the list to items you can still offer on.
+- Check: home "Within 5 km / 3 mi" chip returned 0 results with a fake position at the demo Downtown place while cards showed about 3 mi; confirm cutoff vs bug (public/app.js home, lib/market.js).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -117,6 +118,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 21 (Dec 17): `.offer-summary` wraps long unbroken titles; optional-field fieldsets (`.purpose-chips`) no longer break at their legend and the stepper gap is wider at 375px (CSS only, not viewed); Sell preview hides the size line until a length is typed (viewed at 375px in en and de); owner sees "When can they pick up?" and trade card titles, names and credits use bdi (not viewed); "Cancelled after accepting: X of N" on the trader page from 5 trades (lib/market.js, test, viewed at 390px in English only); fixed saved-items grid call so "Changed since you saved" can show (was printing "[object Object]"; not re-viewed). Translations machine-written.
 - Accepted trade card shows a coarse "Items are under N apart" line (4 buckets, km or miles, no coordinates; lib/trades.js apartBucket, test, 2 phrases x 12 languages). Not rendered in a browser.
 - Saved items show a "Changed since you saved" tag when the listing is no longer open (public/app.js, 1 phrase x 12). Not rendered in a browser.
 - Dark-theme toast text contrast fixed (was ~1.1:1, now computed ~17:1) and physical left/right CSS moved to logical properties; motion.js already respects reduced motion (public/style.css). Toast and start-edge flag seen at 375px in en and ar; other RTL items not seen.

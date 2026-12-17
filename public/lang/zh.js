@@ -1202,6 +1202,7 @@ export default {
 "No open listing fits this yet.": "目前还没有合适的开放物品。",
 "When can you pick up? (optional)": "你什么时候可以取货？（可选）",
 "When can you pick up?": "你什么时候可以取货？",
+"When can they pick up?": "他们什么时候可以来取？",
 "Today": "今天",
 "This week": "本周",
 "Weekend": "周末",
@@ -1242,5 +1243,6 @@ export default {
 "Within {0}": "{0} 以内",
 "Items are under {0} apart": "两件物品相距不到 {0}",
 "Items are {0} or more apart": "两件物品相距 {0} 或更远",
-"Changed since you saved": "自你收藏后已变更"
+"Changed since you saved": "自你收藏后已变更",
+"Cancelled after accepting: {0} of {1}": "接受后取消:{1} 中的 {0}"
 };

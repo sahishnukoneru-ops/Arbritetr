@@ -1215,6 +1215,8 @@ async function sellPage() {
       length: num(dims.length) ?? 0, width: num(dims.width), thickness: num(dims.thickness),
       condition: f.querySelector('[name=condition]:checked')?.value || 'good', area: v('area').trim() || null, wants: v('wants').trim() || 'Open to offers',
     }, { fresh: new Set() }));
+    // No length typed yet: do not show "0 cm · Good".
+    if (num(dims.length) == null) previewBox.querySelector('.size-line')?.setAttribute('hidden', '');
   };
   const sheetForm = form('sell', async (d) => {
       if (sending) return;
@@ -1318,7 +1320,7 @@ async function minePage() {
   return [heading('Your listings'), awayBox, closeBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
     ageRows.length > 0 && el('section', {}, ageRows),
     el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
-      grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line'))), { savedTag: true }),
+      grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')), { savedTag: true })),
     reports.length > 0 && el('section', {}, el('h2', {}, 'My reports'),
       reports.map((r) => el('div', { class: 'report-row' },
         el('div', { class: 'report-top' }, el('span', {}, REPORT_KIND[r.kind] ?? 'Report'), el('span', { class: `status ${r.status === 'Received' ? 'pending' : 'completed'}` }, r.status)),
@@ -1697,7 +1699,7 @@ async function tradeRow(t) {
     const l = look;
     return el('div', { class: 'side' },
       el('span', { class: 'pick-art' }, l ? art(l) : null),
-      el('b', {}, title || credits > 0 ? [title && typed(title), title && credits > 0 && ' + ', credits > 0 && creditsText(credits)] : 'Nothing'));
+      el('b', {}, title || credits > 0 ? [title && typed(title), title && credits > 0 && ' + ', credits > 0 && el('bdi', {}, creditsText(credits))] : 'Nothing'));
   };
   const confirmed = proposer ? t.proposer_received : t.recipient_received;
   const copyRow = () => {
@@ -1718,17 +1720,17 @@ async function tradeRow(t) {
       el('p', { class: 'recap-line' }, el('b', {}, 'Meet at:'), ' ', state.spots[t.spot]),
       el('p', { class: 'recap-line' }, 'Accepting locks both items. Nothing changes hands until you both confirm.'));
   };
-  const label = { pending: mineTurn ? 'Your move' : `Waiting for ${them}`, accepted: 'Accepted, meet up', completed: 'Completed', declined: 'Declined', cancelled: 'Cancelled', expired: 'Expired' }[t.status];
+  const label = { pending: mineTurn ? 'Your move' : fill('Waiting for {0}', who(them)), accepted: 'Accepted, meet up', completed: 'Completed', declined: 'Declined', cancelled: 'Cancelled', expired: 'Expired' }[t.status];
   // Steps reached so far; the next one is "now". Declined and cancelled trades show only their status.
   const reached = { pending: 0, accepted: t.proposer_received || t.recipient_received ? 3 : 2, completed: 4 }[t.status];
   const steps = reached !== undefined && el('ol', { class: 'steps' }, ['Offer', 'Accepted', 'Met', 'Done'].map((name, i) =>
     el('li', { class: i < reached ? 'done' : i === reached ? 'now' : null, 'aria-current': i === reached ? 'step' : null }, name)));
   const rated = Boolean(t.myRating);
   return el('article', { class: 'trade', 'data-card': true, 'data-id': `trade-${t.id}` },
-    el('header', {}, el('h3', {}, `Trade with ${them}`), el('span', { class: `status ${t.status}` }, label)),
+    el('header', {}, el('h3', {}, fill('Trade with {0}', who(them))), el('span', { class: `status ${t.status}` }, label)),
     steps,
     t.purpose && PURPOSES[t.purpose] && t.recipient_id === state.me.id && el('p', { class: 'meta', 'data-purpose-note': true }, el('b', {}, 'What I\'ll use it for'), ': ', translate(PURPOSES[t.purpose])),
-    t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta', 'data-pickup-note': true }, el('b', {}, 'When can you pick up?'), ': ', translate(PICKUPS[t.pickup])),
+    t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta', 'data-pickup-note': true }, el('b', {}, proposer ? 'When can you pick up?' : 'When can they pick up?'), ': ', translate(PICKUPS[t.pickup])),
     t.proposerFollowThrough && el('p', { class: 'meta', 'data-follow-through': true }, fill('{0} of {1} handoffs completed', ltr(t.proposerFollowThrough.done), ltr(t.proposerFollowThrough.total))),
     nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
     t.status === 'pending' && t.waitingDays >= 2 && el('p', { class: 'meta', 'data-waiting': true }, fill('This offer has waited {0} days for a reply.', ltr(t.waitingDays))),
@@ -2388,7 +2390,7 @@ function badgeSheet(newMember, hasFollow) {
 }
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, newMember, rating, ratingSpread, listings, active, away, meetsAt, recent, usualDays, followThrough, tradedSoFar } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, ratingSpread, listings, active, away, meetsAt, recent, usualDays, followThrough, cancelledAfterAccept, tradedSoFar } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
@@ -2401,6 +2403,7 @@ async function traderPage(id) {
     recent && el('p', { class: 'trader' }, recentSwapsText(recent)),
     usualDays && el('p', { class: 'trader' }, usualDaysText(usualDays)),
     followThrough && el('p', { class: 'trader' }, fill('{0} of {1} handoffs completed', ltr(followThrough.done), ltr(followThrough.total))),
+    cancelledAfterAccept && el('p', { class: 'trader', 'data-cancel-after-accept': true }, fill('Cancelled after accepting: {0} of {1}', ltr(cancelledAfterAccept.cancelled), ltr(cancelledAfterAccept.total))),
     tradedSoFar && el('p', { class: 'trader' }, fill('Traded so far: {0}', listOf(tradedSoFar.map((t) => el('span', {}, cap(t.material), ' ', ltr(t.count)))))),
     meetsAt?.length > 0 && el('p', { class: 'trader' }, fill('Usually meets at: {0}', meetsAt.map((k) => translate(state.spots[k] ?? '')).filter(Boolean).join(', '))),
     trader.verifiedLevel && el('p', { class: 'trader' }, trader.verifiedLevel === 'school' ? 'School email verified' : 'Email verified'),

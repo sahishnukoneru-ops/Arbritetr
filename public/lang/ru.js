@@ -1202,6 +1202,7 @@ export default {
 "No open listing fits this yet.": "Пока ни одно открытое объявление не подходит.",
 "When can you pick up? (optional)": "Когда вы можете забрать? (необязательно)",
 "When can you pick up?": "Когда вы можете забрать?",
+"When can they pick up?": "Когда они смогут забрать?",
 "Today": "Сегодня",
 "This week": "На этой неделе",
 "Weekend": "Выходные",
@@ -1241,5 +1242,6 @@ export default {
 "Within {0}": "В пределах {0}",
 "Items are under {0} apart": "Вещи находятся ближе чем в {0} друг от друга",
 "Items are {0} or more apart": "Вещи находятся на расстоянии {0} или больше друг от друга",
-"Changed since you saved": "Изменилось с момента сохранения"
+"Changed since you saved": "Изменилось с момента сохранения",
+"Cancelled after accepting: {0} of {1}": "Отменено после принятия: {0} из {1}"
 };

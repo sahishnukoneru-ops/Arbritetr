@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-17 (twenty-first run, full team)
+- Dev A: offer-summary overflow, purpose-chips legend CSS, German stepper gap, Sell preview blank size (preview viewed at 375px in en/de, CSS not viewed). Dev B: owner wording "When can they pick up?" and bdi on trade card names/credits (12 languages; not viewed). Dev C: "Cancelled after accepting" on trader page with test (viewed at 390px, English only). Researcher 1 (web): 4 ideas added. Researcher 2 (headless Chromium, en/ar/de at 375px): found saved-items "[object Object]" bug, which the lead fixed (public/app.js minePage); pickup checklist, distance bucket, home chips, Just listed badge OK; 2 ideas and a possible "Within 5 km" check added. Lead: reviewed diffs, `npm test` 145/145 and i18n check pass on Node 22.23.5. Not checked: Arabic/German trade cards, saved tag after the fix, real phone.
+
 ## 2026-12-17 (twentieth run, full team)
 - Built: "Items are under N apart" bucket on accepted trade cards (dev A; test; not rendered); "Changed since you saved" tag on saved items (dev B; not rendered); dark toast contrast and logical-property RTL CSS (dev C; en and ar 375px screenshots viewed for toast and flag only). Researcher 1: 5 ideas from 2 searches (snippets only, mostly general knowledge). Researcher 2 (Chromium QA, en/ar/de 375px): no console errors or sideways scroll; sell Preview still shows "0 in" and an area on a blank form, "mi" unit stays Latin in Arabic chips; offer recap, report-window and pickup checklist not seen. Both noted in Ideas. Lead cherry-picked the three commits and merged keys by script. `npm test` and i18n check run before push, Node 22.23.5. Translations machine-written.
 
