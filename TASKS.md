@@ -118,6 +118,15 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Wrap number plus unit in `<bdi dir="ltr">` and translate "mi/km" in home distance chips (Arabic shows "(mi 1)" swapped, unit stays Latin) (public/app.js home chips, distance formatter).
 - Replace native datetime-local on "Propose a time" with day chips plus Morning/Afternoon/Evening (tradesPage); the native input shows US mm/dd/yyyy in German and Arabic.
 - Mine page: group the per-listing owner action rows so Arabic/phone pages are not very long (public/app.js minePage; 6 listings gave 6 stacked blocks before the grid).
+- Trades page: optional "Handover photo" per side at the public spot, same 400k JPEG cap as report photos, visible to both and to admins only if a report is opened (public/app.js tradesPage, lib/trades.js, lib/safety.js). Neutral record for "Item differs" reports.
+- Sell/Item page: "Landmark, not address" hint plus a fixed "Where to find it" line shown only on the accepted trade card (public/app.js sellPage, tradesPage; lib/market.js). Keeps home locations private. Check it does not duplicate existing pickup chips.
+- Offer page: "Bundle my offer" with a second item from your own listings, "+1 more item" on the owner's card (public/app.js offer form, lib/trades.js). Overlaps the trader-page bundle idea; build one.
+- Owner: "I'll decide by [1/3/7 days]" chips on a listing, shown to waiting proposers (public/app.js itemPage, tradesPage; lib/market.js new column). Sets a fair expectation without a rush.
+- Chat: fixed "Still coming?" and "Yes, still coming" message pair on pickup day (public/app.js chatBox QUICK_MESSAGES, 12 languages). Check against "On my way" and "Running late".
+- Report dialog and sell uploader: replace the native file input ("Choose File") with a styled, translated "Add a photo" button (public/app.js reportDialog, uploader; style.css). Native text stays in browser language.
+- Bottom tab bar: fade or arrow edge hint that it scrolls; tabs are cut off at 375px in de and ar (public/style.css, nav).
+- Listing and accepted trade cards: one-line pickup notes summary, e.g. "Stairs, bring a helper" (public/app.js card, trade card). Helps plan before travelling.
+- Check: message composer date/time field shows US format in Arabic and German (public/app.js chat form), still open.
 
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
@@ -130,6 +139,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Reserved chip (Dec 17): grid cards and item page show "Reserved" when an accepted trade holds the listing (boolean only, no identities; lib/market.js, public/app.js). Test added. Not viewed in a browser (ar/de/phone unchecked).
+- "Seen by owner" line on pending offers the proposer sent, once the owner opened their trades (lib/db.js column, lib/trades.js, tradeRow). Test added. Not viewed in a browser.
+- Chat "Trade rules" strip with link to #/safety and a Got it button remembered in localStorage (chatBox). Not viewed in a browser; it also shows on finished trades.
 - Trade card pickup line now reads "Pickup: This week" on both sides and in the review and preview (public/app.js, 1 key in 12 languages). `npm test` and i18n check pass; not viewed in a browser; one-word translations unreviewed.
 - Chat: the inline "asks to move off SwapYard" note now has a Report button (public/app.js chatBox; the off-site warning itself already existed). Not viewed in a browser.
 - Home category strip fades at the edge that still has hidden chips, also in RTL (public/app.js edgeFade, public/style.css). Read at 375px in en and ar, one ar screenshot viewed. Not checked: light theme, desktop, keyboard focus outline near the faded edge (may be dimmed), real phone.

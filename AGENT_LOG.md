@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-17 (twenty-third run, full team)
+- Dev A: "Reserved" chip on cards and item page when an accepted trade holds the listing (test). Dev B: "Seen by owner" line on pending offers for the proposer (db column, test). Dev C: chat "Trade rules" strip with Got it (localStorage); it also shows on finished trades. Researcher 1 (web: Buy Nothing and Vinted help pages only; others from general knowledge): 5 ideas. Researcher 2 (headless Chromium, en/ar/de 375px): no console errors or sideways scroll; viewed German item page, Arabic trades page and report dialog; found native file input and US date format in non-English, tab bar clipped without cue; 3 ideas added. Researcher 2 did not test the three new features. Lead cherry-picked the commits, merged keys by script (1264 keys), `npm test` 151/151, i18n check 0 problems, Node 22.23.5. None of the three new features was viewed in a browser. Translations machine-written.
+
 ## 2026-12-17 (twenty-second run, full team)
 - Dev A: "Quiet for N days" and "No reply, cancel trade" (lib/trades.js, tradeRow). Dev B: fixed pickup notes ticks on sell and item pages. Dev C: optional private photo on reports, shown to admins. Developers started from old main, so each was rebased onto agent/next and the lead merged keys and lang files by script. Researcher 1 (one WebSearch, Vinted/Depop safety only; rest from general knowledge): 5 ideas. Researcher 2 (Chromium QA, en/ar/de 375px): no console errors or sideways scroll; found Arabic "(mi 1)" swap, native date input in US format, long Arabic mine page; 3 ideas/checks added. Lead: `npm test` 148/148 and i18n check 0 problems (1258 keys) on Node 22.23.5. Not checked: sell-page checkboxes, "Quiet for N days" text, report dialog after rebase, Arabic/German, real phone. Translations machine-written.
 
