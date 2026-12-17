@@ -1245,4 +1245,8 @@ export default {
 "Items are {0} or more apart": "두 물건은 {0} 이상 떨어져 있습니다",
 "Changed since you saved": "저장한 후 변경됨",
 "Cancelled after accepting: {0} of {1}": "수락 후 취소: {1}건 중 {0}건"
+"Add a photo of the problem (optional)": "문제를 보여 주는 사진 추가(선택)",
+"Only you and the admins can see this photo.": "이 사진은 나와 관리자만 볼 수 있습니다.",
+"Photo of the problem": "문제 사진",
+"Photo from the reporter": "신고자가 올린 사진",
 };

@@ -1245,4 +1245,8 @@ export default {
 "Items are {0} or more apart": "{0} o higit pa ang layo ng dalawang gamit",
 "Changed since you saved": "Nagbago mula nang i-save mo",
 "Cancelled after accepting: {0} of {1}": "Kinansela pagkatapos tanggapin: {0} sa {1}"
+"Add a photo of the problem (optional)": "Magdagdag ng larawan ng problema (opsyonal)",
+"Only you and the admins can see this photo.": "Ikaw at ang mga admin lang ang makakakita ng larawang ito.",
+"Photo of the problem": "Larawan ng problema",
+"Photo from the reporter": "Larawan mula sa nag-ulat",
 };

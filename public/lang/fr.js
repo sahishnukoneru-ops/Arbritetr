@@ -1244,4 +1244,8 @@ export default {
 "Items are {0} or more apart": "Les objets sont à {0} ou plus l'un de l'autre",
 "Changed since you saved": "Modifié depuis votre enregistrement",
 "Cancelled after accepting: {0} of {1}": "Annulés après acceptation : {0} sur {1}"
+"Add a photo of the problem (optional)": "Ajoute une photo du problème (facultatif)",
+"Only you and the admins can see this photo.": "Seuls toi et les admins pouvez voir cette photo.",
+"Photo of the problem": "Photo du problème",
+"Photo from the reporter": "Photo de la personne qui signale",
 };

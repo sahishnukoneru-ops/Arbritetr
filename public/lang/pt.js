@@ -1245,4 +1245,8 @@ export default {
 "Items are {0} or more apart": "Os itens estão a {0} ou mais de distância",
 "Changed since you saved": "Mudou desde que você salvou",
 "Cancelled after accepting: {0} of {1}": "Canceladas após aceitar: {0} de {1}"
+"Add a photo of the problem (optional)": "Adicione uma foto do problema (opcional)",
+"Only you and the admins can see this photo.": "Só você e os administradores podem ver esta foto.",
+"Photo of the problem": "Foto do problema",
+"Photo from the reporter": "Foto de quem denunciou",
 };

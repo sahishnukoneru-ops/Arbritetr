@@ -228,6 +228,24 @@ test('wanted ad size tolerance widens the match only by the chosen percent', asy
   const mine = (await sam('/needs')).data.filter((n) => n.note === '' || n.length === 5 || n.length === 6);
   assert.ok(mine.some((n) => n.length === 5 && n.tolerance === 25));
   assert.ok(mine.some((n) => n.length === 6 && n.tolerance === 0));
+test('a report can carry a private proof photo that only admins see and account deletion removes', async (t) => {
+  const { db, as, client } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const admin = await as('admin@demo.test');
+  const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==';
+  assert.equal((await sam('/reports', { kind: 'listing', targetId: 4, reason: 'Not as described', photo: 'http://x.test/a.jpg' })).status, 400);
+  assert.equal((await sam('/reports', { kind: 'listing', targetId: 4, reason: 'Not as described', photo: `data:image/jpeg;base64,${'A'.repeat(400_000)}` })).status, 400);
+  assert.equal((await sam('/reports', { kind: 'listing', targetId: 4, reason: 'Not as described', photo })).status, 200);
+  assert.equal((await admin('/admin')).data.reports[0].photo, photo);
+  for (const who of [sam, riley, client()]) {
+    for (const path of ['/listings', '/listings/4', '/users/3/listings', '/trades', '/me']) {
+      assert.ok(!JSON.stringify((await who(path)).data ?? '').includes(photo), `${path} leaked the report photo`);
+    }
+  }
+  assert.equal((await sam('/admin')).status, 403);
+  assert.equal((await sam('/account/delete', { password: DEMO_PASSWORD })).status, 200);
+  assert.equal(db.prepare('SELECT photo FROM reports').get().photo, null);
 });
 
 test('fit matching allows rotation and checks thickness', () => {

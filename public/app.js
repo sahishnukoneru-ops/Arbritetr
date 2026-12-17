@@ -2219,6 +2219,7 @@ async function adminPage() {
       el('p', { 'data-user': true, dir: 'auto' }, r.reason),
       r.listing && el('p', {}, typed(`${r.listing.title}. ${r.listing.description}`), ' ', 'Wants:', ' ', typed(r.listing.wants)),
       r.photos?.length > 0 && el('div', { class: 'gallery' }, r.photos.map((src) => el('img', { src, alt: 'Reported listing photo' }))),
+      r.photo && el('div', { class: 'gallery' }, el('img', { src: r.photo, alt: 'Photo from the reporter' })),
       r.need && el('p', {}, 'Wanted', ' ', materialWord(r.need.material), '. ', typed(r.need.note)),
       r.chat && el('div', { class: 'chat', 'data-lenis-prevent': true }, r.chat.map((m) => el('p', { 'data-user': true, dir: 'auto' }, `${m.sender}: ${m.body}`))),
       el('div', { class: 'row' },
@@ -2309,6 +2310,22 @@ function signInPage() {
 
 function reportDialog(kind, targetId, userId, name, presets, prefill = '', quote = '') {
   const dialog = $('dialog');
+  let photo = null;
+  const preview = el('div', { class: 'thumbs' });
+  const note = el('p', { class: 'meta', role: 'status' }, 'Only you and the admins can see this photo.');
+  const input = el('input', {
+    type: 'file', accept: 'image/*',
+    onchange: async () => {
+      const file = input.files[0];
+      input.value = '';
+      if (!file) return;
+      try {
+        photo = await shrink(file);
+        preview.replaceChildren(el('figure', {}, el('img', { src: photo, alt: translate('Photo of the problem') }),
+          el('figcaption', {}, textButton('Remove', () => { photo = null; preview.replaceChildren(); }))));
+      } catch { toast(translate(`Could not read ${file.name}. Try a JPEG or PNG.`), true); }
+    },
+  });
   const reasons = presets ?? ['Prohibited item', 'Looks like a scam', 'Wrong photos', 'Asks for money', 'Asks to chat or pay outside the app'];
   const chips = el('div', { class: 'trades-filter', role: 'group', 'aria-label': 'Common reasons' }, reasons.map((r) => el('button', {
     type: 'button', class: 'chip', 'aria-pressed': 'false',
@@ -2320,7 +2337,7 @@ function reportDialog(kind, targetId, userId, name, presets, prefill = '', quote
     },
   }, r)));
   dialog.replaceChildren(el('h2', {}, 'Report'), form('fields', async (d) => {
-    await run(() => api('/reports', { kind, targetId, reason: quote ? `${d.reason}\n"${quote}"`.slice(0, 500) : d.reason }), 'Report sent to the admins.');
+    await run(() => api('/reports', { kind, targetId, reason: quote ? `${d.reason}\n"${quote}"`.slice(0, 500) : d.reason, photo }), 'Report sent to the admins.');
     const steps = [el('p', { class: 'lede' }, 'What happens next'),
       el('ol', { class: 'next-steps' }, ['An admin reads your report.', 'They can hide the listing or suspend the account.', 'The other person is not told who reported.'].map((t) => el('li', {}, t)))];
     if (userId && userId !== state.me?.id) {
@@ -2333,6 +2350,7 @@ function reportDialog(kind, targetId, userId, name, presets, prefill = '', quote
     }
     dialog.replaceChildren(el('h2', {}, 'Report sent'), ...steps, el('div', { class: 'row wide' }, button('Close', () => dialog.close(), 'line')));
   }, el('p', { class: 'note' }, 'Never pay or send codes up front.', ' ', el('a', { href: '#/safety', onclick: () => dialog.close() }, 'Safety rules')), chips, quote && el('blockquote', { class: 'note', 'data-user': true, dir: 'auto' }, quote.slice(0, 300)), area('What happened?', 'reason', { required: true, maxlength: 500 }),
+  el('label', { class: 'field wide' }, el('span', {}, 'Add a photo of the problem (optional)'), input), preview, note,
   el('div', { class: 'row wide' }, submit('Send report'), button('Close', () => dialog.close(), 'line'))));
   dialog.showModal();
   if (prefill) { const box = dialog.querySelector('textarea'); box.value = `${translate(prefill)} `.slice(0, 500); box.focus(); box.setSelectionRange(box.value.length, box.value.length); }

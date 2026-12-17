@@ -1245,4 +1245,8 @@ export default {
 "Items are {0} or more apart": "المسافة بين الغرضين {0} أو أكثر",
 "Changed since you saved": "تغيّر منذ حفظته",
 "Cancelled after accepting: {0} of {1}": "أُلغيت بعد القبول: {0} من {1}"
+"Add a photo of the problem (optional)": "أضف صورة للمشكلة (اختياري)",
+"Only you and the admins can see this photo.": "أنت والمشرفون فقط يمكنكم رؤية هذه الصورة.",
+"Photo of the problem": "صورة المشكلة",
+"Photo from the reporter": "صورة من المُبلِّغ",
 };
