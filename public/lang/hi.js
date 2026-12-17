@@ -1196,4 +1196,6 @@ export default {
 "SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "SwapYard का स्टाफ चैट में कभी कोड या भुगतान नहीं मांगता। अगर कोई खुद को स्टाफ बताए या \"सत्यापन\" या \"खरीद सुरक्षा\" की पेशकश करे, तो भुगतान न करें और कुछ साझा न करें।",
 "Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "अभी फैसला करने के दबाव से सावधान रहें। आराम से समय लें और सार्वजनिक जगह पर सामान जांचें।",
 "Rate your swap": "अपनी अदला-बदली को रेटिंग दें",
+"Ratings by star: {0}": "सितारों के अनुसार रेटिंग: {0}",
+"Badges show past activity, not a guarantee. Still check the item and meet in public.": "बैज पिछली गतिविधि दिखाते हैं, गारंटी नहीं। फिर भी सामान की जाँच करें और सार्वजनिक जगह पर मिलें।",
 }

@@ -1196,4 +1196,6 @@ export default {
 "SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "SwapYard 직원은 채팅에서 코드나 결제를 절대 요구하지 않습니다. 직원이라고 하거나 '인증' 또는 '구매 보호'를 제안하는 사람에게는 결제하거나 아무것도 알려 주지 마세요.",
 "Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "지금 당장 결정하라는 압박을 조심하세요. 서두르지 말고 공공장소에서 물건을 확인하세요.",
 "Rate your swap": "교환 평가하기",
+"Ratings by star: {0}": "별점별 평가 수: {0}",
+"Badges show past activity, not a guarantee. Still check the item and meet in public.": "배지는 과거 활동을 보여 줄 뿐 보증이 아닙니다. 그래도 물품을 확인하고 공공장소에서 만나세요.",
 }

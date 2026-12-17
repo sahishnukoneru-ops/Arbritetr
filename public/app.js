@@ -2244,12 +2244,13 @@ function badgeSheet(newMember, hasFollow) {
       hasFollow && 'Handoffs completed: how many of this trader\'s accepted trades ended with a confirmed handoff.',
       newMember && 'New member: this trader has few completed trades so far. Meet in a public spot, as always.',
     ].filter(Boolean).map((t) => el('li', {}, t))),
+    el('p', { class: 'trader' }, 'Badges show past activity, not a guarantee. Still check the item and meet in public.'),
     el('div', { class: 'row wide' }, button('Close', () => dialog.close(), 'line')));
   dialog.showModal();
 }
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, newMember, rating, listings, active, away, meetsAt, recent, usualDays, followThrough, tradedSoFar } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, ratingSpread, listings, active, away, meetsAt, recent, usualDays, followThrough, tradedSoFar } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
@@ -2257,6 +2258,7 @@ async function traderPage(id) {
       away && [' · ', el('span', { class: 'new-member' }, 'Away')],
       rating && [' · ', fill('{0} of 5 stars ({1})', ltr(rating.average), ltr(rating.count))],
       trader.memberSince && [' · ', fill('Member since {0}', new Date(Date.UTC(trader.memberSince.year, trader.memberSince.month - 1, 1)).toLocaleDateString(language(), { month: 'long', year: 'numeric', timeZone: 'UTC' }))]),
+    ratingSpread && el('p', { class: 'trader star-spread' }, fill('Ratings by star: {0}', listOf([5, 4, 3, 2, 1].map((n) => ltr(`${n}★ ${ratingSpread[n]}`))))),
     active && el('p', { class: 'trader' }, { today: 'Last active today', week: 'Last active this week', month: 'Last active this month', older: 'Last active over a month ago' }[active]),
     recent && el('p', { class: 'trader' }, recentSwapsText(recent)),
     usualDays && el('p', { class: 'trader' }, usualDaysText(usualDays)),

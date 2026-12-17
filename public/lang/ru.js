@@ -1196,4 +1196,6 @@ export default {
 "SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "Сотрудники SwapYard никогда не просят коды или оплату в чате. Если кто-то называет себя сотрудником или предлагает «верификацию» или «защиту покупки», ничего не платите и ничего не сообщайте.",
 "Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "Остерегайтесь давления принять решение прямо сейчас. Не спешите и осмотрите вещь в общественном месте.",
 "Rate your swap": "Оцените ваш обмен",
+"Ratings by star: {0}": "Оценки по звёздам: {0}",
+"Badges show past activity, not a guarantee. Still check the item and meet in public.": "Значки показывают прошлую активность, а не гарантию. Всё равно проверяйте вещь и встречайтесь в общественном месте.",
 }

@@ -1196,4 +1196,6 @@ export default {
 "SwapYard staff never ask for codes or payments in chat. If someone says they are staff or offers \"verification\" or \"purchase protection\", do not pay or share anything.": "Nhân viên SwapYard không bao giờ yêu cầu mã hoặc thanh toán trong chat. Nếu ai nói là nhân viên hoặc đề nghị \"xác minh\" hay \"bảo vệ giao dịch mua\", đừng trả tiền hay chia sẻ gì cả.",
 "Be wary of pressure to decide right now. Take your time and check the item at the public spot.": "Hãy cảnh giác khi bị thúc ép quyết định ngay. Cứ từ từ và kiểm tra món đồ tại điểm hẹn công cộng.",
 "Rate your swap": "Đánh giá lần trao đổi của bạn",
+"Ratings by star: {0}": "Đánh giá theo số sao: {0}",
+"Badges show past activity, not a guarantee. Still check the item and meet in public.": "Huy hiệu cho thấy hoạt động trước đây, không phải là bảo đảm. Hãy vẫn kiểm tra món đồ và gặp ở nơi công cộng.",
 }
