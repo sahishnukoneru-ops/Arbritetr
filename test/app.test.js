@@ -146,6 +146,14 @@ test('money talk and banned items are refused', async (t) => {
   assert.equal((await sam('/listings', { ...item, title: 'Old battery pack' })).status, 400);
 });
 
+test('listing titles are capped at 60 characters', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const item = { title: 'Spare board', material: 'wood', length: 10, condition: 'good', pounds: 1, newValue: 5, creditPrice: 1, wants: 'Offers', area: 'Downtown' };
+  assert.equal((await sam('/listings', { ...item, title: 'W'.repeat(60) })).status, 200);
+  assert.equal((await sam('/listings', { ...item, title: 'W'.repeat(61) })).status, 400);
+});
+
 test('decline presets: only the four listed keys are stored, shown to the proposer, never from the proposer', async (t) => {
   const { as } = await start(t);
   const sam = await as('sam@demo.test');
