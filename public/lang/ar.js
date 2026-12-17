@@ -1207,4 +1207,7 @@ export default {
 "Weekend": "عطلة نهاية الأسبوع",
 "Pick one of the listed times.": "اختر أحد الأوقات في القائمة.",
 "Matches your wanted ad: {0}": "يطابق إعلان طلبك: {0}",
+"Similar items traded for {0} credits.": "تم تبادل عناصر مشابهة مقابل {0} رصيد.",
+"Similar items went for {0} to {1} credits.": "تم تبادل عناصر مشابهة مقابل {0} إلى {1} رصيد.",
+"Based on {0} completed trades.": "استنادًا إلى {0} من الصفقات المكتملة.",
 }

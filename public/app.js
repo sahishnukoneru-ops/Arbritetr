@@ -788,7 +788,7 @@ async function itemPage(id) {
     empty('This listing has closed', 'It was traded or taken down. Here are similar open ones, or ask for what you need.', linkButton('Post a wanted ad', '#/wanted', 'main')),
     data.similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, 'Similar open listings'), grid(data.similar)),
     linkButton('Browse', '#/', 'line')];
-  const { item, similar, savedBy, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts, ownerUsualDays, offersWaiting } = data;
+  const { item, similar, tradedRange, savedBy, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts, ownerUsualDays, offersWaiting } = data;
   recordRecent(item.id);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
@@ -986,7 +986,11 @@ async function itemPage(id) {
       el('div', { class: 'item-details' },
         el('dl', { class: 'specs' }, spec('Material', cap(item.material)), spec('Size', ltr(size(item))), spec('Condition', el('button', { type: 'button', class: 'text-btn cond-help-btn', 'aria-haspopup': 'dialog', onclick: () => conditionSheet(item.condition) }, cap(item.condition), ' ', el('span', { 'aria-hidden': 'true' }, '(?)'))),
           spec('Weight', [el('bdi', { dir: 'ltr' }, weightText(item.pounds)), ' ', '(estimate)'])),
-        (item.clean_ready || item.damage_noted) && el('ul', { class: 'trader-checks owner-says', 'aria-label': translate('The owner says') },
+                tradedRange && el('p', { class: 'meta' }, (tradedRange.min === tradedRange.max
+          ? translate('Similar items traded for {0} credits.').replace('{0}', tradedRange.min)
+          : translate('Similar items went for {0} to {1} credits.').replace('{0}', tradedRange.min).replace('{1}', tradedRange.max)),
+          ' ', translate('Based on {0} completed trades.').replace('{0}', tradedRange.count)),
+(item.clean_ready || item.damage_noted) && el('ul', { class: 'trader-checks owner-says', 'aria-label': translate('The owner says') },
           item.clean_ready ? el('li', {}, '\u2713 ', translate('Cleaned and ready to go')) : null,
           item.damage_noted ? el('li', {}, '\u2713 ', translate('Any damage is shown in the photos or description')) : null),
         el('details', { class: 'condition-guide' }, el('summary', {}, 'Condition guide'),

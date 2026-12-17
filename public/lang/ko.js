@@ -1207,4 +1207,7 @@ export default {
 "Weekend": "주말",
 "Pick one of the listed times.": "목록에서 하나를 선택하세요.",
 "Matches your wanted ad: {0}": "내가 올린 구함 글과 맞아요: {0}",
+"Similar items traded for {0} credits.": "비슷한 물건이 {0} 크레딧에 교환되었습니다.",
+"Similar items went for {0} to {1} credits.": "비슷한 물건이 {0}~{1} 크레딧에 교환되었습니다.",
+"Based on {0} completed trades.": "완료된 교환 {0}건 기준입니다.",
 }

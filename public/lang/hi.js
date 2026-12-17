@@ -1207,4 +1207,7 @@ export default {
 "Weekend": "सप्ताहांत",
 "Pick one of the listed times.": "सूची में से कोई एक समय चुनें।",
 "Matches your wanted ad: {0}": "आपके वांछित विज्ञापन से मेल खाता है: {0}",
+"Similar items traded for {0} credits.": "मिलती-जुलती चीज़ें {0} क्रेडिट में बदली गईं।",
+"Similar items went for {0} to {1} credits.": "मिलती-जुलती चीज़ें {0} से {1} क्रेडिट में बदली गईं।",
+"Based on {0} completed trades.": "{0} पूरे हुए आदान-प्रदान के आधार पर।",
 }

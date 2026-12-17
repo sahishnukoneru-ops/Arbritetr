@@ -1207,4 +1207,7 @@ export default {
 "Weekend": "Fim de semana",
 "Pick one of the listed times.": "Escolha um dos horários da lista.",
 "Matches your wanted ad: {0}": "Combina com o seu anúncio de procura: {0}",
+"Similar items traded for {0} credits.": "Itens semelhantes foram trocados por {0} créditos.",
+"Similar items went for {0} to {1} credits.": "Itens semelhantes foram trocados por {0} a {1} créditos.",
+"Based on {0} completed trades.": "Com base em {0} trocas concluídas.",
 }

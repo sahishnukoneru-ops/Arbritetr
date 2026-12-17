@@ -1518,3 +1518,24 @@ test('offer pick-up window: a listed value is stored, anything else is refused, 
   const none = await sam('/trades', swap);
   assert.equal((await sam('/trades')).data.find((x) => x.id === none.data.id).pickup, null);
 });
+
+test('item page shows a traded credit range only from 3 completed trades in the category, with no names', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const mk = async (c, price, material = 'wood') => (await c('/listings', { title: `Plank ${price}`, material, length: 10, width: 4, condition: 'good', pounds: 1, newValue: 5, creditPrice: price, wants: 'Offers', area: 'Test' })).data;
+  const rileyId = (await riley('/me')).data.user.id;
+  const first = await mk(sam, 5);
+  assert.equal((await sam(`/listings/${first.id}`)).data.tradedRange, null);
+  for (const price of [4, 9, 6]) {
+    const a = await mk(sam, price), b = await mk(riley, price + 1);
+    const { data: { id } } = await sam('/trades', { recipientId: rileyId, wantListing: b.id, giveListing: a.id, credits: 0, spot: 'library' });
+    await riley(`/trades/${id}/accept`, {});
+    await sam(`/trades/${id}/received`, {});
+    await riley(`/trades/${id}/received`, {});
+  }
+  const r = (await sam(`/listings/${first.id}`)).data.tradedRange;
+  assert.equal(r.count, 6);
+  assert.deepEqual(r, { count: 6, min: 4, max: 10 });
+  assert.deepEqual(Object.keys(r).sort(), ['count', 'max', 'min']);
+});

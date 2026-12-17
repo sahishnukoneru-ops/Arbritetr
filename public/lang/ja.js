@@ -1207,4 +1207,7 @@ export default {
 "Weekend": "週末",
 "Pick one of the listed times.": "リストの中から選んでください。",
 "Matches your wanted ad: {0}": "あなたの募集に合っています：{0}",
+"Similar items traded for {0} credits.": "似たアイテムは {0} クレジットで交換されました。",
+"Similar items went for {0} to {1} credits.": "似たアイテムは {0}〜{1} クレジットで交換されました。",
+"Based on {0} completed trades.": "完了した {0} 件の交換に基づきます。",
 }

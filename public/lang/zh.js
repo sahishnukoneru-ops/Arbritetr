@@ -1207,4 +1207,7 @@ export default {
 "Weekend": "周末",
 "Pick one of the listed times.": "请从列表中选择一个时间。",
 "Matches your wanted ad: {0}": "符合你的求购信息：{0}",
+"Similar items traded for {0} credits.": "类似物品以 {0} 积分成交。",
+"Similar items went for {0} to {1} credits.": "类似物品以 {0} 至 {1} 积分成交。",
+"Based on {0} completed trades.": "基于 {0} 笔已完成的交换。",
 }
