@@ -1239,5 +1239,7 @@ export default {
 "Item differs from listing": "वस्तु लिस्टिंग से अलग है",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "लिस्टिंग जैसा नहीं है? पुष्टि न करें। बताएँ क्या अलग है।",
 "Posted today": "आज पोस्ट किया",
-"Within {0}": "{0} के भीतर"
+"Within {0}": "{0} के भीतर",
+"Items are under {0} apart": "दोनों सामान {0} से कम दूरी पर हैं",
+"Items are {0} or more apart": "दोनों सामान {0} या उससे अधिक दूरी पर हैं"
 };

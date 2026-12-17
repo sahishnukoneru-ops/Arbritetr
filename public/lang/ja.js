@@ -1239,5 +1239,7 @@ export default {
 "Item differs from listing": "品物が掲載内容と異なる",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "掲載内容と違いますか？確認せず、何が違うか教えてください。",
 "Posted today": "今日の投稿",
-"Within {0}": "{0} 以内"
+"Within {0}": "{0} 以内",
+"Items are under {0} apart": "2つの品物は {0} 未満の距離です",
+"Items are {0} or more apart": "2つの品物は {0} 以上離れています"
 };

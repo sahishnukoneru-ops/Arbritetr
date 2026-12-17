@@ -1239,5 +1239,7 @@ export default {
 "Item differs from listing": "Artikel weicht von der Anzeige ab",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "Nicht wie in der Anzeige? Nicht bestätigen. Sag uns, was anders ist.",
 "Posted today": "Heute eingestellt",
-"Within {0}": "Im Umkreis von {0}"
+"Within {0}": "Im Umkreis von {0}",
+"Items are under {0} apart": "Die Artikel sind weniger als {0} voneinander entfernt",
+"Items are {0} or more apart": "Die Artikel sind {0} oder mehr voneinander entfernt"
 };

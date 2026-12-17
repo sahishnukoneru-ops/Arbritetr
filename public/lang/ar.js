@@ -1239,5 +1239,7 @@ export default {
 "Item differs from listing": "السلعة تختلف عن الإعلان",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "ليست كما في الإعلان؟ لا تؤكد. أخبرنا ما الذي يختلف.",
 "Posted today": "نُشر اليوم",
-"Within {0}": "ضمن {0}"
+"Within {0}": "ضمن {0}",
+"Items are under {0} apart": "المسافة بين الغرضين أقل من {0}",
+"Items are {0} or more apart": "المسافة بين الغرضين {0} أو أكثر"
 };

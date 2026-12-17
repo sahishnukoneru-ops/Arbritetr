@@ -1239,5 +1239,7 @@ export default {
 "Item differs from listing": "Món đồ khác với tin đăng",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "Không giống tin đăng? Đừng xác nhận. Hãy cho chúng tôi biết điểm khác.",
 "Posted today": "Đăng hôm nay",
-"Within {0}": "Trong vòng {0}"
+"Within {0}": "Trong vòng {0}",
+"Items are under {0} apart": "Hai món đồ cách nhau dưới {0}",
+"Items are {0} or more apart": "Hai món đồ cách nhau từ {0} trở lên"
 };

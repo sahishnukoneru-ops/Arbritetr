@@ -1238,5 +1238,7 @@ export default {
 "Item differs from listing": "L'objet ne correspond pas à l'annonce",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "Ce n'est pas ce que montrait l'annonce ? Ne confirmez pas. Dites-nous ce qui diffère.",
 "Posted today": "Publié aujourd’hui",
-"Within {0}": "Dans un rayon de {0}"
+"Within {0}": "Dans un rayon de {0}",
+"Items are under {0} apart": "Les objets sont à moins de {0} l'un de l'autre",
+"Items are {0} or more apart": "Les objets sont à {0} ou plus l'un de l'autre"
 };

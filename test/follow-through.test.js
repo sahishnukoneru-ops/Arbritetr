@@ -35,3 +35,21 @@ test('tradedSoFar counts materials the trader handed over, hidden under 3 comple
   assert.deepEqual(traderProfile(db, null, 3).tradedSoFar, r);
   assert.doesNotMatch(JSON.stringify(r), /@|dob|lat|lng|email|area/i);
 });
+
+test('apartBucket gives only a coarse bucket, and trades() never leaks coordinates', async () => {
+  const { apartBucket, trades } = await import('../lib/trades.js');
+  const at = (lat, lng) => ({ lat, lng });
+  assert.equal(apartBucket(at(35, -80), at(35.01, -80)), 'lt5');
+  assert.equal(apartBucket(at(35, -80), at(35.07, -80)), 'lt10');
+  assert.equal(apartBucket(at(35, -80), at(35.15, -80)), 'lt25');
+  assert.equal(apartBucket(at(35, -80), at(36, -80)), 'gte25');
+  assert.equal(apartBucket(at(35, -80), { lat: null, lng: null }), null);
+  assert.equal(apartBucket(null, at(35, -80)), null);
+  const db = openDb();
+  seedDemo(db);
+  db.prepare('DELETE FROM trades').run();
+  db.prepare("INSERT INTO trades (proposer_id, recipient_id, want_listing, give_listing, credits, turn_id, status, spot, created) VALUES (2, 3, 1, 2, 0, 3, 'accepted', 'library', 1)").run();
+  const t = trades(db, { id: 2 })[0];
+  assert.ok(t.apart === null || ['lt5', 'lt10', 'lt25', 'gte25'].includes(t.apart));
+  assert.doesNotMatch(JSON.stringify(t), /"lat"|"lng"|latitude/i);
+});

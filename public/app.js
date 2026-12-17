@@ -1684,6 +1684,8 @@ function expiresText(t) {
   return days === 1 ? 'Expires in 1 day' : `Expires in ${days} days`;
 }
 
+// Coarse gap between the two items on an accepted trade; the server sends only the bucket.
+const APART = { lt5: ['Items are under {0} apart', 5], lt10: ['Items are under {0} apart', 10], lt25: ['Items are under {0} apart', 25], gte25: ['Items are {0} or more apart', 25] };
 async function tradeRow(t) {
   const proposer = t.proposer_id === state.me.id;
   const them = proposer ? t.recipient : t.proposer;
@@ -1733,6 +1735,7 @@ async function tradeRow(t) {
       el('div', {}, el('p', { class: 'meta' }, 'You give'), side(proposer ? t.giveTitle : t.wantTitle, proposer ? t.giveLook : t.wantLook, net)),
       el('div', {}, el('p', { class: 'meta' }, 'You get'), side(proposer ? t.wantTitle : t.giveTitle, proposer ? t.wantLook : t.giveLook, -net))),
     el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
+    t.apart && APART[t.apart] && el('p', { class: 'meta', 'data-apart': true }, fill(APART[t.apart][0], ltr(distanceText(APART[t.apart][1])))),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { class: 'row' }, textButton('Share trade status', () => shareTrade(t, proposer, net))),
     ['pending', 'accepted', 'completed'].includes(t.status) && el('div', { id: 'share-box' }),
     t.status === 'accepted' && state.spots[t.spot] && tellFriendRow(t, proposer),

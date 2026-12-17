@@ -1239,5 +1239,7 @@ export default {
 "Item differs from listing": "物品与发布信息不符",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "和发布信息不一样？请不要确认。告诉我们有什么不同。",
 "Posted today": "今天发布",
-"Within {0}": "{0} 以内"
+"Within {0}": "{0} 以内",
+"Items are under {0} apart": "两件物品相距不到 {0}",
+"Items are {0} or more apart": "两件物品相距 {0} 或更远"
 };

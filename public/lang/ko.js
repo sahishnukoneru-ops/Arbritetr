@@ -1239,5 +1239,7 @@ export default {
 "Item differs from listing": "물품이 게시글과 다름",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "게시글과 다른가요? 확인하지 말고 무엇이 다른지 알려 주세요.",
 "Posted today": "오늘 등록",
-"Within {0}": "{0} 이내"
+"Within {0}": "{0} 이내",
+"Items are under {0} apart": "두 물건은 {0} 미만 떨어져 있습니다",
+"Items are {0} or more apart": "두 물건은 {0} 이상 떨어져 있습니다"
 };

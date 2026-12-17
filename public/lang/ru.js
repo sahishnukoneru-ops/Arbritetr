@@ -1238,5 +1238,7 @@ export default {
 "Item differs from listing": "Вещь не совпадает с объявлением",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "Не как в объявлении? Не подтверждайте. Расскажите, что отличается.",
 "Posted today": "Опубликовано сегодня",
-"Within {0}": "В пределах {0}"
+"Within {0}": "В пределах {0}",
+"Items are under {0} apart": "Вещи находятся ближе чем в {0} друг от друга",
+"Items are {0} or more apart": "Вещи находятся на расстоянии {0} или больше друг от друга"
 };

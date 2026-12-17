@@ -1239,5 +1239,7 @@ export default {
 "Item differs from listing": "Iba ang item sa listing",
 "Not what the listing showed? Do not confirm. Tell us what is different.": "Hindi ito ang ipinakita ng listing? Huwag mag-confirm. Sabihin sa amin kung ano ang iba.",
 "Posted today": "Naka-post ngayon",
-"Within {0}": "Sa loob ng {0}"
+"Within {0}": "Sa loob ng {0}",
+"Items are under {0} apart": "Wala pang {0} ang layo ng dalawang gamit",
+"Items are {0} or more apart": "{0} o higit pa ang layo ng dalawang gamit"
 };
