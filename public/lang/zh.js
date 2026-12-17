@@ -1274,6 +1274,6 @@ export default {
 "Saved searches": "已保存的搜索",
 "Remove saved search": "移除已保存的搜索",
 "Search saved": "搜索已保存",
-"{0} new since you looked": "自上次查看后有 {0} 个新的"
+"{0} new since you looked": "自上次查看后有 {0} 个新的",
 "Sell another like this": "再发布一个类似的"
 };

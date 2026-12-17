@@ -1273,6 +1273,6 @@ export default {
 "Saved searches": "Recherches enregistrées",
 "Remove saved search": "Supprimer la recherche enregistrée",
 "Search saved": "Recherche enregistrée",
-"{0} new since you looked": "{0} nouveaux depuis ta dernière visite"
+"{0} new since you looked": "{0} nouveaux depuis ta dernière visite",
 "Sell another like this": "Vendre un autre comme celui-ci"
 };

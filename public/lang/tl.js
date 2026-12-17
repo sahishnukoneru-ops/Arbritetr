@@ -1274,6 +1274,6 @@ export default {
 "Saved searches": "Mga naka-save na paghahanap",
 "Remove saved search": "Alisin ang naka-save na paghahanap",
 "Search saved": "Na-save ang paghahanap",
-"{0} new since you looked": "{0} bago mula nang huli mong tingnan"
+"{0} new since you looked": "{0} bago mula nang huli mong tingnan",
 "Sell another like this": "Magbenta pa ng tulad nito"
 };

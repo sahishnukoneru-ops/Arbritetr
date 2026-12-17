@@ -1274,6 +1274,6 @@ export default {
 "Saved searches": "Tìm kiếm đã lưu",
 "Remove saved search": "Xóa tìm kiếm đã lưu",
 "Search saved": "Đã lưu tìm kiếm",
-"{0} new since you looked": "{0} mới từ lần xem trước"
+"{0} new since you looked": "{0} mới từ lần xem trước",
 "Sell another like this": "Đăng thêm món giống thế này"
 };

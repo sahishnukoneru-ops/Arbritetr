@@ -1273,6 +1273,6 @@ export default {
 "Saved searches": "Сохранённые поиски",
 "Remove saved search": "Удалить сохранённый поиск",
 "Search saved": "Поиск сохранён",
-"{0} new since you looked": "Новых с прошлого раза: {0}"
+"{0} new since you looked": "Новых с прошлого раза: {0}",
 "Sell another like this": "Продать ещё одну такую же"
 };

@@ -1274,6 +1274,6 @@ export default {
 "Saved searches": "Buscas salvas",
 "Remove saved search": "Remover busca salva",
 "Search saved": "Busca salva",
-"{0} new since you looked": "{0} novos desde a sua última visita"
+"{0} new since you looked": "{0} novos desde a sua última visita",
 "Sell another like this": "Vender outro como este"
 };

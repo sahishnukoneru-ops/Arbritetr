@@ -1274,6 +1274,6 @@ export default {
 "Saved searches": "सहेजी गई खोजें",
 "Remove saved search": "सहेजी गई खोज हटाएँ",
 "Search saved": "खोज सहेजी गई",
-"{0} new since you looked": "पिछली बार देखने के बाद {0} नए"
+"{0} new since you looked": "पिछली बार देखने के बाद {0} नए",
 "Sell another like this": "इसी जैसी एक और चीज़ बेचें"
 };

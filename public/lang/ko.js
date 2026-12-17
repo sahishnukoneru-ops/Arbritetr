@@ -1274,6 +1274,6 @@ export default {
 "Saved searches": "저장한 검색",
 "Remove saved search": "저장한 검색 삭제",
 "Search saved": "검색을 저장했어요",
-"{0} new since you looked": "마지막 확인 이후 새 글 {0}개"
+"{0} new since you looked": "마지막 확인 이후 새 글 {0}개",
 "Sell another like this": "비슷한 물품 하나 더 등록"
 };
