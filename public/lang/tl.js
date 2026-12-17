@@ -1266,4 +1266,8 @@ export default {
 "Trade rules": "Mga tuntunin ng palitan",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "Manatili sa chat ng app, huwag kailanman magpadala o humingi ng pera, at magkita sa pampublikong lugar.",
 "Your rating counts once they rate too, or after 14 days.": "Mabibilang ang rating mo kapag nag-rate rin sila, o pagkalipas ng 14 araw.",
+"Free extra with it (optional)": "Libreng dagdag (opsyonal)",
+"A scrap bag of offcuts": "Isang supot ng mga tira",
+"Free extra with this item": "Libreng dagdag kasama ng item na ito",
+"+ extra": "+ dagdag"
 };

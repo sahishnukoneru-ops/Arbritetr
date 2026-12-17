@@ -1266,4 +1266,8 @@ export default {
 "Trade rules": "取引のルール",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "チャットはアプリ内で行い、お金の送金や要求はせず、人目のある場所で会いましょう。",
 "Your rating counts once they rate too, or after 14 days.": "相手も評価するか、14日が過ぎると、あなたの評価が反映されます。",
+"Free extra with it (optional)": "無料のおまけ（任意）",
+"A scrap bag of offcuts": "端材の袋",
+"Free extra with this item": "この品のおまけ（無料）",
+"+ extra": "+ おまけ"
 };

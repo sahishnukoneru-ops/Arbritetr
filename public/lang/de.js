@@ -1266,4 +1266,8 @@ export default {
 "Trade rules": "Tauschregeln",
 "Keep the chat in the app, never send or ask for money, and meet in a public spot.": "Bleibt im Chat der App, sendet oder verlangt nie Geld und trefft euch an einem öffentlichen Ort.",
 "Your rating counts once they rate too, or after 14 days.": "Deine Bewertung zählt, sobald die andere Seite auch bewertet hat, oder nach 14 Tagen.",
+"Free extra with it (optional)": "Gratis-Zugabe (optional)",
+"A scrap bag of offcuts": "Eine Tüte Reststücke",
+"Free extra with this item": "Gratis-Zugabe zu diesem Artikel",
+"+ extra": "+ Zugabe"
 };
