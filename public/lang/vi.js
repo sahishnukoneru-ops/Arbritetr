@@ -1292,4 +1292,9 @@ export default {
 "Ground floor": "Tầng trệt",
 "Lift available": "Có thang máy",
 "Parking close by": "Có chỗ đỗ xe gần đó",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "Nhắc nhở: chỉ trao đổi ở nơi công cộng. Hãy xác nhận sau khi đã cầm món đồ trong tay.",
+"Item checked": "Đã kiểm tra món đồ",
+"It works": "Dùng được",
+"It is complete": "Đầy đủ",
+"It matches the description": "Đúng như mô tả",
 };

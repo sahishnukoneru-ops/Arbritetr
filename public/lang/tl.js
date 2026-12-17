@@ -1292,4 +1292,9 @@ export default {
 "Ground floor": "Ground floor",
 "Lift available": "May elevator",
 "Parking close by": "May paradahan malapit",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "Paalala: mag-abot lang sa pampublikong lugar. Kumpirmahin kapag hawak mo na ang item.",
+"Item checked": "Nasuri ang item",
+"It works": "Gumagana ito",
+"It is complete": "Kumpleto ito",
+"It matches the description": "Tugma ito sa paglalarawan",
 };

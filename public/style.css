@@ -720,3 +720,7 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .want-post > summary::after, .want-expired > summary::after { content: ""; width: 8px; height: 8px; margin-inline-start: var(--s-8); border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
 .want-post[open] > summary::after, .want-expired[open] > summary::after { transform: rotate(-135deg); }
 @media (prefers-reduced-motion: reduce) { .want-post > summary::after, .want-expired > summary::after { transition: none; } }
+.ticks { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-8, 8px); }
+.tick { display: flex; gap: var(--s-8, 8px); align-items: center; font-size: var(--t-14, 14px); }
+.tick input { width: 20px; height: 20px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }

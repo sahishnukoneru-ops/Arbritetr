@@ -1911,9 +1911,17 @@ async function tradeRow(t) {
         button('I have arrived', () => act2('status', { status: 'arrived' }, 'Status shared. No location is sent.'), 'line')),
       t.myStatus && el('p', { class: 'meta' }, t.myStatus === 'arrived' ? 'You said: I have arrived.' : 'You said: On my way.'),
       el('p', { class: 'meta' }, `This only lets ${noDot(them)} know. It does not replace confirming the handoff.`),
+      !confirmed && el('p', { class: 'meta' }, 'Reminder: hand over only in a public place. Confirm after you have the item in your hands.'),
+      !confirmed && el('fieldset', { class: 'ticks' }, el('legend', { class: 'meta' }, 'Item checked'),
+        ['It works', 'It is complete', 'It matches the description'].map((text) =>
+          el('label', { class: 'tick' }, el('input', { type: 'checkbox', onchange: (e) => {
+            const box = e.target.closest('.trade');
+            const ready = [...box.querySelectorAll('.ticks input')].every((i) => i.checked);
+            box.querySelector('[data-confirm]').disabled = !ready;
+          } }), el('span', {}, text)))),
       el('div', { class: 'row' },
         confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${noDot(them)}.`)
-          : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main'),
+          : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main', { 'data-confirm': true, disabled: true }),
         t.turn_id === state.me.id && !t.proposer_received && !t.recipient_received && undoAcceptButton(t, () => act('undo', 'Back to pending. Items unlocked.')),
         !t.proposer_received && !t.recipient_received && (t.quietSince
           ? button('No reply, cancel trade', () => run(() => api(`/trades/${t.id}/cancel`, { reason: 'no-reply' }), 'Cancelled. Items unlocked.', null, `trade-${t.id}`), 'main')

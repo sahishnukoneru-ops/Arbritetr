@@ -1292,4 +1292,9 @@ export default {
 "Ground floor": "1층",
 "Lift available": "엘리베이터 있음",
 "Parking close by": "근처에 주차 가능",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "알림: 사람이 많은 공공장소에서만 물건을 주고받으세요. 물건을 손에 받은 뒤에 확인하세요.",
+"Item checked": "물품 확인함",
+"It works": "작동함",
+"It is complete": "구성품이 모두 있음",
+"It matches the description": "설명과 일치함",
 };

@@ -1292,4 +1292,9 @@ export default {
 "Ground floor": "一楼",
 "Lift available": "有电梯",
 "Parking close by": "附近可停车",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "提醒：只在公共场所交接。物品到手后再确认。",
+"Item checked": "物品已检查",
+"It works": "能正常使用",
+"It is complete": "配件齐全",
+"It matches the description": "与描述相符",
 };

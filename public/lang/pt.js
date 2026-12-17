@@ -1292,4 +1292,9 @@ export default {
 "Ground floor": "Térreo",
 "Lift available": "Elevador disponível",
 "Parking close by": "Estacionamento por perto",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "Lembrete: entregue apenas em local público. Confirme quando o item estiver em suas mãos.",
+"Item checked": "Item verificado",
+"It works": "Funciona",
+"It is complete": "Está completo",
+"It matches the description": "Corresponde à descrição",
 };

@@ -1291,4 +1291,9 @@ export default {
 "Ground floor": "Первый этаж",
 "Lift available": "Есть лифт",
 "Parking close by": "Рядом есть парковка",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "Напоминание: передавайте вещь только в общественном месте. Подтверждайте, когда вещь уже у вас в руках.",
+"Item checked": "Вещь проверена",
+"It works": "Работает",
+"It is complete": "Комплектна",
+"It matches the description": "Соответствует описанию",
 };

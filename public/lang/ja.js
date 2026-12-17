@@ -1292,4 +1292,9 @@ export default {
 "Ground floor": "1階",
 "Lift available": "エレベーターあり",
 "Parking close by": "近くに駐車できる",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "注意：受け渡しは人目のある公共の場所だけで行ってください。品物を手に取ってから確認してください。",
+"Item checked": "品物を確認済み",
+"It works": "動作する",
+"It is complete": "欠品がない",
+"It matches the description": "説明どおり",
 };

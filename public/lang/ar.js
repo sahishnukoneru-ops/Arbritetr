@@ -1292,4 +1292,9 @@ export default {
 "Ground floor": "الطابق الأرضي",
 "Lift available": "يتوفر مصعد",
 "Parking close by": "موقف سيارات قريب",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "تذكير: سلّم الغرض في مكان عام فقط. أكّد بعد أن يصبح الغرض في يدك.",
+"Item checked": "تم فحص الغرض",
+"It works": "يعمل",
+"It is complete": "كامل",
+"It matches the description": "مطابق للوصف",
 };

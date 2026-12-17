@@ -1292,4 +1292,9 @@ export default {
 "Ground floor": "Erdgeschoss",
 "Lift available": "Aufzug vorhanden",
 "Parking close by": "Parkplatz in der Nähe",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "Erinnerung: Übergib nur an einem öffentlichen Ort. Bestätige, wenn du den Gegenstand in der Hand hast.",
+"Item checked": "Artikel geprüft",
+"It works": "Er funktioniert",
+"It is complete": "Er ist vollständig",
+"It matches the description": "Er entspricht der Beschreibung",
 };

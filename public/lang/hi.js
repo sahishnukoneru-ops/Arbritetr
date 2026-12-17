@@ -1292,4 +1292,9 @@ export default {
 "Ground floor": "भूतल",
 "Lift available": "लिफ्ट उपलब्ध है",
 "Parking close by": "पास में पार्किंग है",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "याद रखें: सामान केवल सार्वजनिक जगह पर सौंपें। सामान हाथ में आने के बाद ही पुष्टि करें।",
+"Item checked": "सामान जाँच लिया",
+"It works": "यह काम करता है",
+"It is complete": "यह पूरा है",
+"It matches the description": "यह विवरण से मेल खाता है",
 };

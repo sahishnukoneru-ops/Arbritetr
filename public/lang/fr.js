@@ -1291,4 +1291,9 @@ export default {
 "Ground floor": "Rez-de-chaussée",
 "Lift available": "Ascenseur disponible",
 "Parking close by": "Stationnement à proximité",
+"Reminder: hand over only in a public place. Confirm after you have the item in your hands.": "Rappel : remettez l'objet uniquement dans un lieu public. Confirmez une fois l'objet en main.",
+"Item checked": "Objet vérifié",
+"It works": "Il fonctionne",
+"It is complete": "Il est complet",
+"It matches the description": "Il correspond à la description",
 };
