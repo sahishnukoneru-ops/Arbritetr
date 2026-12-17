@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-17 (twenty-second run, full team)
+- Dev A: "Quiet for N days" and "No reply, cancel trade" (lib/trades.js, tradeRow). Dev B: fixed pickup notes ticks on sell and item pages. Dev C: optional private photo on reports, shown to admins. Developers started from old main, so each was rebased onto agent/next and the lead merged keys and lang files by script. Researcher 1 (one WebSearch, Vinted/Depop safety only; rest from general knowledge): 5 ideas. Researcher 2 (Chromium QA, en/ar/de 375px): no console errors or sideways scroll; found Arabic "(mi 1)" swap, native date input in US format, long Arabic mine page; 3 ideas/checks added. Lead: `npm test` 148/148 and i18n check 0 problems (1258 keys) on Node 22.23.5. Not checked: sell-page checkboxes, "Quiet for N days" text, report dialog after rebase, Arabic/German, real phone. Translations machine-written.
+
 ## 2026-12-17 (twenty-first run, full team)
 - Dev A: offer-summary overflow, purpose-chips legend CSS, German stepper gap, Sell preview blank size (preview viewed at 375px in en/de, CSS not viewed). Dev B: owner wording "When can they pick up?" and bdi on trade card names/credits (12 languages; not viewed). Dev C: "Cancelled after accepting" on trader page with test (viewed at 390px, English only). Researcher 1 (web): 4 ideas added. Researcher 2 (headless Chromium, en/ar/de at 375px): found saved-items "[object Object]" bug, which the lead fixed (public/app.js minePage); pickup checklist, distance bucket, home chips, Just listed badge OK; 2 ideas and a possible "Within 5 km" check added. Lead: reviewed diffs, `npm test` 145/145 and i18n check pass on Node 22.23.5. Not checked: Arabic/German trade cards, saved tag after the fix, real phone.
 

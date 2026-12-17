@@ -14,9 +14,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Item page: "Ask a question" with 3 fixed question chips and Yes / No / Ask in chat answers (public/app.js itemPage, new table). Saves wasted offers.
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
 
-- Item page: owner "Pickup notes" with fixed ticks (stairs, bring a helper, vehicle, gloves) (sell page, itemPage, new column). Heavy materials fail on logistics.
 - Trades page: "Still keen?" one-tap nudge after 24h of no reply on a pending offer, fixed message, once per trade (tradesPage, lib/trades.js).
-- Report dialog: optional "Add a photo of the problem" for not-as-described reports (reportDialog, lib/safety.js; reuse photo size limits). Gives admins proof.
 - Trader page: "Usually replies within a few hours / a day" from 5+ answered offers, coarse buckets (traderPage, lib/market.js). Helps pick responsive traders.
 
 - Offer card: "Seen by owner" chip on a pending offer once the owner opened trades; seen or not only, no times (lib/trades.js, public/app.js tradesPage). Stops duplicate offers and chasing.
@@ -27,7 +25,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader page/item page: "As described" and "On time" yes/no after a finished trade, counts shown from 5 trades (public/app.js rating step, traderPage; lib/trades.js). More useful than one star average.
 - Trader page: tick up to 3 of a trader's open listings and send one bundle offer (public/app.js traderPage, lib/trades.js). Saves trips for heavy materials; both sides still accept.
 - Chat: show quick-message chips by trade state, pre-accept vs accepted (public/app.js chatBox). Less clutter on a phone.
-- Trades page: "Quiet for 3 days" label with a one-tap cancel reason "No reply" that releases holds (public/app.js tradesPage, lib/trades.js). Stale trades lock listings.
 - Offer page: optional "Why I'd like this" preset note shown on the owner's offer card (public/app.js offer form, lib/trades.js; money filter applies).
 - Check: item-page header showed guest links while body was signed in in one QA run (public/app.js drawShell vs session fetch); unconfirmed, may be screenshot timing.
 - Trader page "Usually replies within..." needs a stored accept/decline time on trades first (lib/trades.js schema change).
@@ -107,6 +104,15 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Saved items: sort changed cards (taken, in a trade) to the bottom and a "Remove all unavailable" button (public/app.js minePage, style.css). Keeps the list to items you can still offer on.
 - Check: home "Within 5 km / 3 mi" chip returned 0 results with a fake position at the demo Downtown place while cards showed about 3 mi; confirm cutoff vs bug (public/app.js home, lib/market.js).
 
+- Offer page: optional "Offer expires in 1 / 3 / 7 days" chip chosen by the proposer (default 7, which already exists), shown on the owner's card (offer form in public/app.js, lib/trades.js). Owner sees urgency.
+- Item page: "Report this listing is gone" one-tap for signed-in non-owners, count shown to the owner only, no names (itemPage, lib/market.js, small table). Nudges owners to close stale listings; nothing auto-removed.
+- Chat: pinned read-only "Handover steps" line on accepted trades (meet at the public spot, check the item, both tap confirm) linking to #/safety (chatBox). Check first it does not duplicate the existing pre-handover checklist.
+- Home: "Ending soon" chip for listings whose pickup window ends within 3 days (home, lib/market.js); needs the pickup-window idea first.
+- Trader page: Joined / first trade / last trade rows, month and year only (traderPage, lib/market.js). Reviews and join date are what users say they trust; check fit with "Member since".
+- Wrap number plus unit in `<bdi dir="ltr">` and translate "mi/km" in home distance chips (Arabic shows "(mi 1)" swapped, unit stays Latin) (public/app.js home chips, distance formatter).
+- Replace native datetime-local on "Propose a time" with day chips plus Morning/Afternoon/Evening (tradesPage); the native input shows US mm/dd/yyyy in German and Arabic.
+- Mine page: group the per-listing owner action rows so Arabic/phone pages are not very long (public/app.js minePage; 6 listings gave 6 stacked blocks before the grid).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -118,6 +124,9 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Pickup notes (Dec 17): fixed ticks (stairs, helper, vehicle, gloves) on the sell page, stored as a bitmask, shown on the item page; server rejects unknown ids. Test added. Not viewed: sell page checkboxes, Arabic, German. Overlaps partly with the free-text description chips ("Heavy item", "Fits in a car"); chips left alone.
+- "Quiet for N days" note and "No reply, cancel trade" button on accepted trades with no chat for 3 days (either side; uses release(), 409 before 3 days). Test added. Button clicked in 375px Chromium; the note text, Arabic and German not viewed.
+- Report dialog optional private photo of the problem (re-uses 400k JPEG cap, shown only on the admin reports screen, cleared on account deletion). Test added. Dialog checked at 375px before the rebase onto the newer reportDialog, not rechecked after; Arabic and German not viewed.
 - Run 21 (Dec 17): `.offer-summary` wraps long unbroken titles; optional-field fieldsets (`.purpose-chips`) no longer break at their legend and the stepper gap is wider at 375px (CSS only, not viewed); Sell preview hides the size line until a length is typed (viewed at 375px in en and de); owner sees "When can they pick up?" and trade card titles, names and credits use bdi (not viewed); "Cancelled after accepting: X of N" on the trader page from 5 trades (lib/market.js, test, viewed at 390px in English only); fixed saved-items grid call so "Changed since you saved" can show (was printing "[object Object]"; not re-viewed). Translations machine-written.
 - Accepted trade card shows a coarse "Items are under N apart" line (4 buckets, km or miles, no coordinates; lib/trades.js apartBucket, test, 2 phrases x 12 languages). Not rendered in a browser.
 - Saved items show a "Changed since you saved" tag when the listing is no longer open (public/app.js, 1 phrase x 12). Not rendered in a browser.
