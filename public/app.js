@@ -2106,7 +2106,7 @@ async function tradesPage() {
       const rows = await Promise.all(list.filter((t) => groupOf(t) === name).map((t) => tradeRow(t)));
       return rows.length > 0 && el('section', { class: 'trade-group' }, el('h2', {}, name), el('div', { class: 'trades' }, rows));
     }));
-    body.replaceChildren(...(groups.some(Boolean) ? groups.filter(Boolean) : [empty('Nothing here', 'Trades in this group show up here.')]));
+    body.replaceChildren(...(groups.some(Boolean) ? groups.filter(Boolean) : [empty('Nothing here', 'Trades in this group show up here.', linkButton('Browse listings', '#/', 'line'))]));
   };
   await draw();
   return [heading('Your trades', 'Both sides accept. Both sides confirm the handoff.'),
