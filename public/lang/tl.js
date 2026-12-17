@@ -1224,4 +1224,8 @@ export default {
 "Expired": "Nag-expire na",
 "Send again": "Ipadala muli",
 "Offer sent again.": "Naipadala muli ang alok.",
+"Swap only - no money": "Palitan lang - walang pera",
+"How offers work": "Paano gumagana ang mga alok",
+"Credits can only go with an item.": "Ang credits ay maipapadala lang kasama ng isang gamit.",
+"Both sides accept and confirm before anything is final.": "Parehong panig ay tatanggap at kukumpirma bago maging pinal ang anumang bagay.",
 }

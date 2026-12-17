@@ -1224,4 +1224,8 @@ export default {
 "Expired": "منتهي",
 "Send again": "إرسال مرة أخرى",
 "Offer sent again.": "تم إرسال العرض مرة أخرى.",
+"Swap only - no money": "مبادلة فقط - بدون مال",
+"How offers work": "كيف تعمل العروض",
+"Credits can only go with an item.": "لا يمكن إرسال الرصيد إلا مع غرض.",
+"Both sides accept and confirm before anything is final.": "يقبل الطرفان ويؤكدان قبل أن يصبح أي شيء نهائيًا.",
 }

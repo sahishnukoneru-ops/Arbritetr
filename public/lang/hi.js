@@ -1224,4 +1224,8 @@ export default {
 "Expired": "समाप्त",
 "Send again": "फिर से भेजें",
 "Offer sent again.": "प्रस्ताव फिर से भेजा गया।",
+"Swap only - no money": "सिर्फ अदला-बदली - पैसे नहीं",
+"How offers work": "ऑफ़र कैसे काम करते हैं",
+"Credits can only go with an item.": "क्रेडिट केवल किसी वस्तु के साथ ही जा सकते हैं।",
+"Both sides accept and confirm before anything is final.": "कुछ भी पक्का होने से पहले दोनों पक्ष स्वीकार करते हैं और पुष्टि करते हैं।",
 }

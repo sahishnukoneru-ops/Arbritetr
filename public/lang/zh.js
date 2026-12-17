@@ -1223,4 +1223,9 @@ export default {
 "Expired": "已过期",
 "Send again": "重新发送",
 "Offer sent again.": "已重新发送报价。",
+"Swap only - no money": "仅限交换 - 不涉及金钱",
+"How offers work": "报价如何运作",
+"Credits can only go with an item.": "积分只能搭配物品使用。",
+"Both sides accept and confirm before anything is final.": "双方都接受并确认后才算最终成交。",
+"Meet in a public place.": "请在公共场所见面。",
 }

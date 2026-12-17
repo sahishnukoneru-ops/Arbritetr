@@ -10,6 +10,14 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 7. Re-run an audit pass on phone width for every page after the language and location changes.
 
 ## Ideas (researchers add, developers build from the top)
+- Item/Sell page: owner can tick "Pickup window ends on [date]" (max 30 days); the listing locks itself after (public/app.js sellPage, itemPage, lib/market.js, new column). Stops stale "still available?" posts.
+- Item page: "Pickup checklist" of 3 fixed lines above the Offer button (bring something to carry it, measure your space, agree a public spot) (public/app.js itemPage). Most failed handovers are logistics.
+- Home: "Under N credits" quick chip beside the filters using `credit_price` (public/app.js home). Traders with few credits see what they can afford.
+- Chat: pinned "Agreed so far" strip with item, spot and pickup time from trade data (public/app.js chatBox, lib/trades.js).
+- Item page: "Ask a question" with 3 fixed question chips and Yes / No / Ask in chat answers (public/app.js itemPage, new table). Saves wasted offers.
+- Trades page: read-only "Offer summary" recap for the owner before Accept (public/app.js tradesPage).
+- Trader page: "Email verified" / "School email verified" line from existing account flags only (lib/market.js profile, traderPage).
+- Fix: Arabic trade title shows "Riley C." with the dot before the name; wrap names in `<bdi>` in tradeRow (public/app.js).
 - Trade card: "Check the item before handing over" step with a one-tap "Item differs from listing" that opens the report form (public/app.js tradesPage).
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
 - Item page: "Report this listing" reason chooser with 4 fixed reasons (public/app.js itemPage, existing report flow).
@@ -34,8 +42,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Check: item-page header showed guest links while body was signed in in one QA run (public/app.js drawShell vs session fetch); unconfirmed, may be screenshot timing.
 - Trader page "Usually replies within..." needs a stored accept/decline time on trades first (lib/trades.js schema change).
 
-- Trades page: pending offers show "Expires in N days" and auto-expire after 7 days, releasing holds, with a Send again button on the proposer's side (lib/trades.js, public/app.js tradesPage). Stale offers stop locking listings; fixed lifetime is clearer than a manual cancel.
-- Item page: "Gifted before" / "Wanted in return" clarity line "Swap only - no money" badge near the Offer button, with a one-line "How offers work" link (public/app.js itemPage). Freecycle/Buy Nothing show a clear post type; helps traders know what is expected before offering.
 - Trades page: "Pickup window" preset chips (Morning / Afternoon / Evening) the accepted pair can both tap to agree, shown on the trade card (public/app.js tradesPage, lib/trades.js). Buy Nothing pickups are arranged by time windows; trades here store no time so no-show cannot be judged.
 - Sell page: "Bundle with a free extra" optional line (one fixed-length text, money filter applies) shown on item cards as "+ extra" (public/app.js sellPage, lib/market.js). Vinted bundles and Buy Nothing "porch extras" help heavy-material traders clear leftovers.
 
@@ -92,6 +98,8 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Offers expire (Dec 17): pending offers close after 7 days (`expireStale` in lib/trades.js), "Expires in N days" on the card, expired offers show "Send again" for the proposer. Nothing is held by a pending offer, so no hold to release. 2 tests; 5 phrases in 12 languages (machine). Not viewed in a browser. The clock runs from creation, a counter does not extend it.
+- "Swap only - no money" badge and a "How offers work" expander at the top of Trade options on the item page (5 phrases in 12 languages, machine). Checked at 375px in headless Chromium, English only, signed-out: no overflow, no errors. Not checked: signed in, Arabic/German, dark mode. The "Changed since you saved" tag was not built (listings that are removed drop out of saved items).
 - Chat notes for proxy pickup ("friend will collect") and overpayment/refund-the-difference messages (public/offsite.js, FLAG_NOTE, 2 phrases x 12 languages, tests). Not viewed in a browser; translations machine-written.
 - Trade card "You can report a problem with this swap for N more hours" + Report a problem button for 48 h after completion (lib/trades.js reportUntil, public/app.js, 2 phrases x 12 languages, test). Viewed at 375px English in headless Chromium with an edited scratch DB; Arabic and German not viewed.
 - Long unbroken titles: server already caps titles at 60 chars and CSS already wraps/ellipsises; checked at 375px (home, item pages) by DOM; test added for the cap. Chat/trade long strings not rendered.

@@ -1223,4 +1223,9 @@ export default {
 "Expired": "Đã hết hạn",
 "Send again": "Gửi lại",
 "Offer sent again.": "Đã gửi lại đề nghị.",
+"Swap only - no money": "Chỉ trao đổi - không dùng tiền",
+"How offers work": "Cách hoạt động của đề nghị",
+"Credits can only go with an item.": "Tín dụng chỉ đi kèm với một món đồ.",
+"Both sides accept and confirm before anything is final.": "Cả hai bên chấp nhận và xác nhận trước khi có gì được chốt.",
+"Meet in a public place.": "Hãy gặp nhau ở nơi công cộng.",
 }

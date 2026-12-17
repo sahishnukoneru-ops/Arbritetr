@@ -1223,4 +1223,9 @@ export default {
 "Expired": "Caducada",
 "Send again": "Enviar de nuevo",
 "Offer sent again.": "Oferta enviada de nuevo.",
+"Swap only - no money": "Solo trueque - sin dinero",
+"How offers work": "Cómo funcionan las ofertas",
+"Credits can only go with an item.": "Los créditos solo pueden ir con un artículo.",
+"Both sides accept and confirm before anything is final.": "Ambas partes aceptan y confirman antes de que nada sea definitivo.",
+"Meet in a public place.": "Queda en un lugar público.",
 }

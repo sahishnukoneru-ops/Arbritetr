@@ -1223,4 +1223,8 @@ export default {
 "Expired": "Истекло",
 "Send again": "Отправить снова",
 "Offer sent again.": "Предложение отправлено снова.",
+"Swap only - no money": "Только обмен - без денег",
+"How offers work": "Как работают предложения",
+"Credits can only go with an item.": "Кредиты можно отправить только вместе с вещью.",
+"Both sides accept and confirm before anything is final.": "Обе стороны принимают и подтверждают, прежде чем что-либо станет окончательным.",
 }

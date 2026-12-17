@@ -1223,4 +1223,9 @@ export default {
 "Expired": "期限切れ",
 "Send again": "もう一度送る",
 "Offer sent again.": "オファーをもう一度送りました。",
+"Swap only - no money": "交換のみ - お金は不要",
+"How offers work": "オファーの仕組み",
+"Credits can only go with an item.": "クレジットは品物と一緒にのみ使えます。",
+"Both sides accept and confirm before anything is final.": "最終確定の前に、双方が承諾して確認します。",
+"Meet in a public place.": "公共の場所で会ってください。",
 }

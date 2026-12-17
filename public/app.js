@@ -949,7 +949,11 @@ async function itemPage(id) {
       stillNote.textContent = translate(fresh.status === 'open' ? 'Yes, still available. You can offer a trade below.' : 'Not available any more.');
     } catch (e) { toast(e.message, true); }
   }, 'line');
-  const optionsBox = el('div', { class: 'options', tabindex: '-1', 'data-fade': true }, el('h2', {}, 'Trade options'), stillBtn, stillNote, options);
+  const howOffers = !mine && el('div', { class: 'swap-only' },
+    el('span', { class: 'swap-badge' }, 'Swap only - no money'),
+    el('details', {}, el('summary', {}, 'How offers work'),
+      el('ul', {}, el('li', {}, 'Credits can only go with an item.'), el('li', {}, 'Both sides accept and confirm before anything is final.'), el('li', {}, 'Meet in a public place.'))));
+  const optionsBox = el('div', { class: 'options', tabindex: '-1', 'data-fade': true }, el('h2', {}, 'Trade options'), howOffers, stillBtn, stillNote, options);
   // The router owns the hash, so this link scrolls by hand.
   const offerBar = el('a', {
     class: 'offer-bar', href: '#main',

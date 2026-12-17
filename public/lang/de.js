@@ -1223,4 +1223,9 @@ export default {
 "Expired": "Abgelaufen",
 "Send again": "Erneut senden",
 "Offer sent again.": "Angebot erneut gesendet.",
+"Swap only - no money": "Nur Tausch - kein Geld",
+"How offers work": "So funktionieren Angebote",
+"Credits can only go with an item.": "Credits gibt es nur zusammen mit einem Gegenstand.",
+"Both sides accept and confirm before anything is final.": "Beide Seiten stimmen zu und bestätigen, bevor etwas endgültig ist.",
+"Meet in a public place.": "Triff dich an einem öffentlichen Ort.",
 }

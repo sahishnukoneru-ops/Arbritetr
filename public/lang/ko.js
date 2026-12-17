@@ -1223,4 +1223,9 @@ export default {
 "Expired": "만료됨",
 "Send again": "다시 보내기",
 "Offer sent again.": "제안을 다시 보냈어요.",
+"Swap only - no money": "교환 전용 - 금전 없음",
+"How offers work": "제안 방식 안내",
+"Credits can only go with an item.": "크레딧은 물품과 함께만 사용할 수 있습니다.",
+"Both sides accept and confirm before anything is final.": "최종 확정 전에 양쪽 모두 수락하고 확인합니다.",
+"Meet in a public place.": "공공장소에서 만나세요.",
 }
