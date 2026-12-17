@@ -1244,7 +1244,7 @@ export default {
 "Items are under {0} apart": "2つの品物は {0} 未満の距離です",
 "Items are {0} or more apart": "2つの品物は {0} 以上離れています",
 "Changed since you saved": "保存後に変更されました",
-"Cancelled after accepting: {0} of {1}": "承諾後にキャンセル:{1} 件中 {0} 件"
+"Cancelled after accepting: {0} of {1}": "承諾後にキャンセル:{1} 件中 {0} 件",
 "Add a photo of the problem (optional)": "問題の写真を追加（任意）",
 "Only you and the admins can see this photo.": "この写真を見られるのは、あなたと管理者だけです。",
 "Photo of the problem": "問題の写真",

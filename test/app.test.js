@@ -228,6 +228,8 @@ test('wanted ad size tolerance widens the match only by the chosen percent', asy
   const mine = (await sam('/needs')).data.filter((n) => n.note === '' || n.length === 5 || n.length === 6);
   assert.ok(mine.some((n) => n.length === 5 && n.tolerance === 25));
   assert.ok(mine.some((n) => n.length === 6 && n.tolerance === 0));
+});
+
 test('a report can carry a private proof photo that only admins see and account deletion removes', async (t) => {
   const { db, as, client } = await start(t);
   const sam = await as('sam@demo.test');

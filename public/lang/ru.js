@@ -1243,7 +1243,7 @@ export default {
 "Items are under {0} apart": "Вещи находятся ближе чем в {0} друг от друга",
 "Items are {0} or more apart": "Вещи находятся на расстоянии {0} или больше друг от друга",
 "Changed since you saved": "Изменилось с момента сохранения",
-"Cancelled after accepting: {0} of {1}": "Отменено после принятия: {0} из {1}"
+"Cancelled after accepting: {0} of {1}": "Отменено после принятия: {0} из {1}",
 "Add a photo of the problem (optional)": "Добавьте фото проблемы (необязательно)",
 "Only you and the admins can see this photo.": "Это фото видите только вы и администраторы.",
 "Photo of the problem": "Фото проблемы",

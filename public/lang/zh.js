@@ -1244,7 +1244,7 @@ export default {
 "Items are under {0} apart": "两件物品相距不到 {0}",
 "Items are {0} or more apart": "两件物品相距 {0} 或更远",
 "Changed since you saved": "自你收藏后已变更",
-"Cancelled after accepting: {0} of {1}": "接受后取消:{1} 中的 {0}"
+"Cancelled after accepting: {0} of {1}": "接受后取消:{1} 中的 {0}",
 "Add a photo of the problem (optional)": "添加问题照片（可选）",
 "Only you and the admins can see this photo.": "只有你和管理员能看到这张照片。",
 "Photo of the problem": "问题照片",

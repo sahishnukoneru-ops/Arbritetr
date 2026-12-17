@@ -1244,7 +1244,7 @@ export default {
 "Items are under {0} apart": "Hai món đồ cách nhau dưới {0}",
 "Items are {0} or more apart": "Hai món đồ cách nhau từ {0} trở lên",
 "Changed since you saved": "Đã thay đổi kể từ khi bạn lưu",
-"Cancelled after accepting: {0} of {1}": "Đã hủy sau khi chấp nhận: {0} trên {1}"
+"Cancelled after accepting: {0} of {1}": "Đã hủy sau khi chấp nhận: {0} trên {1}",
 "Add a photo of the problem (optional)": "Thêm ảnh về vấn đề (không bắt buộc)",
 "Only you and the admins can see this photo.": "Chỉ bạn và quản trị viên xem được ảnh này.",
 "Photo of the problem": "Ảnh về vấn đề",

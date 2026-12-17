@@ -1244,7 +1244,7 @@ export default {
 "Items are under {0} apart": "दोनों सामान {0} से कम दूरी पर हैं",
 "Items are {0} or more apart": "दोनों सामान {0} या उससे अधिक दूरी पर हैं",
 "Changed since you saved": "आपके सहेजने के बाद बदला",
-"Cancelled after accepting: {0} of {1}": "स्वीकार के बाद रद्द: {1} में से {0}"
+"Cancelled after accepting: {0} of {1}": "स्वीकार के बाद रद्द: {1} में से {0}",
 "Add a photo of the problem (optional)": "समस्या की फ़ोटो जोड़ें (वैकल्पिक)",
 "Only you and the admins can see this photo.": "यह फ़ोटो केवल आप और एडमिन देख सकते हैं।",
 "Photo of the problem": "समस्या की फ़ोटो",

@@ -1244,7 +1244,7 @@ export default {
 "Items are under {0} apart": "Los artículos están a menos de {0} de distancia",
 "Items are {0} or more apart": "Los artículos están a {0} o más de distancia",
 "Changed since you saved": "Cambió desde que lo guardaste",
-"Cancelled after accepting: {0} of {1}": "Canceladas tras aceptar: {0} de {1}"
+"Cancelled after accepting: {0} of {1}": "Canceladas tras aceptar: {0} de {1}",
 "Add a photo of the problem (optional)": "Añade una foto del problema (opcional)",
 "Only you and the admins can see this photo.": "Solo tú y los administradores pueden ver esta foto.",
 "Photo of the problem": "Foto del problema",
