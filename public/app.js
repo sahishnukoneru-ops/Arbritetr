@@ -1863,7 +1863,11 @@ function handoffCard(t, proposer, them, net) {
       const parts = translate(key).split(/(\{\d\})/).map((p) => (key.startsWith('{0}') ? (p === '{0}' ? who(name) : p === '{1}' ? typed(text) : p) : (p === '{0}' ? typed(text) : p)));
       return el('li', { dir: 'auto' }, el('span', { class: 'pick-art bring-art' }, l ? art(l) : null), el('span', { class: 'bring-text' }, parts));
     })),
-    el('div', { class: 'row' }, textButton('Copy list', () => copyText(lines.join('\n'), 'List copied.', box))), box);
+    el('div', { class: 'row' }, textButton('Copy list', () => copyText(lines.join('\n'), 'List copied.', box))), box,
+    el('div', { class: 'check-item', 'data-check-item': true },
+      el('b', {}, 'Check the item before you hand anything over.'),
+      el('p', { class: 'meta' }, 'Not what the listing showed? Do not confirm. Tell us what is different.'),
+      el('div', { class: 'row' }, textButton('Item differs from listing', () => reportDialog('trade', t.id, proposer ? t.recipient_id : t.proposer_id, them, ['Listing not as described', 'Wrong photos', 'Prohibited item'], translate('Listing not as described') + ': ')))));
 }
 
 // A neutral line for a friend or parent: public spot, date, items, status. No names, phone, address or email.
