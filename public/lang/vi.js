@@ -1210,4 +1210,5 @@ export default {
 "Similar items traded for {0} credits.": "Các món tương tự đã được đổi với giá {0} tín dụng.",
 "Similar items went for {0} to {1} credits.": "Các món tương tự đã được đổi với giá từ {0} đến {1} tín dụng.",
 "Based on {0} completed trades.": "Dựa trên {0} giao dịch đã hoàn tất.",
+"Agreed so far": "Đã thống nhất đến nay",
 }

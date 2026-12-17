@@ -1210,4 +1210,5 @@ export default {
 "Similar items traded for {0} credits.": "मिलती-जुलती चीज़ें {0} क्रेडिट में बदली गईं।",
 "Similar items went for {0} to {1} credits.": "मिलती-जुलती चीज़ें {0} से {1} क्रेडिट में बदली गईं।",
 "Based on {0} completed trades.": "{0} पूरे हुए आदान-प्रदान के आधार पर।",
+"Agreed so far": "अब तक तय हुआ",
 }

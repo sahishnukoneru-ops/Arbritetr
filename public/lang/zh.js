@@ -1210,4 +1210,5 @@ export default {
 "Similar items traded for {0} credits.": "类似物品以 {0} 积分成交。",
 "Similar items went for {0} to {1} credits.": "类似物品以 {0} 至 {1} 积分成交。",
 "Based on {0} completed trades.": "基于 {0} 笔已完成的交换。",
+"Agreed so far": "目前已约定",
 }

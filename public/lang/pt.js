@@ -1210,4 +1210,5 @@ export default {
 "Similar items traded for {0} credits.": "Itens semelhantes foram trocados por {0} créditos.",
 "Similar items went for {0} to {1} credits.": "Itens semelhantes foram trocados por {0} a {1} créditos.",
 "Based on {0} completed trades.": "Com base em {0} trocas concluídas.",
+"Agreed so far": "Combinado até agora",
 }

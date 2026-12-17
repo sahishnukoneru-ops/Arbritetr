@@ -1210,4 +1210,5 @@ export default {
 "Similar items traded for {0} credits.": "Ang mga katulad na gamit ay napalitan sa halagang {0} credit.",
 "Similar items went for {0} to {1} credits.": "Ang mga katulad na gamit ay napalitan sa halagang {0} hanggang {1} credit.",
 "Based on {0} completed trades.": "Batay sa {0} nakumpletong palitan.",
+"Agreed so far": "Napagkasunduan na",
 }

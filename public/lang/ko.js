@@ -1210,4 +1210,5 @@ export default {
 "Similar items traded for {0} credits.": "비슷한 물건이 {0} 크레딧에 교환되었습니다.",
 "Similar items went for {0} to {1} credits.": "비슷한 물건이 {0}~{1} 크레딧에 교환되었습니다.",
 "Based on {0} completed trades.": "완료된 교환 {0}건 기준입니다.",
+"Agreed so far": "지금까지 합의한 내용",
 }

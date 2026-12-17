@@ -1210,4 +1210,5 @@ export default {
 "Similar items traded for {0} credits.": "Похожие вещи обменяли за {0} кредитов.",
 "Similar items went for {0} to {1} credits.": "Похожие вещи обменяли за {0}–{1} кредитов.",
 "Based on {0} completed trades.": "На основе {0} завершённых обменов.",
+"Agreed so far": "Уже согласовано",
 }

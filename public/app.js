@@ -1511,7 +1511,19 @@ async function chatBox(t) {
   input.addEventListener('input', () => { late.hidden = !(oddHour(input.value) || list.some((m) => oddHour(m.body))); });
   input.addEventListener('input', () => { warn.hidden = !(offSite(input.value) || list.some((m) => m.sender_id !== state.me.id && offSite(m.body))); });
   const leaving = t.status === 'accepted' && list.findLast((m) => m.sender_id !== state.me.id && (leavingFresh(m) || leavingFresh({ ...m, body: m.body === translate(LEAVING_MSG) ? LEAVING_MSG : m.body })));
+  // Recap of what both sides already agreed to, so nobody scrolls back through messages for it.
+  const proposer = t.proposer_id === state.me.id;
+  const net = t.credits * (proposer ? 1 : -1);
+  const agreed = (label, title, credits) => el('p', { class: 'meta' }, label, ': ',
+    el('span', { 'data-user': true }, title || ''),
+    title && credits > 0 && ' + ', credits > 0 && creditsText(credits), !title && credits <= 0 && 'Nothing');
+  const strip = t.status === 'accepted' && el('div', { class: 'note agreed' },
+    el('b', {}, 'Agreed so far'),
+    agreed('You give', proposer ? t.giveTitle : t.wantTitle, net),
+    agreed('You get', proposer ? t.wantTitle : t.giveTitle, -net),
+    el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]));
   return el('div', { class: 'chat-wrap' },
+    strip,
     leaving && el('p', { class: 'note', role: 'status' }, 'They are on their way, about 15 minutes. Please head to the public spot.'),
     el('div', { class: 'chat', 'data-lenis-prevent': true }, list.length
       ? list.flatMap((m) => {
