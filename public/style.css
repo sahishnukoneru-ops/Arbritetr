@@ -416,7 +416,8 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   a.offer-bar { position: fixed; z-index: 9; left: var(--s-12); right: var(--s-12); bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + var(--s-8)); display: flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--s-8) var(--s-16); border-radius: var(--r-control); background: var(--indigo); color: #fff; font-weight: 600; text-decoration: none; box-shadow: var(--shadow-pop); }
   a.offer-bar:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
   body:has(a.offer-bar) .site-foot { padding-bottom: 72px; }
-  body:has(a.offer-bar) #toast { bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 68px); }
+  body:has(a.offer-bar) #toast { bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 72px); }
+  .item-main { padding-bottom: calc(48px + var(--s-16)); } /* the fixed offer bar never covers the end of the page */
 
   .swap-columns { grid-template-columns: minmax(0, 1fr); }
 }

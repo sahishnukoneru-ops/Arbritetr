@@ -281,7 +281,7 @@ async function savedIds() {
 function paintSavedCount() {
   const a = document.querySelector('.saved-link');
   if (!a) return;
-  savedIds().then((ids) => { if (ids) a.textContent = `${translate('Saved')} (${ids.size})`; });
+  savedIds().then((ids) => { if (ids) a.replaceChildren(translate('Saved'), ' ', ltr(`(${ids.size})`)); });
 }
 function heartButton(l) {
   let on = false;
@@ -2612,7 +2612,7 @@ function drawShell(route) {
   $('head').replaceChildren(
     el('a', { href: '#/', class: 'wordmark' }, el('span', { class: 'logo', 'aria-hidden': true }, signpost()), 'SwapYard'),
     searchBar(),
-    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'), me && el('a', { href: '#/mine', class: 'saved-link', 'aria-current': onSaved ? 'page' : null, onclick: (e) => { state.onSaved = true; if (location.hash === '#/mine') { const n = e.currentTarget.closest('nav'); n.querySelector('a[aria-current]')?.removeAttribute('aria-current'); e.currentTarget.setAttribute('aria-current', 'page'); } if (location.hash === '#/mine' && document.getElementById('saved-items')) document.getElementById('saved-items').scrollIntoView({ block: 'start' }); else state.toSaved = true; } }, `${translate('Saved')} (0)`),
+    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'), me && el('a', { href: '#/mine', class: 'saved-link', 'aria-current': onSaved ? 'page' : null, onclick: (e) => { state.onSaved = true; if (location.hash === '#/mine') { const n = e.currentTarget.closest('nav'); n.querySelector('a[aria-current]')?.removeAttribute('aria-current'); e.currentTarget.setAttribute('aria-current', 'page'); } if (location.hash === '#/mine' && document.getElementById('saved-items')) document.getElementById('saved-items').scrollIntoView({ block: 'start' }); else state.toSaved = true; } }, translate('Saved'), ' ', ltr('(0)')),
       link('impact', 'Impact'), me?.role === 'admin' && link('admin', 'Admin')),
     el('div', { class: 'row account' },
       el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },

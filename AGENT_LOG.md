@@ -494,3 +494,6 @@ Newest first.
 - Researcher 1: 4 new ideas (follow, cover photo, About me, trade history). Researcher 2: Chromium QA at 375px en/ar/de: found the stray 0, sticky CTA overlap, toast overlap; no console errors; trade chat screens not exercised.
 - Dev A: checklist already built, no change. Dev B: meeting-spot chips already existed; added them to the teacher wishlist card. Dev C: accessibility audit found most done; fixed 2 contrast spots. Dev D: "More from trader" already built; added next action to an empty trades state.
 - Lead: review, merge, tests, push.
+
+## 2026-12-17 (run 26)
+- Team: researcher 1 (ideas, 5 added; Chromium 375px ar/de signed-out, no bugs confirmed, German "Wirkung" link reaches x=389), researcher 2 (ideas, 5 added; no web search run, ideas from own knowledge), developer A (style.css: item page padding, toast gap; not viewed), developer B (ui.js `when` helper + test/when-helper.test.js), developer C (app.js: Saved count in left-to-right span; other bdi spots already existed; Arabic not viewed). Lead reviewed diffs, `npm test` 157/157, i18n check 0 problems on Node 22.23.5.

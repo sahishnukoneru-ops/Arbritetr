@@ -11,9 +11,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 
 ## Ideas (researchers add, developers build from the top)
 - More ideas (run 25): Follow a trader with a private follow table and "New from traders you follow" strip (traderPage, home, lib/market.js). Choose the cover photo with Make cover / move controls (sellPage, style.css). Optional 140-char "About me" on the trader page, run through the money and contact filters (lib/offsite.js). Collapsible trade "History" with dated fixed events, no message text (tradesPage, lib/trades.js).
-- Sticky "Offer a trade" bar covers the end of the item page at 375px: add bottom padding to `.item-main` (style.css). Seen in German.
-- Phone toasts land on the category chips: place `.toast` above the tab bar and sticky bar (style.css, motion.css).
-- Helper `when(cond, node)` in public/ui.js to stop `0 && el()` rendering a stray 0, plus a source-guard test.
 - Arabic: wrap listing titles inside "wants" sentences in `<bdi>` so mixed-direction lines read well (public/app.js).
 - Home/Wanted: "Save this wanted alert" chip for a category plus size fit, with "N new fits since you looked" on the Wanted tab, localStorage in try/catch (public/app.js home, wantedPage). Brings traders back, no email or tracking.
 - Chat: one-time "Trade rules" strip on the first message (chat stays in the app, no money, public spot) linking to #/safety (public/app.js chatBox). Helps new traders before a problem.
@@ -22,7 +19,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trader page: "N reports upheld" from 10+ completed trades, admin-confirmed only (lib/safety.js, traderPage). Trust signal.
 - Item page: "Pickup notes" fixed chips (Porch pickup, Daytime only, Bring a car, Can deliver nearby) set on Sell (public/app.js sellPage, itemPage, lib/market.js). Fewer questions before an offer.
 - Sell page: "Reserved" chip on grid and item page once an accepted offer exists (public/app.js grid, itemPage, lib/trades.js). Stops duplicate offers.
-- Check: Arabic trade title shows the period before the Latin name ("Riley C."), and the "(0)" count on the Saved link is flipped; wrap names/counts in bdi (public/app.js tradesPage, drawShell).
 - Item/Sell page: owner can tick "Pickup window ends on [date]" (max 30 days); the listing locks itself after (public/app.js sellPage, itemPage, lib/market.js, new column). Stops stale "still available?" posts.
 - Item page: "Ask a question" with 3 fixed question chips and Yes / No / Ask in chat answers (public/app.js itemPage, new table). Saves wasted offers.
 - Chat: "Meeting spot changed since you accepted" chip with OK or Report (public/app.js chatBox, lib/trades.js). Last-minute location changes are a scam sign.
@@ -144,6 +140,15 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trades page: credits-only offers show a small credits tile instead of an empty dark photo tile (tradesPage, style.css).
 - Check: chat "Trade rules" strip also shows on completed/cancelled trades; gate it to accepted only (chatBox ~1596). Reserved item-page text is plain meta, may be too weak above the sticky offer bar.
 
+- Chat: pin an "Agreed so far" summary and keep-it-in-the-app reminder on accepted trades (public/app.js chatBox; check the existing strip first). Keeps traders on safe ground.
+- Item page: condition chips (Works, Minor wear, Needs repair, Missing parts) set on Sell (sellPage, itemPage, lib/market.js). Fewer not-as-described disputes.
+- Trade card: "Item as described?" Yes / Partly / No after the swap, No goes to admin via the report flow, no money (lib/trades.js, tradesPage).
+- Home filter "3+ photos" and a Sell nudge under 2 photos (public/app.js home, sellPage).
+- Trader page: "Member since" from stored signup date (lib/market.js, traderPage).
+- Item page: owner "Mark as taken" with a Taken ribbon (itemPage, lib/market.js). Saves others asking.
+- Check: German header link "Wirkung" reaches x=389 at 375px (public/style.css header nav); not seen visually.
+- Check: wishlist button "Give my {title}" puts a user title in plain text; button() in public/ui.js takes text only (bdi needs a ui.js change).
+
 ## Needs a person (agents skip these)
 - Email service account, so verification codes are really sent.
 - Native speakers to review the machine translations.
@@ -155,6 +160,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Run 26 (Dec 17): `when(cond, node)` helper in public/ui.js with test; Saved count and header link wrapped in a left-to-right span for Arabic; item page bottom padding so the phone offer bar does not cover the end; toast gap 4px above the offer bar. `npm test` 157/157, i18n check passes. Not viewed in a browser (item page at 375px, Arabic); toast on category chips could not be reproduced.
 - Run 25 (Dec 17): fixed stray "0" under the title on item pages (reserved flag, public/app.js); Teacher wishlist "Give my X" card now uses the meeting-spot chips; trades filter empty state has a "Browse listings" button; two low-contrast spots fixed in dark theme (.next-steps number, .swap-mark). `npm test` 153/153. Not viewed in a browser after the changes; Arabic/German not rechecked.
 - Home "Save this search" (Dec 17): up to 5 saved searches (query, category, condition) in localStorage with "N new since you looked"; no server change. Seen at 375px in English with a scratch DB. Not checked: Arabic, German, storage-blocked browsers.
 - "Sell another like this" on own item page (Dec 17): prefills category, size and pickup notes via sessionStorage. Opened in Chromium at 375px, fields filled; pickup tick-boxes, metric units, Arabic/German not checked.
