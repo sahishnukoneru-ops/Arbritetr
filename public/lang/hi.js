@@ -1259,4 +1259,5 @@ export default {
 "Bring a vehicle": "वाहन साथ लाएँ",
 "Bring gloves": "दस्ताने साथ लाएँ",
 "Pick pickup notes from the list.": "सूची से पिकअप नोट्स चुनें।",
+"Pickup": "पिकअप",
 };

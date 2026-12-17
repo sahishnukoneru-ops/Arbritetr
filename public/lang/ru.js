@@ -1258,4 +1258,5 @@ export default {
 "Bring a vehicle": "Приезжайте на транспорте",
 "Bring gloves": "Возьмите перчатки",
 "Pick pickup notes from the list.": "Выберите заметки о самовывозе из списка.",
+"Pickup": "Самовывоз",
 };

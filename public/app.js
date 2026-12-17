@@ -1480,7 +1480,7 @@ async function offerPage(needId) {
       el('p', { class: 'meta' }, el('b', {}, 'Credits'), ': ', c ? translate(creditsText(Math.abs(c))) : translate('None')),
       el('p', { class: 'meta' }, el('b', {}, 'Meet at'), ': ', translate(state.spots[d.spot] ?? '')),
       purpose && el('p', { class: 'meta' }, el('b', {}, 'What I\'ll use it for'), ': ', translate(PURPOSES[purpose])),
-      pickup && el('p', { class: 'meta' }, el('b', {}, 'When can you pick up?'), ': ', translate(PICKUPS[pickup])),
+      pickup && el('p', { class: 'meta' }, el('b', {}, 'Pickup'), ': ', translate(PICKUPS[pickup])),
       el('p', { class: 'note' }, 'Check everything, then send. Nothing locks until they accept.'),
       el('div', { class: 'row' }, edit, send));
     offer.hidden = true;
@@ -1580,7 +1580,7 @@ async function chatBox(t) {
     agreed('You give', proposer ? t.giveTitle : t.wantTitle, net),
     agreed('You get', proposer ? t.wantTitle : t.giveTitle, -net),
     state.spots[t.spot] && el('p', { class: 'meta' }, 'Meet at:', ' ', state.spots[t.spot]),
-    t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta' }, 'When can you pick up?', ': ', translate(PICKUPS[t.pickup])));
+    t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta' }, 'Pickup', ': ', translate(PICKUPS[t.pickup])));
   return el('div', { class: 'chat-wrap' },
     strip,
     leaving && el('p', { class: 'note', role: 'status' }, 'They are on their way, about 15 minutes. Please head to the public spot.'),
@@ -1738,7 +1738,7 @@ async function tradeRow(t) {
     el('header', {}, el('h3', {}, fill('Trade with {0}', who(them))), el('span', { class: `status ${t.status}` }, label)),
     steps,
     t.purpose && PURPOSES[t.purpose] && t.recipient_id === state.me.id && el('p', { class: 'meta', 'data-purpose-note': true }, el('b', {}, 'What I\'ll use it for'), ': ', translate(PURPOSES[t.purpose])),
-    t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta', 'data-pickup-note': true }, el('b', {}, proposer ? 'When can you pick up?' : 'When can they pick up?'), ': ', translate(PICKUPS[t.pickup])),
+    t.pickup && PICKUPS[t.pickup] && el('p', { class: 'meta', 'data-pickup-note': true }, el('b', {}, 'Pickup'), ': ', translate(PICKUPS[t.pickup])),
     t.proposerFollowThrough && el('p', { class: 'meta', 'data-follow-through': true }, fill('{0} of {1} handoffs completed', ltr(t.proposerFollowThrough.done), ltr(t.proposerFollowThrough.total))),
     nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
     t.status === 'pending' && t.waitingDays >= 2 && el('p', { class: 'meta', 'data-waiting': true }, fill('This offer has waited {0} days for a reply.', ltr(t.waitingDays))),

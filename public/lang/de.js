@@ -1259,4 +1259,5 @@ export default {
 "Bring a vehicle": "Ein Fahrzeug mitbringen",
 "Bring gloves": "Handschuhe mitbringen",
 "Pick pickup notes from the list.": "Wähle die Abholhinweise aus der Liste.",
+"Pickup": "Abholung",
 };

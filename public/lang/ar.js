@@ -1259,4 +1259,5 @@ export default {
 "Bring a vehicle": "أحضر مركبة",
 "Bring gloves": "أحضر قفازات",
 "Pick pickup notes from the list.": "اختر ملاحظات الاستلام من القائمة.",
+"Pickup": "الاستلام",
 };

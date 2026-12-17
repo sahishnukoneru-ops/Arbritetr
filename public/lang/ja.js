@@ -1259,4 +1259,5 @@ export default {
 "Bring a vehicle": "車で来てください",
 "Bring gloves": "手袋を持参してください",
 "Pick pickup notes from the list.": "受け取りメモは一覧から選んでください。",
+"Pickup": "受け取り",
 };

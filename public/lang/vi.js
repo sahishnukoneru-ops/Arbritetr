@@ -1259,4 +1259,5 @@ export default {
 "Bring a vehicle": "Mang theo phương tiện",
 "Bring gloves": "Mang theo găng tay",
 "Pick pickup notes from the list.": "Hãy chọn ghi chú nhận hàng từ danh sách.",
+"Pickup": "Nhận hàng",
 };

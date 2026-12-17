@@ -1259,4 +1259,5 @@ export default {
 "Bring a vehicle": "Magdala ng sasakyan",
 "Bring gloves": "Magdala ng guwantes",
 "Pick pickup notes from the list.": "Pumili ng mga tala sa pagkuha mula sa listahan.",
+"Pickup": "Pickup",
 };

@@ -1259,4 +1259,5 @@ export default {
 "Bring a vehicle": "请开车来",
 "Bring gloves": "请带手套",
 "Pick pickup notes from the list.": "请从列表中选择取货说明。",
+"Pickup": "取货",
 };
