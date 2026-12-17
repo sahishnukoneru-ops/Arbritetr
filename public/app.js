@@ -994,6 +994,18 @@ async function itemPage(id) {
     options = [el('p', {}, 'Sign in to offer a trade.'), linkButton('Sign in or join', '#/signin', 'main')];
   } else if (mine) {
     options = [el('p', {}, 'This is your listing.'), linkButton('See your offers', '#/trades', 'ink'),
+      button('Sell another like this', () => {
+        // Hand the sell form the category, size and pickup notes only: no photos, title or price.
+        try {
+          const pre = { material: item.material, length: inchesForField(item.length) };
+          if (item.kind) pre.kind = item.kind;
+          if (item.width) pre.width = inchesForField(item.width);
+          if (item.thickness) pre.thickness = inchesForField(item.thickness);
+          PICKUP_TICKS.forEach(([k], i) => { if (item.pickup & (1 << i)) pre[`pickup_${k}`] = '1'; });
+          sessionStorage.setItem(PREFILL_KEY, JSON.stringify(pre));
+        } catch { /* storage blocked: the form just opens empty */ }
+        location.hash = '#/sell';
+      }, 'line'),
       item.status === 'open' && button(item.hold ? 'Reopen listing' : 'Mark as pending pickup', () => run(() => api(`/listings/${item.id}/hold`, { hold: !item.hold }), item.hold ? 'Listing reopened.' : 'Marked as pending pickup.'), 'line'),
       item.status === 'open' && button('Take listing down', () => run(() => api(`/listings/${item.id}/remove`, {}), 'Listing removed.', '#/mine'), 'line')];
   } else if (item.status !== 'open') {
@@ -1184,6 +1196,7 @@ const dimensionFields = () => [select('Material', 'material', materialOptions())
 
 // The sell form keeps its text in this tab, so a refresh or a slip does not lose it. Photos are not kept.
 const DRAFT_KEY = 'swapyard-sell-draft';
+const PREFILL_KEY = 'swapyard-sell-prefill';
 function clearDraft() { try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* storage may be blocked */ } }
 function saveDraft(f) {
   try {
@@ -1342,6 +1355,24 @@ async function sellPage() {
     el('section', { class: 'sheet' }, el('h3', {}, 'Preview'), el('p', { class: 'meta' }, 'This is how your listing will look in the list.'), previewBox),
     el('div', {}, submit('Publish listing', 'main')));
   restoreDraft(sheetForm);
+  // "Sell another like this" from your own item page: fill category, size and pickup notes once.
+  try {
+    const raw = sessionStorage.getItem(PREFILL_KEY);
+    sessionStorage.removeItem(PREFILL_KEY);
+    const pre = JSON.parse(raw || 'null');
+    if (pre && typeof pre === 'object') {
+      for (const [k, v] of Object.entries(pre)) {
+        const named = [...sheetForm.elements].filter((x) => x.name === k && x.type !== 'file');
+        for (const x of named) {
+          if (x.type === 'radio') x.checked = x.value === String(v);
+          else if (x.type === 'checkbox') x.checked = true;
+          else if (!x.matches('select') || [...x.options].some((o) => o.value === String(v))) x.value = v;
+          if (x.closest('details')) x.closest('details').open = true;
+        }
+      }
+      saveDraft(sheetForm);
+    }
+  } catch { /* ignore a bad prefill */ }
   sheetForm.addEventListener('input', drawPreview);
   sheetForm.addEventListener('change', drawPreview);
   new MutationObserver(drawPreview).observe(uploader.node, { childList: true, subtree: true });

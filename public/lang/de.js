@@ -1275,4 +1275,5 @@ export default {
 "Remove saved search": "Gespeicherte Suche entfernen",
 "Search saved": "Suche gespeichert",
 "{0} new since you looked": "{0} neu seit deinem letzten Besuch"
+"Sell another like this": "Noch eins wie dieses anbieten"
 };

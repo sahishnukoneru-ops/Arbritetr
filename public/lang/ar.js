@@ -1275,4 +1275,5 @@ export default {
 "Remove saved search": "إزالة البحث المحفوظ",
 "Search saved": "تم حفظ البحث",
 "{0} new since you looked": "{0} جديد منذ آخر زيارة"
+"Sell another like this": "بيع قطعة أخرى مثل هذه"
 };
