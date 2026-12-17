@@ -1219,4 +1219,8 @@ export default {
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "Eine Überzahlung gehört nie zu einem Tausch. Sende kein zusätzliches Geld und erstatte keine Differenz. Tausche Artikel gegen Artikel.",
 "You can report a problem with this swap for {0} more hours.": "Du kannst noch {0} Stunden lang ein Problem mit diesem Tausch melden.",
 "Report a problem": "Problem melden",
+"Expires in 1 day": "Läuft in 1 Tag ab",
+"Expired": "Abgelaufen",
+"Send again": "Erneut senden",
+"Offer sent again.": "Angebot erneut gesendet.",
 }

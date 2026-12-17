@@ -1219,4 +1219,8 @@ export default {
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "Переплата никогда не входит в обмен. Не отправляйте лишние деньги и не возвращайте разницу. Меняйте вещь на вещь.",
 "You can report a problem with this swap for {0} more hours.": "О проблеме с этим обменом можно сообщить ещё {0} ч.",
 "Report a problem": "Сообщить о проблеме",
+"Expires in 1 day": "Истекает через 1 день",
+"Expired": "Истекло",
+"Send again": "Отправить снова",
+"Offer sent again.": "Предложение отправлено снова.",
 }

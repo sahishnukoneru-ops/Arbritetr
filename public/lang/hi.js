@@ -1219,4 +1219,9 @@ export default {
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "अधिक भुगतान कभी अदला-बदली का हिस्सा नहीं होता। अतिरिक्त पैसे न भेजें और अंतर की रकम वापस न करें। सामान के बदले सामान दें।",
 "You can report a problem with this swap for {0} more hours.": "आप इस अदला-बदली की समस्या की रिपोर्ट अगले {0} घंटे तक कर सकते हैं।",
 "Report a problem": "समस्या की रिपोर्ट करें",
+"Expires in {0} days": "{0} दिन में समाप्त",
+"Expires in 1 day": "1 दिन में समाप्त",
+"Expired": "समाप्त",
+"Send again": "फिर से भेजें",
+"Offer sent again.": "प्रस्ताव फिर से भेजा गया।",
 }

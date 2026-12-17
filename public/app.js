@@ -1652,6 +1652,11 @@ function rateChipSeen(id, set) {
   return false;
 }
 
+function expiresText(t) {
+  const days = Math.max(1, Math.ceil((t.expires - Date.now()) / 864e5));
+  return days === 1 ? 'Expires in 1 day' : `Expires in ${days} days`;
+}
+
 async function tradeRow(t) {
   const proposer = t.proposer_id === state.me.id;
   const them = proposer ? t.recipient : t.proposer;
@@ -1671,7 +1676,7 @@ async function tradeRow(t) {
   const act = (name, done) => run(() => api(`/trades/${t.id}/${name}`, {}), done, null, `trade-${t.id}`);
   const act2 = (name, body, done) => run(() => api(`/trades/${t.id}/${name}`, body), done, null, `trade-${t.id}`);
   const mineTurn = t.status === 'pending' && t.turn_id === state.me.id;
-  const label = { pending: mineTurn ? 'Your move' : `Waiting for ${them}`, accepted: 'Accepted, meet up', completed: 'Completed', declined: 'Declined', cancelled: 'Cancelled' }[t.status];
+  const label = { pending: mineTurn ? 'Your move' : `Waiting for ${them}`, accepted: 'Accepted, meet up', completed: 'Completed', declined: 'Declined', cancelled: 'Cancelled', expired: 'Expired' }[t.status];
   // Steps reached so far; the next one is "now". Declined and cancelled trades show only their status.
   const reached = { pending: 0, accepted: t.proposer_received || t.recipient_received ? 3 : 2, completed: 4 }[t.status];
   const steps = reached !== undefined && el('ol', { class: 'steps' }, ['Offer', 'Accepted', 'Met', 'Done'].map((name, i) =>
@@ -1705,6 +1710,10 @@ async function tradeRow(t) {
           ...Object.entries(DECLINE_REASONS).slice(0, 4).map(([code, text]) => button(text, () => act2('decline', { reason: code }), 'line')),
           button('Decline without a reason', () => act('decline'), 'line'));
       }, 'line')),
+    t.status === 'pending' && el('p', { class: 'meta' }, expiresText(t)),
+    t.status === 'expired' && proposer && !t.wish_id && button('Send again', () => run(() => api('/trades', {
+      recipientId: t.recipient_id, wantListing: t.want_listing, giveListing: t.give_listing, credits: t.credits, spot: t.spot,
+    }), 'Offer sent again.', null, `trade-${t.id}`), 'line'),
     t.status === 'pending' && proposer && !mineTurn && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
     t.status === 'accepted' && [
       el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),

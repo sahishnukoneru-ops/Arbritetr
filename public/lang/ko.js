@@ -1219,4 +1219,8 @@ export default {
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "초과 결제는 교환에 포함되지 않습니다. 추가 금액을 보내거나 차액을 환불하지 마세요. 물건과 물건으로 교환하세요.",
 "You can report a problem with this swap for {0} more hours.": "이 교환의 문제를 앞으로 {0}시간 동안 신고할 수 있습니다.",
 "Report a problem": "문제 신고",
+"Expires in 1 day": "1일 후 만료",
+"Expired": "만료됨",
+"Send again": "다시 보내기",
+"Offer sent again.": "제안을 다시 보냈어요.",
 }

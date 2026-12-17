@@ -1219,4 +1219,8 @@ export default {
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "多付款从来不属于交换。不要多汇钱，也不要退还差额。请以物换物。",
 "You can report a problem with this swap for {0} more hours.": "你还可以在 {0} 小时内报告此次交换的问题。",
 "Report a problem": "报告问题",
+"Expires in 1 day": "1 天后到期",
+"Expired": "已过期",
+"Send again": "重新发送",
+"Offer sent again.": "已重新发送报价。",
 }

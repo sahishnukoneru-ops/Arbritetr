@@ -1219,4 +1219,8 @@ export default {
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "Trả thừa tiền không bao giờ là một phần của việc trao đổi. Đừng gửi thêm tiền hay hoàn lại khoản chênh lệch. Hãy đổi đồ lấy đồ.",
 "You can report a problem with this swap for {0} more hours.": "Bạn có thể báo cáo sự cố của lần trao đổi này trong {0} giờ nữa.",
 "Report a problem": "Báo cáo sự cố",
+"Expires in 1 day": "Hết hạn sau 1 ngày",
+"Expired": "Đã hết hạn",
+"Send again": "Gửi lại",
+"Offer sent again.": "Đã gửi lại đề nghị.",
 }

@@ -1219,4 +1219,8 @@ export default {
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "多めの支払いは交換には含まれません。余分なお金を送ったり、差額を返金したりしないでください。品物と品物で交換しましょう。",
 "You can report a problem with this swap for {0} more hours.": "このスワップの問題は、あと{0}時間報告できます。",
 "Report a problem": "問題を報告",
+"Expires in 1 day": "あと1日で期限切れ",
+"Expired": "期限切れ",
+"Send again": "もう一度送る",
+"Offer sent again.": "オファーをもう一度送りました。",
 }

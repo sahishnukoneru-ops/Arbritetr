@@ -1219,4 +1219,9 @@ export default {
 "Overpayment is never part of a swap. Do not send extra money or refund a difference. Trade item for item.": "Hindi kailanman bahagi ng palitan ang sobrang bayad. Huwag magpadala ng dagdag na pera o magbalik ng diperensya. Item kapalit ng item.",
 "You can report a problem with this swap for {0} more hours.": "Maaari kang mag-ulat ng problema sa palitang ito sa loob ng {0} oras pa.",
 "Report a problem": "Mag-ulat ng problema",
+"Expires in {0} days": "Mag-e-expire sa {0} araw",
+"Expires in 1 day": "Mag-e-expire sa 1 araw",
+"Expired": "Nag-expire na",
+"Send again": "Ipadala muli",
+"Offer sent again.": "Naipadala muli ang alok.",
 }
