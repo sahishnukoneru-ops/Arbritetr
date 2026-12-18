@@ -1382,4 +1382,6 @@ export default {
 "Make the same offer again": "Gửi lại đúng đề nghị này",
 "That item is not open for offers right now.": "Món này hiện không nhận đề nghị.",
 "Hide listings I already offered on": "Ẩn các tin tôi đã đề nghị",
+"Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "Mẹo: gặp vào ban ngày ở nơi công cộng và rủ thêm bạn nếu có thể.",
+"Picked up, thank you!": "Đã nhận hàng, cảm ơn!",
 };

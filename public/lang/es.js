@@ -1382,4 +1382,6 @@ export default {
 "Make the same offer again": "Hacer la misma oferta otra vez",
 "That item is not open for offers right now.": "Ese artículo no está abierto a ofertas ahora.",
 "Hide listings I already offered on": "Ocultar anuncios en los que ya hice una oferta",
+"Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "Consejo: queda de día en un lugar público y lleva a un amigo si puedes.",
+"Picked up, thank you!": "¡Recogido, gracias!",
 };

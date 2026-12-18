@@ -1176,6 +1176,7 @@ Boolean(item.clean_ready || item.damage_noted) && el('ul', { class: 'trader-chec
             el('li', {}, 'Good: used a little, no damage that affects use.'),
             el('li', {}, 'Used: clear wear or marks, still usable. Check the photos.'))),
         el('p', { class: 'safety-tip' }, 'Trade safety: meet in a public spot, inspect the item before you confirm, and never send or ask for money.', ' ', el('a', { href: '#/safety' }, 'Read the safety rules')),
+        !mine && Number(item.credit_price) <= 3 && el('p', { class: 'safety-tip low-value-tip' }, 'Small swap tip: meet in daytime at a public spot and bring a friend if you can.', ' ', el('a', { href: '#/safety' }, 'Read the safety rules')),
         !mine && el('section', { class: 'swap-checklist', 'aria-labelledby': 'swap-checklist-h' },
           el('h3', { id: 'swap-checklist-h' }, 'Safe-swap checklist'),
           el('p', { class: 'meta' }, 'Walk away and report if you see any of these:'),
@@ -1798,7 +1799,7 @@ const LEAVING_HOURS = 2;
 // True when this message is the leaving-now notice and is still fresh (under 2 hours old).
 const leavingFresh = (m, now = Date.now()) => m.body === LEAVING_MSG && now - Number(m.created) < LEAVING_HOURS * 36e5 && now >= Number(m.created) - 6e4;
 const TRADE_NOTICES = [['Leaving now, about 15 min', LEAVING_MSG], ['Running late', 'Sorry, I am running late. I will be there as soon as I can.'], ["Can't make it", "Sorry, I can't make it. Can we pick a new time at the same public spot?"]];
-const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here", 'Could you send another photo of the item?'];
+const QUICK_MESSAGES = ['Can we meet at the library entrance?', 'Is the school front office okay for the handoff?', 'I can meet in daylight at a public spot. What time works for you?', 'Running 10 minutes late', "I'm here", 'Could you send another photo of the item?', 'Picked up, thank you!'];
 // Gentle hint only: never blocks sending. Matches phone numbers, links, WhatsApp/Telegram and PayPal-style off-site contact.
 const QR_OR_TEXT = /\bqr\b|\bqr[- ]?code\b|\btexting\b|\bsms\b|\btext\s+(me|you)\b/i;
 const offSite = (text) => flagOffApp(text) !== null || QR_OR_TEXT.test(String(text ?? ''));

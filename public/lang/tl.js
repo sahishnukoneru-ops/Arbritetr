@@ -1382,4 +1382,6 @@ export default {
 "Make the same offer again": "Gawin muli ang parehong alok",
 "That item is not open for offers right now.": "Hindi bukas sa mga alok ang gamit na iyon ngayon.",
 "Hide listings I already offered on": "Itago ang mga listing na inalok ko na",
+"Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "Tip: magkita sa araw sa pampublikong lugar at magsama ng kaibigan kung kaya.",
+"Picked up, thank you!": "Nakuha na, salamat!",
 };

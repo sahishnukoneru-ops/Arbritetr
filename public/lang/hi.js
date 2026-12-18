@@ -1382,4 +1382,6 @@ export default {
 "Make the same offer again": "वही ऑफ़र फिर से करें",
 "That item is not open for offers right now.": "यह सामान अभी ऑफ़र के लिए खुला नहीं है।",
 "Hide listings I already offered on": "जिन लिस्टिंग पर मैंने ऑफ़र दिया है उन्हें छिपाएँ",
+"Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "सुझाव: दिन में किसी सार्वजनिक जगह पर मिलें और हो सके तो दोस्त को साथ लाएँ।",
+"Picked up, thank you!": "ले लिया, धन्यवाद!",
 };

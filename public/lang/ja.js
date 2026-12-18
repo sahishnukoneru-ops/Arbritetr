@@ -1382,4 +1382,6 @@ export default {
 "Make the same offer again": "同じオファーをもう一度する",
 "That item is not open for offers right now.": "このアイテムは現在オファーを受け付けていません。",
 "Hide listings I already offered on": "すでにオファーした出品を隠す",
+"Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "ヒント：昼間に人の多い場所で会い、できれば友達と一緒に行きましょう。",
+"Picked up, thank you!": "受け取りました、ありがとう！",
 };

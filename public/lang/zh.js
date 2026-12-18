@@ -1382,4 +1382,6 @@ export default {
 "Make the same offer again": "再次提出相同的报价",
 "That item is not open for offers right now.": "该物品目前不接受报价。",
 "Hide listings I already offered on": "隐藏我已出价的物品",
+"Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "小提示：白天在公共场所见面，可以的话带上朋友。",
+"Picked up, thank you!": "已取货，谢谢！",
 };

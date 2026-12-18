@@ -1382,4 +1382,6 @@ export default {
 "Make the same offer again": "تقديم العرض نفسه مرة أخرى",
 "That item is not open for offers right now.": "هذا الغرض لا يقبل عروضًا الآن.",
 "Hide listings I already offered on": "إخفاء الإعلانات التي قدمت عليها عرضاً",
+"Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "نصيحة: التقيا نهارًا في مكان عام واصطحب صديقًا إن أمكن.",
+"Picked up, thank you!": "تم الاستلام، شكرًا!",
 };

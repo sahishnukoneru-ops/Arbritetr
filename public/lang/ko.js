@@ -1382,4 +1382,6 @@ export default {
 "Make the same offer again": "같은 제안 다시 하기",
 "That item is not open for offers right now.": "이 물품은 지금 제안을 받지 않습니다.",
 "Hide listings I already offered on": "이미 제안한 게시물 숨기기",
+"Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "팁: 낮에 공공장소에서 만나고, 가능하면 친구와 함께 가세요.",
+"Picked up, thank you!": "잘 받았어요, 감사합니다!",
 };

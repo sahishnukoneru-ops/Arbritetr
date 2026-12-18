@@ -595,3 +595,8 @@ Newest first.
 - Researcher 1: 1 web search (Vinted protection); Chromium 375px en/ar/de signed in, DOM measures plus one German screenshot; no overflow or errors; 5 ideas. Researcher 2: 1 web search (Buy Nothing safety); Chromium 375px en/ru/ar, DOM only; no overflow or errors; 5 ideas.
 - Developer A: item-page offer form remembers last meeting spot (public/app.js), not viewed. Developer B: Home "Hide listings I already offered on" chip (lib/market.js, public/app.js, test). Developer C: "Make the same offer again" button, but it already existed on agent/next (worktree was on an old base), so nothing of it was kept.
 - Lead: patches from B and C did not apply to agent/next, so I hand-applied B's chip in the quick-chip row and dropped C. Added 1 phrase to keys.json and 12 language files (machine translated). `npm test` 186/186 on Node 22.23.5; i18n check 0 problems. Not viewed in a browser: the new chip and the remembered spot.
+
+## 2026-12-18 (run 47)
+- Researcher 1: 1 web search (thin); Chromium 375px en/ar/de DOM checks, 2 screenshots viewed; 5 ideas. Researcher 2: 1 web search (Buy Nothing porch pickup); Chromium 375px en/ru/ar DOM checks, screenshots saved not viewed; 5 ideas.
+- Developer A: item-page small-swap tip for 3 credits or less. Developer B: Recent searches chips, but they already existed on agent/next, so nothing changed. Developer C: "Picked up, thank you!" quick reply. Worked in the shared checkout, no stale worktrees.
+- Lead: added 2 phrases to keys.json and 12 language files (machine translated). Not viewed in a browser: the tip and the chip; not checked RTL or a real phone.
