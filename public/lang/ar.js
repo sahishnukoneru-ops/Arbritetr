@@ -1355,4 +1355,8 @@ export default {
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "الإعلانات المشابهة تطلب من {0} إلى {1} رصيدًا (الوسط: {2}). مجرد إرشاد، والقرار لك.",
 "Keep it in SwapYard": "ابقَ داخل SwapYard",
 "Reports and the trade record only cover trades accepted here.": "البلاغات وسجل المقايضة يغطيان فقط المقايضات التي قُبلت هنا.",
+"Too many tries. Try again in 1 second.": "محاولات كثيرة جدًا. حاول مرة أخرى بعد ثانية واحدة.",
+"Too many tries. Try again in {0} seconds.": "محاولات كثيرة جدًا. حاول مرة أخرى بعد {0} ثوانٍ.",
+"Too many tries. Try again in 1 minute.": "محاولات كثيرة جدًا. حاول مرة أخرى بعد دقيقة واحدة.",
+"Too many tries. Try again in {0} minutes.": "محاولات كثيرة جدًا. حاول مرة أخرى بعد {0} دقائق.",
 };

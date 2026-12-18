@@ -1355,4 +1355,8 @@ export default {
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "似た出品は {0}〜{1} クレジットです（中央値：{2}）。目安です。決めるのはあなたです。",
 "Keep it in SwapYard": "SwapYard の中で完結させましょう",
 "Reports and the trade record only cover trades accepted here.": "報告と取引記録は、ここで承諾された取引だけが対象です。",
+"Too many tries. Try again in 1 second.": "試行回数が多すぎます。1秒後にもう一度お試しください。",
+"Too many tries. Try again in {0} seconds.": "試行回数が多すぎます。{0}秒後にもう一度お試しください。",
+"Too many tries. Try again in 1 minute.": "試行回数が多すぎます。1分後にもう一度お試しください。",
+"Too many tries. Try again in {0} minutes.": "試行回数が多すぎます。{0}分後にもう一度お試しください。",
 };

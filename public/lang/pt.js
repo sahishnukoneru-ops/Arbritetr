@@ -1355,4 +1355,8 @@ export default {
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "Anúncios parecidos pedem de {0} a {1} créditos (meio: {2}). Só um guia, você decide.",
 "Keep it in SwapYard": "Fique no SwapYard",
 "Reports and the trade record only cover trades accepted here.": "Denúncias e o registro da troca só cobrem trocas aceitas aqui.",
+"Too many tries. Try again in 1 second.": "Muitas tentativas. Tente de novo em 1 segundo.",
+"Too many tries. Try again in {0} seconds.": "Muitas tentativas. Tente de novo em {0} segundos.",
+"Too many tries. Try again in 1 minute.": "Muitas tentativas. Tente de novo em 1 minuto.",
+"Too many tries. Try again in {0} minutes.": "Muitas tentativas. Tente de novo em {0} minutos.",
 };

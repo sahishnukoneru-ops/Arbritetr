@@ -1355,4 +1355,8 @@ export default {
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "Ang magkakahawig na listing ay humihingi ng {0} hanggang {1} credits (gitna: {2}). Gabay lang, ikaw ang magpapasya.",
 "Keep it in SwapYard": "Manatili sa SwapYard",
 "Reports and the trade record only cover trades accepted here.": "Ang mga report at talaan ng trade ay para lang sa mga trade na tinanggap dito.",
+"Too many tries. Try again in 1 second.": "Masyadong maraming subok. Subukan ulit sa loob ng 1 segundo.",
+"Too many tries. Try again in {0} seconds.": "Masyadong maraming subok. Subukan ulit sa loob ng {0} segundo.",
+"Too many tries. Try again in 1 minute.": "Masyadong maraming subok. Subukan ulit sa loob ng 1 minuto.",
+"Too many tries. Try again in {0} minutes.": "Masyadong maraming subok. Subukan ulit sa loob ng {0} minuto.",
 };

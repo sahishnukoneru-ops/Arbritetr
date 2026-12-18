@@ -51,6 +51,14 @@ function loadBanner(on) {
   bar.hidden = !on;
 }
 
+// "Too many tries. Try again in 3 minutes." from the server's retry_after (seconds).
+function waitMessage(seconds) {
+  const s = Math.max(1, Math.ceil(Number(seconds)));
+  if (s < 60) return s === 1 ? translate('Too many tries. Try again in 1 second.') : translate('Too many tries. Try again in {0} seconds.').replace('{0}', s);
+  const m = Math.ceil(s / 60);
+  return m === 1 ? translate('Too many tries. Try again in 1 minute.') : translate('Too many tries. Try again in {0} minutes.').replace('{0}', m);
+}
+
 // body is typed in the chosen units unless asStored says it already holds inches and pounds.
 async function api(path, body, asStored = false) {
   const headers = state.where ? { 'x-where': `${state.where.lat},${state.where.lng}` } : {};
@@ -65,7 +73,7 @@ async function api(path, body, asStored = false) {
     throw Object.assign(new Error(translate(LOAD_FAILED)), { status: 0 });
   }
   loadBanner(false);
-  if (!res.ok) throw Object.assign(new Error(data.error), { status: res.status });
+  if (!res.ok) throw Object.assign(new Error(res.status === 429 && Number(data.retry_after) > 0 ? waitMessage(data.retry_after) : data.error), { status: res.status });
   return data;
 }
 

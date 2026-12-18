@@ -1355,4 +1355,8 @@ export default {
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "类似的物品标价 {0} 至 {1} 积分（中间值：{2}）。仅供参考，由你决定。",
 "Keep it in SwapYard": "请留在 SwapYard 内",
 "Reports and the trade record only cover trades accepted here.": "举报和交易记录只适用于在此接受的交易。",
+"Too many tries. Try again in 1 second.": "尝试次数过多。请在 1 秒后重试。",
+"Too many tries. Try again in {0} seconds.": "尝试次数过多。请在 {0} 秒后重试。",
+"Too many tries. Try again in 1 minute.": "尝试次数过多。请在 1 分钟后重试。",
+"Too many tries. Try again in {0} minutes.": "尝试次数过多。请在 {0} 分钟后重试。",
 };

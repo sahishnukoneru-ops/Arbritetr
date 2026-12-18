@@ -1355,4 +1355,8 @@ export default {
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "मिलते-जुलते लिस्टिंग {0} से {1} क्रेडिट मांगते हैं (बीच का: {2})। सिर्फ़ एक सुझाव, फ़ैसला आपका है।",
 "Keep it in SwapYard": "SwapYard के अंदर ही रहें",
 "Reports and the trade record only cover trades accepted here.": "रिपोर्ट और ट्रेड रिकॉर्ड केवल उन्हीं ट्रेड पर लागू होते हैं जो यहाँ स्वीकार किए गए हों।",
+"Too many tries. Try again in 1 second.": "बहुत ज़्यादा कोशिशें। 1 सेकंड बाद फिर कोशिश करें।",
+"Too many tries. Try again in {0} seconds.": "बहुत ज़्यादा कोशिशें। {0} सेकंड बाद फिर कोशिश करें।",
+"Too many tries. Try again in 1 minute.": "बहुत ज़्यादा कोशिशें। 1 मिनट बाद फिर कोशिश करें।",
+"Too many tries. Try again in {0} minutes.": "बहुत ज़्यादा कोशिशें। {0} मिनट बाद फिर कोशिश करें।",
 };

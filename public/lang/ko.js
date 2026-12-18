@@ -1355,4 +1355,8 @@ export default {
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "비슷한 게시물은 {0}~{1} 크레딧입니다(중간값: {2}). 참고용이며 직접 정하세요.",
 "Keep it in SwapYard": "SwapYard 안에서 진행하세요",
 "Reports and the trade record only cover trades accepted here.": "신고와 거래 기록은 여기에서 수락한 거래에만 적용됩니다.",
+"Too many tries. Try again in 1 second.": "시도가 너무 많습니다. 1초 후에 다시 시도하세요.",
+"Too many tries. Try again in {0} seconds.": "시도가 너무 많습니다. {0}초 후에 다시 시도하세요.",
+"Too many tries. Try again in 1 minute.": "시도가 너무 많습니다. 1분 후에 다시 시도하세요.",
+"Too many tries. Try again in {0} minutes.": "시도가 너무 많습니다. {0}분 후에 다시 시도하세요.",
 };

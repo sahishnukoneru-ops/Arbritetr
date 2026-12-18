@@ -1355,4 +1355,8 @@ export default {
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "Các tin tương tự đòi {0} đến {1} tín dụng (giữa: {2}). Chỉ để tham khảo, bạn quyết định.",
 "Keep it in SwapYard": "Hãy giữ giao dịch trong SwapYard",
 "Reports and the trade record only cover trades accepted here.": "Báo cáo và hồ sơ giao dịch chỉ áp dụng cho các giao dịch được chấp nhận tại đây.",
+"Too many tries. Try again in 1 second.": "Quá nhiều lần thử. Hãy thử lại sau 1 giây.",
+"Too many tries. Try again in {0} seconds.": "Quá nhiều lần thử. Hãy thử lại sau {0} giây.",
+"Too many tries. Try again in 1 minute.": "Quá nhiều lần thử. Hãy thử lại sau 1 phút.",
+"Too many tries. Try again in {0} minutes.": "Quá nhiều lần thử. Hãy thử lại sau {0} phút.",
 };
