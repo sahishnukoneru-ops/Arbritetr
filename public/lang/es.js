@@ -825,6 +825,7 @@ export default {
 "Size filled in": "Medida indicada",
 "Condition chosen": "Estado elegido",
 "Meeting area noted": "Zona de encuentro indicada",
+"Description added": "Descripción escrita",
 "More from {0}": "Más de {0}",
 "Suggested meeting spots:": "Lugares de encuentro sugeridos:",
 "Quick messages:": "Mensajes rápidos:",

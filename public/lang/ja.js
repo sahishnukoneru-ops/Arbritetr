@@ -825,6 +825,7 @@ export default {
 "Size filled in": "サイズを入力済み",
 "Condition chosen": "状態を選択済み",
 "Meeting area noted": "待ち合わせエリアを記入済み",
+"Description added": "説明を入力済み",
 "More from {0}": "{0}さんの他の出品",
 "Suggested meeting spots:": "おすすめの待ち合わせ場所：",
 "Quick messages:": "クイックメッセージ：",

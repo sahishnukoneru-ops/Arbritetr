@@ -825,6 +825,7 @@ export default {
 "Size filled in": "आकार भरा गया",
 "Condition chosen": "स्थिति चुनी गई",
 "Meeting area noted": "मिलने का इलाका लिखा गया",
+"Description added": "विवरण लिखा गया",
 "More from {0}": "{0} की और चीज़ें",
 "Suggested meeting spots:": "सुझाए गए मिलने के स्थान:",
 "Quick messages:": "त्वरित संदेश:",

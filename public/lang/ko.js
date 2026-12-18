@@ -825,6 +825,7 @@ export default {
 "Size filled in": "크기 입력됨",
 "Condition chosen": "상태 선택됨",
 "Meeting area noted": "만날 지역 입력됨",
+"Description added": "설명 작성함",
 "More from {0}": "{0}님의 다른 물품",
 "Suggested meeting spots:": "추천 만남 장소:",
 "Quick messages:": "빠른 메시지:",

@@ -825,6 +825,7 @@ export default {
 "Size filled in": "Nailagay ang sukat",
 "Condition chosen": "Napili ang kondisyon",
 "Meeting area noted": "Nailagay ang lugar ng tagpuan",
+"Description added": "May nakasulat na paglalarawan",
 "More from {0}": "Higit pa mula kay {0}",
 "Suggested meeting spots:": "Mga iminumungkahing lugar ng tagpuan:",
 "Quick messages:": "Mabilis na mensahe:",

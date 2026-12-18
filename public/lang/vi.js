@@ -825,6 +825,7 @@ export default {
 "Size filled in": "Đã điền kích thước",
 "Condition chosen": "Đã chọn tình trạng",
 "Meeting area noted": "Đã ghi khu vực gặp",
+"Description added": "Đã viết mô tả",
 "More from {0}": "Thêm từ {0}",
 "Suggested meeting spots:": "Địa điểm gặp gợi ý:",
 "Quick messages:": "Tin nhắn nhanh:",

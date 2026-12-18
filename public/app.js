@@ -1293,7 +1293,7 @@ async function sellPage() {
   const place = locationChoice();
   // "Looks good?" checklist: ticks live as the fields fill in.
   const checks = [['Photo added', (f) => uploader.photos.length > 0], ['Size filled in', (f) => Number(f.length?.value) > 0],
-    ['Condition chosen', (f) => !!f.querySelector('[name=condition]:checked')], ['Meeting area noted', (f) => f.area?.value.trim().length > 0]];
+    ['Condition chosen', (f) => !!f.querySelector('[name=condition]:checked')], ['Meeting area noted', (f) => f.area?.value.trim().length > 0], ['Description added', (f) => (f.description?.value || '').trim().length > 0]];
   const checklist = el('ul', { class: 'looks-good' }, checks.map(([text]) => el('li', {}, el('span', { 'aria-hidden': 'true' }), text, ' ', el('span', { class: 'lg-state' }))));
   const checkCount = el('p', { class: 'meta looks-good-count' });
   const tick = () => {

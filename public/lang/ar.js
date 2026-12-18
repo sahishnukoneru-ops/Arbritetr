@@ -825,6 +825,7 @@ export default {
 "Size filled in": "تمت كتابة المقاس",
 "Condition chosen": "تم اختيار الحالة",
 "Meeting area noted": "تمت كتابة منطقة اللقاء",
+"Description added": "تمت كتابة الوصف",
 "More from {0}": "المزيد من {0}",
 "Suggested meeting spots:": "أماكن اللقاء المقترحة:",
 "Quick messages:": "رسائل سريعة:",

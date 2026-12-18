@@ -825,6 +825,7 @@ export default {
 "Size filled in": "已填写尺寸",
 "Condition chosen": "已选择成色",
 "Meeting area noted": "已注明见面区域",
+"Description added": "已填写描述",
 "More from {0}": "{0} 的更多物品",
 "Suggested meeting spots:": "推荐的见面地点：",
 "Quick messages:": "快捷消息：",
