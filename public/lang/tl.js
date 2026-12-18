@@ -1327,4 +1327,8 @@ export default {
 "Traded on {0}": "Na-trade noong {0}",
 "See similar": "Tingnan ang katulad",
 "What they list": "Ang inilista niya",
+"Give one more day": "Magbigay ng isa pang araw",
+"I am giving you one more day to pick this up. The trade stays open.": "Binibigyan kita ng isa pang araw para kunin ito. Bukas pa rin ang trade.",
+"You gave one more day. You can make your item available again after that.": "Nagbigay ka ng isa pang araw. Pagkatapos nito, maaari mo nang gawing available muli ang item mo.",
+"You already gave one more day.": "Nagbigay ka na ng isa pang araw.",
 };

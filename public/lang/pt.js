@@ -1327,4 +1327,8 @@ export default {
 "Traded on {0}": "Trocado em {0}",
 "See similar": "Ver semelhantes",
 "What they list": "O que oferece",
+"Give one more day": "Dar mais um dia",
+"I am giving you one more day to pick this up. The trade stays open.": "Estou te dando mais um dia para retirar isto. A troca continua aberta.",
+"You gave one more day. You can make your item available again after that.": "Você deu mais um dia. Depois disso, poderá disponibilizar seu item novamente.",
+"You already gave one more day.": "Você já deu mais um dia.",
 };

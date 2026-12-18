@@ -1327,4 +1327,8 @@ export default {
 "Traded on {0}": "{0} に交換済み",
 "See similar": "似た出品を見る",
 "What they list": "出品中のもの",
+"Give one more day": "もう1日待つ",
+"I am giving you one more day to pick this up. The trade stays open.": "受け取りまでもう1日待ちます。この取引は続きます。",
+"You gave one more day. You can make your item available again after that.": "もう1日待つことにしました。その後、品物を再び出品可能にできます。",
+"You already gave one more day.": "すでにもう1日待つことにしています。",
 };

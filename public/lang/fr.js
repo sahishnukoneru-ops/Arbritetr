@@ -1326,4 +1326,8 @@ export default {
 "Traded on {0}": "Échangé le {0}",
 "See similar": "Voir similaires",
 "What they list": "Ce qu’il propose",
+"Give one more day": "Donner un jour de plus",
+"I am giving you one more day to pick this up. The trade stays open.": "Je vous donne un jour de plus pour venir chercher cet objet. L’échange reste ouvert.",
+"You gave one more day. You can make your item available again after that.": "Vous avez donné un jour de plus. Ensuite, vous pourrez remettre votre objet à disposition.",
+"You already gave one more day.": "Vous avez déjà donné un jour de plus.",
 };

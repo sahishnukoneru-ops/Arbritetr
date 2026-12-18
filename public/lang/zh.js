@@ -1327,4 +1327,8 @@ export default {
 "Traded on {0}": "已于 {0} 交换",
 "See similar": "查看类似物品",
 "What they list": "对方的物品",
+"Give one more day": "再给一天",
+"I am giving you one more day to pick this up. The trade stays open.": "我再给你一天时间来取。交换仍然有效。",
+"You gave one more day. You can make your item available again after that.": "你已多给了一天。之后你可以让物品重新可用。",
+"You already gave one more day.": "你已经多给过一天了。",
 };

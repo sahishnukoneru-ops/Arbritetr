@@ -1327,4 +1327,8 @@ export default {
 "Traded on {0}": "{0} को अदला-बदली हुई",
 "See similar": "समान देखें",
 "What they list": "क्या सूचीबद्ध है",
+"Give one more day": "एक दिन और दें",
+"I am giving you one more day to pick this up. The trade stays open.": "मैं आपको इसे लेने के लिए एक दिन और दे रहा हूँ। ट्रेड खुला रहेगा।",
+"You gave one more day. You can make your item available again after that.": "आपने एक दिन और दिया है। उसके बाद आप अपना सामान फिर उपलब्ध कर सकते हैं।",
+"You already gave one more day.": "आप पहले ही एक दिन और दे चुके हैं।",
 };

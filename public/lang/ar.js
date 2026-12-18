@@ -1327,4 +1327,8 @@ export default {
 "Traded on {0}": "تمت المبادلة في {0}",
 "See similar": "عرض مشابهة",
 "What they list": "ما يعرضه",
+"Give one more day": "منح يوم إضافي",
+"I am giving you one more day to pick this up. The trade stays open.": "أمنحك يومًا إضافيًا لاستلام هذا. تبقى الصفقة مفتوحة.",
+"You gave one more day. You can make your item available again after that.": "لقد منحت يومًا إضافيًا. بعد ذلك يمكنك إتاحة غرضك من جديد.",
+"You already gave one more day.": "لقد منحت يومًا إضافيًا بالفعل.",
 };

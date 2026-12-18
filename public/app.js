@@ -1699,6 +1699,8 @@ function oddHour(text) {
 
 // Stored as a code by the server and shown translated, with the spot of this trade filled in.
 const SPOT_REPLY = 'quick:spot';
+const EXTRA_DAY_REPLY = 'quick:moreday';
+const EXTRA_DAY_TEXT = 'I am giving you one more day to pick this up. The trade stays open.';
 const SPOT_REPLY_TEXT = "Let's meet at our agreed public spot: {0}";
 
 async function chatBox(t) {
@@ -1748,7 +1750,9 @@ async function chatBox(t) {
         // The no-show note is written by the server, not typed by a person, so it can be translated.
         const system = m.body === NO_SHOW_NOTE;
         const spotReply = m.body === SPOT_REPLY;
-        const bubble = spotReply
+        const bubble = m.body === EXTRA_DAY_REPLY
+          ? el('p', { class: mine ? 'mine' : 'theirs', dir: 'auto' }, fill(EXTRA_DAY_TEXT))
+          : spotReply
           ? el('p', { class: mine ? 'mine' : 'theirs', dir: 'auto' }, fill(SPOT_REPLY_TEXT, state.spots[t.spot] && translate(state.spots[t.spot])))
           : el('p', { class: mine ? 'mine' : 'theirs', 'data-user': system ? null : true, dir: 'auto' }, m.body);
         return [mine ? bubble : el('div', { class: 'msg-in' }, bubble,
@@ -1966,6 +1970,8 @@ async function tradeRow(t) {
         t.ownerNoShowAt && Date.now() >= t.ownerNoShowAt && !t.proposer_received && !t.recipient_received && button('They did not show - make it available again', () => {
           if (confirm(translate('Cancel this trade and make your item available again? The other person is told.'))) act('owner-no-show', 'Trade cancelled. Your item is available again.');
         }, 'line'),
+        t.ownerNoShowAt && !t.extraDayGiven && Date.now() >= t.ownerNoShowAt && button('Give one more day', () => run(() => api(`/trades/${t.id}/messages`, { quick: 'moreday' }), 'Message sent. The trade stays open.', null, `trade-${t.id}`), 'line'),
+        t.extraDayGiven && Date.now() < t.ownerNoShowAt && el('p', { class: 'meta' }, 'You gave one more day. You can make your item available again after that.'),
         !t.proposer_received && !t.recipient_received && button('Report no-show', () => {
           if (confirm(translate('Report a no-show? The trade is cancelled, held credits go back to their owners and the other person is told.'))) act('no-show', 'Reported as a no-show. Trade cancelled, held credits released.');
         }, 'line')),

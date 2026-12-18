@@ -1327,4 +1327,8 @@ export default {
 "Traded on {0}": "{0}에 교환됨",
 "See similar": "비슷한 항목 보기",
 "What they list": "등록한 물품",
+"Give one more day": "하루 더 주기",
+"I am giving you one more day to pick this up. The trade stays open.": "가져가실 수 있도록 하루 더 드립니다. 거래는 계속 열려 있습니다.",
+"You gave one more day. You can make your item available again after that.": "하루 더 주었습니다. 그 후에 물품을 다시 이용 가능하게 할 수 있습니다.",
+"You already gave one more day.": "이미 하루를 더 주었습니다.",
 };

@@ -1327,4 +1327,8 @@ export default {
 "Traded on {0}": "Đã trao đổi ngày {0}",
 "See similar": "Xem món tương tự",
 "What they list": "Đang đăng",
+"Give one more day": "Cho thêm một ngày",
+"I am giving you one more day to pick this up. The trade stays open.": "Tôi cho bạn thêm một ngày để đến lấy. Giao dịch vẫn mở.",
+"You gave one more day. You can make your item available again after that.": "Bạn đã cho thêm một ngày. Sau đó bạn có thể mở lại món đồ của mình.",
+"You already gave one more day.": "Bạn đã cho thêm một ngày rồi.",
 };

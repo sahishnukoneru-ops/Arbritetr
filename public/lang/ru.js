@@ -1326,4 +1326,8 @@ export default {
 "Traded on {0}": "Обменяно {0}",
 "See similar": "Показать похожие",
 "What they list": "Что предлагает",
+"Give one more day": "Дать ещё один день",
+"I am giving you one more day to pick this up. The trade stays open.": "Даю вам ещё один день, чтобы забрать вещь. Обмен остаётся открытым.",
+"You gave one more day. You can make your item available again after that.": "Вы дали ещё один день. После этого можно снова сделать вещь доступной.",
+"You already gave one more day.": "Вы уже дали ещё один день.",
 };
