@@ -4,7 +4,7 @@ Newest first.
 
 ## 2026-12-18 (run 40, full team)
 - Shipped: 429 replies carry `retry_after` and a Retry-After header (lead; lib/security.js, lib/app.js, test). `npm test` 179/179 on Node 22.23.5; no UI change, so no new phrases.
-- Dev A (Sell "Looks good?" checklist), Dev B (meeting-spot chips) and Dev C (accessibility pass) all built things agent/next already had (I briefed them from a stale main checkout). Nothing from them was merged; Dev C's only new idea (a reduced-motion listener) already exists in motion.js. Researcher 1 gave 5 ideas from general knowledge, no web search. Researcher 2 (Chromium QA) had not reported when I pushed; its findings are not included.
+- Dev A (Sell "Looks good?" checklist), Dev B (meeting-spot chips) and Dev C (accessibility pass) all built things agent/next already had (I briefed them from a stale main checkout). Nothing from them was merged; Dev C's only new idea (a reduced-motion listener) already exists in motion.js. Researcher 1 gave 5 ideas from general knowledge, no web search. Researcher 2 (Chromium, en/ar/de 375px, no web search): no errors or sideways scroll; found a 2px German clip and an unclear saved-link tap problem, both in TASKS.md, not fixed.
 - Not checked: any browser view of today's change; the 429 time is not shown on screen.
 
 ## 2026-12-18 (run 39, full team)
