@@ -1697,6 +1697,10 @@ function oddHour(text) {
   return /\bmidnight\b/i.test(s);
 }
 
+// Stored as a code by the server and shown translated, with the spot of this trade filled in.
+const SPOT_REPLY = 'quick:spot';
+const SPOT_REPLY_TEXT = "Let's meet at our agreed public spot: {0}";
+
 async function chatBox(t) {
   const list = await api(`/trades/${t.id}/messages`);
   // Shown while typing or when they send something off-site. Report files the last such message from them. "Got it" hides it for this trade on this device.
@@ -1743,7 +1747,10 @@ async function chatBox(t) {
         const flag = mine ? null : flagOffApp(m.body);
         // The no-show note is written by the server, not typed by a person, so it can be translated.
         const system = m.body === NO_SHOW_NOTE;
-        const bubble = el('p', { class: mine ? 'mine' : 'theirs', 'data-user': system ? null : true, dir: 'auto' }, m.body);
+        const spotReply = m.body === SPOT_REPLY;
+        const bubble = spotReply
+          ? el('p', { class: mine ? 'mine' : 'theirs', dir: 'auto' }, fill(SPOT_REPLY_TEXT, state.spots[t.spot] && translate(state.spots[t.spot])))
+          : el('p', { class: mine ? 'mine' : 'theirs', 'data-user': system ? null : true, dir: 'auto' }, m.body);
         return [mine ? bubble : el('div', { class: 'msg-in' }, bubble,
           el('button', { type: 'button', class: 'text-btn msg-report', 'aria-label': 'Report message', title: 'Report message',
             onclick: () => reportDialog('trade', t.id, themId, them, undefined, 'Unsafe or unwanted message:', m.body) }, '...')),
@@ -1762,6 +1769,7 @@ async function chatBox(t) {
       }, 'line'))),
     t.status === 'accepted' && el('div', { class: 'row presets trade-notices' }, el('span', { class: 'meta' }, 'Tell them:'),
       TRADE_NOTICES.map(([label, msg]) => button(label, () => run(() => api(`/trades/${t.id}/messages`, { body: translate(msg) }), 'Message sent. The trade stays open.'), 'line')),
+      state.spots[t.spot] && button('Suggest our public spot', () => run(() => api(`/trades/${t.id}/messages`, { quick: 'spot' }), 'Message sent. The trade stays open.'), 'line'),
       el('span', { class: 'meta' }, 'This only sends a message. To call the trade off, use Cancel trade.')),
     // Three day choices fill the box with a plain request to move the meetup. The trader still edits and sends it, and the other side replies in chat.
     t.status === 'accepted' && el('div', { class: 'row presets day-ideas' }, el('span', { class: 'meta' }, 'Move to another day:'),

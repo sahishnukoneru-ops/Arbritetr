@@ -1320,4 +1320,7 @@ export default {
 "Confirmed today": "Подтверждено сегодня",
 "Confirmed yesterday": "Подтверждено вчера",
 "Confirmed {0} days ago": "Подтверждено {0} дн. назад",
+"Suggest our public spot": "Предложить наше публичное место",
+"Let's meet at our agreed public spot: {0}": "Встретимся в нашем публичном месте: {0}",
+"Pick a quick reply.": "Выберите быстрый ответ.",
 };

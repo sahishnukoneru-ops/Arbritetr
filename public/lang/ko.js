@@ -1321,4 +1321,7 @@ export default {
 "Confirmed today": "오늘 확인됨",
 "Confirmed yesterday": "어제 확인됨",
 "Confirmed {0} days ago": "{0}일 전에 확인됨",
+"Suggest our public spot": "정해 둔 공공장소 제안",
+"Let's meet at our agreed public spot: {0}": "정해 둔 공공장소에서 만나요: {0}",
+"Pick a quick reply.": "빠른 답장을 선택하세요.",
 };

@@ -1321,4 +1321,7 @@ export default {
 "Confirmed today": "Đã xác nhận hôm nay",
 "Confirmed yesterday": "Đã xác nhận hôm qua",
 "Confirmed {0} days ago": "Đã xác nhận {0} ngày trước",
+"Suggest our public spot": "Gợi ý địa điểm công cộng của chúng ta",
+"Let's meet at our agreed public spot: {0}": "Hẹn gặp ở địa điểm công cộng đã chọn: {0}",
+"Pick a quick reply.": "Hãy chọn một trả lời nhanh.",
 };

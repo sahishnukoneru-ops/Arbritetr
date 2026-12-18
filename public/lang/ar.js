@@ -1321,4 +1321,7 @@ export default {
 "Confirmed today": "تم التأكيد اليوم",
 "Confirmed yesterday": "تم التأكيد أمس",
 "Confirmed {0} days ago": "تم التأكيد قبل {0} أيام",
+"Suggest our public spot": "اقتراح مكاننا العام",
+"Let's meet at our agreed public spot: {0}": "لنلتقِ في مكاننا العام المتفق عليه: {0}",
+"Pick a quick reply.": "اختر ردًا سريعًا.",
 };

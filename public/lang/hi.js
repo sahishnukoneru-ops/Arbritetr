@@ -1321,4 +1321,7 @@ export default {
 "Confirmed today": "आज पुष्टि की गई",
 "Confirmed yesterday": "कल पुष्टि की गई",
 "Confirmed {0} days ago": "{0} दिन पहले पुष्टि की गई",
+"Suggest our public spot": "हमारी सार्वजनिक जगह सुझाएँ",
+"Let's meet at our agreed public spot: {0}": "तय की गई सार्वजनिक जगह पर मिलते हैं: {0}",
+"Pick a quick reply.": "एक त्वरित उत्तर चुनें।",
 };

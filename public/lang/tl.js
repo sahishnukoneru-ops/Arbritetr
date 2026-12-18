@@ -1321,4 +1321,7 @@ export default {
 "Confirmed today": "Kinumpirma ngayon",
 "Confirmed yesterday": "Kinumpirma kahapon",
 "Confirmed {0} days ago": "Kinumpirma {0} araw na ang nakalipas",
+"Suggest our public spot": "Imungkahi ang ating pampublikong lugar",
+"Let's meet at our agreed public spot: {0}": "Magkita tayo sa napagkasunduang pampublikong lugar: {0}",
+"Pick a quick reply.": "Pumili ng mabilis na sagot.",
 };

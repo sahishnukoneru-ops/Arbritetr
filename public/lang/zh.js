@@ -1321,4 +1321,7 @@ export default {
 "Confirmed today": "今天已确认",
 "Confirmed yesterday": "昨天已确认",
 "Confirmed {0} days ago": "{0} 天前已确认",
+"Suggest our public spot": "建议我们约定的公共地点",
+"Let's meet at our agreed public spot: {0}": "我们在约定的公共地点见面：{0}",
+"Pick a quick reply.": "请选择一条快捷回复。",
 };
