@@ -486,7 +486,7 @@ async function homePage() {
   let photoOnly = false;
   let carryOnly = false;
   let walking = false;
-  let todayOnly = false; weekOnly = false;
+  let todayOnly = false;
   let weekOnly = false;
   let near5 = false; // 5 km (3 miles) from the shopper; only offered when the location is known
   // client-side condition chips: empty means any. Kept in the hash (#/?cond=new,good) so reload and Back restore them.

@@ -376,6 +376,11 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   .site-head .search { grid-column: 1 / -1; order: 2; }
   .site-head nav { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; gap: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--surface); border-top: 1px solid var(--line); }
   .site-head nav::-webkit-scrollbar { display: none; }
+  /* faded edge says the tab bar scrolls; it fades out once the end is reached */
+  .site-head nav::after { content: ''; flex: 0 0 28px; position: sticky; inset-inline-end: 0; margin-inline-start: -28px; align-self: stretch; pointer-events: none; background: linear-gradient(to right, transparent, var(--surface)); animation: nav-edge linear both; animation-timeline: --nav-x; }
+  .site-head nav { scroll-timeline: --nav-x inline; }
+  [dir="rtl"] .site-head nav::after { background: linear-gradient(to left, transparent, var(--surface)); }
+  @keyframes nav-edge { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
   /* 6 to 9 tabs cannot share 360px: each keeps a readable width and the bar scrolls */
   .site-head nav a { flex: 1 0 auto; min-width: 76px; font-size: var(--t-13); display: grid; place-content: center; height: var(--tabbar); padding: var(--s-4); text-align: center; line-height: 1.2; white-space: normal; border-bottom: 0; border-top: 3px solid transparent; }
   .site-head nav a[aria-current] { background: var(--indigo-tint); }
