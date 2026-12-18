@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-18 (run 38)
+- Shipped: fix for a home-page crash (duplicate `weekOnly` in public/app.js, reported by QA researcher), chat "Seen" tick (lib/trades.js, chatBox, 1 phrase x 12 languages, test), faded scroll hint on the phone nav (style.css). `npm test` 177/177 and i18n check pass on Node 22.23.5.
+- Team: researcher 1 gave 4 ideas (from general knowledge, search found little). Researcher 2 ran headless Chromium at 375px in en/ar/de and found the home crash plus 2 unconfirmed overflow measurements, and 2 ideas. Developer A: nav fade; Pause buttons were already fixed. Developer B: Seen tick (built on a stale base, I ported it). Developer C: pickup notes, already existed on agent/next (different ids), so nothing was added.
+- Not checked: home page after the fix was not re-viewed in a browser; Seen tick not viewed; Arabic/RTL; real phone. Worktrees started from old main, which cost merge time.
+
 ## 2026-12-18 (thirty-fifth run, full team)
 - Dev A: Sell "Looks like your other listing" note (public/similar.js, own listings only, test; 375px en screenshot viewed; ar/de not viewed). Dev B: "I'm not comfortable" no-penalty cancel with 5 fixed reason chips, private admin note, reputation counters skip it (test; en 375px viewed, card did not visibly re-render after the tap in the dev's run, unconfirmed; admin page, ar/de not viewed). Dev C: private "My trading record" card on #/mine (GET /api/record, test; en/ar viewed), Arabic list separator, German "Das wird angeboten". Researcher 1 (5 web searches: Vinted, Buy Nothing, Facebook Marketplace, Freecycle, Depop): 6 ideas added. Researcher 2 (Chromium, en/ar/de 375px): no sideways scroll, console errors or untranslated UI; chip can be sent repeatedly, trade card is 2400-2900px tall; owner no-show button, See similar, light theme, 320px not checked. Lead cherry-picked three commits, merged keys.json and lang conflicts by union. `npm test` 173/173 on Node 22.23.5; i18n check 0 problems.
 
