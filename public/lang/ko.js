@@ -1370,4 +1370,10 @@ export default {
 "No answer yet": "아직 답이 없어요",
 "Tell traders what you are looking for. Pick a material to start your ad.": "찾는 것을 알려 주세요. 재료를 골라 구함 글을 시작하세요.",
 "Start with a material": "재료로 시작하기",
+"Bring to the handoff": "교환 때 가져갈 것",
+"A tape measure, to check the size": "크기를 확인할 줄자",
+"Work gloves": "작업용 장갑",
+"A helper or a cart, it is heavy": "무거우니 도와줄 사람이나 카트",
+"A car or van, it is long": "길어서 승용차나 밴",
+"A bag or box to carry it": "옮길 가방이나 상자",
 };

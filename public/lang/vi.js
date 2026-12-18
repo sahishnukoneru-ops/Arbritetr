@@ -1370,4 +1370,10 @@ export default {
 "No answer yet": "Chưa có phản hồi",
 "Tell traders what you are looking for. Pick a material to start your ad.": "Hãy cho mọi người biết bạn đang tìm gì. Chọn một loại vật liệu để bắt đầu tin của bạn.",
 "Start with a material": "Bắt đầu bằng một vật liệu",
+"Bring to the handoff": "Mang theo khi trao đổi",
+"A tape measure, to check the size": "Thước dây để kiểm tra kích thước",
+"Work gloves": "Găng tay lao động",
+"A helper or a cart, it is heavy": "Người giúp hoặc xe đẩy, món này nặng",
+"A car or van, it is long": "Ô tô hoặc xe van, món này dài",
+"A bag or box to carry it": "Túi hoặc hộp để mang đi",
 };

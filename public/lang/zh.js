@@ -1370,4 +1370,10 @@ export default {
 "No answer yet": "暂无回复",
 "Tell traders what you are looking for. Pick a material to start your ad.": "告诉大家你在找什么。选择一种材料，开始你的求购信息。",
 "Start with a material": "从一种材料开始",
+"Bring to the handoff": "交接时请带上",
+"A tape measure, to check the size": "卷尺，用来核对尺寸",
+"Work gloves": "工作手套",
+"A helper or a cart, it is heavy": "找个帮手或带推车，东西很重",
+"A car or van, it is long": "带轿车或面包车，东西很长",
+"A bag or box to carry it": "用来装的袋子或箱子",
 };

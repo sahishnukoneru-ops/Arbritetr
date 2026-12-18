@@ -2,6 +2,7 @@ import { $, el, button, submit, linkButton, textButton, field, area, select, for
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
 import { buildIcs } from './ics.js';
 import { lookalike } from './similar.js';
+import { bringList } from './bring.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 import { flagOffApp, hasContactInfo } from './offsite.js';
 import { freshIds } from './fresh.js';
@@ -904,6 +905,12 @@ const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.tit
 
 /* ---------- item page ---------- */
 
+// Short list of what to bring to the handoff, from the item's category, size and weight.
+function bringSection(item) {
+  const list = bringList(item);
+  return list.length > 0 && el('section', { class: 'bring' }, el('h2', {}, 'Bring to the handoff'), el('ul', {}, list.map((t) => el('li', {}, t))));
+}
+
 async function itemPage(id) {
   const data = await api(`/listings/${id}`).catch((e) => { if (e.status === 404) return { closed: true, similar: [] }; throw e; });
   if (data.closed) return [heading('No longer available'),
@@ -1162,6 +1169,7 @@ Boolean(item.clean_ready || item.damage_noted) && el('ul', { class: 'trader-chec
           ].map(([text, reason]) => el('li', {}, el('span', {}, text),
             state.me && textButton('Report this', () => reportDialog('listing', item.id, item.owner_id, item.owner, undefined, translate(reason))))))),
         el('p', { 'data-user': true, dir: 'auto' }, item.description),
+        !mine && bringSection(item),
         !mine && all.length === 1 && el('p', { class: 'meta photo-hint' }, 'Only one photo so far. Once a trade is accepted, you can ask for another in the trade chat.'),
         el('div', { class: 'row' }, textButton('Share link', shareListing), state.me && !mine && saveBtn),
         state.me && !mine && el('div', { class: 'row' },

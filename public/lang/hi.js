@@ -1370,4 +1370,10 @@ export default {
 "No answer yet": "अभी तक कोई जवाब नहीं",
 "Tell traders what you are looking for. Pick a material to start your ad.": "दूसरों को बताएं कि आप क्या ढूंढ रहे हैं। अपना विज्ञापन शुरू करने के लिए एक सामग्री चुनें।",
 "Start with a material": "एक सामग्री से शुरू करें",
+"Bring to the handoff": "लेन-देन के समय साथ लाएँ",
+"A tape measure, to check the size": "आकार जाँचने के लिए नापने का फ़ीता",
+"Work gloves": "काम के दस्ताने",
+"A helper or a cart, it is heavy": "एक मददगार या ठेला, यह भारी है",
+"A car or van, it is long": "कार या वैन, यह लंबा है",
+"A bag or box to carry it": "ले जाने के लिए थैला या डिब्बा",
 };

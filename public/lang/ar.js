@@ -1370,4 +1370,10 @@ export default {
 "No answer yet": "لا يوجد رد بعد",
 "Tell traders what you are looking for. Pick a material to start your ad.": "أخبر الآخرين بما تبحث عنه. اختر مادة لتبدأ إعلانك.",
 "Start with a material": "ابدأ بمادة",
+"Bring to the handoff": "ما تحضره عند التسليم",
+"A tape measure, to check the size": "شريط قياس للتحقق من الحجم",
+"Work gloves": "قفازات عمل",
+"A helper or a cart, it is heavy": "مساعد أو عربة، فالقطعة ثقيلة",
+"A car or van, it is long": "سيارة أو شاحنة صغيرة، فالقطعة طويلة",
+"A bag or box to carry it": "كيس أو صندوق لحملها",
 };

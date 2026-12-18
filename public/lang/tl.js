@@ -1370,4 +1370,10 @@ export default {
 "No answer yet": "Wala pang sagot",
 "Tell traders what you are looking for. Pick a material to start your ad.": "Sabihin sa iba ang hinahanap mo. Pumili ng materyal para simulan ang ad mo.",
 "Start with a material": "Magsimula sa isang materyal",
+"Bring to the handoff": "Dalhin sa palitan",
+"A tape measure, to check the size": "Panukat na tape, para suriin ang laki",
+"Work gloves": "Guwantes sa trabaho",
+"A helper or a cart, it is heavy": "Katulong o kariton, mabigat ito",
+"A car or van, it is long": "Kotse o van, mahaba ito",
+"A bag or box to carry it": "Bag o kahon na pambuhat",
 };

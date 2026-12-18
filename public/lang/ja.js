@@ -1370,4 +1370,10 @@ export default {
 "No answer yet": "まだ返事がありません",
 "Tell traders what you are looking for. Pick a material to start your ad.": "探しているものを伝えましょう。素材を選んで募集を始めましょう。",
 "Start with a material": "素材から始める",
+"Bring to the handoff": "受け渡しに持っていくもの",
+"A tape measure, to check the size": "サイズを確かめるメジャー",
+"Work gloves": "作業用手袋",
+"A helper or a cart, it is heavy": "重いので、手伝ってくれる人か台車",
+"A car or van, it is long": "長いので、車かバン",
+"A bag or box to carry it": "持ち運ぶための袋か箱",
 };

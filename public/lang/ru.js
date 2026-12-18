@@ -1370,4 +1370,10 @@ export default {
 "No answer yet": "Ответа пока нет",
 "Tell traders what you are looking for. Pick a material to start your ad.": "Расскажите, что вы ищете. Выберите материал, чтобы начать объявление.",
 "Start with a material": "Начните с материала",
+"Bring to the handoff": "Что взять на обмен",
+"A tape measure, to check the size": "Рулетка, чтобы проверить размер",
+"Work gloves": "Рабочие перчатки",
+"A helper or a cart, it is heavy": "Помощник или тележка, вещь тяжёлая",
+"A car or van, it is long": "Машина или фургон, вещь длинная",
+"A bag or box to carry it": "Сумка или коробка, чтобы унести",
 };

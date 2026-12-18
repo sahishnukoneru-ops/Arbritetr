@@ -1370,4 +1370,10 @@ export default {
 "No answer yet": "Pas encore de réponse",
 "Tell traders what you are looking for. Pick a material to start your ad.": "Dis aux autres ce que tu cherches. Choisis une matière pour commencer ton annonce.",
 "Start with a material": "Commence par une matière",
+"Bring to the handoff": "À apporter pour l’échange",
+"A tape measure, to check the size": "Un mètre ruban, pour vérifier la taille",
+"Work gloves": "Des gants de travail",
+"A helper or a cart, it is heavy": "Un coup de main ou un chariot, c’est lourd",
+"A car or van, it is long": "Une voiture ou une camionnette, c’est long",
+"A bag or box to carry it": "Un sac ou une caisse pour le transporter",
 };
