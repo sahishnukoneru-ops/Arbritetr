@@ -1352,4 +1352,5 @@ export default {
 "{0} new messages": "{0} tin nhắn mới",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "Bạn 16 hoặc 17 tuổi: hãy đi cùng một người lớn đáng tin cậy hoặc một người bạn khi gặp mặt.",
 "Seen": "Đã xem",
+"Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "Các tin tương tự đòi {0} đến {1} tín dụng (giữa: {2}). Chỉ để tham khảo, bạn quyết định.",
 };

@@ -1352,4 +1352,5 @@ export default {
 "{0} new messages": "Новых сообщений: {0}",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "Вам 16 или 17 лет: приходите на встречу с надёжным взрослым или другом.",
 "Seen": "Прочитано",
+"Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "Похожие объявления просят от {0} до {1} кредитов (середина: {2}). Просто ориентир, решаете вы.",
 };

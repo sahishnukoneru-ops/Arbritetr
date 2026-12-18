@@ -1352,4 +1352,5 @@ export default {
 "{0} new messages": "新着メッセージ {0} 件",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "あなたは16歳または17歳です。待ち合わせには信頼できる大人か友達と行きましょう。",
 "Seen": "既読",
+"Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "似た出品は {0}〜{1} クレジットです（中央値：{2}）。目安です。決めるのはあなたです。",
 };

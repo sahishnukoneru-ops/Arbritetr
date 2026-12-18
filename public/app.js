@@ -1300,6 +1300,21 @@ async function sellPage() {
   const conditionHelp = el('p', { class: 'meta condition-help', 'aria-live': 'polite' }, CONDITION_HELP.good);
   const tapeNote = el('p', { class: 'note', role: 'status', hidden: true }, 'Tip: add a second photo with a tape measure beside the item so people can judge the size.');
   const sheet = (legend, ...kids) => el('fieldset', { class: 'sheet' }, el('legend', {}, legend), el('div', { class: 'fields' }, kids));
+  // Advice only: the credit range of similar open listings. Hidden when there are fewer than 3, never blocks posting.
+  const priceHintNote = el('p', { class: 'note wide', role: 'status', hidden: true });
+  let hintSeq = 0;
+  const showHint = async () => {
+    const f = priceHintNote.closest('form');
+    const material = f?.querySelector('[name=material]:checked, select[name=material]')?.value;
+    const seq = ++hintSeq;
+    if (!material) { priceHintNote.hidden = true; return; }
+    try {
+      const { hint } = await api(`/listings/price-hint?${new URLSearchParams({ material, kind: f.kind?.value || '' })}`);
+      if (seq !== hintSeq) return;
+      priceHintNote.hidden = !hint;
+      if (hint) priceHintNote.textContent = translate('Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.').replace('{0}', hint.min).replace('{1}', hint.max).replace('{2}', hint.median);
+    } catch { if (seq === hintSeq) priceHintNote.hidden = true; }
+  };
   let sending = false;
   const [length, width, thickness] = sizeInputs();
   // Optional: what kind of item it is, grouped by industry. People in that industry can then find it by item.
@@ -1329,6 +1344,7 @@ async function sellPage() {
     checkCount.textContent = translate('{0} of {1} ready').replace('{0}', n).replace('{1}', checks.length);
   };
   new MutationObserver(() => { tick(); tapeNote.hidden = uploader.photos.length !== 1; manyPhotosNote.hidden = uploader.photos.length >= 3; }).observe(uploader.node, { childList: true, subtree: true });
+  setTimeout(() => { const f = priceHintNote.closest('form'); f?.addEventListener('change', (e) => { if (e.target.name === 'material' || e.target.name === 'kind') showHint(); }); showHint(); });
   setTimeout(() => { const f = checklist.closest('form'); f?.addEventListener('input', tick); f?.addEventListener('change', tick); tick(); });
   // Live preview: the same card traders will see in the grid, redrawn as the form changes.
   const previewBox = el('div', { class: 'sell-preview', inert: true, 'aria-hidden': 'true' });
@@ -1394,7 +1410,8 @@ async function sellPage() {
         select('Wanted material (for matching)', 'wantsMaterial', [['', 'Open to offers'], ...materialOptions()]),
         field(units() === 'metric' ? 'Estimated weight (kg)' : 'Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),
-        field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }))),
+        field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }),
+        priceHintNote)),
     el('section', { class: 'sheet', 'aria-live': 'polite' }, el('h3', {}, 'Looks good?'), checkCount, checklist),
     el('section', { class: 'sheet' }, el('h3', {}, 'Preview'), el('p', { class: 'meta' }, 'This is how your listing will look in the list.'), previewBox),
     el('div', {}, submit('Publish listing', 'main')));

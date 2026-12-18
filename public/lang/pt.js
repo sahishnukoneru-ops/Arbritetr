@@ -1352,4 +1352,5 @@ export default {
 "{0} new messages": "{0} mensagens novas",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "Você tem 16 ou 17 anos: leve um adulto de confiança ou um amigo ao encontro.",
 "Seen": "Visto",
+"Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "Anúncios parecidos pedem de {0} a {1} créditos (meio: {2}). Só um guia, você decide.",
 };

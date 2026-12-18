@@ -1352,4 +1352,5 @@ export default {
 "{0} new messages": "{0} bagong mensahe",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "16 o 17 ka: magsama ng pinagkakatiwalaang nasa hustong gulang o kaibigan sa pagkikita.",
 "Seen": "Nabasa na",
+"Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "Ang magkakahawig na listing ay humihingi ng {0} hanggang {1} credits (gitna: {2}). Gabay lang, ikaw ang magpapasya.",
 };

@@ -1352,4 +1352,5 @@ export default {
 "{0} new messages": "{0} नए संदेश",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "आपकी उम्र 16 या 17 साल है: मिलने पर किसी भरोसेमंद वयस्क या दोस्त को साथ ले जाएँ।",
 "Seen": "देखा गया",
+"Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "मिलते-जुलते लिस्टिंग {0} से {1} क्रेडिट मांगते हैं (बीच का: {2})। सिर्फ़ एक सुझाव, फ़ैसला आपका है।",
 };
