@@ -1351,4 +1351,5 @@ export default {
 "1 new message": "新着メッセージ 1 件",
 "{0} new messages": "新着メッセージ {0} 件",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "あなたは16歳または17歳です。待ち合わせには信頼できる大人か友達と行きましょう。",
+"Seen": "既読",
 };

@@ -72,6 +72,29 @@ test('under 16 is rejected, 16+ verifies and trades without any group, guests on
   assert.equal((await c('/listings/2')).data.item.owner, 'Riley C.');
 });
 
+test('chat shows Seen only to the sender, and only for their last message', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  await riley(`/trades/${id}/accept`, {});
+  await sam(`/trades/${id}/messages`, { body: 'First' });
+  await sam(`/trades/${id}/messages`, { body: 'Second' });
+  // Sam opening the chat does not make it seen: Riley has not read it.
+  let mine = (await sam(`/trades/${id}/messages`)).data;
+  assert.deepEqual(mine.map((m) => m.seen), [undefined, false]);
+  // Riley sees no flag at all on messages they did not send.
+  const theirs = (await riley(`/trades/${id}/messages`)).data;
+  assert.ok(theirs.every((m) => !('seen' in m)));
+  mine = (await sam(`/trades/${id}/messages`)).data;
+  assert.deepEqual(mine.map((m) => m.seen), [undefined, true]);
+  // A newer message is unseen again until Riley reopens the chat.
+  await sam(`/trades/${id}/messages`, { body: 'Third' });
+  assert.equal((await sam(`/trades/${id}/messages`)).data.at(-1).seen, false);
+  await riley(`/trades/${id}/messages`);
+  assert.equal((await sam(`/trades/${id}/messages`)).data.at(-1).seen, true);
+});
+
 test('item trade needs both sides, locks items, and completes on two confirmations', async (t) => {
   const { as } = await start(t);
   const sam = await as('sam@demo.test');

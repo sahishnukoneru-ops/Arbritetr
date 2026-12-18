@@ -1351,4 +1351,5 @@ export default {
 "1 new message": "1 bagong mensahe",
 "{0} new messages": "{0} bagong mensahe",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "16 o 17 ka: magsama ng pinagkakatiwalaang nasa hustong gulang o kaibigan sa pagkikita.",
+"Seen": "Nabasa na",
 };

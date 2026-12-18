@@ -1351,4 +1351,5 @@ export default {
 "1 new message": "1 tin nhắn mới",
 "{0} new messages": "{0} tin nhắn mới",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "Bạn 16 hoặc 17 tuổi: hãy đi cùng một người lớn đáng tin cậy hoặc một người bạn khi gặp mặt.",
+"Seen": "Đã xem",
 };

@@ -1351,4 +1351,5 @@ export default {
 "1 new message": "1 条新消息",
 "{0} new messages": "{0} 条新消息",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "你今年 16 或 17 岁：见面时请带上一位可信的成年人或朋友。",
+"Seen": "已读",
 };

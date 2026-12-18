@@ -1351,4 +1351,5 @@ export default {
 "1 new message": "1 नया संदेश",
 "{0} new messages": "{0} नए संदेश",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "आपकी उम्र 16 या 17 साल है: मिलने पर किसी भरोसेमंद वयस्क या दोस्त को साथ ले जाएँ।",
+"Seen": "देखा गया",
 };

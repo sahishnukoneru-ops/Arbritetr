@@ -1791,6 +1791,7 @@ async function chatBox(t) {
         return [mine ? bubble : el('div', { class: 'msg-in' }, bubble,
           el('button', { type: 'button', class: 'text-btn msg-report', 'aria-label': 'Report message', title: 'Report message',
             onclick: () => reportDialog('trade', t.id, themId, them, undefined, 'Unsafe or unwanted message:', m.body) }, '...')),
+        m.seen && el('small', { class: 'meta seen' }, 'Seen'),
         flag && el('p', { class: 'note chat-flag', role: 'note' }, FLAG_NOTE[flag], flag === 'staff' && [' ', el('a', { href: '#/safety' }, 'Read the safety rules')],
           flag === 'move' && [' ', textButton('Report', () => reportDialog('trade', t.id, themId, them, undefined, 'Unsafe or unwanted message:', m.body))])];
       })

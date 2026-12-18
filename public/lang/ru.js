@@ -1351,4 +1351,5 @@ export default {
 "1 new message": "1 новое сообщение",
 "{0} new messages": "Новых сообщений: {0}",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "Вам 16 или 17 лет: приходите на встречу с надёжным взрослым или другом.",
+"Seen": "Прочитано",
 };

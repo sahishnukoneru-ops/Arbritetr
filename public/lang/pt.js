@@ -1351,4 +1351,5 @@ export default {
 "1 new message": "1 mensagem nova",
 "{0} new messages": "{0} mensagens novas",
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "Você tem 16 ou 17 anos: leve um adulto de confiança ou um amigo ao encontro.",
+"Seen": "Visto",
 };
