@@ -673,7 +673,7 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 /* my listings: close a listing */
 .close-box { margin: var(--s-24, 24px) 0 var(--s-8); }
 .away-box .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8); }
-.away-box .row .btn { min-width: 0; padding-inline: var(--s-4); white-space: nowrap; }
+.away-box .row .btn { min-width: 0; padding-inline: var(--s-4); white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .away-box .row .btn { font-size: 13px; letter-spacing: -0.01em; } }
 .close-row.want-actions select { flex: 1 1 8rem; }
 .close-row.want-actions .btn { flex: 0 1 auto; }
