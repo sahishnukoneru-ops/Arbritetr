@@ -1332,4 +1332,6 @@ export default {
 "I am giving you one more day to pick this up. The trade stays open.": "受け取りまでもう1日待ちます。この取引は続きます。",
 "You gave one more day. You can make your item available again after that.": "もう1日待つことにしました。その後、品物を再び出品可能にできます。",
 "You already gave one more day.": "すでにもう1日待つことにしています。",
+"Looks like your other listing:": "もう一つの出品とよく似ています：",
+"You can still post this one.": "このまま出品することもできます。",
 };

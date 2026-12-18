@@ -1331,4 +1331,6 @@ export default {
 "I am giving you one more day to pick this up. The trade stays open.": "Даю вам ещё один день, чтобы забрать вещь. Обмен остаётся открытым.",
 "You gave one more day. You can make your item available again after that.": "Вы дали ещё один день. После этого можно снова сделать вещь доступной.",
 "You already gave one more day.": "Вы уже дали ещё один день.",
+"Looks like your other listing:": "Похоже на ваше другое объявление:",
+"You can still post this one.": "Вы всё равно можете опубликовать это.",
 };

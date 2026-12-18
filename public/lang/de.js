@@ -1332,4 +1332,6 @@ export default {
 "I am giving you one more day to pick this up. The trade stays open.": "Ich gebe dir einen Tag mehr zum Abholen. Der Tausch bleibt offen.",
 "You gave one more day. You can make your item available again after that.": "Du hast einen Tag mehr gegeben. Danach kannst du deinen Artikel wieder freigeben.",
 "You already gave one more day.": "Du hast bereits einen Tag mehr gegeben.",
+"Looks like your other listing:": "Sieht aus wie deine andere Anzeige:",
+"You can still post this one.": "Du kannst diese trotzdem veröffentlichen.",
 };

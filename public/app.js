@@ -1,6 +1,7 @@
 import { $, el, button, submit, linkButton, textButton, field, area, select, form, size, cap, art, toast, announce, swapIcon, coinIcon, signpost, setUnits, units, toInches, toPounds, distanceText, weightText, materialWord, lengthUnit, inchesForField } from './ui.js';
 import { LANGS, setLanguage, language, savedLanguage, watch, useMetric, translate } from './i18n.js';
 import { buildIcs } from './ics.js';
+import { lookalike } from './similar.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 import { flagOffApp, hasContactInfo } from './offsite.js';
 import { freshIds } from './fresh.js';
@@ -1272,7 +1273,17 @@ async function sellPage() {
   const checkDup = (v) => {
     const s = v.trim().toLowerCase();
     dupNote.hidden = !s || !myListings.some((l) => l.status === 'open' && String(l.title).trim().toLowerCase() === s);
+    checkLike();
   };
+  // Near-identical title, same category and size: link to it, never block.
+  const likeNote = el('p', { class: 'note', role: 'status', hidden: true });
+  const checkLike = () => {
+    const f = likeNote.closest('form');
+    const m = f && !dupNote.hidden ? null : f && lookalike(myListings, { title: f.title?.value || '', material: f.querySelector('[name=material]:checked, select[name=material]')?.value, length: stored({ length: f.length?.value }).length });
+    likeNote.hidden = !m;
+    if (m) likeNote.replaceChildren(translate('Looks like your other listing:'), ' ', el('a', { href: `#/item/${m.id}` }, m.title), ' ', translate('You can still post this one.'));
+  };
+  setTimeout(() => likeNote.closest('form')?.addEventListener('input', () => checkLike()));
   // Early heads-up only (the server still decides). Keep this list in step with BANNED in lib/security.js.
   const BANNED_TITLE = /\b(knife|knives|blades?|firearms?|ammo|ammunition|fireworks?|batter(y|ies)|lithium|solvents?|acids?|gasoline|propane|pesticides?|asbestos|chainsaws?|power\s?tools?)\b/i;
   const bannedNote = el('p', { class: 'note', role: 'status', hidden: true }, 'This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.');
@@ -1350,7 +1361,7 @@ async function sellPage() {
     },
     sheet('Quick listing', uploader.node, tapeNote, manyPhotosNote,
       field('Title', 'title', { required: true, maxlength: 60 }),
-      dupNote, bannedNote, contactNote,
+      dupNote, likeNote, bannedNote, contactNote,
       choices('Material', 'material', materialOptions(), state.materials[0]),
       kindPick,
       length,

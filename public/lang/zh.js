@@ -1332,4 +1332,6 @@ export default {
 "I am giving you one more day to pick this up. The trade stays open.": "我再给你一天时间来取。交换仍然有效。",
 "You gave one more day. You can make your item available again after that.": "你已多给了一天。之后你可以让物品重新可用。",
 "You already gave one more day.": "你已经多给过一天了。",
+"Looks like your other listing:": "看起来和你的另一个物品很像：",
+"You can still post this one.": "你仍然可以发布这个。",
 };

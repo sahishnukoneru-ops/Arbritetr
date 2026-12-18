@@ -1332,4 +1332,6 @@ export default {
 "I am giving you one more day to pick this up. The trade stays open.": "أمنحك يومًا إضافيًا لاستلام هذا. تبقى الصفقة مفتوحة.",
 "You gave one more day. You can make your item available again after that.": "لقد منحت يومًا إضافيًا. بعد ذلك يمكنك إتاحة غرضك من جديد.",
 "You already gave one more day.": "لقد منحت يومًا إضافيًا بالفعل.",
+"Looks like your other listing:": "يشبه إعلانك الآخر:",
+"You can still post this one.": "يمكنك مع ذلك نشر هذا.",
 };
