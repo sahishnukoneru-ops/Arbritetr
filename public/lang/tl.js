@@ -1376,4 +1376,6 @@ export default {
 "A helper or a cart, it is heavy": "Katulong o kariton, mabigat ito",
 "A car or van, it is long": "Kotse o van, mahaba ito",
 "A bag or box to carry it": "Bag o kahon na pambuhat",
+"Using your last meeting spot.": "Ginagamit ang huli mong tagpuan.",
+"Change": "Baguhin",
 };

@@ -1376,4 +1376,6 @@ export default {
 "A helper or a cart, it is heavy": "Eine Hilfe oder ein Wagen, es ist schwer",
 "A car or van, it is long": "Ein Auto oder Transporter, es ist lang",
 "A bag or box to carry it": "Eine Tasche oder Kiste zum Tragen",
+"Using your last meeting spot.": "Dein letzter Treffpunkt wird verwendet.",
+"Change": "Ändern",
 };

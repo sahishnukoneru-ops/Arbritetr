@@ -1376,4 +1376,6 @@ export default {
 "A helper or a cart, it is heavy": "무거우니 도와줄 사람이나 카트",
 "A car or van, it is long": "길어서 승용차나 밴",
 "A bag or box to carry it": "옮길 가방이나 상자",
+"Using your last meeting spot.": "지난번 만남 장소를 사용 중입니다.",
+"Change": "변경",
 };

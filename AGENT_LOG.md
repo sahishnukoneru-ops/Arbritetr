@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-18 (run 44, full team)
+- Shipped: item page "Bring to the handoff" list from category, size and weight (Dev A; public/bring.js, 6 keys, test; item page viewed in Chromium at 375px en, no sideways scroll, de/ar text rendered but not looked at), offer sheet remembers the last meeting spot with a Change link (Dev C; ported by lead onto the newer spotPicker, since the dev's pickup window and note parts do not exist on the offer sheet; 2 keys; dev saw it work at 375px en; I re-ran only the app load), "No answer yet" fix (lead): QA found offers expire at 7 days so the block at 7 days never showed; now shows from 5 days (public/app.js). `npm test` 183/183 and i18n check 0 problems on Node 22.23.5.
+- Dev B built a Home "Recently viewed" strip that agent/next already had; nothing merged. All three worktrees again started from old main (1daa77b); I resolved conflicts by hand and by script.
+- Researcher 1 (1 web search): 5 ideas. Researcher 2 (Chromium en/ar/de 375px): the 7-day bug above, no console errors or sideways scroll; did not view screenshots, did not check withdraw, wanted empty chips, saved chip, 429, price hint.
+- Not checked: Arabic/German view of the new items, the offer sheet note on screen, the 5-day No-answer block in a browser, real phone. Translations machine-written.
+
 ## 2026-12-18 (run 41, full team)
 - Shipped: Saved chip on Home + German clip fix (Dev A; viewed 375px German, count with saved items, Arabic, light mode not checked), 429 wait time on screen (Dev C; mocked 429 viewed en/de 375px, Arabic not viewed), edit or withdraw an offer only until seen (Dev B; 3 tests, editor viewed 375px en; after-seen state DOM only; offers have fixed chips, no free text). Worktrees were created from agent/next this time. Lead merged by cherry-pick, unioned keys.json and lang files by script. `npm test` 182/182 and i18n check 0 problems on Node 22.23.5.
 - Researcher 1 (2 web searches, rest general knowledge): 6 ideas. Researcher 2 (Chromium en/ar/de 375px): Seen, Member since, trading record, Keep it in SwapYard render, no console errors or sideways scroll; found the credit hint hidden inside a collapsed section (in TASKS.md, not fixed); did not trigger "Looks like your other listing". Dev A reported its `pkill node server.js` may have stopped other servers; no visible harm.

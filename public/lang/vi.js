@@ -1376,4 +1376,6 @@ export default {
 "A helper or a cart, it is heavy": "Người giúp hoặc xe đẩy, món này nặng",
 "A car or van, it is long": "Ô tô hoặc xe van, món này dài",
 "A bag or box to carry it": "Túi hoặc hộp để mang đi",
+"Using your last meeting spot.": "Đang dùng địa điểm hẹn lần trước.",
+"Change": "Đổi",
 };

@@ -1673,6 +1673,8 @@ test('pickup notes are fixed ticks, validated, stored as a bitmask and shown on 
   const again = openDb(file);
   assert.ok(again.prepare('PRAGMA table_info(listings)').all().some((c) => c.name === 'pickup'));
   again.close();
+});
+
 test('bring list follows category, size and weight', async () => {
   const { bringList } = await import('../public/bring.js');
   assert.deepEqual(bringList({ material: 'wood', length: 96, width: 12, thickness: 1, pounds: 30 }),

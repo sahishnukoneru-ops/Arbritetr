@@ -1376,4 +1376,6 @@ export default {
 "A helper or a cart, it is heavy": "重いので、手伝ってくれる人か台車",
 "A car or van, it is long": "長いので、車かバン",
 "A bag or box to carry it": "持ち運ぶための袋か箱",
+"Using your last meeting spot.": "前回の待ち合わせ場所を使っています。",
+"Change": "変更",
 };

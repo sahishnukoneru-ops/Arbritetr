@@ -1376,4 +1376,6 @@ export default {
 "A helper or a cart, it is heavy": "Помощник или тележка, вещь тяжёлая",
 "A car or van, it is long": "Машина или фургон, вещь длинная",
 "A bag or box to carry it": "Сумка или коробка, чтобы унести",
+"Using your last meeting spot.": "Используется прошлое место встречи.",
+"Change": "Изменить",
 };

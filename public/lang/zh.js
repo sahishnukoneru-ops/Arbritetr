@@ -1376,4 +1376,6 @@ export default {
 "A helper or a cart, it is heavy": "找个帮手或带推车，东西很重",
 "A car or van, it is long": "带轿车或面包车，东西很长",
 "A bag or box to carry it": "用来装的袋子或箱子",
+"Using your last meeting spot.": "正在使用你上次的见面地点。",
+"Change": "更改",
 };

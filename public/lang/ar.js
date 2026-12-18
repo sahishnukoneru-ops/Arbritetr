@@ -1376,4 +1376,6 @@ export default {
 "A helper or a cart, it is heavy": "مساعد أو عربة، فالقطعة ثقيلة",
 "A car or van, it is long": "سيارة أو شاحنة صغيرة، فالقطعة طويلة",
 "A bag or box to carry it": "كيس أو صندوق لحملها",
+"Using your last meeting spot.": "يتم استخدام مكان اللقاء الأخير.",
+"Change": "تغيير",
 };

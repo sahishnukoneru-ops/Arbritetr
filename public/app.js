@@ -1635,6 +1635,20 @@ async function wantedPage() {
   ];
 }
 
+// The last meeting spot, kept only in this browser. Just the spot key, never text.
+const SPOT_KEY = 'swapyard-last-spot';
+const rememberSpot = (spot) => { if (spot in state.spots) write(SPOT_KEY, spot); };
+function rememberedSpot() {
+  const saved = read(SPOT_KEY);
+  const spot = typeof saved === 'string' && saved in state.spots ? saved : '';
+  const parts = spotPicker(spot);
+  if (!spot) return parts;
+  const menu = parts[0].querySelector('select');
+  const note = el('p', { class: 'meta wide' }, 'Using your last meeting spot.', ' ',
+    textButton('Change', () => { try { localStorage.removeItem(SPOT_KEY); } catch { /* ignore */ } menu.selectedIndex = 0; menu.dispatchEvent(new Event('change', { bubbles: true })); note.remove(); menu.focus(); }));
+  return [...parts, note];
+}
+
 // Answering a wanted ad: give one of your items, ask for one of theirs or for credits.
 const BRING = {
   wood: 'Bring a tape measure to check the size before you swap.', metal: 'Bring a tape measure to check the size before you swap.',
@@ -1692,7 +1706,7 @@ async function offerPage(needId) {
     const c = creditsFrom(d);
     const title = el('h2', { tabindex: -1 }, 'Offer summary');
     const send = button('Send offer', () => run(
-      () => api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: c, spot: d.spot, purpose, pickup }),
+      () => { rememberSpot(d.spot); return api('/trades', { recipientId: need.user_id, giveListing: d.give, wantListing: d.want, credits: c, spot: d.spot, purpose, pickup }); },
       'Offer sent.', '#/trades'), 'main');
     const edit = button('Edit', () => { review.remove(); review = null; offer.hidden = false; offer.querySelector('select, input')?.focus(); }, 'line');
     review = el('section', { class: 'offer-review', 'aria-label': translate('Offer summary') }, title,
@@ -1713,7 +1727,7 @@ async function offerPage(needId) {
     picker('You get', available, 'want', '', 'No item, credits instead')),
   !mine.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
   creditChoice(),
-  spotPicker(),
+  rememberedSpot(),
   purposeChips(),
   pickupChips(),
   el('p', { class: 'note bring' }, el('b', {}, 'What to bring'), ' ', BRING[need.material] ?? BRING.other),
@@ -2014,7 +2028,7 @@ async function tradeRow(t) {
     nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
     t.seenByOwner && el('p', { class: 'meta', 'data-seen-by-owner': true }, translate('Seen by owner')),
     t.status === 'pending' && t.waitingDays >= 2 && el('p', { class: 'meta', 'data-waiting': true }, fill('This offer has waited {0} days for a reply.', ltr(t.waitingDays))),
-    t.status === 'pending' && proposer && t.waitingDays >= 7 && el('div', { class: 'note', 'data-no-answer': true },
+    t.status === 'pending' && proposer && t.waitingDays >= 5 && el('div', { class: 'note', 'data-no-answer': true },
       el('p', {}, 'No answer yet'),
       el('div', { class: 'row' },
         textButton('See similar', () => { state.filter = t.wantLook && t.wantLook.material ? { material: t.wantLook.material } : {}; location.hash = '#/'; }),
@@ -2047,7 +2061,7 @@ async function tradeRow(t) {
     }), 'Offer sent again.', null, `trade-${t.id}`), 'line'),
     t.status === 'pending' && proposer && !mineTurn && !t.canEdit && t.seenByOwner && el('p', { class: 'meta', 'data-locked-note': true }, 'The owner has seen this offer. It can no longer be edited or withdrawn.'),
     t.canEdit && el('div', { class: 'row', 'data-edit-row': true }, textButton('Edit note', (e) => editNote(t, e.currentTarget.closest('.row')))),
-    t.canEdit && !(t.waitingDays >= 7) && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
+    t.canEdit && !(t.waitingDays >= 5) && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
     t.status === 'accepted' && [
       el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
       el('div', { class: 'note tips' }, el('b', {}, 'Safe meeting tips'),

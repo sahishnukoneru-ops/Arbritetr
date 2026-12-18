@@ -1376,4 +1376,6 @@ export default {
 "A helper or a cart, it is heavy": "एक मददगार या ठेला, यह भारी है",
 "A car or van, it is long": "कार या वैन, यह लंबा है",
 "A bag or box to carry it": "ले जाने के लिए थैला या डिब्बा",
+"Using your last meeting spot.": "आपकी पिछली मिलने की जगह इस्तेमाल हो रही है।",
+"Change": "बदलें",
 };
