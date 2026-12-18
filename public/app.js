@@ -1073,11 +1073,15 @@ async function itemPage(id) {
     const send = (give, credits, spot) => run(
       () => api('/trades', { recipientId: item.owner_id, wantListing: item.id, giveListing: give, credits, spot }),
       'Offer sent. Nothing locks until they accept.', '#/trades');
+    // "Make the same offer again" from the offers page leaves its choices here once. Only used for this listing.
+    let again = null;
+    try { const raw = JSON.parse(sessionStorage.getItem(AGAIN_KEY) ?? 'null'); sessionStorage.removeItem(AGAIN_KEY); if (raw && raw.want === item.id) again = raw; } catch { /* storage blocked: the form opens as usual */ }
+    if (again && again.give && !own.some((l) => l.id === again.give)) again.give = null;
     const offer = form('offer', (d) => send(d.give, creditsFrom(d), d.spot),
-      picker('Offer one of your items', own, 'give', first?.id, 'No item, credits only'),
+      picker('Offer one of your items', own, 'give', again ? again.give : first?.id, 'No item, credits only'),
       !own.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
-      el('details', {}, el('summary', {}, 'Add or ask for credits'), creditChoice()),
-      spotPicker(),
+      el('details', { open: !!(again && again.credits) }, el('summary', {}, 'Add or ask for credits'), creditChoice(again ? again.credits : 0)),
+      spotPicker(again && again.spot in state.spots ? again.spot : undefined),
       el('p', { class: 'meta' }, 'Handover at a public spot only.'),
       submit('Offer this trade', 'main'));
     if (sentAlready) offer.querySelector('[type=submit]').disabled = true;
@@ -1253,6 +1257,7 @@ const dimensionFields = () => [select('Material', 'material', materialOptions())
 // The sell form keeps its text in this tab, so a refresh or a slip does not lose it. Photos are not kept.
 const DRAFT_KEY = 'swapyard-sell-draft';
 const PREFILL_KEY = 'swapyard-sell-prefill';
+const AGAIN_KEY = 'swapyard-offer-again';
 function clearDraft() { try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* storage may be blocked */ } }
 function saveDraft(f) {
   try {
@@ -2066,6 +2071,15 @@ async function tradeRow(t) {
     t.status === 'expired' && proposer && !t.wish_id && button('Send again', () => run(() => api('/trades', {
       recipientId: t.recipient_id, wantListing: t.want_listing, giveListing: t.give_listing, credits: t.credits, spot: t.spot,
     }), 'Offer sent again.', null, `trade-${t.id}`), 'line'),
+    // Expired or withdrawn: open the offer form again with the same choices. The listing must still be open, and nothing is sent until they tap Offer.
+    (t.status === 'expired' || (t.status === 'declined' && !t.decline_reason)) && proposer && !t.wish_id && t.want_listing && textButton('Make the same offer again', async () => {
+      try {
+        const live = (await api(`/listings/${t.want_listing}`)).item;
+        if (live.status !== 'open' || live.hold) return toast(translate('That item is not open for offers right now.'), true);
+        sessionStorage.setItem(AGAIN_KEY, JSON.stringify({ want: t.want_listing, give: t.give_listing, credits: t.credits, spot: t.spot }));
+      } catch (e) { return toast(e.status === 404 ? translate('That item is not open for offers right now.') : e.message, true); }
+      location.hash = `#/item/${t.want_listing}`;
+    }),
     t.status === 'pending' && proposer && !mineTurn && !t.canEdit && t.seenByOwner && el('p', { class: 'meta', 'data-locked-note': true }, 'The owner has seen this offer. It can no longer be edited or withdrawn.'),
     t.canEdit && el('div', { class: 'row', 'data-edit-row': true }, textButton('Edit note', (e) => editNote(t, e.currentTarget.closest('.row')))),
     t.canEdit && !(t.waitingDays >= 5) && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),

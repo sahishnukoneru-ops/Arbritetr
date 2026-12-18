@@ -1379,4 +1379,6 @@ export default {
 "Using your last meeting spot.": "지난번 만남 장소를 사용 중입니다.",
 "Change": "변경",
 "Hide pending pickup": "픽업 대기 숨기기",
+"Make the same offer again": "같은 제안 다시 하기",
+"That item is not open for offers right now.": "이 물품은 지금 제안을 받지 않습니다.",
 };

@@ -1379,4 +1379,6 @@ export default {
 "Using your last meeting spot.": "Используется прошлое место встречи.",
 "Change": "Изменить",
 "Hide pending pickup": "Скрыть ожидающие передачи",
+"Make the same offer again": "Сделать то же предложение снова",
+"That item is not open for offers right now.": "Этот предмет сейчас не принимает предложения.",
 };

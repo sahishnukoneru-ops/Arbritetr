@@ -1379,4 +1379,6 @@ export default {
 "Using your last meeting spot.": "Dernier lieu de rendez-vous utilisé.",
 "Change": "Changer",
 "Hide pending pickup": "Masquer en attente de retrait",
+"Make the same offer again": "Refaire la même offre",
+"That item is not open for offers right now.": "Cet objet n'accepte pas d'offres pour le moment.",
 };

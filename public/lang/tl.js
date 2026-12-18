@@ -1379,4 +1379,6 @@ export default {
 "Using your last meeting spot.": "Ginagamit ang huli mong tagpuan.",
 "Change": "Baguhin",
 "Hide pending pickup": "Itago ang naghihintay ng pickup",
+"Make the same offer again": "Gawin muli ang parehong alok",
+"That item is not open for offers right now.": "Hindi bukas sa mga alok ang gamit na iyon ngayon.",
 };

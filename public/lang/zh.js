@@ -1379,4 +1379,6 @@ export default {
 "Using your last meeting spot.": "正在使用你上次的见面地点。",
 "Change": "更改",
 "Hide pending pickup": "隐藏待取件",
+"Make the same offer again": "再次提出相同的报价",
+"That item is not open for offers right now.": "该物品目前不接受报价。",
 };

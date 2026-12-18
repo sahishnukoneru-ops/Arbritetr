@@ -1379,4 +1379,6 @@ export default {
 "Using your last meeting spot.": "يتم استخدام مكان اللقاء الأخير.",
 "Change": "تغيير",
 "Hide pending pickup": "إخفاء بانتظار الاستلام",
+"Make the same offer again": "تقديم العرض نفسه مرة أخرى",
+"That item is not open for offers right now.": "هذا الغرض لا يقبل عروضًا الآن.",
 };

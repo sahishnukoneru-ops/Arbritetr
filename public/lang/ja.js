@@ -1379,4 +1379,6 @@ export default {
 "Using your last meeting spot.": "前回の待ち合わせ場所を使っています。",
 "Change": "変更",
 "Hide pending pickup": "受け取り待ちを隠す",
+"Make the same offer again": "同じオファーをもう一度する",
+"That item is not open for offers right now.": "このアイテムは現在オファーを受け付けていません。",
 };

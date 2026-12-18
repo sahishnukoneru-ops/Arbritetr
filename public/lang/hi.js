@@ -1379,4 +1379,6 @@ export default {
 "Using your last meeting spot.": "आपकी पिछली मिलने की जगह इस्तेमाल हो रही है।",
 "Change": "बदलें",
 "Hide pending pickup": "पिकअप लंबित छिपाएँ",
+"Make the same offer again": "वही ऑफ़र फिर से करें",
+"That item is not open for offers right now.": "यह सामान अभी ऑफ़र के लिए खुला नहीं है।",
 };
