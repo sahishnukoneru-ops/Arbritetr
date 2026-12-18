@@ -1888,6 +1888,20 @@ const PICKUPS = { today: 'Today', week: 'This week', weekend: 'Weekend' };
 const PURPOSES = { home_repair: 'Home repair', school_project: 'School project', garden: 'Garden', art_craft: 'Art or craft' };
 const DECLINE_REASONS = { already_promised: 'Already promised to someone else', not_needed: 'Not what I need', too_far: 'Too far for me', different_size: 'Different size please', more_credits: 'Needs more credits', different_item: 'Prefers a different item', different_spot: 'Prefers a different meeting spot', item_gone: 'Item is no longer available' };
 
+// Proposer's inline editor for the two fixed-list notes, shown only while the owner has not seen the offer.
+function editNote(t, row) {
+  let purpose = t.purpose || null, pickup = t.pickup || null;
+  const chips = (list, key, get, set, legend) => el('fieldset', { class: 'purpose-chips' }, el('legend', {}, legend),
+    el('div', { class: 'chips' }, Object.entries(list).map(([k, text]) => el('button', {
+      type: 'button', class: 'chip', 'aria-pressed': String(get() === k), [`data-${key}`]: k,
+      onclick: (e) => { set(get() === k ? null : k); for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b.dataset[key] === get())); },
+    }, text))));
+  row.replaceChildren(
+    chips(PURPOSES, 'purpose', () => purpose, (v) => { purpose = v; }, 'What I\'ll use it for (optional)'),
+    chips(PICKUPS, 'pickup', () => pickup, (v) => { pickup = v; }, 'When can you pick up? (optional)'),
+    button('Save note', () => run(() => api(`/trades/${t.id}/edit`, { purpose, pickup }), 'Note updated.', null, `trade-${t.id}`), 'main'));
+}
+
 // "Undo accept (7 min left)": the label refreshes at most every 30 seconds and the button leaves when the 10 minutes end.
 // The timer stops by itself once the button is off the page (route change or redraw). The server still decides.
 const UNDO_WINDOW_MS = 10 * 60 * 1000;
@@ -2000,7 +2014,9 @@ async function tradeRow(t) {
     t.status === 'expired' && proposer && !t.wish_id && button('Send again', () => run(() => api('/trades', {
       recipientId: t.recipient_id, wantListing: t.want_listing, giveListing: t.give_listing, credits: t.credits, spot: t.spot,
     }), 'Offer sent again.', null, `trade-${t.id}`), 'line'),
-    t.status === 'pending' && proposer && !mineTurn && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
+    t.status === 'pending' && proposer && !mineTurn && !t.canEdit && t.seenByOwner && el('p', { class: 'meta', 'data-locked-note': true }, 'The owner has seen this offer. It can no longer be edited or withdrawn.'),
+    t.canEdit && el('div', { class: 'row', 'data-edit-row': true }, textButton('Edit note', (e) => editNote(t, e.currentTarget.closest('.row')))),
+    t.canEdit && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
     t.status === 'accepted' && [
       el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
       el('div', { class: 'note tips' }, el('b', {}, 'Safe meeting tips'),

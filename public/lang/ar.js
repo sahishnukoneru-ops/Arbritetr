@@ -1359,4 +1359,11 @@ export default {
 "Too many tries. Try again in {0} seconds.": "محاولات كثيرة جدًا. حاول مرة أخرى بعد {0} ثوانٍ.",
 "Too many tries. Try again in 1 minute.": "محاولات كثيرة جدًا. حاول مرة أخرى بعد دقيقة واحدة.",
 "Too many tries. Try again in {0} minutes.": "محاولات كثيرة جدًا. حاول مرة أخرى بعد {0} دقائق.",
+"Edit note": "تعديل الملاحظة",
+"Save note": "حفظ الملاحظة",
+"Note updated.": "تم تحديث الملاحظة.",
+"The owner has seen this offer. It can no longer be edited or withdrawn.": "رأى المالك هذا العرض. لا يمكن تعديله أو سحبه بعد الآن.",
+"The owner has already seen this offer, so it can no longer be edited.": "رأى المالك هذا العرض بالفعل، لذا لا يمكن تعديله.",
+"The owner has already seen this offer. Wait for their answer.": "رأى المالك هذا العرض بالفعل. انتظر رده.",
+"Only the person who made the offer can edit it.": "فقط من قدّم العرض يمكنه تعديله.",
 };

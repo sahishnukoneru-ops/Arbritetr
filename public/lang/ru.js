@@ -1359,4 +1359,11 @@ export default {
 "Too many tries. Try again in {0} seconds.": "Слишком много попыток. Повторите через {0} с.",
 "Too many tries. Try again in 1 minute.": "Слишком много попыток. Повторите через 1 минуту.",
 "Too many tries. Try again in {0} minutes.": "Слишком много попыток. Повторите через {0} мин.",
+"Edit note": "Изменить заметку",
+"Save note": "Сохранить заметку",
+"Note updated.": "Заметка обновлена.",
+"The owner has seen this offer. It can no longer be edited or withdrawn.": "Владелец уже видел это предложение. Его нельзя изменить или отозвать.",
+"The owner has already seen this offer, so it can no longer be edited.": "Владелец уже видел это предложение, поэтому его нельзя изменить.",
+"The owner has already seen this offer. Wait for their answer.": "Владелец уже видел это предложение. Дождитесь ответа.",
+"Only the person who made the offer can edit it.": "Изменить предложение может только тот, кто его сделал.",
 };

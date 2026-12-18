@@ -1359,4 +1359,11 @@ export default {
 "Too many tries. Try again in {0} seconds.": "Zu viele Versuche. Versuche es in {0} Sekunden erneut.",
 "Too many tries. Try again in 1 minute.": "Zu viele Versuche. Versuche es in 1 Minute erneut.",
 "Too many tries. Try again in {0} minutes.": "Zu viele Versuche. Versuche es in {0} Minuten erneut.",
+"Edit note": "Notiz bearbeiten",
+"Save note": "Notiz speichern",
+"Note updated.": "Notiz aktualisiert.",
+"The owner has seen this offer. It can no longer be edited or withdrawn.": "Der Besitzer hat dieses Angebot gesehen. Es kann nicht mehr bearbeitet oder zurückgezogen werden.",
+"The owner has already seen this offer, so it can no longer be edited.": "Der Besitzer hat dieses Angebot schon gesehen, daher kann es nicht mehr bearbeitet werden.",
+"The owner has already seen this offer. Wait for their answer.": "Der Besitzer hat dieses Angebot schon gesehen. Warte auf die Antwort.",
+"Only the person who made the offer can edit it.": "Nur wer das Angebot gemacht hat, kann es bearbeiten.",
 };

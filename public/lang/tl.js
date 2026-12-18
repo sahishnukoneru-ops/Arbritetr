@@ -1359,4 +1359,11 @@ export default {
 "Too many tries. Try again in {0} seconds.": "Masyadong maraming subok. Subukan ulit sa loob ng {0} segundo.",
 "Too many tries. Try again in 1 minute.": "Masyadong maraming subok. Subukan ulit sa loob ng 1 minuto.",
 "Too many tries. Try again in {0} minutes.": "Masyadong maraming subok. Subukan ulit sa loob ng {0} minuto.",
+"Edit note": "I-edit ang tala",
+"Save note": "I-save ang tala",
+"Note updated.": "Na-update ang tala.",
+"The owner has seen this offer. It can no longer be edited or withdrawn.": "Nakita na ng may-ari ang alok na ito. Hindi na ito maaaring i-edit o bawiin.",
+"The owner has already seen this offer, so it can no longer be edited.": "Nakita na ng may-ari ang alok na ito kaya hindi na ito maaaring i-edit.",
+"The owner has already seen this offer. Wait for their answer.": "Nakita na ng may-ari ang alok na ito. Hintayin ang sagot nila.",
+"Only the person who made the offer can edit it.": "Ang gumawa lang ng alok ang maaaring mag-edit nito.",
 };

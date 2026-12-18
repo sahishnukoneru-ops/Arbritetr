@@ -1359,4 +1359,11 @@ export default {
 "Too many tries. Try again in {0} seconds.": "시도가 너무 많습니다. {0}초 후에 다시 시도하세요.",
 "Too many tries. Try again in 1 minute.": "시도가 너무 많습니다. 1분 후에 다시 시도하세요.",
 "Too many tries. Try again in {0} minutes.": "시도가 너무 많습니다. {0}분 후에 다시 시도하세요.",
+"Edit note": "메모 수정",
+"Save note": "메모 저장",
+"Note updated.": "메모를 수정했어요.",
+"The owner has seen this offer. It can no longer be edited or withdrawn.": "주인이 이 제안을 확인했어요. 더 이상 수정하거나 철회할 수 없어요.",
+"The owner has already seen this offer, so it can no longer be edited.": "주인이 이미 이 제안을 확인해서 수정할 수 없어요.",
+"The owner has already seen this offer. Wait for their answer.": "주인이 이미 이 제안을 확인했어요. 답을 기다려 주세요.",
+"Only the person who made the offer can edit it.": "제안한 사람만 수정할 수 있어요.",
 };

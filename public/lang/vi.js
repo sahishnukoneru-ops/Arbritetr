@@ -1359,4 +1359,11 @@ export default {
 "Too many tries. Try again in {0} seconds.": "Quá nhiều lần thử. Hãy thử lại sau {0} giây.",
 "Too many tries. Try again in 1 minute.": "Quá nhiều lần thử. Hãy thử lại sau 1 phút.",
 "Too many tries. Try again in {0} minutes.": "Quá nhiều lần thử. Hãy thử lại sau {0} phút.",
+"Edit note": "Sửa ghi chú",
+"Save note": "Lưu ghi chú",
+"Note updated.": "Đã cập nhật ghi chú.",
+"The owner has seen this offer. It can no longer be edited or withdrawn.": "Chủ món đồ đã xem đề nghị này. Không thể sửa hay rút lại nữa.",
+"The owner has already seen this offer, so it can no longer be edited.": "Chủ món đồ đã xem đề nghị này nên không thể sửa nữa.",
+"The owner has already seen this offer. Wait for their answer.": "Chủ món đồ đã xem đề nghị này. Hãy chờ họ trả lời.",
+"Only the person who made the offer can edit it.": "Chỉ người đưa ra đề nghị mới có thể sửa.",
 };

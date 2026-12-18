@@ -1359,4 +1359,11 @@ export default {
 "Too many tries. Try again in {0} seconds.": "尝试次数过多。请在 {0} 秒后重试。",
 "Too many tries. Try again in 1 minute.": "尝试次数过多。请在 1 分钟后重试。",
 "Too many tries. Try again in {0} minutes.": "尝试次数过多。请在 {0} 分钟后重试。",
+"Edit note": "编辑备注",
+"Save note": "保存备注",
+"Note updated.": "备注已更新。",
+"The owner has seen this offer. It can no longer be edited or withdrawn.": "物主已看过此报价,无法再编辑或撤回。",
+"The owner has already seen this offer, so it can no longer be edited.": "物主已看过此报价,因此无法再编辑。",
+"The owner has already seen this offer. Wait for their answer.": "物主已看过此报价,请等待回复。",
+"Only the person who made the offer can edit it.": "只有提出报价的人才能编辑。",
 };

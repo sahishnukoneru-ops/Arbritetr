@@ -1359,4 +1359,11 @@ export default {
 "Too many tries. Try again in {0} seconds.": "बहुत ज़्यादा कोशिशें। {0} सेकंड बाद फिर कोशिश करें।",
 "Too many tries. Try again in 1 minute.": "बहुत ज़्यादा कोशिशें। 1 मिनट बाद फिर कोशिश करें।",
 "Too many tries. Try again in {0} minutes.": "बहुत ज़्यादा कोशिशें। {0} मिनट बाद फिर कोशिश करें।",
+"Edit note": "नोट बदलें",
+"Save note": "नोट सहेजें",
+"Note updated.": "नोट अपडेट हो गया।",
+"The owner has seen this offer. It can no longer be edited or withdrawn.": "मालिक यह प्रस्ताव देख चुका है। अब इसे बदला या वापस नहीं लिया जा सकता।",
+"The owner has already seen this offer, so it can no longer be edited.": "मालिक यह प्रस्ताव देख चुका है, इसलिए इसे अब बदला नहीं जा सकता।",
+"The owner has already seen this offer. Wait for their answer.": "मालिक यह प्रस्ताव देख चुका है। उनके जवाब का इंतज़ार करें।",
+"Only the person who made the offer can edit it.": "केवल प्रस्ताव देने वाला ही इसे बदल सकता है।",
 };

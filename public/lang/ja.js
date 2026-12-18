@@ -1359,4 +1359,11 @@ export default {
 "Too many tries. Try again in {0} seconds.": "試行回数が多すぎます。{0}秒後にもう一度お試しください。",
 "Too many tries. Try again in 1 minute.": "試行回数が多すぎます。1分後にもう一度お試しください。",
 "Too many tries. Try again in {0} minutes.": "試行回数が多すぎます。{0}分後にもう一度お試しください。",
+"Edit note": "メモを編集",
+"Save note": "メモを保存",
+"Note updated.": "メモを更新しました。",
+"The owner has seen this offer. It can no longer be edited or withdrawn.": "出品者はこのオファーを見ました。編集や取り下げはできません。",
+"The owner has already seen this offer, so it can no longer be edited.": "出品者がすでに見ているため、編集できません。",
+"The owner has already seen this offer. Wait for their answer.": "出品者がすでに見ています。返事をお待ちください。",
+"Only the person who made the offer can edit it.": "オファーした本人だけが編集できます。",
 };
