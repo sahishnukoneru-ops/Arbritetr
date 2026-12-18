@@ -457,7 +457,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   .item-main .offer [type="submit"] { position: static; box-shadow: none; }
   .site-head nav { overflow-x: auto; justify-content: flex-start; }
   /* tabs size to their label (German, Arabic): a long word widens the tab and the bar scrolls with its edge fade, never squeezes the text */
-  .site-head nav a { flex: 1 0 auto; min-width: 72px; padding-inline: var(--s-12); }
+  .site-head nav a { flex: 1 0 auto; min-width: 72px; padding-inline: var(--s-8); }
 }
 
 .pieces .piece.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); align-items: end; }
@@ -621,6 +621,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
 .bring-list .bring-art { width: 56px; height: 56px; aspect-ratio: auto; flex: none; }
 .bring-list .bring-art .nophoto { font-size: 0.6rem; padding: 2px; }
 .bring-list .bring-text { min-width: 0; overflow-wrap: anywhere; }
+.bring-list .bring-size { white-space: nowrap; }
 
 .runthrough { border: 1px solid var(--line); border-radius: var(--r-control); padding: var(--s-12) var(--s-16); margin: var(--s-12) 0; animation: rt-in .25s ease-out; }
 .runthrough h4 { margin: 0 0 var(--s-8, 8px); }

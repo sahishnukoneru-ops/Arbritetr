@@ -1347,4 +1347,8 @@ export default {
 "Offers received: {0}": "العروض المستلمة: {0}",
 "Offers made: {0}": "العروض المرسلة: {0}",
 "Looks like a duplicate? You already have a wanted ad for {0}.": "هل هذا مكرر؟ لديك بالفعل إعلان طلب لـ {0}.",
+"New this week": "جديد هذا الأسبوع",
+"1 new message": "رسالة جديدة واحدة",
+"{0} new messages": "{0} رسائل جديدة",
+"You are 16 or 17: bring a trusted adult or friend to the meeting.": "عمرك 16 أو 17 سنة: اصطحب شخصًا بالغًا موثوقًا أو صديقًا إلى اللقاء.",
 };

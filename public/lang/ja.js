@@ -1347,4 +1347,8 @@ export default {
 "Offers received: {0}": "受け取ったオファー：{0}",
 "Offers made: {0}": "送ったオファー：{0}",
 "Looks like a duplicate? You already have a wanted ad for {0}.": "重複かも？{0} の募集はすでにあります。",
+"New this week": "今週の新着",
+"1 new message": "新着メッセージ 1 件",
+"{0} new messages": "新着メッセージ {0} 件",
+"You are 16 or 17: bring a trusted adult or friend to the meeting.": "あなたは16歳または17歳です。待ち合わせには信頼できる大人か友達と行きましょう。",
 };

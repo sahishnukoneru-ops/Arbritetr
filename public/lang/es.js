@@ -1347,4 +1347,8 @@ export default {
 "Offers received: {0}": "Ofertas recibidas: {0}",
 "Offers made: {0}": "Ofertas hechas: {0}",
 "Looks like a duplicate? You already have a wanted ad for {0}.": "¿Parece un duplicado? Ya tienes un anuncio de búsqueda para {0}.",
+"New this week": "Nuevo esta semana",
+"1 new message": "1 mensaje nuevo",
+"{0} new messages": "{0} mensajes nuevos",
+"You are 16 or 17: bring a trusted adult or friend to the meeting.": "Tienes 16 o 17 años: lleva a un adulto de confianza o a un amigo a la cita.",
 };

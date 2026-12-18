@@ -1347,4 +1347,8 @@ export default {
 "Offers received: {0}": "मिले प्रस्ताव: {0}",
 "Offers made: {0}": "भेजे गए प्रस्ताव: {0}",
 "Looks like a duplicate? You already have a wanted ad for {0}.": "क्या यह दोहराव है? {0} के लिए आपका वांछित विज्ञापन पहले से है।",
+"New this week": "इस सप्ताह नया",
+"1 new message": "1 नया संदेश",
+"{0} new messages": "{0} नए संदेश",
+"You are 16 or 17: bring a trusted adult or friend to the meeting.": "आपकी उम्र 16 या 17 साल है: मिलने पर किसी भरोसेमंद वयस्क या दोस्त को साथ ले जाएँ।",
 };

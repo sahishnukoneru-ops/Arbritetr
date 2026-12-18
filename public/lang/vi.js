@@ -1347,4 +1347,8 @@ export default {
 "Offers received: {0}": "Đề nghị đã nhận: {0}",
 "Offers made: {0}": "Đề nghị đã gửi: {0}",
 "Looks like a duplicate? You already have a wanted ad for {0}.": "Có thể bị trùng? Bạn đã có tin cần tìm cho {0}.",
+"New this week": "Mới trong tuần này",
+"1 new message": "1 tin nhắn mới",
+"{0} new messages": "{0} tin nhắn mới",
+"You are 16 or 17: bring a trusted adult or friend to the meeting.": "Bạn 16 hoặc 17 tuổi: hãy đi cùng một người lớn đáng tin cậy hoặc một người bạn khi gặp mặt.",
 };

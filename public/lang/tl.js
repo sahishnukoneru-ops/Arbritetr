@@ -1347,4 +1347,8 @@ export default {
 "Offers received: {0}": "Mga natanggap na alok: {0}",
 "Offers made: {0}": "Mga naipadalang alok: {0}",
 "Looks like a duplicate? You already have a wanted ad for {0}.": "Duplicate ba ito? May wanted ad ka na para sa {0}.",
+"New this week": "Bago ngayong linggo",
+"1 new message": "1 bagong mensahe",
+"{0} new messages": "{0} bagong mensahe",
+"You are 16 or 17: bring a trusted adult or friend to the meeting.": "16 o 17 ka: magsama ng pinagkakatiwalaang nasa hustong gulang o kaibigan sa pagkikita.",
 };

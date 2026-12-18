@@ -1207,6 +1207,45 @@ test('backup: encrypted copy to storage, restore when the disk is empty, newest 
   assert.equal(before >= 1 && objects.size, 1, 'a change is uploaded');
 });
 
+test('fresh=1 keeps only listings from the last 7 days, and /me flags 16-17 year olds without sending a birth date', async (t) => {
+  const { client, db } = await start(t);
+  const all = (await client()('/listings')).data;
+  assert.ok(all.length > 1);
+  db.prepare('UPDATE listings SET created = ? WHERE id = ?').run(Date.now() - 8 * 24 * 3600 * 1000, all[0].id);
+  db.prepare('UPDATE listings SET created = ? WHERE id = ?').run(Date.now() - 1000, all[1].id);
+  const fresh = (await client()('/listings?fresh=1')).data;
+  assert.ok(!fresh.some((l) => l.id === all[0].id));
+  assert.ok(fresh.some((l) => l.id === all[1].id));
+  const c = client();
+  const year = new Date().getUTCFullYear();
+  const base = { password: 'long-enough-pass', firstName: 'Teen', lastInitial: 'T' };
+  const made = await c('/signup', { ...base, email: 'teen@demo.test', dob: `${year - 17}-01-01` });
+  await c('/verify', { email: 'teen@demo.test', code: made.data.devCode });
+  await c('/login', { email: 'teen@demo.test', password: base.password });
+  const me = (await c('/me')).data;
+  assert.equal(me.user.teen, true);
+  assert.ok(!JSON.stringify(me).includes('dob'));
+});
+
+test('trades list counts unread chat messages per person and opening the chat clears them', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  await riley(`/trades/${id}/accept`, {});
+  const unread = async (c) => (await c('/trades')).data.find((x) => x.id === id).unread;
+  assert.equal(await unread(riley), 0);
+  await sam(`/trades/${id}/messages`, { body: 'One' });
+  await sam(`/trades/${id}/messages`, { body: 'Two' });
+  assert.equal(await unread(riley), 2);
+  assert.equal(await unread(sam), 0, 'own messages are never unread');
+  await riley(`/trades/${id}/messages`);
+  assert.equal(await unread(riley), 0);
+  await sam(`/trades/${id}/messages`, { body: 'Three' });
+  assert.equal(await unread(riley), 1);
+  assert.equal(await unread(sam), 0);
+});
+
 test('only the proposer can withdraw a pending offer', async (t) => {
   const { as } = await start(t);
   const sam = await as('sam@demo.test');

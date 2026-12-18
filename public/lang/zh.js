@@ -1347,4 +1347,8 @@ export default {
 "Offers received: {0}": "收到的出价：{0}",
 "Offers made: {0}": "发出的出价：{0}",
 "Looks like a duplicate? You already have a wanted ad for {0}.": "可能重复？你已经发布过 {0} 的求购信息。",
+"New this week": "本周新上架",
+"1 new message": "1 条新消息",
+"{0} new messages": "{0} 条新消息",
+"You are 16 or 17: bring a trusted adult or friend to the meeting.": "你今年 16 或 17 岁：见面时请带上一位可信的成年人或朋友。",
 };

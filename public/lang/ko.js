@@ -1347,4 +1347,8 @@ export default {
 "Offers received: {0}": "받은 제안: {0}",
 "Offers made: {0}": "보낸 제안: {0}",
 "Looks like a duplicate? You already have a wanted ad for {0}.": "중복일까요? {0}에 대한 구함 글이 이미 있어요.",
+"New this week": "이번 주 새 글",
+"1 new message": "새 메시지 1개",
+"{0} new messages": "새 메시지 {0}개",
+"You are 16 or 17: bring a trusted adult or friend to the meeting.": "16세 또는 17세입니다. 만날 때 믿을 수 있는 어른이나 친구와 함께 가세요.",
 };
