@@ -1367,4 +1367,7 @@ export default {
 "The owner has already seen this offer. Wait for their answer.": "मालिक यह प्रस्ताव देख चुका है। उनके जवाब का इंतज़ार करें।",
 "Only the person who made the offer can edit it.": "केवल प्रस्ताव देने वाला ही इसे बदल सकता है।",
 "Use {0}": "{0} इस्तेमाल करें",
+"No answer yet": "अभी तक कोई जवाब नहीं",
+"Tell traders what you are looking for. Pick a material to start your ad.": "दूसरों को बताएं कि आप क्या ढूंढ रहे हैं। अपना विज्ञापन शुरू करने के लिए एक सामग्री चुनें।",
+"Start with a material": "एक सामग्री से शुरू करें",
 };

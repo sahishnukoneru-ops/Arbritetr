@@ -1367,4 +1367,7 @@ export default {
 "The owner has already seen this offer. Wait for their answer.": "주인이 이미 이 제안을 확인했어요. 답을 기다려 주세요.",
 "Only the person who made the offer can edit it.": "제안한 사람만 수정할 수 있어요.",
 "Use {0}": "{0} 사용",
+"No answer yet": "아직 답이 없어요",
+"Tell traders what you are looking for. Pick a material to start your ad.": "찾는 것을 알려 주세요. 재료를 골라 구함 글을 시작하세요.",
+"Start with a material": "재료로 시작하기",
 };

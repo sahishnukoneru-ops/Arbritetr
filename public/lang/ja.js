@@ -1367,4 +1367,7 @@ export default {
 "The owner has already seen this offer. Wait for their answer.": "出品者がすでに見ています。返事をお待ちください。",
 "Only the person who made the offer can edit it.": "オファーした本人だけが編集できます。",
 "Use {0}": "{0} を使う",
+"No answer yet": "まだ返事がありません",
+"Tell traders what you are looking for. Pick a material to start your ad.": "探しているものを伝えましょう。素材を選んで募集を始めましょう。",
+"Start with a material": "素材から始める",
 };

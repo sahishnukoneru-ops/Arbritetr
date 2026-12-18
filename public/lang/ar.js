@@ -1367,4 +1367,7 @@ export default {
 "The owner has already seen this offer. Wait for their answer.": "رأى المالك هذا العرض بالفعل. انتظر رده.",
 "Only the person who made the offer can edit it.": "فقط من قدّم العرض يمكنه تعديله.",
 "Use {0}": "استخدم {0}",
+"No answer yet": "لا يوجد رد بعد",
+"Tell traders what you are looking for. Pick a material to start your ad.": "أخبر الآخرين بما تبحث عنه. اختر مادة لتبدأ إعلانك.",
+"Start with a material": "ابدأ بمادة",
 };

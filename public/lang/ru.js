@@ -1367,4 +1367,7 @@ export default {
 "The owner has already seen this offer. Wait for their answer.": "Владелец уже видел это предложение. Дождитесь ответа.",
 "Only the person who made the offer can edit it.": "Изменить предложение может только тот, кто его сделал.",
 "Use {0}": "Использовать {0}",
+"No answer yet": "Ответа пока нет",
+"Tell traders what you are looking for. Pick a material to start your ad.": "Расскажите, что вы ищете. Выберите материал, чтобы начать объявление.",
+"Start with a material": "Начните с материала",
 };

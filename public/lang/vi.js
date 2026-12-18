@@ -1367,4 +1367,7 @@ export default {
 "The owner has already seen this offer. Wait for their answer.": "Chủ món đồ đã xem đề nghị này. Hãy chờ họ trả lời.",
 "Only the person who made the offer can edit it.": "Chỉ người đưa ra đề nghị mới có thể sửa.",
 "Use {0}": "Dùng {0}",
+"No answer yet": "Chưa có phản hồi",
+"Tell traders what you are looking for. Pick a material to start your ad.": "Hãy cho mọi người biết bạn đang tìm gì. Chọn một loại vật liệu để bắt đầu tin của bạn.",
+"Start with a material": "Bắt đầu bằng một vật liệu",
 };

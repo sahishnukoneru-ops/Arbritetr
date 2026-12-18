@@ -1367,4 +1367,7 @@ export default {
 "The owner has already seen this offer. Wait for their answer.": "Nakita na ng may-ari ang alok na ito. Hintayin ang sagot nila.",
 "Only the person who made the offer can edit it.": "Ang gumawa lang ng alok ang maaaring mag-edit nito.",
 "Use {0}": "Gamitin ang {0}",
+"No answer yet": "Wala pang sagot",
+"Tell traders what you are looking for. Pick a material to start your ad.": "Sabihin sa iba ang hinahanap mo. Pumili ng materyal para simulan ang ad mo.",
+"Start with a material": "Magsimula sa isang materyal",
 };

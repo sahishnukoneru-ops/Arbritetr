@@ -1619,8 +1619,11 @@ async function wantedPage() {
     list.length ? [live.length > 0 && el('div', { class: 'grid wanted-grid' }, live.map(card)), expired.length > 0 && el('details', { class: 'want-expired' },
       el('summary', {}, fill('Expired ({0})', expired.length)),
       button('Renew all', () => run(() => Promise.all(expired.map((n) => api(`/needs/${n.id}/renew`, {}))), 'Expired ads renewed.'), 'line'),
-      el('div', { class: 'grid wanted-grid' }, expired.map(card)))] : empty('No wanted ads yet', 'Nobody has asked for a material so far.',
-      button('Post the first one', () => { postBox.open = true; post.querySelector('[name=material]').focus(); }, 'line')),
+      el('div', { class: 'grid wanted-grid' }, expired.map(card)))] : empty('No wanted ads yet', 'Tell traders what you are looking for. Pick a material to start your ad.',
+      el('div', { class: 'chips want-start', role: 'group', 'aria-label': translate('Start with a material') },
+        ['wood', 'metal', 'fabric'].filter((m) => state.materials.includes(m)).slice(0, 3).map((m) => el('button', { type: 'button', class: 'chip', 'data-material': m, onclick: () => {
+          const sel = post.querySelector('[name=material]'); postBox.open = true; sel.value = m; sel.dispatchEvent(new Event('change', { bubbles: true })); sel.focus(); postBox.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        } }, cap(materialWord(m)))))),
   ];
 }
 
@@ -2003,6 +2006,11 @@ async function tradeRow(t) {
     nextStep(t, mineTurn, confirmed, them) && el('p', { class: 'meta', 'data-next-step': true }, nextStep(t, mineTurn, confirmed, them)),
     t.seenByOwner && el('p', { class: 'meta', 'data-seen-by-owner': true }, translate('Seen by owner')),
     t.status === 'pending' && t.waitingDays >= 2 && el('p', { class: 'meta', 'data-waiting': true }, fill('This offer has waited {0} days for a reply.', ltr(t.waitingDays))),
+    t.status === 'pending' && proposer && t.waitingDays >= 7 && el('div', { class: 'note', 'data-no-answer': true },
+      el('p', {}, 'No answer yet'),
+      el('div', { class: 'row' },
+        textButton('See similar', () => { state.filter = t.wantLook && t.wantLook.material ? { material: t.wantLook.material } : {}; location.hash = '#/'; }),
+        t.canEdit && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')))),
     confirmNote(t, confirmed, them),
     el('div', { class: 'swap' },
       el('div', {}, el('p', { class: 'meta' }, 'You give'), side(proposer ? t.giveTitle : t.wantTitle, proposer ? t.giveLook : t.wantLook, net)),
@@ -2031,7 +2039,7 @@ async function tradeRow(t) {
     }), 'Offer sent again.', null, `trade-${t.id}`), 'line'),
     t.status === 'pending' && proposer && !mineTurn && !t.canEdit && t.seenByOwner && el('p', { class: 'meta', 'data-locked-note': true }, 'The owner has seen this offer. It can no longer be edited or withdrawn.'),
     t.canEdit && el('div', { class: 'row', 'data-edit-row': true }, textButton('Edit note', (e) => editNote(t, e.currentTarget.closest('.row')))),
-    t.canEdit && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
+    t.canEdit && !(t.waitingDays >= 7) && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
     t.status === 'accepted' && [
       el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
       el('div', { class: 'note tips' }, el('b', {}, 'Safe meeting tips'),

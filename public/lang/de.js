@@ -1367,4 +1367,7 @@ export default {
 "The owner has already seen this offer. Wait for their answer.": "Der Besitzer hat dieses Angebot schon gesehen. Warte auf die Antwort.",
 "Only the person who made the offer can edit it.": "Nur wer das Angebot gemacht hat, kann es bearbeiten.",
 "Use {0}": "{0} verwenden",
+"No answer yet": "Noch keine Antwort",
+"Tell traders what you are looking for. Pick a material to start your ad.": "Sag anderen, was du suchst. Wähle ein Material, um deine Anzeige zu beginnen.",
+"Start with a material": "Mit einem Material beginnen",
 };

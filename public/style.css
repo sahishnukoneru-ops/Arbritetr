@@ -246,6 +246,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .empty h3 { font-size: var(--t-20); }
 .empty p { max-width: 44ch; margin: var(--s-8) auto var(--s-16); color: var(--muted); }
 .empty .row { justify-content: center; }
+.empty .want-start { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-8); }
 .skeleton { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
 .skeleton:empty::before { content: ''; display: block; aspect-ratio: 1; background: var(--line); }
 .skeleton:empty::after { content: ''; display: block; height: 56px; margin: var(--s-12); background: linear-gradient(var(--line) 0 0) 0 0 / 80% 12px no-repeat, linear-gradient(var(--line) 0 0) 0 22px / 55% 12px no-repeat, linear-gradient(var(--line) 0 0) 0 44px / 40% 12px no-repeat; }
@@ -427,6 +428,7 @@ dialog::backdrop { background: rgb(26 24 48 / 50%); }
   a.offer-bar:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
   body:has(a.offer-bar) .site-foot { padding-bottom: 72px; }
   body:has(a.offer-bar) #toast { bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 72px); }
+  html:has(a.offer-bar) { scroll-padding-bottom: calc(var(--tabbar) + 72px); } /* focus and anchor jumps stop above the bar */
   .item-main { padding-bottom: calc(48px + var(--s-16)); } /* the fixed offer bar never covers the end of the page */
 
   .swap-columns { grid-template-columns: minmax(0, 1fr); }
@@ -681,7 +683,7 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 
 /* my listings: close a listing */
 .close-box { margin: var(--s-24, 24px) 0 var(--s-8); }
-.away-box .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8); }
+.away-box .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr)); gap: var(--s-8); }
 .away-box .row .btn { min-width: 0; padding-inline: var(--s-4); white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .away-box .row .btn { font-size: 13px; letter-spacing: -0.01em; } }
 .close-row.want-actions select { flex: 1 1 8rem; }

@@ -1367,4 +1367,7 @@ export default {
 "The owner has already seen this offer. Wait for their answer.": "物主已看过此报价,请等待回复。",
 "Only the person who made the offer can edit it.": "只有提出报价的人才能编辑。",
 "Use {0}": "使用 {0}",
+"No answer yet": "暂无回复",
+"Tell traders what you are looking for. Pick a material to start your ad.": "告诉大家你在找什么。选择一种材料，开始你的求购信息。",
+"Start with a material": "从一种材料开始",
 };
