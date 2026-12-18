@@ -1182,7 +1182,7 @@ export default {
 "Found here": "وجدته هنا",
 "Found elsewhere": "وجدته في مكان آخر",
 "No longer needed": "لم أعد بحاجة إليه",
-"Mark as found": "وضع علامة تم العثور عليه",
+"Mark as found": "تحديد كـ«تم العثور عليه»",
 "Wanted ad closed.": "تم إغلاق إعلان الطلب.",
 "What I'll use it for (optional)": "ما سأستخدمه فيه (اختياري)",
 "What I'll use it for": "ما سأستخدمه فيه",
@@ -1297,7 +1297,7 @@ export default {
 "It matches the description": "مطابق للوصف",
 "Duplicate or repost": "مكرر أو أعيد نشره",
 "Reports by reason": "البلاغات حسب السبب",
-"Mark all seen": "وضع علامة مقروء على الكل",
+"Mark all seen": "تعليم الكل كمقروء",
 "Pause my listings": "إيقاف قوائمي مؤقتًا",
 "Hide all your open listings and stop new offers for a few days. Trades you already started carry on.": "أخفِ كل قوائمك المفتوحة وأوقف العروض الجديدة لبضعة أيام. تستمر المبادلات التي بدأتها بالفعل.",
 "Paused until {0}": "متوقفة مؤقتًا حتى {0}",
@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "المبادلات المكتملة: {0}",
 "Offers received: {0}": "العروض المستلمة: {0}",
 "Offers made: {0}": "العروض المرسلة: {0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "هل هذا مكرر؟ لديك بالفعل إعلان طلب لـ {0}.",
 };

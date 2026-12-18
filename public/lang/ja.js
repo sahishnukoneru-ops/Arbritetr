@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "完了した交換：{0}",
 "Offers received: {0}": "受け取ったオファー：{0}",
 "Offers made: {0}": "送ったオファー：{0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "重複かも？{0} の募集はすでにあります。",
 };

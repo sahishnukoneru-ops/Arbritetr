@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "पूरी हुई अदला-बदली: {0}",
 "Offers received: {0}": "मिले प्रस्ताव: {0}",
 "Offers made: {0}": "भेजे गए प्रस्ताव: {0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "क्या यह दोहराव है? {0} के लिए आपका वांछित विज्ञापन पहले से है।",
 };

@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "Mga natapos na palitan: {0}",
 "Offers received: {0}": "Mga natanggap na alok: {0}",
 "Offers made: {0}": "Mga naipadalang alok: {0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "Duplicate ba ito? May wanted ad ka na para sa {0}.",
 };

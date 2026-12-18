@@ -1509,24 +1509,32 @@ async function wantedPage() {
     ...dimensionFields(), select('Flexible on size', 'tolerance', [['0', 'Exact size'], ['10', 'Up to 10% smaller'], ['25', 'Up to 25% smaller'], ['50', 'Up to 50% smaller']]), select('Stays up for', 'days', [['30', '30 days'], ['14', '14 days'], ['7', '7 days']]), field('Note', 'note', { maxlength: 200 }), el('div', { class: 'wide' }, submit('Post wanted ad')));
   // Live count before posting: asks the server only for a number, and only once material and length are filled in.
   const fitLine = el('p', { class: 'meta want-fit', role: 'status', 'aria-live': 'polite' });
+  const dupLine = el('p', { class: 'meta want-fit want-dup', role: 'status', 'aria-live': 'polite' });
   let fitTimer = 0, fitSeq = 0;
   const checkFit = () => {
     clearTimeout(fitTimer);
     fitTimer = setTimeout(async () => {
       const d = Object.fromEntries(new FormData(post));
       const seq = ++fitSeq;
-      if (!d.material || !(Number(d.length) > 0)) { fitLine.textContent = ''; return; }
+      if (!d.material || !(Number(d.length) > 0)) { fitLine.textContent = ''; dupLine.textContent = ''; return; }
       const q = new URLSearchParams(Object.fromEntries(Object.entries(stored({ material: d.material, length: d.length, width: d.width, thickness: d.thickness, tolerance: d.tolerance })).filter(([, v]) => v !== '' && v != null)));
       try {
         const r = await api(`/needs/fit?${q}`);
         if (seq !== fitSeq) return;
         fitLine.replaceChildren(...(r.fits ? fill('Open listings that fit now: {0}', r.fits) : [translate('No open listing fits this yet.')]));
       } catch { if (seq === fitSeq) fitLine.textContent = ''; }
+      // Non-blocking: only your own live wanted ads of the same material and a similar length.
+      try {
+        const r = await api(`/needs/similar?${q}`);
+        if (seq !== fitSeq) return;
+        const n = r.similar[0];
+        dupLine.replaceChildren(...(n ? fill('Looks like a duplicate? You already have a wanted ad for {0}.', el('bdi', { dir: 'ltr' }, materialWord(n.material), ' ', size(n))) : []));
+      } catch { if (seq === fitSeq) dupLine.textContent = ''; }
     }, 300);
   };
   post.addEventListener('input', checkFit);
   post.addEventListener('change', checkFit);
-  post.querySelector('.wide')?.before(fitLine);
+  post.querySelector('.wide')?.before(fitLine, dupLine);
   const postBox = el('details', { class: 'want-post', open: !list.some((n) => n.user_id === state.me.id) }, el('summary', {}, 'Post a wanted ad'), post);
   const live = list.filter((n) => !n.expired), expired = list.filter((n) => n.expired);
   const card = (n) => {

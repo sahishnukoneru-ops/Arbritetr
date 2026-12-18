@@ -218,7 +218,7 @@ export default {
 "Reported listing photo": "Foto der gemeldeten Anzeige",
 "Remove listing": "Anzeige entfernen",
 "Remove ad": "Gesuch entfernen",
-"Mark completed": "Als abgeschlossen markieren",
+"Mark completed": "Als erledigt markieren",
 "Dismiss": "Verwerfen",
 "No open reports": "Keine offenen Meldungen",
 "New reports from traders show up here.": "Neue Meldungen von Nutzern erscheinen hier.",
@@ -1335,7 +1335,7 @@ export default {
 "Pick a reason. The trade is cancelled with no mark on your record and held credits go back. Only SwapYard safety sees your choice.": "Wähle einen Grund. Der Tausch wird ohne Eintrag in deinem Profil abgebrochen, reservierte Credits gehen zurück. Nur das SwapYard-Sicherheitsteam sieht deine Auswahl.",
 "I do not like the meeting place": "Der Treffpunkt gefällt mir nicht",
 "Their messages made me uneasy": "Die Nachrichten waren mir unangenehm",
-"I felt pressured": "Ich fühlte mich unter Druck gesetzt",
+"I felt pressured": "Ich fühlte mich bedrängt",
 "The item is not as described": "Der Artikel entspricht nicht der Beschreibung",
 "Something else": "Etwas anderes",
 "Cancelled with no penalty. Items unlocked.": "Ohne Nachteil abgebrochen. Artikel wieder freigegeben.",
@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "Abgeschlossene Tausche: {0}",
 "Offers received: {0}": "Erhaltene Angebote: {0}",
 "Offers made: {0}": "Gemachte Angebote: {0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "Doppelt? Du hast schon ein Gesuch für {0}.",
 };

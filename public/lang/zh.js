@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "已完成的交换：{0}",
 "Offers received: {0}": "收到的出价：{0}",
 "Offers made: {0}": "发出的出价：{0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "可能重复？你已经发布过 {0} 的求购信息。",
 };

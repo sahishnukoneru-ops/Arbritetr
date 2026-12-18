@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "완료된 교환: {0}",
 "Offers received: {0}": "받은 제안: {0}",
 "Offers made: {0}": "보낸 제안: {0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "중복일까요? {0}에 대한 구함 글이 이미 있어요.",
 };

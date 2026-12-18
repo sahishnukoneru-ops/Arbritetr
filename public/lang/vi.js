@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "Giao dịch đã hoàn tất: {0}",
 "Offers received: {0}": "Đề nghị đã nhận: {0}",
 "Offers made: {0}": "Đề nghị đã gửi: {0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "Có thể bị trùng? Bạn đã có tin cần tìm cho {0}.",
 };

@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "Trocas concluídas: {0}",
 "Offers received: {0}": "Ofertas recebidas: {0}",
 "Offers made: {0}": "Ofertas feitas: {0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "Parece duplicado? Você já tem um anúncio de procura para {0}.",
 };

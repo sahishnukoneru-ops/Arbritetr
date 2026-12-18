@@ -417,7 +417,7 @@ export default {
 "Create account": "Создать аккаунт",
 "Show listings near you?": "Показать вещи рядом с вами?",
 "Your browser will ask for permission first. We use your location only to find listings within 50 miles. Your exact position is never saved or shown to anyone.": "Сначала браузер спросит разрешение. Мы используем вашу геопозицию только для поиска вещей в радиусе 50 миль. Точное место никогда не сохраняется и никому не показывается.",
-"Use my location": "Использовать мою геопозицию",
+"Use my location": "Использовать геопозицию",
 "Not now": "Не сейчас",
 "Stop using my location": "Не использовать мою геопозицию",
 "Showing listings from everywhere.": "Показаны вещи отовсюду.",
@@ -1298,7 +1298,7 @@ export default {
 "Duplicate or repost": "Дубликат или повторная публикация",
 "Reports by reason": "Жалобы по причинам",
 "Mark all seen": "Отметить всё как просмотренное",
-"Pause my listings": "Приостановить мои объявления",
+"Pause my listings": "Приостановить объявления",
 "Hide all your open listings and stop new offers for a few days. Trades you already started carry on.": "Скрывает все ваши открытые объявления и останавливает новые предложения на несколько дней. Уже начатые обмены продолжаются.",
 "Paused until {0}": "Приостановлено до {0}",
 "Resume listings": "Возобновить объявления",
@@ -1346,4 +1346,5 @@ export default {
 "Completed trades: {0}": "Завершённые обмены: {0}",
 "Offers received: {0}": "Полученные предложения: {0}",
 "Offers made: {0}": "Отправленные предложения: {0}",
+"Looks like a duplicate? You already have a wanted ad for {0}.": "Похоже на дубликат? У вас уже есть объявление «ищу» для {0}.",
 };
