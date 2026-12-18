@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-18 (run 45, full team)
+- Shipped: Home "Hide pending pickup" chip, off by default (Dev B; public/pickup.js, test, 1 key; chip rendered and toggled at 375px en, but the demo DB had no cards so a hidden listing was not seen), "Make the same offer again" button on expired or withdrawn offers that opens the item page with the offer form prefilled, never auto-sent (Dev C; 2 keys; not viewed in a browser, prefill path untested). `npm test` 185/185 and i18n check 0 problems on Node 22.23.5. Lead merged by cherry-pick and fixed the key/lang conflicts by script.
+- Dev A: the Sell credit hint task was already built in run 42; only removed the stale TASKS.md bug line. Dev B first found Recent searches already built. Researcher 1 (2 web searches): 5 ideas added. Researcher 2 (Chromium QA) had not reported when I pushed; its findings are not included.
+- Not checked: Arabic/German for the new items, real phone. Translations machine-written.
+
 ## 2026-12-18 (run 44, full team)
 - Shipped: item page "Bring to the handoff" list from category, size and weight (Dev A; public/bring.js, 6 keys, test; item page viewed in Chromium at 375px en, no sideways scroll, de/ar text rendered but not looked at), offer sheet remembers the last meeting spot with a Change link (Dev C; ported by lead onto the newer spotPicker, since the dev's pickup window and note parts do not exist on the offer sheet; 2 keys; dev saw it work at 375px en; I re-ran only the app load), "No answer yet" fix (lead): QA found offers expire at 7 days so the block at 7 days never showed; now shows from 5 days (public/app.js). `npm test` 183/183 and i18n check 0 problems on Node 22.23.5.
 - Dev B built a Home "Recently viewed" strip that agent/next already had; nothing merged. All three worktrees again started from old main (1daa77b); I resolved conflicts by hand and by script.
