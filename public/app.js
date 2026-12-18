@@ -638,7 +638,10 @@ async function homePage() {
     type: 'button', class: 'sort-btn under-chip', 'data-under': n, 'aria-pressed': 'false',
     onclick: () => { maxCredits = maxCredits === n ? 0 : n; syncControls(); drawChips(); load(); },
   }, translate('Under {0} credits').replace('{0}', n)));
-  quickSort.append(freeChip, ...underChips, photoChip, carryChip, todayChip, weekChip, ...(state.where ? [nearChip] : []), ...condChips, ...(state.where ? [walkChip] : []));
+  // Signed-in only: a shortcut to the saved items on My listings (same route and scroll as the header link).
+  const savedChip = state.me && el('a', { href: '#/mine', class: 'sort-btn saved-chip-link', onclick: () => { state.toSaved = true; state.onSaved = true; if (location.hash === '#/mine') document.getElementById('saved-items')?.scrollIntoView({ block: 'start' }); } }, translate('Saved'));
+  if (savedChip) savedIds().then((ids) => { if (ids?.size) savedChip.replaceChildren(translate('Saved'), ' ', ltr(`(${ids.size})`)); });
+  quickSort.append(...(savedChip ? [savedChip] : []), freeChip, ...underChips, photoChip, carryChip, todayChip, weekChip, ...(state.where ? [nearChip] : []), ...condChips, ...(state.where ? [walkChip] : []));
   const sizeFields = [
     field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),

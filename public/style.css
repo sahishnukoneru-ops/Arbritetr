@@ -150,6 +150,8 @@ main:focus { outline: 0; }
 .credit-choice { align-items: end; }
 .quick-sort { display: flex; flex-wrap: wrap; gap: var(--s-8); margin-bottom: var(--s-12); }
 .sort-btn { min-height: 36px; padding: var(--s-4) var(--s-12); border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font: 500 var(--t-13) var(--font); cursor: pointer; }
+.sort-btn { box-sizing: border-box; }
+a.sort-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .sort-btn:hover { border-color: var(--indigo); }
 .sort-btn[aria-pressed="true"] { background: var(--indigo-tint); border-color: var(--indigo); color: var(--indigo-ink); }
 .active-filters { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; margin-bottom: var(--s-12); }
@@ -215,6 +217,7 @@ fieldset.sheet > legend { float: left; width: 100%; grid-column: 1 / -1; padding
 .card-body .meta { margin: 0; }
 .card-body .meta.sign-hint { text-wrap: balance; }
 .listing > a .meta.sign-hint, .listing > a .meta.ago-old { white-space: normal; overflow: visible; text-overflow: clip; }
+.listing > a .meta.wanted-fit { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .listing > a .size-line { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
 .listing > a .size-line bdi { display: inline-block; max-width: 100%; overflow-wrap: normal; }
 /* two lines: the bottom padding is a border so a third line cannot peek through */
