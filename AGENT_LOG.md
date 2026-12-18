@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-18 (run 40, full team)
+- Shipped: 429 replies carry `retry_after` and a Retry-After header (lead; lib/security.js, lib/app.js, test). `npm test` 179/179 on Node 22.23.5; no UI change, so no new phrases.
+- Dev A (Sell "Looks good?" checklist), Dev B (meeting-spot chips) and Dev C (accessibility pass) all built things agent/next already had (I briefed them from a stale main checkout). Nothing from them was merged; Dev C's only new idea (a reduced-motion listener) already exists in motion.js. Researcher 1 gave 5 ideas from general knowledge, no web search. Researcher 2 (Chromium QA) had not reported when I pushed; its findings are not included.
+- Not checked: any browser view of today's change; the 429 time is not shown on screen.
+
 ## 2026-12-18 (run 39, full team)
 - Shipped: Sell "Suggested credits" range hint (Dev A; hidden under 3 similar listings, 401 for guests, test; wood/rope/fabric viewed at 375px en), "Keep it in SwapYard" note on the offer sheet (Dev B; chat strip skipped because chatBox already has safety strips; 2 keys x 12 languages; viewed 375px en dark), "Member since" line on the item page (Dev C; 48h report window already existed; DOM text confirmed, line not seen visually). `npm test` 179/179 and i18n check 0 problems on Node 22.23.5.
 - Researcher 1 (4 web searches: Vinted, Buy Nothing/Freecycle, Facebook Marketplace, Craigslist; nothing found for Depop/OLX): 6 ideas. Researcher 2 (Chromium, en/ar/de 375px, signed in): no console errors, no sideways scroll, no confirmed bugs; did not open chat threads, Sell form fill, Traded-on; 2 ideas.

@@ -606,6 +606,9 @@ test('teacher applications and codes are rate limited so a code cannot be brute 
   const codes = [];
   for (let i = 0; i < 12; i += 1) codes.push((await riley('/teacher/confirm', { code: '000000' })).status);
   assert.equal(codes[11], 429);
+  const blocked = await riley('/teacher/confirm', { code: '000000' });
+  assert.equal(blocked.status, 429);
+  assert.ok(blocked.data.retry_after > 0 && blocked.data.retry_after <= 900, 'says how many seconds to wait');
 });
 
 test('write endpoints are rate limited per user', async (t) => {
