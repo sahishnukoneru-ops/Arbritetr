@@ -1378,4 +1378,5 @@ export default {
 "A bag or box to carry it": "ले जाने के लिए थैला या डिब्बा",
 "Using your last meeting spot.": "आपकी पिछली मिलने की जगह इस्तेमाल हो रही है।",
 "Change": "बदलें",
+"Hide pending pickup": "पिकअप लंबित छिपाएँ",
 };

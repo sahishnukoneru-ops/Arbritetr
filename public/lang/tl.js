@@ -1378,4 +1378,5 @@ export default {
 "A bag or box to carry it": "Bag o kahon na pambuhat",
 "Using your last meeting spot.": "Ginagamit ang huli mong tagpuan.",
 "Change": "Baguhin",
+"Hide pending pickup": "Itago ang naghihintay ng pickup",
 };

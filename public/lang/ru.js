@@ -1378,4 +1378,5 @@ export default {
 "A bag or box to carry it": "Сумка или коробка, чтобы унести",
 "Using your last meeting spot.": "Используется прошлое место встречи.",
 "Change": "Изменить",
+"Hide pending pickup": "Скрыть ожидающие передачи",
 };

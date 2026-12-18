@@ -1378,4 +1378,5 @@ export default {
 "A bag or box to carry it": "Eine Tasche oder Kiste zum Tragen",
 "Using your last meeting spot.": "Dein letzter Treffpunkt wird verwendet.",
 "Change": "Ändern",
+"Hide pending pickup": "Abholung ausstehend ausblenden",
 };

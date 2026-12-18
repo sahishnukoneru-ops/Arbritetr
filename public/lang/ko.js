@@ -1378,4 +1378,5 @@ export default {
 "A bag or box to carry it": "옮길 가방이나 상자",
 "Using your last meeting spot.": "지난번 만남 장소를 사용 중입니다.",
 "Change": "변경",
+"Hide pending pickup": "픽업 대기 숨기기",
 };

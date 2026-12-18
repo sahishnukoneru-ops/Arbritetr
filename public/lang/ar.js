@@ -1378,4 +1378,5 @@ export default {
 "A bag or box to carry it": "كيس أو صندوق لحملها",
 "Using your last meeting spot.": "يتم استخدام مكان اللقاء الأخير.",
 "Change": "تغيير",
+"Hide pending pickup": "إخفاء بانتظار الاستلام",
 };

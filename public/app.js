@@ -6,6 +6,7 @@ import { bringList } from './bring.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 import { flagOffApp, hasContactInfo } from './offsite.js';
 import { freshIds } from './fresh.js';
+import { hidePending } from './pickup.js';
 import { confirmedDays } from './confirmed.js';
 
 const state = { where: null, radius: String(Math.round(50 * 1.609344 * 10) / 10), me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
@@ -498,6 +499,7 @@ async function homePage() {
   let walking = false;
   let todayOnly = false;
   let weekOnly = false;
+  let hideHeld = false;
   let near5 = false; // 5 km (3 miles) from the shopper; only offered when the location is known
   // client-side condition chips: empty means any. Kept in the hash (#/?cond=new,good) so reload and Back restore them.
   const conds = new Set(new URLSearchParams(location.hash.split('?')[1] ?? '').get('cond')?.split(',').filter((c) => ['new', 'good', 'used'].includes(c)));
@@ -519,7 +521,7 @@ async function homePage() {
     try {
       const found = await api(`/listings?${query}`);
       const gone = hiddenIds();
-      const list = found.filter((l) => (!freeOnly || l.credit_price === 0) && (!maxCredits || l.credit_price < maxCredits) && (!photoOnly || l.photo_count > 0 || l.photo) && (!carryOnly || (l.pounds > 0 && l.pounds <= EASY_CARRY_LB)) && (!todayOnly || Date.now() - Number(l.created) < 864e5) && (!weekOnly || Date.now() - Number(l.created) < 7 * 864e5) && (!near5 || (l.distance_km != null && l.distance_km <= NEAR_KM())) && (conds.size === 0 || conds.has(l.condition)) && !gone.has(String(l.id)));
+      const list = hidePending(found, hideHeld).filter((l) => (!freeOnly || l.credit_price === 0) && (!maxCredits || l.credit_price < maxCredits) && (!photoOnly || l.photo_count > 0 || l.photo) && (!carryOnly || (l.pounds > 0 && l.pounds <= EASY_CARRY_LB)) && (!todayOnly || Date.now() - Number(l.created) < 864e5) && (!weekOnly || Date.now() - Number(l.created) < 7 * 864e5) && (!near5 || (l.distance_km != null && l.distance_km <= NEAR_KM())) && (conds.size === 0 || conds.has(l.condition)) && !gone.has(String(l.id)));
       clearTimeout(slow);
       if (ticket !== latest) return;
       announce.textContent = translate(`${list.length} ${list.length === 1 ? 'result' : 'results'}`);
@@ -637,6 +639,10 @@ async function homePage() {
     type: 'button', class: 'sort-btn week-chip', 'aria-pressed': 'false',
     onclick: () => { weekOnly = !weekOnly; syncControls(); drawChips(); load(false); },
   }, 'New this week');
+  const heldChip = el('button', {
+    type: 'button', class: 'sort-btn held-chip', 'aria-pressed': 'false',
+    onclick: () => { hideHeld = !hideHeld; syncControls(); drawChips(); load(false); },
+  }, 'Hide pending pickup');
   const nearChip = el('button', {
     type: 'button', class: 'sort-btn near-chip', 'aria-pressed': 'false', dir: 'auto',
     onclick: () => { near5 = !near5; syncControls(); drawChips(); load(false); },
@@ -652,7 +658,7 @@ async function homePage() {
   // Signed-in only: a shortcut to the saved items on My listings (same route and scroll as the header link).
   const savedChip = state.me && el('a', { href: '#/mine', class: 'sort-btn saved-chip-link', onclick: () => { state.toSaved = true; state.onSaved = true; if (location.hash === '#/mine') document.getElementById('saved-items')?.scrollIntoView({ block: 'start' }); } }, translate('Saved'));
   if (savedChip) savedIds().then((ids) => { if (ids?.size) savedChip.replaceChildren(translate('Saved'), ' ', ltr(`(${ids.size})`)); });
-  quickSort.append(...(savedChip ? [savedChip] : []), freeChip, ...underChips, photoChip, carryChip, todayChip, weekChip, ...(state.where ? [nearChip] : []), ...condChips, ...(state.where ? [walkChip] : []));
+  quickSort.append(...(savedChip ? [savedChip] : []), freeChip, ...underChips, photoChip, carryChip, todayChip, weekChip, heldChip, ...(state.where ? [nearChip] : []), ...condChips, ...(state.where ? [walkChip] : []));
   const sizeFields = [
     field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, inputmode: 'decimal', value: f.length }),
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, inputmode: 'decimal', value: f.width }),
@@ -666,7 +672,7 @@ async function homePage() {
   const sizeHint = el('p', { class: 'meta' }, 'Pick a category to filter by size.');
   const sizeBox = el('div', { class: 'size-fields fields wide' });
   const filters = form('filters', () => {}, condition, sort, radius, el('h3', {}, 'Fits my size'), sizeBox, el('div', { class: 'size-fields fields wide' }, ...fitFields),
-    textButton('Clear all', () => { state.filter = {}; freeOnly = false; maxCredits = 0; photoOnly = false; carryOnly = false; walking = false; todayOnly = false; weekOnly = false; near5 = false; conds.clear(); keepConds(); syncControls(); drawIndustry(); load(); }));
+    textButton('Clear all', () => { state.filter = {}; freeOnly = false; maxCredits = 0; photoOnly = false; carryOnly = false; walking = false; todayOnly = false; weekOnly = false; hideHeld = false; near5 = false; conds.clear(); keepConds(); syncControls(); drawIndustry(); load(); }));
   let timer;
   filters.addEventListener('input', () => {
     clearTimeout(timer);
@@ -694,6 +700,7 @@ async function homePage() {
     walkChip.setAttribute('aria-pressed', String(walking));
     todayChip.setAttribute('aria-pressed', String(todayOnly));
     weekChip.setAttribute('aria-pressed', String(weekOnly));
+    heldChip.setAttribute('aria-pressed', String(hideHeld));
     nearChip.setAttribute('aria-pressed', String(near5));
     for (const b of condChips) b.setAttribute('aria-pressed', String(conds.has(b.dataset.cond)));
     for (const b of quickSort.children) if (b.dataset.sort !== undefined) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
@@ -726,9 +733,9 @@ async function homePage() {
         onclick: () => { state.filter.q = String(state.filter.q).split(/\s+/).filter((t) => t !== w).join(' '); syncControls(); drawChips(); load(); },
       }, el('span', {}, parts), el('span', { 'aria-hidden': true }, '\u00d7'));
     });
-    const clearAll = (active.length > 0 || without.length > 0 || freeOnly || maxCredits || photoOnly || carryOnly || walking || todayOnly || weekOnly || near5) && el('button', {
+    const clearAll = (active.length > 0 || without.length > 0 || freeOnly || maxCredits || photoOnly || carryOnly || walking || todayOnly || weekOnly || hideHeld || near5) && el('button', {
       type: 'button', class: 'chip clear-all',
-      onclick: () => { state.filter = {}; freeOnly = false; maxCredits = 0; photoOnly = false; carryOnly = false; walking = false; todayOnly = false; weekOnly = false; near5 = false; conds.clear(); syncControls(); drawIndustry(); load(); },
+      onclick: () => { state.filter = {}; freeOnly = false; maxCredits = 0; photoOnly = false; carryOnly = false; walking = false; todayOnly = false; weekOnly = false; hideHeld = false; near5 = false; conds.clear(); syncControls(); drawIndustry(); load(); },
     }, 'Clear all filters');
     if (typeof drawSaved === 'function') queueMicrotask(drawSaved);
     chips.replaceChildren(...without, ...active.map(([key, parts]) => el('button', {

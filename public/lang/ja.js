@@ -1378,4 +1378,5 @@ export default {
 "A bag or box to carry it": "持ち運ぶための袋か箱",
 "Using your last meeting spot.": "前回の待ち合わせ場所を使っています。",
 "Change": "変更",
+"Hide pending pickup": "受け取り待ちを隠す",
 };

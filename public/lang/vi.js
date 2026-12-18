@@ -1378,4 +1378,5 @@ export default {
 "A bag or box to carry it": "Túi hoặc hộp để mang đi",
 "Using your last meeting spot.": "Đang dùng địa điểm hẹn lần trước.",
 "Change": "Đổi",
+"Hide pending pickup": "Ẩn tin chờ nhận hàng",
 };

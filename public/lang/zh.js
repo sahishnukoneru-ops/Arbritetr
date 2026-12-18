@@ -1378,4 +1378,5 @@ export default {
 "A bag or box to carry it": "用来装的袋子或箱子",
 "Using your last meeting spot.": "正在使用你上次的见面地点。",
 "Change": "更改",
+"Hide pending pickup": "隐藏待取件",
 };
