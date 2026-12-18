@@ -1326,4 +1326,5 @@ export default {
 "Pick a quick reply.": "اختر ردًا سريعًا.",
 "Traded on {0}": "تمت المبادلة في {0}",
 "See similar": "عرض مشابهة",
+"What they list": "ما يعرضه",
 };

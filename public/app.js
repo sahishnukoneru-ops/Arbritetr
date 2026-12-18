@@ -2624,6 +2624,9 @@ async function traderPage(id) {
     textButton('What do these mean?', () => badgeSheet(newMember, !!followThrough)),
     completed === 0 && el('section', { class: 'tips' }, el('h2', {}, 'First trade tips'),
       el('ul', {}, ['Meet in a public place, in daylight.', 'Check the item before you confirm the trade.', 'Never send money. Trade item for item.'].map((t) => el('li', {}, t)))),
+    listings.length > 0 && el('p', { class: 'meta', 'data-testid': 'list-summary' }, `${translate('What they list')}: `,
+      [...listings.reduce((m, l) => m.set(l.material, (m.get(l.material) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .map(([m, n]) => `${n} ${materialWord(m)}`).join(', ')),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
 }

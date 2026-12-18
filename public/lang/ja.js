@@ -1326,4 +1326,5 @@ export default {
 "Pick a quick reply.": "クイック返信を選んでください。",
 "Traded on {0}": "{0} に交換済み",
 "See similar": "似た出品を見る",
+"What they list": "出品中のもの",
 };

@@ -1326,4 +1326,5 @@ export default {
 "Pick a quick reply.": "빠른 답장을 선택하세요.",
 "Traded on {0}": "{0}에 교환됨",
 "See similar": "비슷한 항목 보기",
+"What they list": "등록한 물품",
 };

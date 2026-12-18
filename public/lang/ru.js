@@ -1325,4 +1325,5 @@ export default {
 "Pick a quick reply.": "Выберите быстрый ответ.",
 "Traded on {0}": "Обменяно {0}",
 "See similar": "Показать похожие",
+"What they list": "Что предлагает",
 };

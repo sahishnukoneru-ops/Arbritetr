@@ -1326,4 +1326,5 @@ export default {
 "Pick a quick reply.": "请选择一条快捷回复。",
 "Traded on {0}": "已于 {0} 交换",
 "See similar": "查看类似物品",
+"What they list": "对方的物品",
 };

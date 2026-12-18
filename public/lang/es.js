@@ -1326,4 +1326,5 @@ export default {
 "Pick a quick reply.": "Elige una respuesta rápida.",
 "Traded on {0}": "Intercambiado el {0}",
 "See similar": "Ver similares",
+"What they list": "Qué ofrece",
 };

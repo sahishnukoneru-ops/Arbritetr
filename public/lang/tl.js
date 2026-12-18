@@ -1326,4 +1326,5 @@ export default {
 "Pick a quick reply.": "Pumili ng mabilis na sagot.",
 "Traded on {0}": "Na-trade noong {0}",
 "See similar": "Tingnan ang katulad",
+"What they list": "Ang inilista niya",
 };

@@ -1326,4 +1326,5 @@ export default {
 "Pick a quick reply.": "Hãy chọn một trả lời nhanh.",
 "Traded on {0}": "Đã trao đổi ngày {0}",
 "See similar": "Xem món tương tự",
+"What they list": "Đang đăng",
 };

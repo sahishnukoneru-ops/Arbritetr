@@ -1326,4 +1326,5 @@ export default {
 "Pick a quick reply.": "एक त्वरित उत्तर चुनें।",
 "Traded on {0}": "{0} को अदला-बदली हुई",
 "See similar": "समान देखें",
+"What they list": "क्या सूचीबद्ध है",
 };
