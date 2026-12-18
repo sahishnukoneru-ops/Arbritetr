@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-18 (run 39, full team)
+- Shipped: Sell "Suggested credits" range hint (Dev A; hidden under 3 similar listings, 401 for guests, test; wood/rope/fabric viewed at 375px en), "Keep it in SwapYard" note on the offer sheet (Dev B; chat strip skipped because chatBox already has safety strips; 2 keys x 12 languages; viewed 375px en dark), "Member since" line on the item page (Dev C; 48h report window already existed; DOM text confirmed, line not seen visually). `npm test` 179/179 and i18n check 0 problems on Node 22.23.5.
+- Researcher 1 (4 web searches: Vinted, Buy Nothing/Freecycle, Facebook Marketplace, Craigslist; nothing found for Depop/OLX): 6 ideas. Researcher 2 (Chromium, en/ar/de 375px, signed in): no console errors, no sideways scroll, no confirmed bugs; did not open chat threads, Sell form fill, Traded-on; 2 ideas.
+- Not checked: Arabic/German/light mode for the 3 new items, desktop width, real phone. New translations machine-written. Lead merged by applying diffs (cherry-pick conflicted in i18n files; unioned by script).
+
 ## 2026-12-18 (run 38)
 - Shipped: fix for a home-page crash (duplicate `weekOnly` in public/app.js, reported by QA researcher), chat "Seen" tick (lib/trades.js, chatBox, 1 phrase x 12 languages, test), faded scroll hint on the phone nav (style.css). `npm test` 177/177 and i18n check pass on Node 22.23.5.
 - Team: researcher 1 gave 4 ideas (from general knowledge, search found little). Researcher 2 ran headless Chromium at 375px in en/ar/de and found the home crash plus 2 unconfirmed overflow measurements, and 2 ideas. Developer A: nav fade; Pause buttons were already fixed. Developer B: Seen tick (built on a stale base, I ported it). Developer C: pickup notes, already existed on agent/next (different ids), so nothing was added.
