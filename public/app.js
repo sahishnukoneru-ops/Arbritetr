@@ -1451,6 +1451,7 @@ async function minePage() {
       canRefresh && textButton('Still available', () => run(() => api(`/listings/${l.id}/refresh`, {}), 'Listing refreshed.')));
   }).filter(Boolean);
   const reports = await api('/reports/mine');
+  const record = await api('/record');
   if (state.toSaved) { state.toSaved = false; setTimeout(() => document.getElementById('saved-items')?.scrollIntoView({ block: 'start' }), 450); }
   const away = !!state.me.away;
   const awayBox = el('section', { class: 'away-box' }, el('h2', {}, 'Away mode'),
@@ -1474,6 +1475,11 @@ async function minePage() {
     }));
   return [heading('Your listings'), pausedUntil > 0 && el('p', { class: 'meta', role: 'status' }, el('strong', {}, fill('Paused until {0}', pauseDate(pausedUntil)))), awayBox, pauseBox, closeBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
     ageRows.length > 0 && el('section', {}, ageRows),
+    el('section', { class: 'record-box', 'data-testid': 'my-record' }, el('h2', {}, 'My trading record'),
+      el('p', { class: 'meta' }, 'Only you can see this.'),
+      el('p', {}, fill('Completed trades: {0}', ltr(record.completed))),
+      el('p', {}, fill('Offers received: {0}', ltr(record.received))),
+      el('p', {}, fill('Offers made: {0}', ltr(record.made)))),
     el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
       grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')), { savedTag: true })),
     reports.length > 0 && el('section', {}, el('h2', {}, 'My reports'),
@@ -2621,6 +2627,9 @@ function badgeSheet(newMember, hasFollow) {
   dialog.showModal();
 }
 const pauseDate = (ms) => new Date(ms).toLocaleDateString(language(), { day: 'numeric', month: 'long' });
+// Separator between list items: Arabic comma, ideographic comma for Chinese and Japanese.
+const listSep = () => ({ ar: '\u060C ', zh: '\u3001', ja: '\u3001' })[language()] ?? ', ';
+
 async function traderPage(id) {
   if (!state.me) return needSignIn();
   const { trader, completed, newMember, rating, ratingSpread, listings, active, away, meetsAt, recent, usualDays, replyTime, followThrough, cancelledAfterAccept, tradedSoFar, pausedUntil } = await api(`/users/${id}/profile`);
@@ -2648,7 +2657,7 @@ async function traderPage(id) {
       el('ul', {}, ['Meet in a public place, in daylight.', 'Check the item before you confirm the trade.', 'Never send money. Trade item for item.'].map((t) => el('li', {}, t)))),
     listings.length > 0 && el('p', { class: 'meta', 'data-testid': 'list-summary' }, `${translate('What they list')}: `,
       [...listings.reduce((m, l) => m.set(l.material, (m.get(l.material) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-        .map(([m, n]) => `${n} ${materialWord(m)}`).join(', ')),
+        .map(([m, n]) => `${n} ${materialWord(m)}`).join(listSep())),
     el('h2', {}, 'Open listings'),
     grid(listings, empty('Nothing listed right now', 'This trader has no open listings.', linkButton('Back to listings', '#/', 'line')))];
 }
