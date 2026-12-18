@@ -1353,4 +1353,6 @@ export default {
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "16세 또는 17세입니다. 만날 때 믿을 수 있는 어른이나 친구와 함께 가세요.",
 "Seen": "읽음",
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "비슷한 게시물은 {0}~{1} 크레딧입니다(중간값: {2}). 참고용이며 직접 정하세요.",
+"Keep it in SwapYard": "SwapYard 안에서 진행하세요",
+"Reports and the trade record only cover trades accepted here.": "신고와 거래 기록은 여기에서 수락한 거래에만 적용됩니다.",
 };

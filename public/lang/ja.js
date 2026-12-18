@@ -1353,4 +1353,6 @@ export default {
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "あなたは16歳または17歳です。待ち合わせには信頼できる大人か友達と行きましょう。",
 "Seen": "既読",
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "似た出品は {0}〜{1} クレジットです（中央値：{2}）。目安です。決めるのはあなたです。",
+"Keep it in SwapYard": "SwapYard の中で完結させましょう",
+"Reports and the trade record only cover trades accepted here.": "報告と取引記録は、ここで承諾された取引だけが対象です。",
 };

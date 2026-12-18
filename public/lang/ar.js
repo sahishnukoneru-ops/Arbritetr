@@ -1353,4 +1353,6 @@ export default {
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "عمرك 16 أو 17 سنة: اصطحب شخصًا بالغًا موثوقًا أو صديقًا إلى اللقاء.",
 "Seen": "تمت المشاهدة",
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "الإعلانات المشابهة تطلب من {0} إلى {1} رصيدًا (الوسط: {2}). مجرد إرشاد، والقرار لك.",
+"Keep it in SwapYard": "ابقَ داخل SwapYard",
+"Reports and the trade record only cover trades accepted here.": "البلاغات وسجل المقايضة يغطيان فقط المقايضات التي قُبلت هنا.",
 };

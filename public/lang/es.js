@@ -1353,4 +1353,6 @@ export default {
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "Tienes 16 o 17 años: lleva a un adulto de confianza o a un amigo a la cita.",
 "Seen": "Visto",
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "Anuncios parecidos piden de {0} a {1} créditos (medio: {2}). Solo una guía, tú decides.",
+"Keep it in SwapYard": "Mantenlo en SwapYard",
+"Reports and the trade record only cover trades accepted here.": "Los reportes y el registro del intercambio solo cubren los intercambios aceptados aquí.",
 };

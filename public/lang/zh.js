@@ -1353,4 +1353,6 @@ export default {
 "You are 16 or 17: bring a trusted adult or friend to the meeting.": "你今年 16 或 17 岁：见面时请带上一位可信的成年人或朋友。",
 "Seen": "已读",
 "Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.": "类似的物品标价 {0} 至 {1} 积分（中间值：{2}）。仅供参考，由你决定。",
+"Keep it in SwapYard": "请留在 SwapYard 内",
+"Reports and the trade record only cover trades accepted here.": "举报和交易记录只适用于在此接受的交易。",
 };

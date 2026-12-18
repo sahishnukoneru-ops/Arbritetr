@@ -1679,6 +1679,7 @@ async function offerPage(needId) {
   purposeChips(),
   pickupChips(),
   el('p', { class: 'note bring' }, el('b', {}, 'What to bring'), ' ', BRING[need.material] ?? BRING.other),
+  el('p', { class: 'note keep-in', role: 'note' }, el('b', {}, 'Keep it in SwapYard'), ' ', 'Reports and the trade record only cover trades accepted here.'),
   readChecks(),
   state.me.teen && el('p', { class: 'meta' }, 'You are 16 or 17: bring a trusted adult or friend to the meeting.'),
   sendOffer);
