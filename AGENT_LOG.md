@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-12-18 (run 41, full team)
+- Shipped: Saved chip on Home + German clip fix (Dev A; viewed 375px German, count with saved items, Arabic, light mode not checked), 429 wait time on screen (Dev C; mocked 429 viewed en/de 375px, Arabic not viewed), edit or withdraw an offer only until seen (Dev B; 3 tests, editor viewed 375px en; after-seen state DOM only; offers have fixed chips, no free text). Worktrees were created from agent/next this time. Lead merged by cherry-pick, unioned keys.json and lang files by script. `npm test` 182/182 and i18n check 0 problems on Node 22.23.5.
+- Researcher 1 (2 web searches, rest general knowledge): 6 ideas. Researcher 2 (Chromium en/ar/de 375px): Seen, Member since, trading record, Keep it in SwapYard render, no console errors or sideways scroll; found the credit hint hidden inside a collapsed section (in TASKS.md, not fixed); did not trigger "Looks like your other listing". Dev A reported its `pkill node server.js` may have stopped other servers; no visible harm.
+- Not checked: real phone, RTL for new items, translations are machine-written.
+
 ## 2026-12-18 (run 40, full team)
 - Shipped: 429 replies carry `retry_after` and a Retry-After header (lead; lib/security.js, lib/app.js, test). `npm test` 179/179 on Node 22.23.5; no UI change, so no new phrases.
 - Dev A (Sell "Looks good?" checklist), Dev B (meeting-spot chips) and Dev C (accessibility pass) all built things agent/next already had (I briefed them from a stale main checkout). Nothing from them was merged; Dev C's only new idea (a reduced-motion listener) already exists in motion.js. Researcher 1 gave 5 ideas from general knowledge, no web search. Researcher 2 (Chromium, en/ar/de 375px, no web search): no errors or sideways scroll; found a 2px German clip and an unclear saved-link tap problem, both in TASKS.md, not fixed.
