@@ -363,6 +363,7 @@ function listingCard(l, opts) {
         el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && ['\u00a0· ', ltr(distanceText(l.distance_km))])),
         agoLine(l, { hint: true }),
       closed ? el('p', { class: 'wants meta' }, 'No longer available') : l.status === 'locked' ? el('p', { class: 'wants meta' }, 'In a trade') : el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants)),
+      !mine && !closed && state.me && state.wantedFitIds?.has(l.id) && el('p', { class: 'meta wanted-fit' }, '\u2713 ', translate('Fits your wanted ad')),
       mine && l.savedBy >= 1 && !closed && el('p', { class: 'meta' }, fill(l.savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(l.savedBy)))),
     state.me && !mine ? heartButton(l) : null);
   if (closed) card.classList.add('closed');
@@ -522,6 +523,7 @@ async function homePage() {
   };
 
   const picks = state.me ? await api('/matches') : [];
+  state.wantedFitIds = new Set(picks.filter((l) => !l.yours || l.needed).map((l) => l.id));
   const forYou = picks.length > 0 && el('section', { class: 'for-you' }, el('h2', {}, 'Matches for you'),
     el('div', { class: 'strip', 'data-lenis-prevent-horizontal': true }, picks.map((l) => el('a', { href: `#/item/${l.id}`, class: 'match' },
       el('span', { class: 'art' }, art(l)),
@@ -1430,6 +1432,12 @@ async function minePage() {
     el('p', {}, 'Hide your open listings from Home while you are away. Trades you already started carry on.'),
     away && el('p', { class: 'meta' }, el('strong', {}, 'Away mode is on')),
     button(away ? 'Turn off away mode' : 'Turn on away mode', () => run(() => api('/away', { away: !away }), away ? 'Away mode is off' : 'Away mode is on'), 'line'));
+  const pausedUntil = state.me.paused_until > Date.now() ? state.me.paused_until : 0;
+  const pauseBox = el('section', { class: 'away-box', 'data-pause': true }, el('h2', {}, 'Pause my listings'),
+    el('p', {}, 'Hide all your open listings and stop new offers for a few days. Trades you already started carry on.'),
+    pausedUntil > 0
+      ? [el('p', { class: 'meta' }, el('strong', {}, fill('Paused until {0}', pauseDate(pausedUntil)))), button('Resume listings', () => run(() => api('/pause', { days: 0 }), 'Your listings are back.'), 'line')]
+      : el('div', { class: 'row' }, [3, 7, 14].map((d) => button(fill('Pause for {0} days', ltr(d)), () => run(() => api('/pause', { days: d }), 'Your listings are paused.'), 'line'))));
   const closable = list.filter((l) => l.status === 'open');
   const closeBox = closable.length > 0 && el('section', { class: 'close-box' }, el('h2', {}, 'Close a listing'),
     el('p', { class: 'meta' }, 'Closing removes it from Home and declines open offers with a note.'),
@@ -1439,7 +1447,7 @@ async function minePage() {
       return el('div', { class: 'close-row' }, el('strong', {}, l.title), why,
         button('Close this listing', () => run(() => api(`/listings/${l.id}/remove`, { reason: why.value }), 'Listing closed. Open offers were declined.'), 'line'));
     }));
-  return [heading('Your listings'), awayBox, closeBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
+  return [heading('Your listings'), pausedUntil > 0 && el('p', { class: 'meta', role: 'status' }, el('strong', {}, fill('Paused until {0}', pauseDate(pausedUntil)))), awayBox, pauseBox, closeBox, grid(list, empty('You have nothing listed', 'Items you list show up here.', linkButton('List an item', '#/sell', 'main'))),
     ageRows.length > 0 && el('section', {}, ageRows),
     el('section', { id: 'saved-items' }, el('h2', {}, 'Saved items'),
       grid(saved, empty('Nothing saved yet', 'Press Save on an item to keep it here.', linkButton('Browse listings', '#/', 'line')), { savedTag: true })),
@@ -1492,8 +1500,7 @@ async function wantedPage() {
   const live = list.filter((n) => !n.expired), expired = list.filter((n) => n.expired);
   const card = (n) => {
     const own = n.user_id === state.me.id;
-    const picture = el('div', { class: 'art' }, art({ material: n.material }));
-    return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` }, picture,
+    return el('article', { class: 'listing want', 'data-card': true, 'data-id': `need-${n.id}` },
       el('h3', {}, needTitle(own ? null : n.owner, materialWord(n.material))),
       el('p', { class: 'meta' }, el('bdi', { dir: 'ltr' }, size(n))),
       n.tolerance > 0 && el('p', { class: 'meta' }, fill('Flexible on size: up to {0}% smaller', n.tolerance)),
@@ -1731,7 +1738,7 @@ async function chatBox(t) {
       })
       : el('p', { class: 'meta' }, 'Agree on a time. Do not share your address or phone number.')),
     // Extras sit in one closed section so Confirm and the message box stay near the top on a phone.
-    t.status === 'accepted' && el('details', { class: 'more chat-more' }, el('summary', {}, 'More'),
+    t.status === 'accepted' && el('details', { class: 'more chat-more' }, el('summary', {}, 'Quick messages'),
     el('div', { class: 'row presets' }, el('span', { class: 'meta' }, 'Quick messages:'),
       QUICK_MESSAGES.map((m) => button(m, (e) => {
         const box = e.target.closest('.chat-wrap').querySelector('input[name=body]');
@@ -1921,7 +1928,9 @@ async function tradeRow(t) {
             const box = e.target.closest('.trade');
             const ready = [...box.querySelectorAll('.ticks input')].every((i) => i.checked);
             box.querySelector('[data-confirm]').disabled = !ready;
+            const hint = box.querySelector('.tick-hint'); if (hint) hint.hidden = ready;
           } }), el('span', {}, text)))),
+      !confirmed && el('p', { class: 'meta tick-hint' }, 'Tick all three first'),
       el('div', { class: 'row' },
         confirmed ? el('span', { class: 'meta' }, `You confirmed. Waiting for ${noDot(them)}.`)
           : button('I received my side', () => { if (confirm(translate('Confirm only after the handoff happened. This cannot be undone.'))) act('received'); }, 'main', { 'data-confirm': true, disabled: true }),
@@ -1955,7 +1964,7 @@ async function tradeRow(t) {
       : el('div', { class: 'row', id: `rate-${t.id}` }, el('span', { class: 'meta' }, `Rate ${them}:`),
         [1, 2, 3, 4, 5].map((n) => button(`${n} ${n === 1 ? 'star' : 'stars'}`, () => act2('rate', { stars: n }, 'Thanks for rating.'), 'line')))),
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
-    el('details', { class: 'more' }, el('summary', {}, 'More'),
+    el('details', { class: 'more' }, el('summary', {}, 'Report trade'),
       el('div', { class: 'row' }, textButton('Report trade', () => reportDialog('trade', t.id, themId, them)), textButton('Block trader', () => blockUser(themId, them)))));
 }
 
@@ -2566,11 +2575,14 @@ function badgeSheet(newMember, hasFollow) {
     el('div', { class: 'row wide' }, button('Close', () => dialog.close(), 'line')));
   dialog.showModal();
 }
+const pauseDate = (ms) => new Date(ms).toLocaleDateString(language(), { day: 'numeric', month: 'long' });
 async function traderPage(id) {
   if (!state.me) return needSignIn();
-  const { trader, completed, newMember, rating, ratingSpread, listings, active, away, meetsAt, recent, usualDays, replyTime, followThrough, cancelledAfterAccept, tradedSoFar } = await api(`/users/${id}/profile`);
+  const { trader, completed, newMember, rating, ratingSpread, listings, active, away, meetsAt, recent, usualDays, replyTime, followThrough, cancelledAfterAccept, tradedSoFar, pausedUntil } = await api(`/users/${id}/profile`);
   return [el('p', {}, el('a', { href: '#/', class: 'back' }, 'Back to all listings')),
     heading(who(trader.name)),
+    pausedUntil && el('p', { class: 'meta', role: 'status', 'data-paused': true }, el('strong', {}, fill('Paused until {0}', pauseDate(pausedUntil))),
+      state.me.id === trader.id && [' ', button('Resume listings', () => run(() => api('/pause', { days: 0 }), 'Your listings are back.'), 'line')]),
     el('p', { class: 'trader' }, fill(completed === 1 ? '{0} completed trade' : '{0} completed trades', ltr(completed)),
       newMember && [' · ', el('span', { class: 'new-member' }, 'New member')],
       away && [' · ', el('span', { class: 'new-member' }, 'Away')],

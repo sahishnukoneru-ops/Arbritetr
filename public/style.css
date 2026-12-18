@@ -728,3 +728,8 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 .tick { display: flex; gap: var(--s-8, 8px); align-items: center; font-size: var(--t-14, 14px); }
 .tick input { width: 20px; height: 20px; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
+/* Wanted cards have no photo: a compact text card, one column on phones */
+.listing.want > h3 { margin-top: var(--s-12); }
+.listing.want > .row { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; }
+.listing.want > .row > .btn { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 420px) { .wanted-grid { grid-template-columns: minmax(0, 1fr); } .steps { gap: 4px; } .steps li { min-width: 0; font-size: 10px; letter-spacing: -0.03em; text-overflow: ellipsis; } .steps li.done::before { font-size: 9px; margin-inline-end: 0; } }
