@@ -1366,4 +1366,5 @@ export default {
 "The owner has already seen this offer, so it can no longer be edited.": "주인이 이미 이 제안을 확인해서 수정할 수 없어요.",
 "The owner has already seen this offer. Wait for their answer.": "주인이 이미 이 제안을 확인했어요. 답을 기다려 주세요.",
 "Only the person who made the offer can edit it.": "제안한 사람만 수정할 수 있어요.",
+"Use {0}": "{0} 사용",
 };

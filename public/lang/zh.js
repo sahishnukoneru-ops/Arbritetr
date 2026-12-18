@@ -1366,4 +1366,5 @@ export default {
 "The owner has already seen this offer, so it can no longer be edited.": "物主已看过此报价,因此无法再编辑。",
 "The owner has already seen this offer. Wait for their answer.": "物主已看过此报价,请等待回复。",
 "Only the person who made the offer can edit it.": "只有提出报价的人才能编辑。",
+"Use {0}": "使用 {0}",
 };

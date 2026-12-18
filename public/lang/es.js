@@ -1366,4 +1366,5 @@ export default {
 "The owner has already seen this offer, so it can no longer be edited.": "El dueño ya vio esta oferta, así que ya no se puede editar.",
 "The owner has already seen this offer. Wait for their answer.": "El dueño ya vio esta oferta. Espera su respuesta.",
 "Only the person who made the offer can edit it.": "Solo quien hizo la oferta puede editarla.",
+"Use {0}": "Usar {0}",
 };

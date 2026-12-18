@@ -1366,4 +1366,5 @@ export default {
 "The owner has already seen this offer, so it can no longer be edited.": "Chủ món đồ đã xem đề nghị này nên không thể sửa nữa.",
 "The owner has already seen this offer. Wait for their answer.": "Chủ món đồ đã xem đề nghị này. Hãy chờ họ trả lời.",
 "Only the person who made the offer can edit it.": "Chỉ người đưa ra đề nghị mới có thể sửa.",
+"Use {0}": "Dùng {0}",
 };

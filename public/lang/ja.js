@@ -1366,4 +1366,5 @@ export default {
 "The owner has already seen this offer, so it can no longer be edited.": "出品者がすでに見ているため、編集できません。",
 "The owner has already seen this offer. Wait for their answer.": "出品者がすでに見ています。返事をお待ちください。",
 "Only the person who made the offer can edit it.": "オファーした本人だけが編集できます。",
+"Use {0}": "{0} を使う",
 };

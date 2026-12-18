@@ -1366,4 +1366,5 @@ export default {
 "The owner has already seen this offer, so it can no longer be edited.": "Nakita na ng may-ari ang alok na ito kaya hindi na ito maaaring i-edit.",
 "The owner has already seen this offer. Wait for their answer.": "Nakita na ng may-ari ang alok na ito. Hintayin ang sagot nila.",
 "Only the person who made the offer can edit it.": "Ang gumawa lang ng alok ang maaaring mag-edit nito.",
+"Use {0}": "Gamitin ang {0}",
 };

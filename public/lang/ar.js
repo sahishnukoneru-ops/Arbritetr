@@ -1366,4 +1366,5 @@ export default {
 "The owner has already seen this offer, so it can no longer be edited.": "رأى المالك هذا العرض بالفعل، لذا لا يمكن تعديله.",
 "The owner has already seen this offer. Wait for their answer.": "رأى المالك هذا العرض بالفعل. انتظر رده.",
 "Only the person who made the offer can edit it.": "فقط من قدّم العرض يمكنه تعديله.",
+"Use {0}": "استخدم {0}",
 };

@@ -1366,4 +1366,5 @@ export default {
 "The owner has already seen this offer, so it can no longer be edited.": "मालिक यह प्रस्ताव देख चुका है, इसलिए इसे अब बदला नहीं जा सकता।",
 "The owner has already seen this offer. Wait for their answer.": "मालिक यह प्रस्ताव देख चुका है। उनके जवाब का इंतज़ार करें।",
 "Only the person who made the offer can edit it.": "केवल प्रस्ताव देने वाला ही इसे बदल सकता है।",
+"Use {0}": "{0} इस्तेमाल करें",
 };

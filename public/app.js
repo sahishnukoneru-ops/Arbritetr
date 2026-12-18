@@ -487,6 +487,7 @@ async function homePage() {
   const [stats, everything] = await Promise.all([api('/impact'), api('/listings')]);
   const open = everything.filter((l) => l.status === 'open');
   const results = el('div', { id: 'results' }, skeletons());
+  const announce = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const chips = el('div', { class: 'active-filters' });
   let latest = 0;
   let freeOnly = false;
@@ -520,8 +521,9 @@ async function homePage() {
       const list = found.filter((l) => (!freeOnly || l.credit_price === 0) && (!maxCredits || l.credit_price < maxCredits) && (!photoOnly || l.photo_count > 0 || l.photo) && (!carryOnly || (l.pounds > 0 && l.pounds <= EASY_CARRY_LB)) && (!todayOnly || Date.now() - Number(l.created) < 864e5) && (!weekOnly || Date.now() - Number(l.created) < 7 * 864e5) && (!near5 || (l.distance_km != null && l.distance_km <= NEAR_KM())) && (conds.size === 0 || conds.has(l.condition)) && !gone.has(String(l.id)));
       clearTimeout(slow);
       if (ticket !== latest) return;
-      await show(
-        el('p', { class: 'meta count', role: 'status' }, `${list.length} ${list.length === 1 ? 'result' : 'results'}`, state.filter.q && [' ', el('span', {}, 'for'), ' ', typed(`"${state.filter.q}"`)]),
+      announce.textContent = translate(`${list.length} ${list.length === 1 ? 'result' : 'results'}`);
+        await show(
+        el('p', { class: 'meta count' }, `${list.length} ${list.length === 1 ? 'result' : 'results'}`, state.filter.q && [' ', el('span', {}, 'for'), ' ', typed(`"${state.filter.q}"`)]),
         grid(list, empty('Nothing matches that yet', 'No listing fits your search and filters right now.',
           el('div', { class: 'row' },
             state.where && state.radius !== 'any' && button('Show listings from anywhere', () => {
@@ -651,9 +653,9 @@ async function homePage() {
   if (savedChip) savedIds().then((ids) => { if (ids?.size) savedChip.replaceChildren(translate('Saved'), ' ', ltr(`(${ids.size})`)); });
   quickSort.append(...(savedChip ? [savedChip] : []), freeChip, ...underChips, photoChip, carryChip, todayChip, weekChip, ...(state.where ? [nearChip] : []), ...condChips, ...(state.where ? [walkChip] : []));
   const sizeFields = [
-    field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, value: f.length }),
-    field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: f.width }),
-    field(lbl('Thickness (in)'), 'thickness', { type: 'number', step: 'any', min: 0.01, value: f.thickness }),
+    field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, inputmode: 'decimal', value: f.length }),
+    field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, inputmode: 'decimal', value: f.width }),
+    field(lbl('Thickness (in)'), 'thickness', { type: 'number', step: 'any', min: 0.01, inputmode: 'decimal', value: f.thickness }),
   ];
   // Works without a category: only listings at least this big, whatever they are made of.
   const fitFields = [
@@ -824,7 +826,7 @@ async function homePage() {
     pickRow,
     tiles,
     nearPrompt(),
-    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), savedBox, recentBox, saverToggle(() => load(false)), quickSort, quickRange, chips, results, hiddenBox)),
+    el('div', { class: 'browse', id: 'browse' }, panel, el('div', {}, el('h2', { 'data-rise': true }, 'Fresh listings'), savedBox, recentBox, saverToggle(() => load(false)), quickSort, quickRange, chips, announce, results, hiddenBox)),
   ];
 }
 
@@ -1227,7 +1229,7 @@ function photoUploader() {
 }
 
 const sizeInputs = () => [
-  field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, required: true }),
+  field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, inputmode: 'decimal', required: true }),
   field(lbl('Width (in, optional)'), 'width', { type: 'number', step: 'any', min: 0.1 }),
   field(lbl('Thickness (in, optional)'), 'thickness', { type: 'number', step: 'any', min: 0.01 }),
 ];
@@ -1313,7 +1315,15 @@ async function sellPage() {
   const tapeNote = el('p', { class: 'note', role: 'status', hidden: true }, 'Tip: add a second photo with a tape measure beside the item so people can judge the size.');
   const sheet = (legend, ...kids) => el('fieldset', { class: 'sheet' }, el('legend', {}, legend), el('div', { class: 'fields' }, kids));
   // Advice only: the credit range of similar open listings. Hidden when there are fewer than 3, never blocks posting.
-  const priceHintNote = el('p', { class: 'note wide', role: 'status', hidden: true });
+  const priceHintText = el('span', {});
+  const priceHintUse = textButton('Use', () => {
+    const f = priceHintNote.closest('form');
+    const v = Number(priceHintUse.dataset.median);
+    if (!f?.creditPrice || !(v >= 1 && v <= 20)) return;
+    f.creditPrice.value = v;
+    f.creditPrice.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const priceHintNote = el('p', { class: 'note wide', role: 'status', hidden: true }, priceHintText, ' ', priceHintUse);
   let hintSeq = 0;
   const showHint = async () => {
     const f = priceHintNote.closest('form');
@@ -1324,7 +1334,11 @@ async function sellPage() {
       const { hint } = await api(`/listings/price-hint?${new URLSearchParams({ material, kind: f.kind?.value || '' })}`);
       if (seq !== hintSeq) return;
       priceHintNote.hidden = !hint;
-      if (hint) priceHintNote.textContent = translate('Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.').replace('{0}', hint.min).replace('{1}', hint.max).replace('{2}', hint.median);
+      if (hint) {
+        priceHintText.textContent = translate('Similar listings ask {0} to {1} credits (middle: {2}). Just a guide, you choose.').replace('{0}', hint.min).replace('{1}', hint.max).replace('{2}', hint.median);
+        priceHintUse.dataset.median = hint.median;
+        priceHintUse.textContent = translate('Use {0}').replace('{0}', hint.median);
+      }
     } catch { if (seq === hintSeq) priceHintNote.hidden = true; }
   };
   let sending = false;
@@ -1400,6 +1414,8 @@ async function sellPage() {
       choices('Material', 'material', materialOptions(), state.materials[0]),
       kindPick,
       length,
+      field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }),
+      priceHintNote,
       field('What do you want in return? (optional)', 'wants', { maxlength: 120, placeholder: translate(units() === 'metric' ? 'About 2 m of rope' : 'About 7 ft of rope') }),
       field('General area (no street address)', 'area', { maxlength: 40, placeholder: 'North side', value: lastArea }),
       place,
@@ -1422,8 +1438,7 @@ async function sellPage() {
         select('Wanted material (for matching)', 'wantsMaterial', [['', 'Open to offers'], ...materialOptions()]),
         field(units() === 'metric' ? 'Estimated weight (kg)' : 'Estimated weight (lb)', 'pounds', { type: 'number', step: 'any', min: 0.01 }),
         field('Price if bought new (estimate)', 'newValue', { type: 'number', step: 'any', min: 0 }),
-        field('Credit price (1 to 20, default 3)', 'creditPrice', { type: 'number', min: 1, max: 20 }),
-        priceHintNote)),
+        )),
     el('section', { class: 'sheet', 'aria-live': 'polite' }, el('h3', {}, 'Looks good?'), checkCount, checklist),
     el('section', { class: 'sheet' }, el('h3', {}, 'Preview'), el('p', { class: 'meta' }, 'This is how your listing will look in the list.'), previewBox),
     el('div', {}, submit('Publish listing', 'main')));
@@ -1779,7 +1794,7 @@ async function chatBox(t) {
     el('span', { class: 'row' },
       textButton('Report', () => { const m = theirs(); if (m) reportDialog('trade', t.id, themId, them, undefined, 'Unsafe or unwanted message:', m.body); }),
       textButton('Got it', () => { write(SEEN_KEY, true); warn.hidden = true; })));
-  const input = el('input', { name: 'body', required: true, maxlength: 500, 'aria-label': 'Message', placeholder: 'Message' });
+  const input = el('input', { name: 'body', required: true, maxlength: 500, enterkeyhint: 'send', 'aria-label': 'Message', placeholder: 'Message' });
   const late = el('p', { class: 'note', role: 'status', hidden: !list.some((m) => oddHour(m.body)) }, ODD_HOUR_NOTE);
   input.addEventListener('input', () => { late.hidden = !(oddHour(input.value) || list.some((m) => oddHour(m.body))); });
   input.addEventListener('input', () => { warn.hidden = !!read(SEEN_KEY) || !(offSite(input.value) || theirs()); });
@@ -2279,10 +2294,10 @@ function projectPage() {
   const addRow = ([material, length, width, thickness, count] = [state.materials[0], '', '', '', 1]) => {
     const row = el('div', { class: 'piece fields' },
       select('Material', 'material', materialOptions(), material),
-      field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, required: true, value: fieldNumber(length) }),
-      field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, value: fieldNumber(width) }),
-      field(lbl('Thickness (in)'), 'thickness', { type: 'number', step: 'any', min: 0.01, value: fieldNumber(thickness) }),
-      field('How many', 'count', { type: 'number', min: 1, max: 12, required: true, value: count }),
+      field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, inputmode: 'decimal', required: true, value: fieldNumber(length) }),
+      field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, inputmode: 'decimal', value: fieldNumber(width) }),
+      field(lbl('Thickness (in)'), 'thickness', { type: 'number', step: 'any', min: 0.01, inputmode: 'decimal', value: fieldNumber(thickness) }),
+      field('How many', 'count', { type: 'number', min: 1, max: 12, inputmode: 'numeric', required: true, value: count }),
       textButton('Remove', () => row.remove()));
     rows.append(row);
   };

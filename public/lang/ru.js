@@ -1366,4 +1366,5 @@ export default {
 "The owner has already seen this offer, so it can no longer be edited.": "Владелец уже видел это предложение, поэтому его нельзя изменить.",
 "The owner has already seen this offer. Wait for their answer.": "Владелец уже видел это предложение. Дождитесь ответа.",
 "Only the person who made the offer can edit it.": "Изменить предложение может только тот, кто его сделал.",
+"Use {0}": "Использовать {0}",
 };
