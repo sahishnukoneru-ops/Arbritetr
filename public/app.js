@@ -403,6 +403,7 @@ const skeletons = () => el('div', { class: 'grid', 'aria-busy': 'true', 'aria-la
 
 const SIZE_KEYS = ['length', 'width', 'thickness'];
 const FIT_KEYS = ['min_length', 'min_width'];
+const COMFORT_CHIPS = [['meeting_place', 'I do not like the meeting place'], ['messages', 'Their messages made me uneasy'], ['pressure', 'I felt pressured'], ['not_as_described', 'The item is not as described'], ['other', 'Something else']];
 const NO_SHOW_NOTE = 'No-show reported. This trade was cancelled and held credits went back to their owners.';
 
 // Industries and their items, loaded once.
@@ -1976,6 +1977,11 @@ async function tradeRow(t) {
           ? button('No reply, cancel trade', () => run(() => api(`/trades/${t.id}/cancel`, { reason: 'no-reply' }), 'Cancelled. Items unlocked.', null, `trade-${t.id}`), 'main')
           : button('Cancel trade', () => act('cancel', 'Cancelled. Items unlocked.'), 'line')),
       ),
+      !t.proposer_received && !t.recipient_received && el('details', { class: 'comfort', 'data-comfort': true },
+        el('summary', {}, "I'm not comfortable"),
+        el('p', { class: 'meta' }, 'Pick a reason. The trade is cancelled with no mark on your record and held credits go back. Only SwapYard safety sees your choice.'),
+        el('div', { class: 'chips', role: 'group', 'aria-label': "I'm not comfortable" }, COMFORT_CHIPS.map(([why, text]) =>
+          el('button', { type: 'button', class: 'chip', 'data-why': why, onclick: () => run(() => api(`/trades/${t.id}/cancel`, { reason: 'uncomfortable', why }), 'Cancelled with no penalty. Items unlocked.', null, `trade-${t.id}`) }, text)))),
       t.quietSince && el('p', { class: 'meta' }, `Quiet for ${Math.floor((Date.now() - t.quietSince) / 86400000)} days`),
       !t.proposer_received && !t.recipient_received && el('div', { class: 'row trade-noshow' },
         t.ownerNoShowAt && Date.now() >= t.ownerNoShowAt && !t.proposer_received && !t.recipient_received && button('They did not show - make it available again', () => {
@@ -2407,7 +2413,7 @@ async function impactPage() {
 const REPORT_CATEGORY_OF = { 'Photos look like stock or copied images': 'stock_photos', 'Listing not as described': 'not_as_described', 'Prohibited item': 'prohibited', 'Wrong category': 'wrong_category', 'Duplicate or repost': 'duplicate' };
 const REPORT_CATEGORY_TEXT = Object.fromEntries(Object.entries(REPORT_CATEGORY_OF).map(([text, code]) => [code, text]));
 const STATUS = { pending: 'Pending', approved: 'Approved', rejected: 'Rejected', review: 'In review', email: 'Awaiting email code' };
-const KIND = { listing: 'Listing', need: 'Wanted ad', trade: 'Trade' };
+const KIND = { listing: 'Listing', need: 'Wanted ad', trade: 'Trade', comfort: 'Not comfortable' };
 
 async function adminPage() {
   if (state.me?.role !== 'admin') return [heading('Reports'), empty('Admins only', 'This page is for SwapYard admins.', linkButton('Back to listings', '#/', 'line'))];
