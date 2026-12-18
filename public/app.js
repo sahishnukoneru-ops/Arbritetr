@@ -898,7 +898,7 @@ async function itemPage(id) {
     empty('This listing has closed', 'It was traded or taken down. Here are similar open ones, or ask for what you need.', linkButton('Post a wanted ad', '#/wanted', 'main')),
     data.similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, 'Similar open listings'), grid(data.similar)),
     linkButton('Browse', '#/', 'line')];
-  const { item, similar, tradedRange, savedBy, ownerSwaps, ownerNew, ownerRating, ownerVerified, ownerFacts, ownerUsualDays, offersWaiting } = data;
+  const { item, similar, tradedRange, savedBy, ownerSwaps, ownerNew, ownerSince, ownerRating, ownerVerified, ownerFacts, ownerUsualDays, offersWaiting } = data;
   recordRecent(item.id);
   const mine = state.me && item.owner_id === state.me.id;
   let isSaved = state.me && !mine ? (await api('/saved').catch(() => [])).some((l) => l.id === item.id) : false;
@@ -1106,6 +1106,7 @@ async function itemPage(id) {
             ownerNew && [' · ', el('span', { class: 'new-member' }, 'New member')],
             ownerRating && [' · ', fill('{0} of 5 stars ({1})', ltr(ownerRating.average), ltr(ownerRating.count))], ' · ', who(item.area)]
           : 'Sign in to see who and where'),
+        item.owner && ownerSince && el('p', { class: 'trader' }, fill('Member since {0}', new Date(Date.UTC(ownerSince.year, ownerSince.month - 1, 1)).toLocaleDateString(language(), { month: 'long', year: 'numeric', timeZone: 'UTC' }))),
         wantedFit && el('p', { class: 'meta wanted-fit' }, '\u2713 ', fill('Matches your wanted ad: {0}', el('a', { href: '#/wanted' }, materialWord(wantedFit.material), ' ', el('bdi', { dir: 'ltr' }, size(wantedFit))))),
         agoLine(item, { listed: true }),
         item.prev_price > item.credit_price && el('p', { class: 'meta' }, dropTag(item)),
