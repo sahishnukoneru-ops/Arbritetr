@@ -4,6 +4,7 @@ import { buildIcs } from './ics.js';
 import { reduced, startSmoothScroll, jumpToTop, hideHeaderOnScroll, playMotion, clearMotion, swapPage, nameArt, swapList, progress, pop } from './motion.js';
 import { flagOffApp, hasContactInfo } from './offsite.js';
 import { freshIds } from './fresh.js';
+import { confirmedDays } from './confirmed.js';
 
 const state = { where: null, radius: String(Math.round(50 * 1.609344 * 10) / 10), me: null, materials: [], spots: {}, filter: {}, pending: {}, demo: false, showCode: false, filtersOpen: null, clicked: null, search: null };
 
@@ -345,6 +346,11 @@ function saverToggle(onChange) {
   return el('label', { class: 'saver-toggle', for: 'data-saver' }, box, el('span', {}, 'Data saver: show photos only when tapped'));
 }
 
+// "Price dropped": shown only while the owner's last change lowered the credit price.
+function dropTag(l) {
+  if (!(l.prev_price > l.credit_price) || l.status !== 'open') return null;
+  return ['\u00a0· ', el('span', { class: 'extra-tag price-drop' }, translate('Price dropped'), ' ', el('s', {}, ltr(l.prev_price)), ' \u2192 ', ltr(l.credit_price))];
+}
 function listingCard(l, opts) {
   const held = l.photo && dataSaver();
   const mine = state.me && l.owner_id === state.me.id;
@@ -359,7 +365,7 @@ function listingCard(l, opts) {
       picture,
       el('div', { class: 'card-body' },
         el('h3', {}, typed(l.title)),
-        el('p', { class: 'meta size-line' }, ltr(size(l).split(' × ').map((d, i) => [i ? ' × ' : '', el('span', { class: 'dim' }, d)])), '\u00a0· ', cap(l.condition), l.free_extra && ['\u00a0· ', el('span', { class: 'extra-tag', title: l.free_extra }, translate('+ extra'))], l.credit_price === 0 && ['\u00a0· ', el('span', { class: 'extra-tag' }, translate('Free to a good home'))]),
+        el('p', { class: 'meta size-line' }, ltr(size(l).split(' × ').map((d, i) => [i ? ' × ' : '', el('span', { class: 'dim' }, d)])), '\u00a0· ', cap(l.condition), l.free_extra && ['\u00a0· ', el('span', { class: 'extra-tag', title: l.free_extra }, translate('+ extra'))], l.credit_price === 0 && ['\u00a0· ', el('span', { class: 'extra-tag' }, translate('Free to a good home'))], dropTag(l)),
         el('p', { class: l.area != null ? 'meta' : 'meta sign-hint' }, l.area != null ? typed(l.area) : 'Sign in to see who and where', l.distance_km != null && ['\u00a0· ', ltr(distanceText(l.distance_km))])),
         agoLine(l, { hint: true }),
       closed ? el('p', { class: 'wants meta' }, 'No longer available') : l.status === 'locked' ? el('p', { class: 'wants meta' }, 'In a trade') : el('p', { class: 'wants' }, swapIcon(), wantsText(l.wants)),
@@ -1011,6 +1017,9 @@ async function itemPage(id) {
         } catch { /* storage blocked: the form just opens empty */ }
         location.hash = '#/sell';
       }, 'line'),
+      item.status === 'open' && el('form', { class: 'price-edit', onsubmit: (e) => { e.preventDefault(); run(() => api(`/listings/${item.id}/price`, { creditPrice: Number(e.target.elements.creditPrice.value) }), 'Price updated.'); } },
+        field('New credit price (1 to 20)', 'creditPrice', { type: 'number', min: 1, max: 20, step: 1, value: item.credit_price, required: true }),
+        submit('Change price', 'line')),
       item.status === 'open' && button(item.hold ? 'Reopen listing' : 'Mark as pending pickup', () => run(() => api(`/listings/${item.id}/hold`, { hold: !item.hold }), item.hold ? 'Listing reopened.' : 'Marked as pending pickup.'), 'line'),
       item.status === 'open' && button('Take listing down', () => run(() => api(`/listings/${item.id}/remove`, {}), 'Listing removed.', '#/mine'), 'line')];
   } else if (item.status !== 'open') {
@@ -1090,6 +1099,8 @@ async function itemPage(id) {
           : 'Sign in to see who and where'),
         wantedFit && el('p', { class: 'meta wanted-fit' }, '\u2713 ', fill('Matches your wanted ad: {0}', el('a', { href: '#/wanted' }, materialWord(wantedFit.material), ' ', el('bdi', { dir: 'ltr' }, size(wantedFit))))),
         agoLine(item, { listed: true }),
+        item.prev_price > item.credit_price && el('p', { class: 'meta' }, dropTag(item)),
+        confirmedDays(item) !== null && el('p', { class: 'meta ago' }, '\u2713 ', confirmedDays(item) === 0 ? translate('Confirmed today') : confirmedDays(item) === 1 ? translate('Confirmed yesterday') : fill('Confirmed {0} days ago', ltr(confirmedDays(item)))),
         Date.now() - Number(item.refreshed ?? item.created) > 30 * 864e5 && el('p', { class: 'meta ago ago-old' }, 'Older listing, ask if still available'),
         savedBy >= 1 && el('p', { class: 'meta' }, fill(savedBy === 1 ? 'Saved by {0} person' : 'Saved by {0} people', ltr(savedBy))),
         offersWaiting >= 2 && el('p', { class: 'meta' }, fill('{0} offers waiting', ltr(offersWaiting))),
@@ -1265,6 +1276,7 @@ async function sellPage() {
   const BANNED_TITLE = /\b(knife|knives|blades?|firearms?|ammo|ammunition|fireworks?|batter(y|ies)|lithium|solvents?|acids?|gasoline|propane|pesticides?|asbestos|chainsaws?|power\s?tools?)\b/i;
   const bannedNote = el('p', { class: 'note', role: 'status', hidden: true }, 'This looks like something we do not allow (blades, power tools, chemicals, batteries, weapons). It will be refused.');
   const contactNote = el('p', { class: 'note', role: 'status', hidden: true }, 'Please keep phone numbers, emails and links out of listings. Use SwapYard chat instead.');
+  const manyPhotosNote = el('p', { class: 'note', role: 'status' }, 'Listings with 3 or more photos get more offers.');
   const CONDITION_HELP = { new: 'New: unused, still in its original state.', good: 'Good: used a little, no damage that affects use.', used: 'Used: clear wear or marks, still usable. Check the photos.' };
   const conditionHelp = el('p', { class: 'meta condition-help', 'aria-live': 'polite' }, CONDITION_HELP.good);
   const tapeNote = el('p', { class: 'note', role: 'status', hidden: true }, 'Tip: add a second photo with a tape measure beside the item so people can judge the size.');
@@ -1297,7 +1309,7 @@ async function sellPage() {
     });
     checkCount.textContent = translate('{0} of {1} ready').replace('{0}', n).replace('{1}', checks.length);
   };
-  new MutationObserver(() => { tick(); tapeNote.hidden = uploader.photos.length !== 1; }).observe(uploader.node, { childList: true, subtree: true });
+  new MutationObserver(() => { tick(); tapeNote.hidden = uploader.photos.length !== 1; manyPhotosNote.hidden = uploader.photos.length >= 3; }).observe(uploader.node, { childList: true, subtree: true });
   setTimeout(() => { const f = checklist.closest('form'); f?.addEventListener('input', tick); f?.addEventListener('change', tick); tick(); });
   // Live preview: the same card traders will see in the grid, redrawn as the form changes.
   const previewBox = el('div', { class: 'sell-preview', inert: true, 'aria-hidden': 'true' });
@@ -1335,7 +1347,7 @@ async function sellPage() {
         progress.done();
       }
     },
-    sheet('Quick listing', uploader.node, tapeNote,
+    sheet('Quick listing', uploader.node, tapeNote, manyPhotosNote,
       field('Title', 'title', { required: true, maxlength: 60 }),
       dupNote, bannedNote, contactNote,
       choices('Material', 'material', materialOptions(), state.materials[0]),
@@ -1623,6 +1635,8 @@ async function offerPage(needId) {
   offer.querySelector('.read-checks').before(offerCompare(offer, mine, available));
   return [
     heading(`Offer to ${need.owner}`, `They need ${materialWord(need.material)}, ${size(need)}.`),
+    el('section', { class: 'offer-next', 'aria-label': translate('What happens next') }, el('p', { class: 'lede' }, 'What happens next'),
+      el('ol', { class: 'next-steps' }, ['The owner reviews your offer.', 'You both accept and pick a public spot.', 'You meet and both confirm.'].map((t) => el('li', {}, t)))),
     liveSummary(offer, (d) => ({ give: titleOf(mine, d.give), get: titleOf(available, d.want), credits: creditsFrom(d) }), 'Your offer'),
   ];
 }
