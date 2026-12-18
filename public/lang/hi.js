@@ -1324,4 +1324,6 @@ export default {
 "Suggest our public spot": "हमारी सार्वजनिक जगह सुझाएँ",
 "Let's meet at our agreed public spot: {0}": "तय की गई सार्वजनिक जगह पर मिलते हैं: {0}",
 "Pick a quick reply.": "एक त्वरित उत्तर चुनें।",
+"Traded on {0}": "{0} को अदला-बदली हुई",
+"See similar": "समान देखें",
 };

@@ -1324,4 +1324,6 @@ export default {
 "Suggest our public spot": "정해 둔 공공장소 제안",
 "Let's meet at our agreed public spot: {0}": "정해 둔 공공장소에서 만나요: {0}",
 "Pick a quick reply.": "빠른 답장을 선택하세요.",
+"Traded on {0}": "{0}에 교환됨",
+"See similar": "비슷한 항목 보기",
 };

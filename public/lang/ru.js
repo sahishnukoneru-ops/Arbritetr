@@ -1323,4 +1323,6 @@ export default {
 "Suggest our public spot": "Предложить наше публичное место",
 "Let's meet at our agreed public spot: {0}": "Встретимся в нашем публичном месте: {0}",
 "Pick a quick reply.": "Выберите быстрый ответ.",
+"Traded on {0}": "Обменяно {0}",
+"See similar": "Показать похожие",
 };

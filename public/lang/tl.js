@@ -1324,4 +1324,6 @@ export default {
 "Suggest our public spot": "Imungkahi ang ating pampublikong lugar",
 "Let's meet at our agreed public spot: {0}": "Magkita tayo sa napagkasunduang pampublikong lugar: {0}",
 "Pick a quick reply.": "Pumili ng mabilis na sagot.",
+"Traded on {0}": "Na-trade noong {0}",
+"See similar": "Tingnan ang katulad",
 };

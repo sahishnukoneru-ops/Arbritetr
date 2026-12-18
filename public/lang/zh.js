@@ -1324,4 +1324,6 @@ export default {
 "Suggest our public spot": "建议我们约定的公共地点",
 "Let's meet at our agreed public spot: {0}": "我们在约定的公共地点见面：{0}",
 "Pick a quick reply.": "请选择一条快捷回复。",
+"Traded on {0}": "已于 {0} 交换",
+"See similar": "查看类似物品",
 };

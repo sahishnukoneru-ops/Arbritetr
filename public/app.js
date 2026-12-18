@@ -886,6 +886,7 @@ const titleOf = (list, id) => list.find((l) => String(l.id) === String(id))?.tit
 async function itemPage(id) {
   const data = await api(`/listings/${id}`).catch((e) => { if (e.status === 404) return { closed: true, similar: [] }; throw e; });
   if (data.closed) return [heading('No longer available'),
+    data.tradedAt && el('p', { class: 'meta' }, el('strong', {}, fill('Traded on {0}', day(data.tradedAt))), ' ', textButton('See similar', () => { state.filter = data.material ? { material: data.material } : {}; location.hash = '#/'; })),
     empty('This listing has closed', 'It was traded or taken down. Here are similar open ones, or ask for what you need.', linkButton('Post a wanted ad', '#/wanted', 'main')),
     data.similar.length > 0 && el('section', {}, el('h2', { 'data-rise': true }, 'Similar open listings'), grid(data.similar)),
     linkButton('Browse', '#/', 'line')];

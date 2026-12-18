@@ -1324,4 +1324,6 @@ export default {
 "Suggest our public spot": "Unseren öffentlichen Treffpunkt vorschlagen",
 "Let's meet at our agreed public spot: {0}": "Treffen wir uns am vereinbarten öffentlichen Ort: {0}",
 "Pick a quick reply.": "Wähle eine Schnellantwort.",
+"Traded on {0}": "Getauscht am {0}",
+"See similar": "Ähnliche ansehen",
 };

@@ -1324,4 +1324,6 @@ export default {
 "Suggest our public spot": "決めた公共の場所を提案",
 "Let's meet at our agreed public spot: {0}": "決めた公共の場所で会いましょう：{0}",
 "Pick a quick reply.": "クイック返信を選んでください。",
+"Traded on {0}": "{0} に交換済み",
+"See similar": "似た出品を見る",
 };
