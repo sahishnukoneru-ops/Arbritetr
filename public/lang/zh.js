@@ -1381,4 +1381,5 @@ export default {
 "Hide pending pickup": "隐藏待取件",
 "Make the same offer again": "再次提出相同的报价",
 "That item is not open for offers right now.": "该物品目前不接受报价。",
+"Hide listings I already offered on": "隐藏我已出价的物品",
 };

@@ -1381,4 +1381,5 @@ export default {
 "Hide pending pickup": "Masquer en attente de retrait",
 "Make the same offer again": "Refaire la même offre",
 "That item is not open for offers right now.": "Cet objet n'accepte pas d'offres pour le moment.",
+"Hide listings I already offered on": "Masquer les annonces où j’ai déjà fait une offre",
 };

@@ -1381,4 +1381,5 @@ export default {
 "Hide pending pickup": "पिकअप लंबित छिपाएँ",
 "Make the same offer again": "वही ऑफ़र फिर से करें",
 "That item is not open for offers right now.": "यह सामान अभी ऑफ़र के लिए खुला नहीं है।",
+"Hide listings I already offered on": "जिन लिस्टिंग पर मैंने ऑफ़र दिया है उन्हें छिपाएँ",
 };

@@ -1381,4 +1381,5 @@ export default {
 "Hide pending pickup": "픽업 대기 숨기기",
 "Make the same offer again": "같은 제안 다시 하기",
 "That item is not open for offers right now.": "이 물품은 지금 제안을 받지 않습니다.",
+"Hide listings I already offered on": "이미 제안한 게시물 숨기기",
 };

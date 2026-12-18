@@ -1683,3 +1683,17 @@ test('bring list follows category, size and weight', async () => {
     ['A tape measure, to check the size', 'A bag or box to carry it']);
   assert.deepEqual(bringList({ material: 'cardboard', pounds: 1 }), []);
 });
+
+test('hide_offered hides listings the viewer has a live offer on, signed in only', async (t) => {
+  const { as, client } = await start(t);
+  const sam = await as('sam@demo.test');
+  const ids = async (c, q = '') => (await c(`/listings${q}`)).data.map((l) => l.id);
+  const { status } = await sam('/trades', swap);
+  assert.equal(status, 200);
+  assert.ok((await ids(sam)).includes(swap.wantListing));
+  const hidden = await ids(sam, '?hide_offered=1');
+  assert.ok(!hidden.includes(swap.wantListing));
+  assert.ok(hidden.length > 0);
+  const guest = client();
+  assert.ok((await ids(guest, '?hide_offered=1')).includes(swap.wantListing));
+});

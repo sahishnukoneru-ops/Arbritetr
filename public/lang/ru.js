@@ -1381,4 +1381,5 @@ export default {
 "Hide pending pickup": "Скрыть ожидающие передачи",
 "Make the same offer again": "Сделать то же предложение снова",
 "That item is not open for offers right now.": "Этот предмет сейчас не принимает предложения.",
+"Hide listings I already offered on": "Скрыть объявления, на которые я уже сделал(а) предложение",
 };

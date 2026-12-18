@@ -1381,4 +1381,5 @@ export default {
 "Hide pending pickup": "Ẩn tin chờ nhận hàng",
 "Make the same offer again": "Gửi lại đúng đề nghị này",
 "That item is not open for offers right now.": "Món này hiện không nhận đề nghị.",
+"Hide listings I already offered on": "Ẩn các tin tôi đã đề nghị",
 };

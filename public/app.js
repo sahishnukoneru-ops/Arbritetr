@@ -643,6 +643,11 @@ async function homePage() {
     type: 'button', class: 'sort-btn held-chip', 'aria-pressed': 'false',
     onclick: () => { hideHeld = !hideHeld; syncControls(); drawChips(); load(false); },
   }, 'Hide pending pickup');
+  // Signed-in only: the server hides listings the viewer already has a live offer on.
+  const offeredChip = state.me && el('button', {
+    type: 'button', class: 'sort-btn offered-chip', 'aria-pressed': 'false',
+    onclick: () => { if (state.filter.hide_offered) delete state.filter.hide_offered; else state.filter.hide_offered = '1'; syncControls(); drawChips(); load(); },
+  }, 'Hide listings I already offered on');
   const nearChip = el('button', {
     type: 'button', class: 'sort-btn near-chip', 'aria-pressed': 'false', dir: 'auto',
     onclick: () => { near5 = !near5; syncControls(); drawChips(); load(false); },
@@ -658,7 +663,7 @@ async function homePage() {
   // Signed-in only: a shortcut to the saved items on My listings (same route and scroll as the header link).
   const savedChip = state.me && el('a', { href: '#/mine', class: 'sort-btn saved-chip-link', onclick: () => { state.toSaved = true; state.onSaved = true; if (location.hash === '#/mine') document.getElementById('saved-items')?.scrollIntoView({ block: 'start' }); } }, translate('Saved'));
   if (savedChip) savedIds().then((ids) => { if (ids?.size) savedChip.replaceChildren(translate('Saved'), ' ', ltr(`(${ids.size})`)); });
-  quickSort.append(...(savedChip ? [savedChip] : []), freeChip, ...underChips, photoChip, carryChip, todayChip, weekChip, heldChip, ...(state.where ? [nearChip] : []), ...condChips, ...(state.where ? [walkChip] : []));
+  quickSort.append(...(savedChip ? [savedChip] : []), freeChip, ...underChips, photoChip, carryChip, todayChip, weekChip, heldChip, ...(offeredChip ? [offeredChip] : []), ...(state.where ? [nearChip] : []), ...condChips, ...(state.where ? [walkChip] : []));
   const sizeFields = [
     field(lbl('Length (in)'), 'length', { type: 'number', step: 'any', min: 0.1, inputmode: 'decimal', value: f.length }),
     field(lbl('Width (in)'), 'width', { type: 'number', step: 'any', min: 0.1, inputmode: 'decimal', value: f.width }),
@@ -701,6 +706,7 @@ async function homePage() {
     todayChip.setAttribute('aria-pressed', String(todayOnly));
     weekChip.setAttribute('aria-pressed', String(weekOnly));
     heldChip.setAttribute('aria-pressed', String(hideHeld));
+    offeredChip?.setAttribute('aria-pressed', String(Boolean(state.filter.hide_offered)));
     nearChip.setAttribute('aria-pressed', String(near5));
     for (const b of condChips) b.setAttribute('aria-pressed', String(conds.has(b.dataset.cond)));
     for (const b of quickSort.children) if (b.dataset.sort !== undefined) b.setAttribute('aria-pressed', String((state.filter.sort ?? '') === b.dataset.sort));
@@ -1071,7 +1077,7 @@ async function itemPage(id) {
     const sentAlready = (await api('/trades').catch(() => []))
       .some((t) => t.status === 'pending' && t.proposer_id === state.me.id && t.want_listing === item.id);
     const send = (give, credits, spot) => run(
-      () => api('/trades', { recipientId: item.owner_id, wantListing: item.id, giveListing: give, credits, spot }),
+      () => { rememberSpot(spot); return api('/trades', { recipientId: item.owner_id, wantListing: item.id, giveListing: give, credits, spot }); },
       'Offer sent. Nothing locks until they accept.', '#/trades');
     // "Make the same offer again" from the offers page leaves its choices here once. Only used for this listing.
     let again = null;
@@ -1081,7 +1087,7 @@ async function itemPage(id) {
       picker('Offer one of your items', own, 'give', again ? again.give : first?.id, 'No item, credits only'),
       !own.length && el('p', { class: 'meta' }, 'You have nothing listed yet. ', el('a', { href: '#/sell' }, 'List an item to trade it.')),
       el('details', { open: !!(again && again.credits) }, el('summary', {}, 'Add or ask for credits'), creditChoice(again ? again.credits : 0)),
-      spotPicker(again && again.spot in state.spots ? again.spot : undefined),
+      again && again.spot in state.spots ? spotPicker(again.spot) : rememberedSpot(),
       el('p', { class: 'meta' }, 'Handover at a public spot only.'),
       submit('Offer this trade', 'main'));
     if (sentAlready) offer.querySelector('[type=submit]').disabled = true;

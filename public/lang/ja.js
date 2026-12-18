@@ -1381,4 +1381,5 @@ export default {
 "Hide pending pickup": "受け取り待ちを隠す",
 "Make the same offer again": "同じオファーをもう一度する",
 "That item is not open for offers right now.": "このアイテムは現在オファーを受け付けていません。",
+"Hide listings I already offered on": "すでにオファーした出品を隠す",
 };

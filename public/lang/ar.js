@@ -1381,4 +1381,5 @@ export default {
 "Hide pending pickup": "إخفاء بانتظار الاستلام",
 "Make the same offer again": "تقديم العرض نفسه مرة أخرى",
 "That item is not open for offers right now.": "هذا الغرض لا يقبل عروضًا الآن.",
+"Hide listings I already offered on": "إخفاء الإعلانات التي قدمت عليها عرضاً",
 };
