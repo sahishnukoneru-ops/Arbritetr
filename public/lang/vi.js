@@ -1387,4 +1387,5 @@ export default {
 "Size not set": "Chưa nhập kích thước",
 "Rate within 7 days while it is fresh: {0} days left.": "Hãy đánh giá trong 7 ngày khi còn nhớ rõ: còn {0} ngày.",
 "No feedback left yet. You can still rate any time.": "Chưa có đánh giá nào. Bạn vẫn có thể đánh giá bất cứ lúc nào.",
+"Nothing nearby yet, so these are listings from anywhere.": "Chưa có gì ở gần, nên đây là tin đăng từ mọi nơi.",
 };

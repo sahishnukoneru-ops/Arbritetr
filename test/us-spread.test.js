@@ -1,0 +1,28 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { openDb, seedSamples } from '../lib/db.js';
+
+test('sample listings spread across US cities once; real listings stay put', () => {
+  const db = openDb();
+  seedSamples(db);
+  const real = db.prepare(`INSERT INTO listings (owner_id, title, material, length, width, thickness, condition, description, wants, area, lat, lng, pounds, new_value, credit_price, created)
+    VALUES (1, 'Real oak', 'wood', 10, 10, 1, 'good', 'My own oak', 'Open to offers', 'Charlotte', 35.2, -80.8, 2, 5, 3, 1)`).run().lastInsertRowid;
+  const cities = db.prepare("SELECT DISTINCT area FROM listings WHERE description LIKE 'Sample listing%'").all().map((r) => r.area);
+  for (const c of ['Seattle', 'San Francisco', 'Chicago', 'New York']) assert.ok(cities.includes(c), c);
+  const inCharlotte = db.prepare('SELECT COUNT(*) n FROM listings WHERE lat BETWEEN 34.9 AND 35.6 AND lng BETWEEN -81.2 AND -80.4').get().n;
+  assert.ok(inCharlotte < 6, 'most samples left Charlotte');
+  const before = db.prepare('SELECT id, lat, lng, area FROM listings ORDER BY id').all();
+  seedSamples(db); // second startup moves nothing
+  assert.deepEqual(db.prepare('SELECT id, lat, lng, area FROM listings ORDER BY id').all(), before);
+  assert.deepEqual({ ...db.prepare('SELECT lat, lng, area FROM listings WHERE id = ?').get(real) }, { lat: 35.2, lng: -80.8, area: 'Charlotte' });
+});
+
+test('home widens to anywhere once when nothing is nearby, and says so in all languages', () => {
+  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.match(app, /asked !== 'any'/);
+  assert.match(app, /state\.radius = 'any'/);
+  const key = 'Nothing nearby yet, so these are listings from anywhere.';
+  assert.ok(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')).includes?.(key) ?? readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8').includes(key));
+  for (const l of 'es fr de pt zh ja ko vi ar hi ru tl'.split(' ')) assert.ok(readFileSync(new URL(`../public/lang/${l}.js`, import.meta.url), 'utf8').includes(key), l);
+});

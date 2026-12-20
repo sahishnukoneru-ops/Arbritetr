@@ -1387,4 +1387,5 @@ export default {
 "Size not set": "आकार नहीं बताया गया",
 "Rate within 7 days while it is fresh: {0} days left.": "7 दिनों के भीतर रेटिंग दें, जब बात ताज़ा हो: {0} दिन बाकी।",
 "No feedback left yet. You can still rate any time.": "अभी तक कोई रेटिंग नहीं दी गई। आप कभी भी रेटिंग दे सकते हैं।",
+"Nothing nearby yet, so these are listings from anywhere.": "अभी पास में कुछ नहीं है, इसलिए ये कहीं से भी की लिस्टिंग हैं।",
 };

@@ -1387,4 +1387,5 @@ export default {
 "Size not set": "Tamanho não informado",
 "Rate within 7 days while it is fresh: {0} days left.": "Avalie em 7 dias, enquanto está fresco: faltam {0} dias.",
 "No feedback left yet. You can still rate any time.": "Nenhuma avaliação deixada ainda. Você pode avaliar quando quiser.",
+"Nothing nearby yet, so these are listings from anywhere.": "Ainda não há nada por perto, então estes são anúncios de qualquer lugar.",
 };

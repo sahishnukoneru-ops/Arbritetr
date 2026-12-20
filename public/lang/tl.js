@@ -1387,4 +1387,5 @@ export default {
 "Size not set": "Hindi pa nakatakda ang laki",
 "Rate within 7 days while it is fresh: {0} days left.": "Mag-rate sa loob ng 7 araw habang sariwa pa: {0} araw na lang.",
 "No feedback left yet. You can still rate any time.": "Wala pang naiwang rating. Maaari ka pa ring mag-rate anumang oras.",
+"Nothing nearby yet, so these are listings from anywhere.": "Wala pang malapit, kaya ito ang mga listing mula kahit saan.",
 };
