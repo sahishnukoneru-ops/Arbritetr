@@ -134,7 +134,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Trades page: when an owner accepts one offer, other pending offers on that listing show "Owner chose another trader" and a See similar link (lib/trades.js, public/app.js tradesPage). Ends Freecycle-style silent waiting.
 - Chat: "Confirm the day" mini-card, giver taps 1 of 3 fixed times, receiver taps "Works for me", feeds the Agreed so far strip (chatBox, lib/trades.js). Fewer no-shows.
 - Trade card: one line under Report a problem saying problems must be reported in the app within 48 hours (tradesPage, style.css).
-- Sell page Preview: hide size line and area until filled, show "Size not set"; blank form shows "0 in" and an area (drawPreview in public/app.js). Looks like a data bug. (QA, still open from run 18)
 - Home distance chips in Arabic: unit "mi" stays Latin inside RTL text; wrap in bdi or localise (public/app.js near line 577).
 - Demo data: seed a few listings near one spot created in the last day so Posted today and Within 5 km chips show results (lib/db.js seedSamples).
 
@@ -143,7 +142,6 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Wanted ad form and cards: optional "Similar material is fine" tick widening matching to the same category, with a "Flexible" tag (public/app.js wantedPage, lib/market.js, new column). Fewer unanswered ads.
 - Trades tab: count badge for trades waiting on your action and a "Your turn" label (public/app.js drawShell, tradesPage). Trades go stale less often.
 - Saved items: sort changed cards (taken, in a trade) to the bottom and a "Remove all unavailable" button (public/app.js minePage, style.css). Keeps the list to items you can still offer on.
-- Check: home "Within 5 km / 3 mi" chip returned 0 results with a fake position at the demo Downtown place while cards showed about 3 mi; confirm cutoff vs bug (public/app.js home, lib/market.js).
 
 - Offer page: optional "Offer expires in 1 / 3 / 7 days" chip chosen by the proposer (default 7, which already exists), shown on the owner's card (offer form in public/app.js, lib/trades.js). Owner sees urgency.
 - Item page: "Report this listing is gone" one-tap for signed-in non-owners, count shown to the owner only, no names (itemPage, lib/market.js, small table). Nudges owners to close stale listings; nothing auto-removed.
@@ -200,6 +198,7 @@ Deadline: Arbiter Hacks V1, Dec 20, 2026, 9:00pm PST. Add your own tasks at the 
 - Read README.md and SUBMISSION.md once and confirm every claim matches what you see in the app.
 
 ## Done
+- Dec 20 run 48: bug fixes. Sell Preview shows "Size not set" and hides the sign-in hint on a blank form. Home "Within 3 mi" chip always returned 0 (client cutoff 4.83 km vs server 5 km steps); now 5 km in both units. Gentle "Rate within 7 days" line on finished trades with a neutral no-feedback state. Tests added. Not viewed in a browser: sell preview, rate line.
 - Item page small-swap tip for listings of 3 credits or less (daytime, public spot, friend; links to #/safety; public/app.js itemPage, 1 phrase x 12 languages). `node --check` and tests pass; not viewed in a browser.
 - Chat quick reply "Picked up, thank you!" added to the quick messages (accepted trades only, fills the box, never sends; 1 phrase x 12 languages). Not viewed in a browser.
 - Home chip "Hide listings I already offered on" (signed-in only; ?hide_offered=1 in lib/market.js, public/app.js quick chips, 1 phrase x 12 languages, test added). Not viewed in a browser. Item-page offer form now remembers the last meeting spot (existing helpers, no new text), not viewed.

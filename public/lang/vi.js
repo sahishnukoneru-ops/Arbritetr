@@ -1384,4 +1384,7 @@ export default {
 "Hide listings I already offered on": "Ẩn các tin tôi đã đề nghị",
 "Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "Mẹo: gặp vào ban ngày ở nơi công cộng và rủ thêm bạn nếu có thể.",
 "Picked up, thank you!": "Đã nhận hàng, cảm ơn!",
+"Size not set": "Chưa nhập kích thước",
+"Rate within 7 days while it is fresh: {0} days left.": "Hãy đánh giá trong 7 ngày khi còn nhớ rõ: còn {0} ngày.",
+"No feedback left yet. You can still rate any time.": "Chưa có đánh giá nào. Bạn vẫn có thể đánh giá bất cứ lúc nào.",
 };

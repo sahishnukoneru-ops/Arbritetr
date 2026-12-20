@@ -757,3 +757,23 @@ summary:focus-visible, .chip:focus-visible, .gallery button:focus-visible { outl
 @media (forced-colors: active) { :focus-visible { outline: 3px solid Highlight; } }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .bring { margin: 0 0 var(--s-16); } .bring h2 { font-size: 1rem; } .bring ul { margin: 0; padding-inline-start: var(--s-24); }
+
+/* Phone polish (owner request, Dec 20): fix and refine only, same look. */
+.safety-fold > summary { cursor: pointer; font-weight: 600; }
+.safety-fold[open] > summary { margin-bottom: var(--s-8); }
+.safety-fold ul { margin: var(--s-4) 0 var(--s-8); padding-inline-start: 1.2em; }
+@media (max-width: 800px) {
+  /* Industries: one sideways row, so listings show on the first screen. */
+  .industry-pick > .chips:not(.items) { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: 2px; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+  [dir="rtl"] .industry-pick > .chips:not(.items) { -webkit-mask-image: linear-gradient(to left, #000 88%, transparent); mask-image: linear-gradient(to left, #000 88%, transparent); }
+  .industry-pick > .chips:not(.items)::-webkit-scrollbar { display: none; }
+  .industry-pick > .chips:not(.items) .chip { flex: none; max-width: none; white-space: nowrap; scroll-snap-align: start; }
+  /* Item page: a shorter photo box, so the title shows above the Offer bar. */
+  .item-photo .art.big { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 420px) {
+  /* Trade progress labels: readable size, words wrap instead of running together. */
+  .steps { gap: 6px; }
+  .steps li { font-size: 12px; letter-spacing: 0; line-height: 1.25; overflow-wrap: normal; word-break: normal; hyphens: auto; }
+  .steps li.done::before { font-size: 10px; margin-inline-end: 2px; }
+}

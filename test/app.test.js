@@ -1697,3 +1697,22 @@ test('hide_offered hides listings the viewer has a live offer on, signed in only
   const guest = client();
   assert.ok((await ids(guest, '?hide_offered=1')).includes(swap.wantListing));
 });
+
+test('phone polish: industry chips scroll in one row, shorter item photo, readable trade steps', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../public/style.css', import.meta.url), 'utf8');
+  const phone = css.slice(css.lastIndexOf('/* Phone polish'));
+  assert.match(phone, /\.industry-pick > \.chips:not\(\.items\) \{[^}]*flex-wrap: nowrap[^}]*overflow-x: auto/);
+  assert.match(phone, /\[dir="rtl"\] \.industry-pick > \.chips:not\(\.items\) \{[^}]*to left/, 'the fade follows reading direction');
+  assert.match(phone, /\.item-photo \.art\.big \{ aspect-ratio: 4 \/ 3; \}/);
+  assert.match(phone, /\.steps li \{[^}]*font-size: 12px/);
+});
+
+test('accepted trade card keeps the safety rule visible and folds the tips into one section', async () => {
+  const { readFileSync } = await import('node:fs');
+  const js = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  const fold = js.slice(js.indexOf("el('details', { class: 'note safety-fold' }"), js.indexOf("el('details', { class: 'note safety-fold' }") + 900);
+  assert.match(fold, /el\('summary', \{\}, 'Meet only at the listed spot, in daylight, and tell someone you trust\. Never send money\.'\)/);
+  for (const s of ['Safe meeting tips', 'Never pay or send codes up front.', 'Reminder: hand over only in a public place.']) assert.ok(fold.includes(s), s);
+  assert.equal((js.match(/Reminder: hand over only in a public place/g) || []).length, 1, 'the reminder is not shown twice');
+});

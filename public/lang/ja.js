@@ -1384,4 +1384,7 @@ export default {
 "Hide listings I already offered on": "すでにオファーした出品を隠す",
 "Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "ヒント：昼間に人の多い場所で会い、できれば友達と一緒に行きましょう。",
 "Picked up, thank you!": "受け取りました、ありがとう！",
+"Size not set": "サイズ未設定",
+"Rate within 7 days while it is fresh: {0} days left.": "新鮮なうちに7日以内に評価しましょう。残り {0} 日。",
+"No feedback left yet. You can still rate any time.": "まだ評価はありません。いつでも評価できます。",
 };

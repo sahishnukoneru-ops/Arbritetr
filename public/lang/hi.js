@@ -1384,4 +1384,7 @@ export default {
 "Hide listings I already offered on": "जिन लिस्टिंग पर मैंने ऑफ़र दिया है उन्हें छिपाएँ",
 "Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "सुझाव: दिन में किसी सार्वजनिक जगह पर मिलें और हो सके तो दोस्त को साथ लाएँ।",
 "Picked up, thank you!": "ले लिया, धन्यवाद!",
+"Size not set": "आकार नहीं बताया गया",
+"Rate within 7 days while it is fresh: {0} days left.": "7 दिनों के भीतर रेटिंग दें, जब बात ताज़ा हो: {0} दिन बाकी।",
+"No feedback left yet. You can still rate any time.": "अभी तक कोई रेटिंग नहीं दी गई। आप कभी भी रेटिंग दे सकते हैं।",
 };
