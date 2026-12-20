@@ -1384,4 +1384,7 @@ export default {
 "Hide listings I already offered on": "이미 제안한 게시물 숨기기",
 "Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "팁: 낮에 공공장소에서 만나고, 가능하면 친구와 함께 가세요.",
 "Picked up, thank you!": "잘 받았어요, 감사합니다!",
+"Size not set": "크기 미설정",
+"Rate within 7 days while it is fresh: {0} days left.": "기억이 생생할 때 7일 안에 평가해 주세요. {0}일 남았어요.",
+"No feedback left yet. You can still rate any time.": "아직 남긴 평가가 없어요. 언제든 평가할 수 있어요.",
 };

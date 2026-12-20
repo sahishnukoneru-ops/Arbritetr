@@ -1384,4 +1384,7 @@ export default {
 "Hide listings I already offered on": "Ocultar anuncios en los que ya hice una oferta",
 "Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "Consejo: queda de día en un lugar público y lleva a un amigo si puedes.",
 "Picked up, thank you!": "¡Recogido, gracias!",
+"Size not set": "Tamaño sin indicar",
+"Rate within 7 days while it is fresh: {0} days left.": "Valora en 7 días, mientras está fresco: quedan {0} días.",
+"No feedback left yet. You can still rate any time.": "Aún no hay valoración. Puedes valorar cuando quieras.",
 };

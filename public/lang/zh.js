@@ -1384,4 +1384,7 @@ export default {
 "Hide listings I already offered on": "隐藏我已出价的物品",
 "Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "小提示：白天在公共场所见面，可以的话带上朋友。",
 "Picked up, thank you!": "已取货，谢谢！",
+"Size not set": "尚未填写尺寸",
+"Rate within 7 days while it is fresh: {0} days left.": "请在 7 天内评价，趁印象还新：还剩 {0} 天。",
+"No feedback left yet. You can still rate any time.": "暂未留下评价。你随时都可以评价。",
 };
