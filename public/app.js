@@ -2392,6 +2392,7 @@ function projectPage() {
       const plan = await api('/project', { pieces });
       results.replaceChildren(
         el('h2', {}, `Found ${plan.found} of ${plan.total} pieces`),
+        plan.widened && el('p', { class: 'note' }, 'Nothing nearby yet, so these are listings from anywhere.'),
         el('p', { class: 'meta' }, 'One listing can supply several pieces. This is an area estimate, so check sizes with the owner.'),
         el('div', { class: 'grid' }, plan.pieces.map((p, i) => (p.listing ? (plan.pieces.findIndex((q) => q.listing?.id === p.listing.id) === i
           ? el('div', {}, listingCard(p.listing), plan.pieces.filter((q) => q.listing?.id === p.listing.id).length > 1

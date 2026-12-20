@@ -511,7 +511,7 @@ test('a listing can be posted with no typed area at all', async (t) => {
   assert.equal(item.distance_km, 5);
 });
 
-test('matches and project mode only use listings inside the distance', async (t) => {
+test('matches stay inside the distance; project mode prefers nearby and says when it had to look further', async (t) => {
   const { db, as } = await start(t);
   db.exec('UPDATE listings SET lat = 41.12, lng = -73.76');
   const sam = await as('sam@demo.test');
@@ -520,8 +520,12 @@ test('matches and project mode only use listings inside the distance', async (t)
   const piece = { pieces: [{ material: 'wood', length: 6 }] };
   assert.ok((await sam('/matches', undefined, near)).data.length > 0);
   assert.equal((await sam('/matches', undefined, far)).data.length, 0);
-  assert.equal((await sam('/project', piece, near)).data.found, 1);
-  assert.equal((await sam('/project', piece, far)).data.found, 0);
+  const nearPlan = (await sam('/project', piece, near)).data;
+  assert.equal(nearPlan.found, 1);
+  assert.equal(nearPlan.widened, false);
+  const farPlan = (await sam('/project', piece, far)).data; // nothing near Sydney: filled from anywhere, and flagged
+  assert.equal(farPlan.found, 1);
+  assert.equal(farPlan.widened, true);
 });
 
 const LOCATION_KEYS = /"(?:lat|lng)"\s*:/;

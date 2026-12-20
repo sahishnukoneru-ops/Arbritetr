@@ -29,3 +29,15 @@ test('home widens to anywhere once when nothing is nearby, and says so in all la
   assert.ok(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')).includes?.(key) ?? readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8').includes(key));
   for (const l of 'es fr de pt zh ja ko vi ar hi ru tl'.split(' ')) assert.ok(readFileSync(new URL(`../public/lang/${l}.js`, import.meta.url), 'utf8').includes(key), l);
 });
+
+test('project search uses nearby listings first, then fills the rest from anywhere', async () => {
+  const { project } = await import('../lib/matching.js');
+  const db = openDb();
+  seedSamples(db);
+  const sam = db.prepare("SELECT * FROM users WHERE email = 'sam@demo.test'").get();
+  const charlotte = { lat: 35.23, lng: -80.84 };
+  const plan = project(db, sam, { pieces: [{ material: 'rope', length: 12 }, { material: 'wood', length: 8, width: 5 }] }, charlotte);
+  assert.equal(plan.found, 2);
+  assert.equal(plan.pieces.find((p) => p.material === 'rope').listing.area, 'Charlotte'); // a nearby rope wins over far ones
+  assert.ok(plan.pieces.find((p) => p.material === 'wood').listing); // no wood near Charlotte, so one from anywhere
+});
