@@ -1388,4 +1388,5 @@ export default {
 "Rate within 7 days while it is fresh: {0} days left.": "新鮮なうちに7日以内に評価しましょう。残り {0} 日。",
 "No feedback left yet. You can still rate any time.": "まだ評価はありません。いつでも評価できます。",
 "Nothing nearby yet, so these are listings from anywhere.": "近くにはまだないため、すべての地域の出品を表示しています。",
+"Trades, {0} waiting for your answer": "取引、{0}件があなたの返事待ち",
 };

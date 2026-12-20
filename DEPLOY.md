@@ -1,6 +1,6 @@
 # Putting SwapYard online
 
-The plan: people open `https://swapyard-app.netlify.app` (or your own domain). Netlify serves the pages.
+People open `https://swapyard.store` (the old `https://swapyard-app.netlify.app` link also works). Netlify serves the pages.
 Every `/api/...` call is passed through to the SwapYard server running on Render, which keeps the
 database on a disk that is never wiped. To the browser it is all one site, so sign-in and location work.
 

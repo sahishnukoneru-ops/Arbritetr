@@ -1,6 +1,6 @@
 # SwapYard demo video: narration script
 
-Video: swapyard-demo-silent.mp4 (172 s, dark mode, silent). Record your voice reading the lines below (phone voice memo is fine), then lay it over the video in CapCut, iMovie or Clipchamp. Times are approximate (within about 5 seconds); match each line to the caption on screen. Pace is about 2.3 words per second, so every line fits its scene. If you run long, read slower on purpose rather than speeding up, and trim the last sentence of that scene.
+Final video: recorded with the owner's voice over a fresh screen capture, kept outside the repo to keep it small. The lines below were the earlier draft.
 
 Rules for what you say (honesty rules from AGENTS.md / SUBMISSION.md):
 - Say only what the video shows.

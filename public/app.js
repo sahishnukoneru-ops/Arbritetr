@@ -2867,6 +2867,15 @@ async function fillSuggestions() {
   } catch { /* suggestions are optional */ }
 }
 
+// A small count on the Trades tab when offers wait for this person's answer.
+function tradesLink(a, n) {
+  if (n > 0) {
+    a.append(' ', el('span', { class: 'tab-count', 'aria-hidden': true }, ltr(`(${n > 99 ? '99+' : n})`)));
+    a.setAttribute('aria-label', translate('Trades, {0} waiting for your answer').replace('{0}', n));
+  }
+  return a;
+}
+
 function drawShell(route) {
   if (route !== 'mine') state.onSaved = false;
   const onSaved = state.onSaved === true;
@@ -2875,7 +2884,7 @@ function drawShell(route) {
   $('head').replaceChildren(
     el('a', { href: '#/', class: 'wordmark' }, el('span', { class: 'logo', 'aria-hidden': true }, signpost()), 'SwapYard'),
     searchBar(),
-    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && link('trades', 'Trades'), me && link('mine', 'My listings'), me && el('a', { href: '#/mine', class: 'saved-link', 'aria-current': onSaved ? 'page' : null, onclick: (e) => { state.onSaved = true; if (location.hash === '#/mine') { const n = e.currentTarget.closest('nav'); n.querySelector('a[aria-current]')?.removeAttribute('aria-current'); e.currentTarget.setAttribute('aria-current', 'page'); } if (location.hash === '#/mine' && document.getElementById('saved-items')) document.getElementById('saved-items').scrollIntoView({ block: 'start' }); else state.toSaved = true; } }, translate('Saved'), ' ', ltr('(0)')),
+    el('nav', { 'aria-label': 'Main' }, link('', 'Browse'), link('wanted', 'Wanted'), link('project', 'Projects'), link('teachers', 'Teachers'), me && tradesLink(link('trades', 'Trades'), me.waitingOnMe), me && link('mine', 'My listings'), me && el('a', { href: '#/mine', class: 'saved-link', 'aria-current': onSaved ? 'page' : null, onclick: (e) => { state.onSaved = true; if (location.hash === '#/mine') { const n = e.currentTarget.closest('nav'); n.querySelector('a[aria-current]')?.removeAttribute('aria-current'); e.currentTarget.setAttribute('aria-current', 'page'); } if (location.hash === '#/mine' && document.getElementById('saved-items')) document.getElementById('saved-items').scrollIntoView({ block: 'start' }); else state.toSaved = true; } }, translate('Saved'), ' ', ltr('(0)')),
       link('impact', 'Impact'), me?.role === 'admin' && link('admin', 'Admin')),
     el('div', { class: 'row account' },
       el('select', { class: 'lang-picker', 'aria-label': 'Language', onchange: async (e) => { await setLanguage(e.target.value); render(); } },

@@ -1388,4 +1388,5 @@ export default {
 "Rate within 7 days while it is fresh: {0} days left.": "请在 7 天内评价，趁印象还新：还剩 {0} 天。",
 "No feedback left yet. You can still rate any time.": "暂未留下评价。你随时都可以评价。",
 "Nothing nearby yet, so these are listings from anywhere.": "附近暂时没有，下面是来自各地的物品。",
+"Trades, {0} waiting for your answer": "交易，{0} 条等待你回复",
 };
