@@ -11,7 +11,10 @@ test('sample listings spread across US cities once; real listings stay put', () 
   const cities = db.prepare("SELECT DISTINCT area FROM listings WHERE description LIKE 'Sample listing%'").all().map((r) => r.area);
   for (const c of ['Seattle', 'San Francisco', 'Chicago', 'New York']) assert.ok(cities.includes(c), c);
   const inCharlotte = db.prepare('SELECT COUNT(*) n FROM listings WHERE lat BETWEEN 34.9 AND 35.6 AND lng BETWEEN -81.2 AND -80.4').get().n;
-  assert.ok(inCharlotte < 6, 'most samples left Charlotte');
+  assert.ok(inCharlotte <= 4, 'most samples left Charlotte');
+  const story = db.prepare("SELECT title, area FROM listings WHERE title IN ('Cotton rope', 'Pine board', 'Jute rope')").all();
+  assert.equal(story.length, 3);
+  for (const r of story) assert.equal(r.area, 'Charlotte', r.title); // the demo trade stays between neighbours
   const before = db.prepare('SELECT id, lat, lng, area FROM listings ORDER BY id').all();
   seedSamples(db); // second startup moves nothing
   assert.deepEqual(db.prepare('SELECT id, lat, lng, area FROM listings ORDER BY id').all(), before);
