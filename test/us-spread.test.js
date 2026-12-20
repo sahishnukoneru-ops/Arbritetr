@@ -41,3 +41,15 @@ test('project search uses nearby listings first, then fills the rest from anywhe
   assert.equal(plan.pieces.find((p) => p.material === 'rope').listing.area, 'Charlotte'); // a nearby rope wins over far ones
   assert.ok(plan.pieces.find((p) => p.material === 'wood').listing); // no wood near Charlotte, so one from anywhere
 });
+
+test('the sample trade pair sits within a couple of miles, once', async () => {
+  const { distanceKm } = await import('../lib/geo.js');
+  const db = openDb();
+  seedSamples(db);
+  const at = (t) => db.prepare('SELECT lat, lng FROM listings WHERE title = ?').get(t);
+  assert.ok(distanceKm(at('Cotton rope'), at('Pine board')) < 3);
+  assert.ok(distanceKm(at('Cotton rope'), at('Jute rope')) < 3);
+  const before = at('Pine board');
+  seedSamples(db);
+  assert.deepEqual({ ...at('Pine board') }, { ...before });
+});
