@@ -1388,4 +1388,5 @@ export default {
 "Rate within 7 days while it is fresh: {0} days left.": "Оцените в течение 7 дней, пока всё свежо: осталось дней — {0}.",
 "No feedback left yet. You can still rate any time.": "Оценка пока не оставлена. Оценить можно в любое время.",
 "Nothing nearby yet, so these are listings from anywhere.": "Рядом пока ничего нет, поэтому показаны объявления отовсюду.",
+"Trades, {0} waiting for your answer": "Обмены, {0} ждут вашего ответа",
 };

@@ -1388,4 +1388,5 @@ export default {
 "Rate within 7 days while it is fresh: {0} days left.": "기억이 생생할 때 7일 안에 평가해 주세요. {0}일 남았어요.",
 "No feedback left yet. You can still rate any time.": "아직 남긴 평가가 없어요. 언제든 평가할 수 있어요.",
 "Nothing nearby yet, so these are listings from anywhere.": "아직 근처에 없어서 모든 지역의 물건을 보여 드립니다.",
+"Trades, {0} waiting for your answer": "거래, {0}건이 답변을 기다리고 있어요",
 };

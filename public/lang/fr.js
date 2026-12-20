@@ -1388,4 +1388,5 @@ export default {
 "Rate within 7 days while it is fresh: {0} days left.": "Notez dans les 7 jours, tant que c’est frais : il reste {0} jours.",
 "No feedback left yet. You can still rate any time.": "Aucun avis laissé pour l’instant. Vous pouvez noter à tout moment.",
 "Nothing nearby yet, so these are listings from anywhere.": "Rien à proximité pour l'instant, voici donc des annonces de partout.",
+"Trades, {0} waiting for your answer": "Échanges, {0} en attente de votre réponse",
 };
