@@ -1384,4 +1384,7 @@ export default {
 "Hide listings I already offered on": "Itago ang mga listing na inalok ko na",
 "Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "Tip: magkita sa araw sa pampublikong lugar at magsama ng kaibigan kung kaya.",
 "Picked up, thank you!": "Nakuha na, salamat!",
+"Size not set": "Hindi pa nakatakda ang laki",
+"Rate within 7 days while it is fresh: {0} days left.": "Mag-rate sa loob ng 7 araw habang sariwa pa: {0} araw na lang.",
+"No feedback left yet. You can still rate any time.": "Wala pang naiwang rating. Maaari ka pa ring mag-rate anumang oras.",
 };

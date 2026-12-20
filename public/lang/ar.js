@@ -1384,4 +1384,7 @@ export default {
 "Hide listings I already offered on": "إخفاء الإعلانات التي قدمت عليها عرضاً",
 "Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "نصيحة: التقيا نهارًا في مكان عام واصطحب صديقًا إن أمكن.",
 "Picked up, thank you!": "تم الاستلام، شكرًا!",
+"Size not set": "لم يتم تحديد الحجم",
+"Rate within 7 days while it is fresh: {0} days left.": "قيّم خلال 7 أيام وهو لا يزال طازجًا: تبقّى {0} أيام.",
+"No feedback left yet. You can still rate any time.": "لم يُترك أي تقييم بعد. يمكنك التقييم في أي وقت.",
 };

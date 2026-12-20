@@ -1384,4 +1384,7 @@ export default {
 "Hide listings I already offered on": "Скрыть объявления, на которые я уже сделал(а) предложение",
 "Small swap tip: meet in daytime at a public spot and bring a friend if you can.": "Совет: встречайтесь днём в общественном месте и по возможности берите друга.",
 "Picked up, thank you!": "Забрал, спасибо!",
+"Size not set": "Размер не указан",
+"Rate within 7 days while it is fresh: {0} days left.": "Оцените в течение 7 дней, пока всё свежо: осталось дней — {0}.",
+"No feedback left yet. You can still rate any time.": "Оценка пока не оставлена. Оценить можно в любое время.",
 };

@@ -205,7 +205,8 @@ function stopLocation() {
 }
 
 // Walking distance for the quick chip: 2 km, or 1 mile.
-const NEAR_KM = () => (units() === 'metric' ? 5 : 4.83);
+// The server rounds distance_km up to 5 km steps (never below 5), so "3 mi" must use the same 5 km step or nothing matches.
+const NEAR_KM = () => 5;
 const walkKm = () => (units() === 'metric' ? '2' : '1.6');
 // Distances are stored in km. Metric shows 5/10/25/50 km, imperial shows the same counts in miles.
 const RADIUS_STEPS = [5, 10, 25, 50, 100];
@@ -1413,8 +1414,10 @@ async function sellPage() {
       length: num(dims.length) ?? 0, width: num(dims.width), thickness: num(dims.thickness),
       condition: f.querySelector('[name=condition]:checked')?.value || 'good', area: v('area').trim() || null, wants: v('wants').trim() || 'Open to offers',
     }, { fresh: new Set() }));
-    // No length typed yet: do not show "0 cm · Good".
-    if (num(dims.length) == null) previewBox.querySelector('.size-line')?.setAttribute('hidden', '');
+    // No length typed yet: do not show "0 in · Good"; say the size is not set.
+    if (num(dims.length) == null) previewBox.querySelector('.size-line')?.replaceChildren(translate('Size not set'), '\u00a0· ', cap(f.querySelector('[name=condition]:checked')?.value || 'good'));
+    // No area typed yet: hide the line instead of the signed-out hint.
+    if (!v('area').trim()) previewBox.querySelector('.sign-hint')?.setAttribute('hidden', '');
   };
   const sheetForm = form('sell', async (d) => {
       if (sending) return;
@@ -2150,7 +2153,11 @@ async function tradeRow(t) {
     t.status === 'completed' && (t.myRating
       ? el('div', {}, el('p', { class: 'meta' }, `You rated ${them} ${t.myRating} of 5 stars.`),
         t.myRatingCounted === false && el('p', { class: 'meta' }, translate('Your rating counts once they rate too, or after 14 days.')))
-      : el('div', { class: 'row', id: `rate-${t.id}` }, el('span', { class: 'meta' }, `Rate ${them}:`),
+      : el('div', { class: 'row', id: `rate-${t.id}` },
+        t.rateDaysLeft !== null && t.rateDaysLeft !== undefined && el('p', { class: 'meta' }, t.rateDaysLeft > 0
+          ? translate('Rate within 7 days while it is fresh: {0} days left.').replace('{0}', t.rateDaysLeft)
+          : translate('No feedback left yet. You can still rate any time.')),
+        el('span', { class: 'meta' }, `Rate ${them}:`),
         [1, 2, 3, 4, 5].map((n) => button(`${n} ${n === 1 ? 'star' : 'stars'}`, () => act2('rate', { stars: n }, 'Thanks for rating.'), 'line')))),
     ['accepted', 'completed', 'cancelled'].includes(t.status) && await chatBox(t),
     el('details', { class: 'more' }, el('summary', {}, 'Report trade'),
