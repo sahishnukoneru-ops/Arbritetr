@@ -13,13 +13,32 @@ const canTransition = () => !reduced() && !!document.startViewTransition && !doc
 const root_ = document.documentElement;
 
 let lenis = null;
+let tick = null;
 export function startSmoothScroll() {
-  if (reduced() || !fine()) return;
+  if (reduced() || !fine() || lenis) return;
   lenis = new Lenis({ lerp: 0.1, allowNestedScroll: true });
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  tick = (time) => lenis.raf(time * 1000);
+  gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 }
+function stopSmoothScroll() {
+  if (tick) gsap.ticker.remove(tick);
+  lenis?.destroy();
+  lenis = null;
+  tick = null;
+}
+// If the person turns reduced motion on while the page is open, stop everything that is running.
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
+  if (!e.matches) return;
+  stopSmoothScroll();
+  clearMotion();
+  document.querySelector('.site-head')?.classList.remove('away');
+  document.querySelector('.progress-bar')?.remove();
+  bar = null;
+  // Finish any page-transition or entrance animation still on screen (view-transition pseudo-elements included).
+  try { document.getAnimations().forEach((a) => { if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish(); }); } catch { /* not supported */ }
+});
 export function jumpToTop() {
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
   else scrollTo(0, 0);
@@ -100,11 +119,17 @@ function enter(node, delay) {
   }
 }
 
+// Home cards come in one after another, 40ms apart, for the first 8. Reduced motion gets no animation.
+const STAGGER = 40;
+const STAGGERED = 8;
+const homeCards = (root) => (root.classList?.contains('page-home') ? [...root.querySelectorAll('article.listing[data-card]')].slice(0, STAGGERED) : []);
+
 export function playMotion(root) {
   clearMotion();
   const kept = [...root.querySelectorAll('[data-vt-keep]')];
   kept.forEach((n) => delete n.dataset.vtKeep);
-  if (reduced()) return;
+  if (reduced()) return; // no movement and no fade at all
+  const staggered = homeCards(root);
   context = gsap.context(() => {}, root);
 
   const banner = root.querySelector('.banner');
@@ -118,7 +143,11 @@ export function playMotion(root) {
   nodes.forEach((node) => {
     const box = node.getBoundingClientRect();
     if (box.top >= innerHeight) later.push(node);
-    else if (box.bottom > 0) enter(node, node.matches('.cat') ? 150 + cats++ * 40 : Math.min(order++ * 70, 700));
+    else if (box.bottom > 0) {
+      const slot = staggered.indexOf(node);
+      if (slot >= 0) enter(node, 120 + slot * STAGGER);
+      else enter(node, node.matches('.cat') ? 150 + cats++ * 40 : Math.min(order++ * 70, 700));
+    }
   });
   if (later.length) {
     watcher = new IntersectionObserver((entries, observer) => {

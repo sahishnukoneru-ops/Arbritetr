@@ -12,6 +12,10 @@ export function el(tag, props = {}, ...kids) {
   return node;
 }
 
+// Renders `node` only when `cond` is truthy. Returns null otherwise, so a numeric 0 from the API can never
+// reach the page as a stray "0" (as `count && el(...)` would). `node` may be a function to build it lazily.
+export const when = (cond, node) => (cond ? (typeof node === 'function' ? node() : node) : null);
+
 // The label is doubled so a mouse hover can roll it up and bring the copy in from below.
 const label = (text) => el('span', { class: 'btn-label' }, el('span', { class: 'roll', 'data-text': text }, text));
 export const button = (text, onclick, kind = 'main', props = {}) =>
@@ -97,4 +101,16 @@ export function toast(message, isError = false) {
   t.className = message ? `show${isError ? ' error' : ''}` : '';
   clearTimeout(toastTimer);
   if (message) toastTimer = setTimeout(() => { t.className = ''; }, isError ? 7000 : 4500);
+}
+
+// One polite live region for short spoken updates (saved, copied, sort changed). Made on first use.
+// The text is cleared first so the same message is read again when it repeats.
+let liveRegion;
+export function announce(text) {
+  if (!liveRegion) {
+    liveRegion = el('p', { id: 'announcer', class: 'sr', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
+    document.body.append(liveRegion);
+  }
+  liveRegion.textContent = '';
+  setTimeout(() => { liveRegion.textContent = text; }, 50);
 }

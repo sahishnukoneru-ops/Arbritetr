@@ -72,6 +72,29 @@ test('under 16 is rejected, 16+ verifies and trades without any group, guests on
   assert.equal((await c('/listings/2')).data.item.owner, 'Riley C.');
 });
 
+test('chat shows Seen only to the sender, and only for their last message', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  await riley(`/trades/${id}/accept`, {});
+  await sam(`/trades/${id}/messages`, { body: 'First' });
+  await sam(`/trades/${id}/messages`, { body: 'Second' });
+  // Sam opening the chat does not make it seen: Riley has not read it.
+  let mine = (await sam(`/trades/${id}/messages`)).data;
+  assert.deepEqual(mine.map((m) => m.seen), [undefined, false]);
+  // Riley sees no flag at all on messages they did not send.
+  const theirs = (await riley(`/trades/${id}/messages`)).data;
+  assert.ok(theirs.every((m) => !('seen' in m)));
+  mine = (await sam(`/trades/${id}/messages`)).data;
+  assert.deepEqual(mine.map((m) => m.seen), [undefined, true]);
+  // A newer message is unseen again until Riley reopens the chat.
+  await sam(`/trades/${id}/messages`, { body: 'Third' });
+  assert.equal((await sam(`/trades/${id}/messages`)).data.at(-1).seen, false);
+  await riley(`/trades/${id}/messages`);
+  assert.equal((await sam(`/trades/${id}/messages`)).data.at(-1).seen, true);
+});
+
 test('item trade needs both sides, locks items, and completes on two confirmations', async (t) => {
   const { as } = await start(t);
   const sam = await as('sam@demo.test');
@@ -146,6 +169,30 @@ test('money talk and banned items are refused', async (t) => {
   assert.equal((await sam('/listings', { ...item, title: 'Old battery pack' })).status, 400);
 });
 
+test('listing titles are capped at 60 characters', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const item = { title: 'Spare board', material: 'wood', length: 10, condition: 'good', pounds: 1, newValue: 5, creditPrice: 1, wants: 'Offers', area: 'Downtown' };
+  assert.equal((await sam('/listings', { ...item, title: 'W'.repeat(60) })).status, 200);
+  assert.equal((await sam('/listings', { ...item, title: 'W'.repeat(61) })).status, 400);
+});
+
+test('decline presets: only the four listed keys are stored, shown to the proposer, never from the proposer', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  for (const reason of ['already_promised', 'not_needed', 'too_far', 'different_size']) {
+    const { data: { id } } = await sam('/trades', swap);
+    assert.equal((await riley(`/trades/${id}/decline`, { reason })).status, 200);
+    assert.equal((await sam('/trades')).data.find((x) => x.id === id).decline_reason, reason);
+  }
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await riley(`/trades/${id}/decline`, { reason: 'Too far for me' })).status, 400);
+  assert.equal((await riley(`/trades/${id}/decline`, { reason: '<b>x</b>' })).status, 400);
+  assert.equal((await sam(`/trades/${id}/withdraw`, { reason: 'too_far' })).status, 200);
+  assert.equal((await sam('/trades')).data.find((x) => x.id === id).decline_reason ?? null, null);
+});
+
 test('outsiders, blocked users and cross-site form posts are refused', async (t) => {
   const { as, client } = await start(t);
   const sam = await as('sam@demo.test');
@@ -156,6 +203,10 @@ test('outsiders, blocked users and cross-site form posts are refused', async (t)
   assert.equal((await sam('/admin')).status, 403);
   assert.equal((await client()('/trades')).status, 401);
   assert.equal((await sam(`/trades/${id}/decline`, {}, { 'Content-Type': 'text/plain' })).status, 415);
+  // Decline reasons: allowlist only, stored on the trade, visible to the proposer.
+  assert.equal((await riley(`/trades/${id}/decline`, { reason: 'free text here' })).status, 400);
+  assert.equal((await riley(`/trades/${id}/decline`, { reason: 'more_credits' })).status, 200);
+  assert.equal((await sam('/trades')).data.find((x) => x.id === id).decline_reason, 'more_credits');
   await riley('/users/2/block', {});
   assert.equal((await sam('/trades', swap)).status, 403);
   assert.ok((await sam('/listings')).data.every((l) => l.owner_id !== 3));
@@ -180,6 +231,46 @@ test('admin sees chat only for reported trades and a ban refunds', async (t) => 
   await admin('/admin/users/3', { banned: true });
   assert.equal(await credits(sam), 5);
   assert.equal((await riley('/trades')).status, 401);
+});
+
+test('wanted ad size tolerance widens the match only by the chosen percent', async (t) => {
+  const item = { material: 'wood', length: 12, width: 8 };
+  const need = { material: 'wood', length: 12, width: 8 };
+  assert.ok(fits(item, need));
+  assert.ok(fits(item, { ...need, tolerance: 0 }));
+  assert.ok(!fits(item, { ...need, length: 13 }));
+  assert.ok(fits(item, { ...need, length: 13, tolerance: 10 }));
+  assert.ok(!fits(item, { ...need, length: 17, width: 11, tolerance: 25 }));
+  assert.ok(fits(item, { ...need, length: 17, width: 11, tolerance: 50 }));
+  assert.ok(!fits(item, { ...need, length: 13, tolerance: 7 }));
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  assert.equal((await sam('/needs', { material: 'wood', length: 5, tolerance: 33 })).status, 400);
+  assert.equal((await sam('/needs', { material: 'wood', length: 5, tolerance: 25 })).status, 200);
+  assert.equal((await sam('/needs', { material: 'wood', length: 6 })).status, 200);
+  const mine = (await sam('/needs')).data.filter((n) => n.note === '' || n.length === 5 || n.length === 6);
+  assert.ok(mine.some((n) => n.length === 5 && n.tolerance === 25));
+  assert.ok(mine.some((n) => n.length === 6 && n.tolerance === 0));
+});
+
+test('a report can carry a private proof photo that only admins see and account deletion removes', async (t) => {
+  const { db, as, client } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const admin = await as('admin@demo.test');
+  const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==';
+  assert.equal((await sam('/reports', { kind: 'listing', targetId: 4, reason: 'Not as described', photo: 'http://x.test/a.jpg' })).status, 400);
+  assert.equal((await sam('/reports', { kind: 'listing', targetId: 4, reason: 'Not as described', photo: `data:image/jpeg;base64,${'A'.repeat(400_000)}` })).status, 400);
+  assert.equal((await sam('/reports', { kind: 'listing', targetId: 4, reason: 'Not as described', photo })).status, 200);
+  assert.equal((await admin('/admin')).data.reports[0].photo, photo);
+  for (const who of [sam, riley, client()]) {
+    for (const path of ['/listings', '/listings/4', '/users/3/listings', '/trades', '/me']) {
+      assert.ok(!JSON.stringify((await who(path)).data ?? '').includes(photo), `${path} leaked the report photo`);
+    }
+  }
+  assert.equal((await sam('/admin')).status, 403);
+  assert.equal((await sam('/account/delete', { password: DEMO_PASSWORD })).status, 200);
+  assert.equal(db.prepare('SELECT photo FROM reports').get().photo, null);
 });
 
 test('fit matching allows rotation and checks thickness', () => {
@@ -335,12 +426,17 @@ test('ratings: only after completion, once each, 1 to 5, average shown from 3 ra
   assert.equal((await sam(`/trades/${id}/rate`, { stars: 5 })).status, 409);
   assert.equal((await sam('/trades')).data[0].myRating, 4);
   assert.equal((await riley('/listings/6')).data.ownerRating, null);
+  assert.equal((await riley('/listings/6')).data.ownerVerified, true);
   const jordan = await as('jordan@demo.test');
   assert.equal((await jordan(`/trades/${id}/rate`, { stars: 5 })).status, 404);
   const add = db.prepare("INSERT INTO ratings (trade_id, rater_id, ratee_id, stars, created) VALUES (?, 3, 2, 5, 0)");
   assert.equal((await riley('/listings/6')).data.ownerRating, null);
   add.run(901); add.run(902);
   db.prepare('INSERT INTO ratings (trade_id, rater_id, ratee_id, stars, created) VALUES (903, 4, 2, 4, 0)').run();
+  // Not revealed yet: the other side has not rated these trades and they never completed 14 days ago.
+  assert.equal((await riley('/listings/6')).data.ownerRating, null);
+  const back = db.prepare('INSERT INTO ratings (trade_id, rater_id, ratee_id, stars, created) VALUES (?, 2, ?, 3, 0)');
+  back.run(901, 3); back.run(902, 3); back.run(903, 4);
   assert.deepEqual((await riley('/listings/6')).data.ownerRating, { average: 4.7, count: 3 });
 });
 
@@ -396,6 +492,11 @@ test('near me: only listings inside the radius show, coordinates stay private, f
   assert.ok(!/"lat"|"lng"/.test(everything), 'coordinates must not be sent to other people');
   assert.ok(!/"lat"|"lng"/.test(JSON.stringify(await get(`/users/3/listings`))));
   assert.equal((await get(`/listings/${far}`, here)).item.title, 'Far board');
+  // Similar row: open, same category, never the viewer's own, nearby only, no coordinates.
+  const sim = await get(`/listings/${near}`, here);
+  assert.ok(sim.similar.length <= 4 && sim.similar.every((l) => l.status === 'open' && l.material === 'wood' && l.id !== near && l.title !== 'Far board'));
+  assert.ok(!/"lat"|"lng"/.test(JSON.stringify(sim.similar)));
+  assert.ok(!(await riley(`/listings/${near}`)).data.similar.some((l) => ['Far board', 'No place board'].includes(l.title)), 'own listings are left out');
   assert.equal((await sam('/listings', undefined, { 'x-where': 'garbage' })).status, 200);
   assert.ok(near);
 });
@@ -505,6 +606,9 @@ test('teacher applications and codes are rate limited so a code cannot be brute 
   const codes = [];
   for (let i = 0; i < 12; i += 1) codes.push((await riley('/teacher/confirm', { code: '000000' })).status);
   assert.equal(codes[11], 429);
+  const blocked = await riley('/teacher/confirm', { code: '000000' });
+  assert.equal(blocked.status, 429);
+  assert.ok(blocked.data.retry_after > 0 && blocked.data.retry_after <= 900, 'says how many seconds to wait');
 });
 
 test('write endpoints are rate limited per user', async (t) => {
@@ -937,6 +1041,39 @@ test('trader profile shows name, trades, rating and open listings, never private
   assert.ok(res.data.listings.every((l) => l.owner_id === 3 && l.status === 'open'));
   assert.ok(!/"lat"|"lng"|email|dob|password/.test(text), 'no private fields');
   assert.equal((await sam('/users/9999/profile')).status, 404);
+  assert.ok([null, 'today', 'week', 'month', 'older'].includes(res.data.active));
+});
+
+test('last active is a coarse bucket, never an exact time', async () => {
+  const { activityBucket } = await import('../lib/market.js');
+  const now = Date.UTC(2026, 11, 11, 12), h = 3600000, d = 24 * h;
+  assert.equal(activityBucket(now - 2 * h, now), 'today');
+  assert.equal(activityBucket(now - 3 * d, now), 'week');
+  assert.equal(activityBucket(now - 15 * d, now), 'month');
+  assert.equal(activityBucket(now - 45 * d, now), 'older');
+  assert.equal(activityBucket(null, now), null);
+});
+
+test('newMember is true with no completed trades or a fresh account, and false for an old active one', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  const ids = db.prepare('SELECT id FROM users WHERE id > 1').all().map((u) => u.id);
+  for (const id of ids) {
+    const r = (await sam(`/users/${id}/profile`)).data;
+    assert.equal(r.newMember, r.completed === 0, 'created is 0 for demo accounts, so trades decide');
+    db.prepare('UPDATE users SET created = ? WHERE id = ?').run(Date.now() - 3 * 86400000, id);
+    assert.equal((await sam(`/users/${id}/profile`)).data.newMember, true, 'under 14 days');
+    db.prepare('UPDATE users SET created = ? WHERE id = ?').run(Date.now() - 30 * 86400000, id);
+    assert.equal((await sam(`/users/${id}/profile`)).data.newMember, r.completed === 0);
+  }
+});
+
+test('trader profile shows only an email-verified level, never the address or domain', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const res = await sam('/users/3/profile');
+  assert.equal(res.data.trader.verifiedLevel, 'basic');
+  assert.ok(!/demo\.test|@/.test(JSON.stringify(res.data)), 'no email or domain');
 });
 
 test('saved items are private, can be removed, and never leak coordinates', async (t) => {
@@ -955,6 +1092,40 @@ test('saved items are private, can be removed, and never leak coordinates', asyn
   assert.deepEqual((await sam('/saved')).data, []);
   const guest = await fetch(`${globalThis.__base}/api/saved`);
   assert.equal(guest.status, 401);
+});
+
+test('saved listings that closed stay in the list with their status and can be unsaved', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  const target = (await sam('/listings')).data.find((l) => l.owner_id !== 2);
+  await sam(`/listings/${target.id}/save`, { saved: true });
+  db.prepare("UPDATE listings SET status = 'traded' WHERE id = ?").run(target.id);
+  const list = (await sam('/saved')).data;
+  assert.deepEqual(list.map((l) => [l.id, l.status]), [[target.id, 'traded']]);
+  assert.ok(!/"lat"|"lng"/.test(JSON.stringify(list)));
+  assert.equal((await sam(`/listings/${target.id}/save`, { saved: true })).status, 404);
+  assert.equal((await sam(`/listings/${target.id}/save`, { saved: false })).status, 200);
+  assert.deepEqual((await sam('/saved')).data, []);
+});
+
+test('owner can refresh an open listing older than 30 days, once per 7 days', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const own = (await sam('/users/2/listings')).data.find((l) => l.status === 'open');
+  assert.ok(own, 'sam has an open listing');
+  const DAY = 86_400_000;
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 400, 'too new');
+  db.prepare('UPDATE listings SET created = ? WHERE id = ?').run(Date.now() - 40 * DAY, own.id);
+  assert.equal((await riley(`/listings/${own.id}/refresh`, {})).status, 404, 'not the owner');
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 200);
+  const after = (await sam('/users/2/listings')).data.find((l) => l.id === own.id);
+  assert.ok(after.refreshed > Date.now() - 60_000);
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 400, 'too early');
+  db.prepare('UPDATE listings SET refreshed = ? WHERE id = ?').run(Date.now() - 8 * DAY, own.id);
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 200, 'a week later');
+  await sam(`/listings/${own.id}/remove`, {});
+  assert.equal((await sam(`/listings/${own.id}/refresh`, {})).status, 409, 'removed');
 });
 
 test('sample trades: demo only, labelled, counted as sample, added once', async () => {
@@ -1060,4 +1231,469 @@ test('backup: encrypted copy to storage, restore when the disk is empty, newest 
   live.exec('INSERT INTO t VALUES (1)');
   await new Promise((r) => setTimeout(r, 200));
   assert.equal(before >= 1 && objects.size, 1, 'a change is uploaded');
+});
+
+test('fresh=1 keeps only listings from the last 7 days, and /me flags 16-17 year olds without sending a birth date', async (t) => {
+  const { client, db } = await start(t);
+  const all = (await client()('/listings')).data;
+  assert.ok(all.length > 1);
+  db.prepare('UPDATE listings SET created = ? WHERE id = ?').run(Date.now() - 8 * 24 * 3600 * 1000, all[0].id);
+  db.prepare('UPDATE listings SET created = ? WHERE id = ?').run(Date.now() - 1000, all[1].id);
+  const fresh = (await client()('/listings?fresh=1')).data;
+  assert.ok(!fresh.some((l) => l.id === all[0].id));
+  assert.ok(fresh.some((l) => l.id === all[1].id));
+  const c = client();
+  const year = new Date().getUTCFullYear();
+  const base = { password: 'long-enough-pass', firstName: 'Teen', lastInitial: 'T' };
+  const made = await c('/signup', { ...base, email: 'teen@demo.test', dob: `${year - 17}-01-01` });
+  await c('/verify', { email: 'teen@demo.test', code: made.data.devCode });
+  await c('/login', { email: 'teen@demo.test', password: base.password });
+  const me = (await c('/me')).data;
+  assert.equal(me.user.teen, true);
+  assert.ok(!JSON.stringify(me).includes('dob'));
+});
+
+test('trades list counts unread chat messages per person and opening the chat clears them', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  await riley(`/trades/${id}/accept`, {});
+  const unread = async (c) => (await c('/trades')).data.find((x) => x.id === id).unread;
+  assert.equal(await unread(riley), 0);
+  await sam(`/trades/${id}/messages`, { body: 'One' });
+  await sam(`/trades/${id}/messages`, { body: 'Two' });
+  assert.equal(await unread(riley), 2);
+  assert.equal(await unread(sam), 0, 'own messages are never unread');
+  await riley(`/trades/${id}/messages`);
+  assert.equal(await unread(riley), 0);
+  await sam(`/trades/${id}/messages`, { body: 'Three' });
+  assert.equal(await unread(riley), 1);
+  assert.equal(await unread(sam), 0);
+});
+
+test('only the proposer can withdraw a pending offer', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await riley(`/trades/${id}/withdraw`, {})).status, 403);
+  assert.equal((await sam(`/trades/${id}/withdraw`, {})).status, 200);
+  assert.equal((await sam(`/trades/${id}/withdraw`, {})).status, 409);
+  assert.equal((await riley(`/trades/${id}/accept`, {})).status, 409);
+  const { data: { id: id2 } } = await sam('/trades', swap);
+  assert.equal((await riley(`/trades/${id2}/accept`, {})).status, 200);
+  assert.equal((await sam(`/trades/${id2}/withdraw`, {})).status, 409);
+});
+
+test('language file loading retries once and then gives up quietly', async () => {
+  const { loadDict } = await import('../public/i18n.js');
+  let calls = 0;
+  const flaky = async () => { if (++calls < 2) throw new Error('network'); return { default: { Hello: 'Hallo' } }; };
+  assert.deepEqual(await loadDict('de', flaky), { Hello: 'Hallo' });
+  assert.equal(calls, 2);
+  calls = 0;
+  assert.equal(await loadDict('de', async () => { calls++; throw new Error('down'); }), null);
+  assert.equal(calls, 2);
+});
+
+test('wallet lists earned credits still on hold with their release dates, soonest first', async (t) => {
+  const { db, call } = await startReal(t);
+  const now = Date.now();
+  const ins = db.prepare("INSERT INTO credit_lots (user_id, kind, amount_left, release_at, created) VALUES (2, ?, ?, ?, ?)");
+  ins.run('earned', 4, now + 10 * 864e5, now);
+  ins.run('earned', 3, now + 2 * 864e5, now);
+  ins.run('earned', 5, now - 864e5, now); // already released: not pending
+  ins.run('earned', 0, now + 5 * 864e5, now); // spent: not pending
+  ins.run('bought', 9, now + 5 * 864e5, now); // bought lots are never held
+  const { data } = await call('/wallet');
+  assert.deepEqual(data.pending.map((p) => p.credits), [3, 4]);
+  assert.ok(data.pending[0].releaseAt < data.pending[1].releaseAt);
+});
+
+test('away mode hides open listings from Home and flags the profile, trades unaffected', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const sid = (await sam('/me')).data.user.id;
+  const ownersOf = async (c) => (await c('/listings')).data.filter((l) => l.status === 'open').map((l) => l.owner_id);
+  assert.ok((await ownersOf(riley)).includes(sid));
+  assert.equal((await riley('/away', { away: true })).status, 200);
+  assert.equal((await riley('/away', { away: true })).status, 200); // idempotent
+  assert.equal((await sam('/away', { away: true })).data.away, true);
+  assert.ok(!(await ownersOf(riley)).includes(sid));
+  assert.equal((await riley(`/users/${sid}/profile`)).data.away, true);
+  assert.equal((await riley(`/users/${sid}/profile`)).data.listings.length, 0);
+  // The owner still sees their own listings, and /me reports the flag.
+  assert.ok((await sam(`/users/${sid}/listings`)).data.length > 0);
+  assert.equal((await sam('/me')).data.user.away, 1);
+  assert.equal((await sam('/away', { away: false })).data.away, false);
+  assert.ok((await ownersOf(riley)).includes(sid));
+  assert.equal((await riley(`/users/${sid}/profile`)).data.away, false);
+});
+
+test('away column is added to an existing database without it', async () => {
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const file = `${mkdtempSync(`${tmpdir()}/away-`)}/old.db`;
+  const first = openDb(file);
+  first.exec('ALTER TABLE users DROP COLUMN away');
+  first.close();
+  const again = openDb(file);
+  assert.ok(again.prepare('PRAGMA table_info(users)').all().some((c) => c.name === 'away'));
+  again.close();
+});
+
+test('on my way / arrived is info only, parties only, accepted trades only', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'onway' })).status, 409);
+  await riley(`/trades/${id}/accept`, {});
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'teleported' })).status, 400);
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'onway' })).status, 200);
+  const theirs = (await riley('/trades')).data.find((x) => x.id === id);
+  assert.equal(theirs.theirStatus, 'onway');
+  assert.equal(theirs.myStatus, null);
+  assert.ok(theirs.theirStatusAt > 0);
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'arrived' })).status, 200);
+  assert.equal((await riley('/trades')).data.find((x) => x.id === id).theirStatus, 'arrived');
+  // Not a confirmation: the trade is still accepted and nothing was received.
+  const row = (await sam('/trades')).data.find((x) => x.id === id);
+  assert.equal(row.status, 'accepted');
+  assert.equal(row.proposer_received + row.recipient_received, 0);
+  const outsider = await as('admin@demo.test');
+  assert.equal((await outsider(`/trades/${id}/status`, { status: 'onway' })).status, 404);
+  await sam(`/trades/${id}/received`, {});
+  await riley(`/trades/${id}/received`, {});
+  assert.equal((await sam(`/trades/${id}/status`, { status: 'arrived' })).status, 409);
+});
+
+test('wanted ads expire after 30 days, vanish for others, and Still looking? renews them', async (t) => {
+  const { db, as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const id = (await sam('/needs', { material: 'rope', length: 10, note: 'Fresh ad' })).data.id
+    ?? db.prepare('SELECT MAX(id) AS id FROM needs').get().id;
+  const ids = async (c) => (await c('/needs')).data.map((n) => n.id);
+  assert.ok((await ids(riley)).includes(id));
+  db.prepare('UPDATE needs SET created = ? WHERE id = ?').run(Date.now() - 31 * 24 * 60 * 60 * 1000, id);
+  assert.ok(!(await ids(riley)).includes(id), 'others no longer see it');
+  const own = (await sam('/needs')).data.find((n) => n.id === id);
+  assert.equal(own.expired, true);
+  assert.deepEqual(own.matches, []);
+  assert.equal((await riley(`/needs/${id}/renew`, {})).status, 404, 'only the owner can renew');
+  assert.equal((await sam(`/needs/${id}/renew`, {})).status, 200);
+  assert.ok((await ids(riley)).includes(id));
+  assert.equal((await sam('/needs')).data.find((n) => n.id === id).expired, false);
+});
+
+test('wanted ads close with one of three reasons, owner only, bad reasons refused', async (t) => {
+  const { db, as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  await sam('/needs', { material: 'rope', length: 10, note: 'Close me' });
+  const id = db.prepare('SELECT MAX(id) AS id FROM needs').get().id;
+  assert.equal((await sam(`/needs/${id}/close`, { reason: 'bogus' })).status, 400);
+  assert.equal((await riley(`/needs/${id}/close`, { reason: 'found_here' })).status, 404, 'only the owner can close');
+  assert.equal(db.prepare('SELECT active FROM needs WHERE id = ?').get(id).active, 1);
+  assert.equal((await sam(`/needs/${id}/close`, { reason: 'found_elsewhere' })).status, 200);
+  const row = db.prepare('SELECT active, close_reason FROM needs WHERE id = ?').get(id);
+  assert.equal(row.active, 0);
+  assert.equal(row.close_reason, 'found_elsewhere');
+  assert.ok(!(await sam('/needs')).data.some((n) => n.id === id));
+  assert.equal((await sam(`/needs/${id}/close`, { reason: 'not_needed' })).status, 404, 'already closed');
+});
+
+test('wanted ads can stay up for 7, 14 or 30 days and expire on their own clock', async (t) => {
+  const { db, as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  assert.equal((await sam('/needs', { material: 'rope', length: 10, days: 5 })).status, 400);
+  const post = async (days) => {
+    assert.equal((await sam('/needs', { material: 'rope', length: 10, note: `For ${days}`, ...(days ? { days } : {}) })).status, 200);
+    return db.prepare('SELECT MAX(id) AS id FROM needs').get().id;
+  };
+  const week = await post(7), fortnight = await post(14), dflt = await post(null);
+  assert.equal(db.prepare('SELECT days FROM needs WHERE id = ?').get(dflt).days, 30);
+  const DAY = 24 * 60 * 60 * 1000;
+  for (const id of [week, fortnight, dflt]) db.prepare('UPDATE needs SET created = ? WHERE id = ?').run(Date.now() - 10 * DAY, id);
+  const seen = async (c) => (await c('/needs')).data.map((n) => n.id);
+  const others = await seen(riley);
+  assert.ok(!others.includes(week) && others.includes(fortnight) && others.includes(dflt));
+  assert.equal((await sam('/needs')).data.find((n) => n.id === week).expired, true);
+  assert.equal((await sam(`/needs/${week}/renew`, {})).status, 200);
+  assert.ok((await seen(riley)).includes(week), 'renewing restarts the 7-day clock');
+  assert.equal(db.prepare('SELECT days FROM needs WHERE id = ?').get(week).days, 7);
+});
+
+test('undo accept: only the accepter, within 10 minutes, before the handoff; credits come back', async (t) => {
+  const { db, as, credits } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', { recipientId: 3, credits: 3, spot: 'library', wantListing: 2 });
+  await riley(`/trades/${id}/accept`, {});
+  assert.equal(await credits(sam), 2);
+  assert.equal((await sam(`/trades/${id}/undo`, {})).status, 403);
+  assert.equal((await riley(`/trades/${id}/undo`, {})).status, 200);
+  assert.equal(await credits(sam), 5);
+  assert.equal(await credits(riley), 5);
+  const row = () => db.prepare('SELECT status, turn_id FROM trades WHERE id = ?').get(id);
+  assert.equal(row().status, 'pending');
+  assert.equal(db.prepare("SELECT status FROM listings WHERE id = 2").get().status, 'open');
+  assert.equal((await riley(`/trades/${id}/undo`, {})).status, 409);
+  // Both sides must still accept and confirm.
+  assert.equal((await riley(`/trades/${id}/accept`, {})).status, 200);
+  assert.equal(await credits(sam), 2);
+  await riley(`/trades/${id}/received`, {});
+  assert.equal(db.prepare('SELECT status FROM trades WHERE id = ?').get(id).status, 'accepted');
+  assert.equal((await riley(`/trades/${id}/undo`, {})).status, 409);
+  await sam(`/trades/${id}/received`, {});
+  assert.equal(row().status, 'completed');
+  assert.equal(await credits(riley), 8);
+  // After the window the undo is refused but cancel still works.
+  const { data: { id: id2 } } = await sam('/trades', { recipientId: 3, credits: 1, spot: 'library', wantListing: 4 });
+  await riley(`/trades/${id2}/accept`, {});
+  db.prepare('UPDATE trades SET accepted_at = ? WHERE id = ?').run(Date.now() - 11 * 60 * 1000, id2);
+  assert.equal((await riley(`/trades/${id2}/undo`, {})).status, 409);
+});
+
+test('calendar file escapes text, folds lines and rejects bad times', async () => {
+  const { buildIcs, icsEscape } = await import('../public/ics.js');
+  assert.equal(icsEscape('a,b;c\\d\ne'), 'a\\,b\;c\\\\d\\ne');
+  const ics = buildIcs({ id: 7, local: '2026-12-18T15:30', summary: 'Meetup', location: 'Library, Main St; door', description: 'x'.repeat(200) + 'é', now: new Date('2026-12-16T10:00:00Z') });
+  assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
+  assert.match(ics, /DTSTART:20261218T153000\r\n/);
+  assert.match(ics, /DTEND:20261218T163000\r\n/);
+  assert.match(ics, /LOCATION:Library\\, Main St\; door\r\n/);
+  assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
+  for (const line of ics.split('\r\n')) assert.ok(new TextEncoder().encode(line).length <= 75);
+  assert.equal(buildIcs({ id: 1, local: '2026-02-31T10:00', summary: 's' }), null);
+  assert.equal(buildIcs({ id: 1, local: '', summary: 's' }), null);
+});
+
+test('closing a listing with a reason declines open offers with a note; bad reasons are refused', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const { data: { id } } = await sam('/trades', swap);
+  assert.equal((await riley('/listings/2/remove', { reason: 'bogus' })).status, 400);
+  assert.equal((await sam('/listings/2/remove', { reason: 'taken' })).status, 404, 'only the owner can close');
+  assert.equal((await riley('/listings/2/remove', { reason: 'elsewhere' })).status, 200);
+  const trades = (await sam('/trades')).data;
+  const t1 = (Array.isArray(trades) ? trades : trades.trades).find((x) => x.id === id);
+  assert.equal(t1.status, 'declined');
+  assert.equal(t1.decline_reason, 'item_gone');
+  assert.ok(!(await sam('/listings')).data.some((l) => l.id === 2), 'closed listing leaves Home');
+});
+
+// ---- bug check (bugcheck/cloud-1) ----
+
+test('signup: an email that never verified can sign up again and gets a fresh code (no permanent lockout)', async (t) => {
+  await start(t);
+  const post = async (path, body) => {
+    const res = await fetch(`${globalThis.__base}/api${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    return { status: res.status, data: await res.json() };
+  };
+  const form = { email: 'lost@example.test', password: 'first-pass!', firstName: 'Lo', lastInitial: 'S', dob: '2000-01-01' };
+  const first = await post('/signup', form);
+  assert.equal(first.status, 200);
+  // Five wrong guesses lock the first code.
+  for (let i = 0; i < 5; i++) await post('/verify', { email: form.email, code: '000000' });
+  assert.equal((await post('/verify', { email: form.email, code: first.data.devCode })).status, 400, 'locked out');
+  // Signing up again starts over.
+  const again = await post('/signup', { ...form, password: 'second-pass!' });
+  assert.equal(again.status, 200);
+  assert.equal((await post('/verify', { email: form.email, code: again.data.devCode })).status, 200);
+  assert.equal((await post('/login', { email: form.email, password: 'first-pass!' })).status, 401, 'old password no longer works');
+  assert.equal((await post('/login', { email: form.email, password: 'second-pass!' })).status, 200);
+  // A verified email is still taken.
+  assert.equal((await post('/signup', { ...form, password: 'third-pass!' })).status, 409);
+});
+
+test('backup restore: storage errors or a wrong secret refuse to start empty (so the good copy is not overwritten)', async (t) => {
+  const { createServer: makeHttp } = await import('node:http');
+  const { mkdtempSync, rmSync, existsSync, readdirSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { seal, backupConfig, restoreIfMissing } = await import('../lib/backup.js');
+  let mode = 'down';
+  const storage = makeHttp((req, res) => {
+    if (mode === 'down') res.writeHead(503).end('{"message":"unavailable"}');
+    else if (mode === 'sealed-with-other-secret' && req.url.endsWith('snapshot-a.bin')) res.writeHead(200).end(seal(Buffer.from('x'), 'some-other-secret'));
+    else res.writeHead(404).end('{}');
+  });
+  await new Promise((r) => storage.listen(0, '127.0.0.1', r));
+  const dir = mkdtempSync(join(tmpdir(), 'swapyard-test-'));
+  t.after(() => { storage.close(); rmSync(dir, { recursive: true, force: true }); });
+  const cfg = backupConfig({ SUPABASE_URL: `http://127.0.0.1:${storage.address().port}`, SUPABASE_SERVICE_KEY: 'service-key-secret', BACKUP_SECRET: 'a-test-secret' });
+  const file = join(dir, 'market.db');
+  const logs = [];
+  const opts = { retries: 2, retryMs: 0 };
+  for (const m of ['down', 'sealed-with-other-secret']) {
+    mode = m;
+    await assert.rejects(restoreIfMissing(file, cfg, (x) => logs.push(x), opts), /Not starting with an empty database/, m);
+    assert.ok(!existsSync(file), 'no empty database is created');
+  }
+  assert.ok(!logs.join('\n').includes('service-key-secret') && !logs.join('\n').includes('a-test-secret'), 'secrets never logged');
+  // Really nothing saved: starting empty is fine.
+  mode = 'empty';
+  assert.equal(await restoreIfMissing(file, cfg, () => {}, opts), false);
+  assert.deepEqual(readdirSync(dir), [], 'no temp files left behind');
+});
+
+test('every plain server error message has a translation key', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const keys = new Set(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')));
+  const missing = [];
+  for (const f of readdirSync(new URL('../lib/', import.meta.url)).filter((n) => n.endsWith('.js'))) {
+    const source = readFileSync(new URL(`../lib/${f}`, import.meta.url), 'utf8');
+    for (const m of source.matchAll(/fail\(\s*'((?:\\.|[^'\\])*)'/g)) {
+      const message = m[1].replaceAll("\\'", "'");
+      if (!keys.has(message)) missing.push(`${f}: ${message}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('static page text in index.html (skip link) has a translation key', async () => {
+  const { readFileSync } = await import('node:fs');
+  const keys = new Set(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')));
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const skip = />([^<]+)<\/a>/.exec(/<a class="skip"[^>]*>[^<]*<\/a>/.exec(html)[0])[1];
+  assert.ok(keys.has(skip), `missing key: ${skip}`);
+});
+
+test('item page: the owner line wraps long unbroken text (no sideways scrolling on phones)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../public/style.css', import.meta.url), 'utf8');
+  const rule = /^\.trader \{[^}]*\}/m.exec(css)?.[0] ?? '';
+  assert.match(rule, /overflow-wrap:\s*anywhere/);
+});
+
+test('the server-written no-show chat note is translatable (the page must not mark it as typed text)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const server = readFileSync(new URL('../lib/trades.js', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  const note = /'(No-show reported\.[^']*)'/.exec(server)[1];
+  assert.ok(page.includes(`NO_SHOW_NOTE = '${note}'`), 'page and server use the same sentence');
+  assert.ok(JSON.parse(readFileSync(new URL('../i18n/keys.json', import.meta.url), 'utf8')).includes(note));
+  assert.match(page, /'data-user': system \? null : true/);
+});
+
+test('dark theme is the default and the light palette is kept under data-theme="light"', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../public/style.css', import.meta.url), 'utf8');
+  const root = /^:root \{[^}]*\}/m.exec(css)?.[0] ?? '';
+  assert.match(root, /--bg:\s*#0a0a0f/);
+  assert.match(root, /color-scheme:\s*dark/);
+  assert.match(css, /:root\[data-theme="light"\] \{[^}]*--bg:\s*#f7f6fb/);
+  assert.match(css, /\.btn-hot \{[^}]*color:\s*#1a1830/, 'text on the coral button stays dark');
+});
+
+test('member since comes from the real sign-up time, month and year only', async (t) => {
+  const { as, db } = await start(t);
+  const sam = await as('sam@demo.test');
+  db.prepare('UPDATE users SET created = ? WHERE id = 3').run(Date.UTC(2026, 2, 15, 13, 45));
+  assert.deepEqual((await sam('/users/3/profile')).data.trader.memberSince, { year: 2026, month: 3 });
+  assert.deepEqual(Object.keys((await sam('/users/3/profile')).data.trader.memberSince).sort(), ['month', 'year']);
+});
+
+test('offer purpose: a listed value is stored and shown, anything else is refused', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const ok = await sam('/trades', { ...swap, purpose: 'garden' });
+  assert.equal(ok.status, 200);
+  assert.equal((await riley('/trades')).data.find((x) => x.id === ok.data.id).purpose, 'garden');
+  for (const purpose of ['Garden', 'buy a car', '<b>x</b>', 5, '']) assert.equal((await sam('/trades', { ...swap, purpose })).status, 400, String(purpose));
+  const none = await sam('/trades', swap);
+  assert.equal((await sam('/trades')).data.find((x) => x.id === none.data.id).purpose, null);
+});
+
+test('offer pick-up window: a listed value is stored, anything else is refused, old rows stay null', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const ok = await sam('/trades', { ...swap, pickup: 'weekend' });
+  assert.equal(ok.status, 200);
+  assert.equal((await riley('/trades')).data.find((x) => x.id === ok.data.id).pickup, 'weekend');
+  for (const pickup of ['Weekend', 'tomorrow', '<b>x</b>', 5, '']) assert.equal((await sam('/trades', { ...swap, pickup })).status, 400, String(pickup));
+  const none = await sam('/trades', swap);
+  assert.equal((await sam('/trades')).data.find((x) => x.id === none.data.id).pickup, null);
+});
+
+test('item page shows a traded credit range only from 3 completed trades in the category, with no names', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const riley = await as('riley@demo.test');
+  const mk = async (c, price, material = 'wood') => (await c('/listings', { title: `Plank ${price}`, material, length: 10, width: 4, condition: 'good', pounds: 1, newValue: 5, creditPrice: price, wants: 'Offers', area: 'Test' })).data;
+  const rileyId = (await riley('/me')).data.user.id;
+  const first = await mk(sam, 5);
+  assert.equal((await sam(`/listings/${first.id}`)).data.tradedRange, null);
+  for (const price of [4, 9, 6]) {
+    const a = await mk(sam, price), b = await mk(riley, price + 1);
+    const { data: { id } } = await sam('/trades', { recipientId: rileyId, wantListing: b.id, giveListing: a.id, credits: 0, spot: 'library' });
+    await riley(`/trades/${id}/accept`, {});
+    await sam(`/trades/${id}/received`, {});
+    await riley(`/trades/${id}/received`, {});
+  }
+  const r = (await sam(`/listings/${first.id}`)).data.tradedRange;
+  assert.equal(r.count, 6);
+  assert.deepEqual(r, { count: 6, min: 4, max: 10 });
+  assert.deepEqual(Object.keys(r).sort(), ['count', 'max', 'min']);
+});
+
+test('pickup notes are fixed ticks, validated, stored as a bitmask and shown on the item', async (t) => {
+  const { as } = await start(t);
+  const sam = await as('sam@demo.test');
+  const item = { title: 'Slab offcut', material: 'wood', length: 40, condition: 'good', pounds: 80, newValue: 5, creditPrice: 1, wants: 'Offers', area: 'Downtown' };
+  const plain = await sam('/listings', item);
+  assert.equal((await sam(`/listings/${plain.data.id}`)).data.item.pickup, 0);
+  const made = await sam('/listings', { ...item, pickup: ['helper', 'gloves'] });
+  assert.equal(made.status, 200);
+  assert.equal((await sam(`/listings/${made.data.id}`)).data.item.pickup, 2 | 8);
+  assert.equal((await sam('/listings', { ...item, pickup: ['call me'] })).status, 400);
+  assert.equal((await sam('/listings', { ...item, pickup: 'stairs' })).status, 400);
+  // Pickup spot access: separate fixed ticks, own column.
+  assert.equal((await sam(`/listings/${plain.data.id}`)).data.item.access, 0);
+  const acc = await sam('/listings', { ...item, access: ['ground', 'parking'] });
+  assert.equal(acc.status, 200);
+  assert.equal((await sam(`/listings/${acc.data.id}`)).data.item.access, 2 | 8);
+  assert.equal((await sam('/listings', { ...item, access: ['my house'] })).status, 400);
+  assert.equal((await sam('/listings', { ...item, access: 'lift' })).status, 400);
+  // An older database without the column gets it added on open.
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const file = `${mkdtempSync(`${tmpdir()}/swap-`)}/old.db`;
+  const first = openDb(file);
+  first.exec('ALTER TABLE listings DROP COLUMN pickup');
+  first.close();
+  const again = openDb(file);
+  assert.ok(again.prepare('PRAGMA table_info(listings)').all().some((c) => c.name === 'pickup'));
+  again.close();
+});
+
+test('bring list follows category, size and weight', async () => {
+  const { bringList } = await import('../public/bring.js');
+  assert.deepEqual(bringList({ material: 'wood', length: 96, width: 12, thickness: 1, pounds: 30 }),
+    ['A tape measure, to check the size', 'Work gloves', 'A helper or a cart, it is heavy', 'A car or van, it is long']);
+  assert.deepEqual(bringList({ material: 'rope', length: 24, pounds: 0.3 }),
+    ['A tape measure, to check the size', 'A bag or box to carry it']);
+  assert.deepEqual(bringList({ material: 'cardboard', pounds: 1 }), []);
+});
+
+test('hide_offered hides listings the viewer has a live offer on, signed in only', async (t) => {
+  const { as, client } = await start(t);
+  const sam = await as('sam@demo.test');
+  const ids = async (c, q = '') => (await c(`/listings${q}`)).data.map((l) => l.id);
+  const { status } = await sam('/trades', swap);
+  assert.equal(status, 200);
+  assert.ok((await ids(sam)).includes(swap.wantListing));
+  const hidden = await ids(sam, '?hide_offered=1');
+  assert.ok(!hidden.includes(swap.wantListing));
+  assert.ok(hidden.length > 0);
+  const guest = client();
+  assert.ok((await ids(guest, '?hide_offered=1')).includes(swap.wantListing));
 });

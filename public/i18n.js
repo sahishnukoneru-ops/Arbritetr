@@ -13,12 +13,23 @@ let code = 'en';
 
 const escape = (s) => s.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
 
+let latest = 0;
+let watching = null;
+
+// Loads a language file; tries once more (with a fresh URL, since browsers can cache a failed import) before giving up.
+export async function loadDict(known, importer = (url) => import(url)) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try { return (await importer(`/lang/${known}.js${attempt ? `?retry=${Date.now()}` : ''}`)).default ?? {}; } catch { /* retry once */ }
+  }
+  return null;
+}
+
 export async function setLanguage(next) {
   const known = LANGS.some(([c]) => c === next) ? next : 'en';
+  const ticket = ++latest;
   let dict = {};
-  if (known !== 'en') {
-    try { dict = (await import(`/lang/${known}.js`)).default; } catch { dict = {}; }
-  }
+  if (known !== 'en') dict = await loadDict(known) ?? {};
+  if (ticket !== latest) return; // a newer choice arrived while this file was loading
   code = known;
   exact = new Map();
   patterns = [];
@@ -26,12 +37,18 @@ export async function setLanguage(next) {
     if (/\{\d\}/.test(phrase)) {
       // "Trade with {0}" becomes a pattern that captures the name.
       const source = escape(phrase).replace(/\\?\{(\d)\}/g, '(.+?)');
-      patterns.push([new RegExp(`^${source}$`), text]);
+      patterns.push([new RegExp(`^${source}$`), text, phrase.replace(/\{\d\}/g, '').length]);
     } else exact.set(phrase, text);
   }
+  // Longer literal text first, so "Photo {0} of {1}" is not swallowed by "Photo {0}".
+  patterns.sort((a, b) => b[2] - a[2]);
+  // Static page text is not re-rendered, so redo it from its English source.
+  document.querySelectorAll('[data-en]').forEach((n) => { n.textContent = translate(n.dataset.en); });
   document.documentElement.lang = known;
   document.documentElement.dir = RTL.has(known) ? 'rtl' : 'ltr';
   try { localStorage.setItem('lang', known); } catch { /* private mode: the choice just is not remembered */ }
+  // If the page was already showing text before the file arrived, translate it now.
+  if (watching && dict && Object.keys(dict).length) translateNode(watching);
 }
 
 export const language = () => code;
@@ -64,6 +81,8 @@ export function translate(text) {
   return unitLabels(translateWords(t), t);
 }
 
+const isolate = (piece) => (RTL.has(code) && piece ? `\u2068${piece}\u2069` : piece);
+
 function translateWords(text) {
   if (code === 'en' || !text) return text;
   const lead = /^\s*/.exec(text)[0];
@@ -75,7 +94,8 @@ function translateWords(text) {
   for (const [pattern, out] of patterns) {
     const m = pattern.exec(core);
     // Pieces such as a field name inside "{0} is required." are translated too.
-    if (m) return lead + out.replace(/\{(\d)\}/g, (_, i) => translateWords(m[Number(i) + 1] ?? '')) + trail;
+    // In right-to-left text each piece is isolated, so a Latin name keeps its own direction and the full stop stays at the end.
+    if (m) return lead + out.replace(/\{(\d)\}/g, (_, i) => isolate(translateWords(m[Number(i) + 1] ?? ''))) + trail;
   }
   return text;
 }
@@ -107,6 +127,7 @@ function translateNode(node) {
 
 // Translates everything added to the page from now on, and everything already there.
 export function watch(root = document.body) {
+  watching = root;
   new MutationObserver((records) => {
     for (const r of records) {
       if (r.type === 'attributes') translateNode(r.target);
