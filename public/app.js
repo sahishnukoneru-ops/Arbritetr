@@ -2091,9 +2091,12 @@ async function tradeRow(t) {
     t.canEdit && el('div', { class: 'row', 'data-edit-row': true }, textButton('Edit note', (e) => editNote(t, e.currentTarget.closest('.row')))),
     t.canEdit && !(t.waitingDays >= 5) && textButton('Withdraw offer', () => act('withdraw', 'Offer withdrawn.')),
     t.status === 'accepted' && [
-      el('p', { class: 'note' }, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
-      el('div', { class: 'note tips' }, el('b', {}, 'Safe meeting tips'),
-        el('ul', {}, ['Bring a friend if the item is heavy.', 'Meet in daylight at a public spot.', 'Never pay or send codes up front.'].map((x) => el('li', {}, x)))),
+      // One fold for the safety notes: the main rule stays visible as the summary, the tips and reminder open on tap.
+      el('details', { class: 'note safety-fold' },
+        el('summary', {}, 'Meet only at the listed spot, in daylight, and tell someone you trust. Never send money.'),
+        el('b', {}, 'Safe meeting tips'),
+        el('ul', {}, ['Bring a friend if the item is heavy.', 'Meet in daylight at a public spot.', 'Never pay or send codes up front.'].map((x) => el('li', {}, x))),
+        !confirmed && el('p', { class: 'meta' }, 'Reminder: hand over only in a public place. Confirm after you have the item in your hands.')),
       t.theirStatus && el('p', { class: 'note meet-status', role: 'status' }, fill(t.theirStatus === 'arrived' ? '{0} has arrived.' : '{0} is on the way.', who(them)),
         ' ', el('span', { class: 'meta' }, new Date(t.theirStatusAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))),
       el('div', { class: 'row' },
@@ -2101,7 +2104,6 @@ async function tradeRow(t) {
         button('I have arrived', () => act2('status', { status: 'arrived' }, 'Status shared. No location is sent.'), 'line')),
       t.myStatus && el('p', { class: 'meta' }, t.myStatus === 'arrived' ? 'You said: I have arrived.' : 'You said: On my way.'),
       el('p', { class: 'meta' }, `This only lets ${noDot(them)} know. It does not replace confirming the handoff.`),
-      !confirmed && el('p', { class: 'meta' }, 'Reminder: hand over only in a public place. Confirm after you have the item in your hands.'),
       !confirmed && el('fieldset', { class: 'ticks' }, el('legend', { class: 'meta' }, 'Item checked'),
         ['It works', 'It is complete', 'It matches the description'].map((text) =>
           el('label', { class: 'tick' }, el('input', { type: 'checkbox', onchange: (e) => {
