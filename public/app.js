@@ -428,7 +428,7 @@ async function loadIndustries() {
 function nearPrompt() {
   const again = () => textButton('Try again', async () => { await startLocation(); render(false); });
   if (state.where) {
-    return el('p', { class: 'near-on' }, `Showing listings within ${radiusOptions().find(([v]) => v === state.radius)?.[1] ?? 'your area'} of you. `,
+    return el('p', { class: 'near-on' }, state.widened && state.radius === 'any' ? 'Nothing nearby yet, so these are listings from anywhere. ' : `Showing listings within ${radiusOptions().find(([v]) => v === state.radius)?.[1] ?? 'your area'} of you. `,
       textButton('Stop using my location', () => { stopLocation(); render(false); }));
   }
   if (state.blocked) {
@@ -508,9 +508,11 @@ async function homePage() {
     try { history.replaceState(history.state, '', conds.size ? `#/?cond=${[...conds].join(',')}` : '#/'); } catch { /* hash stays as it was */ }
   };
 
+  let autoWidened = false;
   let load = async (showWait = true) => {
     const ticket = ++latest;
     drawChips();
+    const asked = state.radius;
     const query = searchQuery({ ...state.filter, radius: state.where ? (walking ? walkKm() : state.radius) : '' });
     const slow = showWait && setTimeout(() => results.replaceChildren(skeletons()), 250);
     const show = async (...nodes) => {
@@ -521,6 +523,19 @@ async function homePage() {
     };
     try {
       const found = await api(`/listings?${query}`);
+      // Nothing open near this person (sample listings sit in one city): widen to anywhere once, and say so, instead of an empty page.
+      // `asked` is the radius this request used; another load may already have widened state.radius, then just load again.
+      if (ticket === latest && !found.length && state.where && asked !== 'any' && !walking && (!autoWidened || state.radius === 'any') && !Object.values(state.filter).some((v) => v != null && v !== '')) {
+        autoWidened = true;
+        state.widened = true;
+        state.radius = 'any';
+        const pick = document.querySelector('form.filters [name=radius]');
+        if (pick) pick.value = 'any';
+        const line = document.querySelector('.near-on');
+        if (line?.firstChild?.nodeType === 3) line.firstChild.textContent = translate('Nothing nearby yet, so these are listings from anywhere.') + ' ';
+        clearTimeout(slow);
+        return load(showWait);
+      }
       const gone = hiddenIds();
       const list = hidePending(found, hideHeld).filter((l) => (!freeOnly || l.credit_price === 0) && (!maxCredits || l.credit_price < maxCredits) && (!photoOnly || l.photo_count > 0 || l.photo) && (!carryOnly || (l.pounds > 0 && l.pounds <= EASY_CARRY_LB)) && (!todayOnly || Date.now() - Number(l.created) < 864e5) && (!weekOnly || Date.now() - Number(l.created) < 7 * 864e5) && (!near5 || (l.distance_km != null && l.distance_km <= NEAR_KM())) && (conds.size === 0 || conds.has(l.condition)) && !gone.has(String(l.id)));
       clearTimeout(slow);
@@ -2377,6 +2392,7 @@ function projectPage() {
       const plan = await api('/project', { pieces });
       results.replaceChildren(
         el('h2', {}, `Found ${plan.found} of ${plan.total} pieces`),
+        plan.widened && el('p', { class: 'note' }, 'Nothing nearby yet, so these are listings from anywhere.'),
         el('p', { class: 'meta' }, 'One listing can supply several pieces. This is an area estimate, so check sizes with the owner.'),
         el('div', { class: 'grid' }, plan.pieces.map((p, i) => (p.listing ? (plan.pieces.findIndex((q) => q.listing?.id === p.listing.id) === i
           ? el('div', {}, listingCard(p.listing), plan.pieces.filter((q) => q.listing?.id === p.listing.id).length > 1

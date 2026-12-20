@@ -1387,4 +1387,5 @@ export default {
 "Size not set": "لم يتم تحديد الحجم",
 "Rate within 7 days while it is fresh: {0} days left.": "قيّم خلال 7 أيام وهو لا يزال طازجًا: تبقّى {0} أيام.",
 "No feedback left yet. You can still rate any time.": "لم يُترك أي تقييم بعد. يمكنك التقييم في أي وقت.",
+"Nothing nearby yet, so these are listings from anywhere.": "لا يوجد شيء قريب بعد، لذا هذه إعلانات من أي مكان.",
 };

@@ -1387,4 +1387,5 @@ export default {
 "Size not set": "Размер не указан",
 "Rate within 7 days while it is fresh: {0} days left.": "Оцените в течение 7 дней, пока всё свежо: осталось дней — {0}.",
 "No feedback left yet. You can still rate any time.": "Оценка пока не оставлена. Оценить можно в любое время.",
+"Nothing nearby yet, so these are listings from anywhere.": "Рядом пока ничего нет, поэтому показаны объявления отовсюду.",
 };
